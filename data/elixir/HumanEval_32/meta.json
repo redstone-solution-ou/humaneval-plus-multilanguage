@@ -1,0 +1,513 @@
+{
+ "task_id": "HumanEval/32",
+ "language": "elixir",
+ "entry_point": "find_zero",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.144,
+   "summary": {
+    "rendered": 824,
+    "chunks": 17,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.118,
+   "run_seconds": 2.41,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 824,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.085,
+   "run_seconds": 2.709,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"xs\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 38 │   def find_zero(xs) do\n    │                 ~~\n    │\n    └─ solution.ex:38:17: Solution.find_zero/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:38\n     ** (RuntimeError) not implemented\n     code: check(0, [-10, -2], -5.0)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:39: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:141\n     ** (RuntimeError) not implemented\n     code: check(50, [8, 5], -1.6)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:142: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:244\n     ** (RuntimeError) not implemented\n     code: check(100, [1, -20, 156, -864, 2667, -4392, 3744, -1440], 0.08765110993608646)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:245: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:347\n     ** (RuntimeError) not implemented\n     code: check(157, [-36, -19, 6, -1440, 3743, 1], -0.23739246939517453)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:348: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:450\n     ** (RuntimeError) not implemented\n     code: check(220, [9450000, 9, -6, 3, -7, 2, 6, 1, -4, -10, 6, 5, -1, 9450000], -0.9999998697597553)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:451: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:553\n     ** (RuntimeError) not implemented\n     code: check(271, [5, 17, 26, 3, 4, -6, 26, 4, 26, 26], -1.4908516055875025)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: Soluti\n[...]\n1\n     ** (RuntimeError) not implemented\n     code: check(597, [-3, -2, 3, 3, -6, -3, 5, -6, 37, -630001, -38, -8, 9, -10, 3, -10], -0.2497128540366759)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:1172: (test)\n\n\n\n 13) test cases 0012 (SolutionTest)\n     test.exs:1274\n     ** (RuntimeError) not implemented\n     code: check(650, [11, 9450001, 0, 0, 0, 0, -10, 0, 0, 1, -10, -10], -1.1640210408443344e-06)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:1275: (test)\n\n\n\n 14) test cases 0013 (SolutionTest)\n     test.exs:1377\n     ** (RuntimeError) not implemented\n     code: check(701, [-2, -5, -9, -18, -17, -26, -37, -17], -0.5476282757434161)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:1378: (test)\n\n\n\n 15) test cases 0014 (SolutionTest)\n     test.exs:1480\n     ** (RuntimeError) not implemented\n     code: check(753, [-300, 21000, -630000, 9450001, -78840000, 395580000, -1186740000, 1935360001, -1663750000, 725760000, 9450000, -630000], 0.17512674794361302)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:1481: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1583\n     ** (RuntimeError) not implemented\n     code: check(805, [-1, 10, 17, 26, 17, 9, 0, 17], 0.08576078989475899)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:1584: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1686\n     ** (RuntimeError) not implemented\n     code: check(859, [1, -26, 3, -9, 9, -25], 0.03861433955543684)\n     stacktrace:\n       solution.ex:39: Solution.find_zero/1\n       test.exs:31: SolutionTest.check/3\n       test.exs:1687: (test)\n\n\nFinished in 0.9 seconds (0.9s on load, 0.00s async, 0.00s sync)\n17 tests, 17 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 824,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 885,
+   "candidate": "wrong root",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.433,
+   "run_seconds": 1.262,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 885,
+   "failed_cases": [
+    885
+   ],
+   "failure_text": "     case 885: find_zero([7, -28, -38, -27, -17, -37, 7, -10]) returned 1000.0, which is not a root; expected a root such as 0.1919905686824449\n     code: check(885, [7, -28, -38, -27, -17, -37, 7, -10], 0.1919905686824449)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.09 seconds (0.08s on load, 0.00s async, 0.01s sync)\n1 test, 1 failure\n",
+   "failed_step": "run",
+   "output": "    warning: variable \"xs\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 38 │   def find_zero(xs) do\n    │                 ~~\n    │\n    └─ solution.ex:38:17: Solution.find_zero/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:38\n     case 885: find_zero([7, -28, -38, -27, -17, -37, 7, -10]) returned 1000.0, which is not a root; expected a root such as 0.1919905686824449\n     code: check(885, [7, -28, -38, -27, -17, -37, 7, -10], 0.1919905686824449)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.09 seconds (0.08s on load, 0.00s async, 0.01s sync)\n1 test, 1 failure\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": {
+   "case": 886,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.104,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.169,
+   "run_seconds": 1.333,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "root": {
+   "case": 887,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.514,
+   "run_seconds": 1.445,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss": {
+   "case": 888,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.309,
+   "run_seconds": 1.202,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 888,
+   "failed_cases": [
+    888
+   ],
+   "failure_text": "     case 888: find_zero([-800001, 400000]) returned 2.0, which is not a root; expected a root such as 2.0000025\n     code: check(888, [-800001, 400000], 2.0000025)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.07 seconds (0.06s on load, 0.00s async, 0.01s sync)\n1 test, 1 failure\n",
+   "failed_step": "run",
+   "output": "    warning: variable \"xs\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 38 │   def find_zero(xs) do\n    │                 ~~\n    │\n    └─ solution.ex:38:17: Solution.find_zero/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:38\n     case 888: find_zero([-800001, 400000]) returned 2.0, which is not a root; expected a root such as 2.0000025\n     code: check(888, [-800001, 400000], 2.0000025)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.07 seconds (0.06s on load, 0.00s async, 0.01s sync)\n1 test, 1 failure\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_small": {
+   "case": 889,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.107,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.986,
+   "run_seconds": 1.123,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_small": {
+   "case": 890,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.209,
+   "run_seconds": 1.972,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 890,
+   "failed_cases": [
+    890
+   ],
+   "failure_text": "     case 890: find_zero([-400001, 800000]) returned 0.5, which is not a root; expected a root such as 0.50000125\n     code: check(890, [-400001, 800000], 0.50000125)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.2 seconds (0.1s on load, 0.00s async, 0.06s sync)\n1 test, 1 failure\n",
+   "failed_step": "run",
+   "output": "    warning: variable \"xs\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 38 │   def find_zero(xs) do\n    │                 ~~\n    │\n    └─ solution.ex:38:17: Solution.find_zero/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:38\n     case 890: find_zero([-400001, 800000]) returned 0.5, which is not a root; expected a root such as 0.50000125\n     code: check(890, [-400001, 800000], 0.50000125)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.2 seconds (0.1s on load, 0.00s async, 0.06s sync)\n1 test, 1 failure\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_large": {
+   "case": 891,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.649,
+   "run_seconds": 1.577,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_large": {
+   "case": 892,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.794,
+   "run_seconds": 1.448,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 892,
+   "failed_cases": [
+    892
+   ],
+   "failure_text": "     case 892: find_zero([799999, 800]) returned -1000.0, which is not a root; expected a root such as -999.99875\n     code: check(892, [799999, 800], -999.99875)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.1 seconds (0.1s on load, 0.00s async, 0.02s sync)\n1 test, 1 failure\n",
+   "failed_step": "run",
+   "output": "    warning: variable \"xs\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 38 │   def find_zero(xs) do\n    │                 ~~\n    │\n    └─ solution.ex:38:17: Solution.find_zero/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:38\n     case 892: find_zero([799999, 800]) returned -1000.0, which is not a root; expected a root such as -999.99875\n     code: check(892, [799999, 800], -999.99875)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.1 seconds (0.1s on load, 0.00s async, 0.02s sync)\n1 test, 1 failure\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_huge": {
+   "case": 893,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.029,
+   "run_seconds": 1.197,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_huge": {
+   "case": 894,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.488,
+   "run_seconds": 1.331,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 894,
+   "failed_cases": [
+    894
+   ],
+   "failure_text": "     case 894: find_zero([-4000005, 4]) returned 1000000.0, which is not a root; expected a root such as 1000001.25\n     code: check(894, [-4000005, 4], 1000001.25)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.08 seconds (0.07s on load, 0.00s async, 0.01s sync)\n1 test, 1 failure\n",
+   "failed_step": "run",
+   "output": "    warning: variable \"xs\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 38 │   def find_zero(xs) do\n    │                 ~~\n    │\n    └─ solution.ex:38:17: Solution.find_zero/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:38\n     case 894: find_zero([-4000005, 4]) returned 1000000.0, which is not a root; expected a root such as 1000001.25\n     code: check(894, [-4000005, 4], 1000001.25)\n     stacktrace:\n       test.exs:39: (test)\n\n\nFinished in 0.08 seconds (0.07s on load, 0.00s async, 0.01s sync)\n1 test, 1 failure\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 886,
+   "kept": 824,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 824,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "4b7628b915b7e827",
+  "test_sha256": {
+   "test.exs": "905b1032c7891e64413257f6de281836a934af3c2c532f6ac5507eb897ec8a6b"
+  }
+ },
+ "cases": {
+  "total": 886,
+  "kept": 824,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "f7eecad9782bb254",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.357,
+   "run_seconds": 2.821,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 824,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The bisection on a widening interval overflowed :math.pow on polynomials with no sign change (zero leading coefficient) and returned far roots whose value is not within the tolerance; it now uses Newton's method from 0, as the reference.",
+   "changed": [
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "helper",
+   "reason": "The helper accepted a result only when its residual was at most 1e-4, so it now also accepts a sign change (or a zero) of the left-to-right sum between x - d and x + d with d = 1e-6 * max(1, |x|), and its own sum function no longer holds the word poly.",
+   "changed": [
+    "helper"
+   ],
+   "at": "2026-12-30T00:19:15+00:00"
+  }
+ ]
+}

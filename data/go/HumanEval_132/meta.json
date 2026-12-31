@@ -1,0 +1,230 @@
+{
+ "task_id": "HumanEval/132",
+ "language": "go",
+ "entry_point": "is_nested",
+ "question": "question.go",
+ "solution": "solution.go",
+ "first_solution": "adapter/first_solution.go",
+ "valid": true,
+ "tests": [
+  "solution_test.go"
+ ],
+ "fixed_files": [
+  "go.mod"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.12,
+   "summary": {
+    "rendered": 1010,
+    "chunks": 21,
+    "files": [
+     "solution_test.go"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.933,
+   "run_seconds": 0.014,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1010,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.946,
+   "run_seconds": 0.022,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\npanic: not implemented [recovered, repanicked]\n\ngoroutine 19 [running]:\ntesting.tRunner.func1.2({0x563fc0, 0x5c25a0})\n\t/usr/lib/go-1.26/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/usr/lib/go-1.26/src/testing/testing.go:1977 +0x349\npanic({0x563fc0?, 0x5c25a0?})\n\t/usr/lib/go-1.26/src/runtime/panic.go:860 +0x13a\nsolution.IsNested(...)\n\t/tmp/job/question/solution.go:16\nsolution.check(0x0?, 0x388d786b2f50?, {0x388d786b2f60?, 0x4ea653?}, 0xf3?)\n\t/tmp/job/question/solution_test.go:12 +0x29\nsolution.TestChunk0000(0x388d78766248)\n\t/tmp/job/question/solution_test.go:19 +0x2f\ntesting.tRunner(0x388d78766248, 0x5c0dc0)\n\t/usr/lib/go-1.26/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/lib/go-1.26/src/testing/testing.go:2101 +0x4c5\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1010,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1009,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.139,
+    "summary": {
+     "rendered": 1010,
+     "chunks": 21,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.786,
+   "run_seconds": 0.025,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1009,
+   "failed_cases": [
+    1009
+   ],
+   "failure_text": "    solution_test.go:2097: case 1009: IsNested(\"[[[[]]][[[[[[[]]]][[[[]][[][]][[[[[[[[][]][][[][[[]][[[]]]][[[]]][]]][[[]]][[]]]\") = true, expected false\nFAIL\n",
+   "failed_step": "run",
+   "output": "ok 0 6732310b29d430e42f45dd2eb29bd710\nok 1 6732310b29d430e42f45dd2eb29bd710\nok 2 6732310b29d430e42f45dd2eb29bd710\nok 3 6732310b29d430e42f45dd2eb29bd710\nok 4 6732310b29d430e42f45dd2eb29bd710\nok 5 6732310b29d430e42f45dd2eb29bd710\nok 6 6732310b29d430e42f45dd2eb29bd710\nok 7 6732310b29d430e42f45dd2eb29bd710\nok 8 6732310b29d430e42f45dd2eb29bd710\nok 9 6732310b29d430e42f45dd2eb29bd710\nok 10 6732310b29d430e42f45dd2eb29bd710\nok 11 6732310b29d430e42f45dd2eb29bd710\nok 12 6732310b29d430e42f45dd2eb29bd710\nok 13 6732310b29d430e42f45dd2eb29bd710\nok 14 6732310b29d430e42f45dd2eb29bd710\nok 15 6732310b29d430e42f45dd2eb29bd710\nok 16 6732310b29d430e42f45dd2eb29bd710\nok 17 6732310b29d430e42f45dd2eb29bd710\nok 18 6732310b29d430e42f45dd2eb29bd710\nok 19 6732310b29d430e42f45dd2eb29bd710\nok 20 6732310b29d430e42f45dd2eb29bd710\nok 21 6732310b29d430e42f45dd2eb29bd710\nok 22 6732310b29d430e42f45dd2eb29bd710\nok 23 6732310b29d430e42f45dd2eb29bd710\nok 24 6732310b29d430e42f45dd2eb29bd710\nok 25 6732310b29d430e42f45dd2eb29bd710\nok 26 6732310b29d430e42f45dd2eb29bd710\nok 27 6732310b29d430e42f45dd2eb29bd710\nok 28 6732310b29d430e42f45dd2eb29bd710\nok 29 6732310b29d430e42f45dd2eb29bd710\nok 30 6732310b29d430e42f45dd2eb29bd710\nok 31 6732310b29d430e42f45dd2eb29bd710\nok 32 6732310b29d430e42f45dd2eb29bd710\nok 33 6732310b29d430e42f45dd2eb29bd710\nok 34 6732310b29d430e42f45dd2eb29bd710\nok 35 6732310b29d430e42f45dd2eb29bd710\nok 36 6732310b29d430e42f45dd2eb29bd710\nok 37 6732310b29d430e42f45dd2eb29bd710\nok 38 6732310b29d430e42f45dd2eb29bd710\nok 39 6732310b29d430e42f45dd2eb29bd710\nok 40 6732310b29d430e42f45dd2eb29bd710\nok 41 6732310b29d430e42f45dd2eb29bd710\nok 42 6732310b29d430e42f45dd2eb29bd710\nok 43 6732310b29d430e42f45dd2eb29bd710\nok 44 6732310b29d430e42f45dd2eb29bd710\nok 45 6732310b29d430e42f45dd2eb29bd710\nok 46 6732310b29d430e42f45dd2eb29bd710\nok 47 6732310b29d430e42f45dd2eb29bd710\nok 48 6732310b29d430e42f45dd2eb29bd710\nok 49 6732310b29d430e42f45dd2eb29bd710\nok 50 6732310b29d430e42f45dd2eb29bd710\nok 51 6732310b29d430e\n[...]\nok 964 6732310b29d430e42f45dd2eb29bd710\nok 965 6732310b29d430e42f45dd2eb29bd710\nok 966 6732310b29d430e42f45dd2eb29bd710\nok 967 6732310b29d430e42f45dd2eb29bd710\nok 968 6732310b29d430e42f45dd2eb29bd710\nok 969 6732310b29d430e42f45dd2eb29bd710\nok 970 6732310b29d430e42f45dd2eb29bd710\nok 971 6732310b29d430e42f45dd2eb29bd710\nok 972 6732310b29d430e42f45dd2eb29bd710\nok 973 6732310b29d430e42f45dd2eb29bd710\nok 974 6732310b29d430e42f45dd2eb29bd710\nok 975 6732310b29d430e42f45dd2eb29bd710\nok 976 6732310b29d430e42f45dd2eb29bd710\nok 977 6732310b29d430e42f45dd2eb29bd710\nok 978 6732310b29d430e42f45dd2eb29bd710\nok 979 6732310b29d430e42f45dd2eb29bd710\nok 980 6732310b29d430e42f45dd2eb29bd710\nok 981 6732310b29d430e42f45dd2eb29bd710\nok 982 6732310b29d430e42f45dd2eb29bd710\nok 983 6732310b29d430e42f45dd2eb29bd710\nok 984 6732310b29d430e42f45dd2eb29bd710\nok 985 6732310b29d430e42f45dd2eb29bd710\nok 986 6732310b29d430e42f45dd2eb29bd710\nok 987 6732310b29d430e42f45dd2eb29bd710\nok 988 6732310b29d430e42f45dd2eb29bd710\nok 989 6732310b29d430e42f45dd2eb29bd710\nok 990 6732310b29d430e42f45dd2eb29bd710\nok 991 6732310b29d430e42f45dd2eb29bd710\nok 992 6732310b29d430e42f45dd2eb29bd710\nok 993 6732310b29d430e42f45dd2eb29bd710\nok 994 6732310b29d430e42f45dd2eb29bd710\nok 995 6732310b29d430e42f45dd2eb29bd710\nok 996 6732310b29d430e42f45dd2eb29bd710\nok 997 6732310b29d430e42f45dd2eb29bd710\nok 998 6732310b29d430e42f45dd2eb29bd710\nok 999 6732310b29d430e42f45dd2eb29bd710\nok 1000 6732310b29d430e42f45dd2eb29bd710\nok 1001 6732310b29d430e42f45dd2eb29bd710\nok 1002 6732310b29d430e42f45dd2eb29bd710\nok 1003 6732310b29d430e42f45dd2eb29bd710\nok 1004 6732310b29d430e42f45dd2eb29bd710\nok 1005 6732310b29d430e42f45dd2eb29bd710\nok 1006 6732310b29d430e42f45dd2eb29bd710\nok 1007 6732310b29d430e42f45dd2eb29bd710\nok 1008 6732310b29d430e42f45dd2eb29bd710\n--- FAIL: TestChunk0020 (0.00s)\n    solution_test.go:2097: case 1009: IsNested(\"[[[[]]][[[[[[[]]]][[[[]][[][]][[[[[[[[][]][][[][[[]][[[]]]][[[]]][]]][[[]]][[]]]\") = true, expected false\nFAIL\n",
+   "ok": {
+    "printed": 1009,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1010,
+   "kept": 1010,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1010,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "b7c976ff0346adad",
+  "test_sha256": {
+   "go.mod": "2cfd56280714a3f67d5efe66409b180ff6dfc2600530eb0bee721660a7de2632",
+   "solution_test.go": "06a9abf0d800a5919ce3470f9294cc607db4bedca62b20bd267f5e250feff1d2"
+  }
+ },
+ "cases": {
+  "total": 1010,
+  "kept": 1010,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-go-build"
+  ]
+ ],
+ "run": [
+  "./test.bin",
+  "-test.count=1"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "c05d3dae1267e143",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.249,
+   "run_seconds": 0.024,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1010,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution matched \"[[]]\" as a non-contiguous subsequence, while HumanEval+ needs a contiguous balanced run with a nested pair (\"[][][]\" is false); the doc comment now states this.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the paragraph that says the subsequence is contiguous and the IsNested(\"[][][]\") example, which prompt.py does not give.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution required a contiguous nested run, while a subsequence need not be contiguous; it now tests whether \"[[]]\" is a subsequence of the string.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:27:29+00:00"
+  }
+ ]
+}

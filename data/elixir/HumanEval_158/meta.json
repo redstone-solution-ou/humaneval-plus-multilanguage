@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/158",
+ "language": "elixir",
+ "entry_point": "find_max",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.137,
+   "summary": {
+    "rendered": 907,
+    "chunks": 19,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.145,
+   "run_seconds": 2.156,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 907,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.331,
+   "run_seconds": 2.299,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"words\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 22 │   def find_max(words) do\n    │                ~~~~~\n    │\n    └─ solution.ex:22:16: Solution.find_max/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, [\"name\", \"of\", \"string\"], \"string\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, [\"xyyyz\", \"xyyz\", \"efgxyyz\", \"pqr\"], \"efgxyyz\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, [\"dddeee\", \"aacdcaebdac\", \"fff\"], \"aacdcaebdac\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, [\"b\", \"cabcdefg\", \"d\", \"e\", \"f\", \"gg\", \"h\", \"i\", \"j\", \"zyxk\", \"l\", \"m\", \"n\", \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"cabcdefg\"], \"cabcdefg\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, [\"apple\", \"banana\", \"cherry\", \"date\", \"datze\", \"elderberry\", \"fig\", \"grape\"], \"elderberry\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:427: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:529\n     ** (RuntimeError) not implemented\n     code: check(250\n[...]\npe\", \"elderberry\"], \"elderberry\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1354: (test)\n\n\n\n 15) test cases 0014 (SolutionTest)\n     test.exs:1456\n     ** (RuntimeError) not implemented\n     code: check(700, [\"datev\", \"v\", \"hijklmnop\", \"qrstuv\", \"wxyz\", \"hijklmnop\"], \"hijklmnop\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1457: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1559\n     ** (RuntimeError) not implemented\n     code: check(750, [\"supersonic\", \"apple\", \"xylopthone\", \"grape\", \"m\", \"kiwi\", \"xylophoone\", \"pear\", \"xylophone\", \"grape\", \"zz\", \"xylophone\", \"supersonic\"], \"supersonic\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, [\"qrsutuv\", \"aaddzz\", \"qrstuv\", \"ijklmn\", \"efghip\", \"cba\", \"qrstuv\", \"cba\"], \"efghip\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, [\"ikjklmn\", \"banana\", \"cherry\", \"l\", \"banaapplena\", \"elderberry\", \"fig\", \"grape\"], \"banaapplena\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, [\"apple\", \"xylopthone\", \"m\", \"xe\", \"gBFWztts67\", \"xylophone\", \"xe\", \"m\", \"m\", \"xe\"], \"gBFWztts67\")\n     stacktrace:\n       solution.ex:23: Solution.find_max/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\nFinished in 0.9 seconds (0.9s on load, 0.00s async, 0.00s sync)\n19 tests, 19 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 907,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 906,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.17,
+    "summary": {
+     "rendered": 907,
+     "chunks": 19,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.24,
+   "run_seconds": 2.664,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 906,
+   "failed_cases": [
+    906
+   ],
+   "failure_text": "     case 906: got \"hijklmnnop\", expected \"hijklmnnopx\"\n     code: check(906, [\"hijklmnnop\", \"c\", \"Egagle\", \"Eagle\"], \"hijklmnnopx\")\n     stacktrace:\n       test.exs:1881: (test)\n\n\nFinished in 1.0 seconds (1.0s on load, 0.00s async, 0.06s sync)\n19 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 1 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 2 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 3 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 4 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 5 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 6 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 7 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 8 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 9 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 10 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 11 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 12 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 13 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 14 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 15 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 16 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 17 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 18 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 19 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 20 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 21 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 22 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 23 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 24 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 25 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 26 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 27 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 28 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 29 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 30 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 31 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 32 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 33 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 34 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 35 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 36 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 37 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 38 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 39 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 40 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 41 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 42 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 43 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 44 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 45 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 46 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 47 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 48 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 49 8ad476a280ae3c7f5b7bd3f0d48e955c\n.ok 50 8ad476a28\n[...]\n864 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 865 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 866 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 867 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 868 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 869 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 870 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 871 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 872 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 873 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 874 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 875 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 876 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 877 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 878 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 879 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 880 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 881 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 882 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 883 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 884 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 885 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 886 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 887 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 888 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 889 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 890 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 891 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 892 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 893 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 894 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 895 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 896 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 897 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 898 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 899 8ad476a280ae3c7f5b7bd3f0d48e955c\n.ok 900 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 901 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 902 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 903 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 904 8ad476a280ae3c7f5b7bd3f0d48e955c\nok 905 8ad476a280ae3c7f5b7bd3f0d48e955c\n\n\n  1) test cases 0018 (SolutionTest)\n     test.exs:1868\n     case 906: got \"hijklmnnop\", expected \"hijklmnnopx\"\n     code: check(906, [\"hijklmnnop\", \"c\", \"Egagle\", \"Eagle\"], \"hijklmnnopx\")\n     stacktrace:\n       test.exs:1881: (test)\n\n\nFinished in 1.0 seconds (1.0s on load, 0.00s async, 0.06s sync)\n19 tests, 1 failure\n",
+   "ok": {
+    "printed": 906,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 907,
+   "kept": 907,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 907,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "e0a9033b2a66616f",
+  "test_sha256": {
+   "test.exs": "1b2755312d20aebe28fce309e2872baa8ce30998f0fdca0ae40906c39e8ac971"
+  }
+ },
+ "cases": {
+  "total": 907,
+  "kept": 907,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "3f84c65ad76be5f7",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.526,
+   "run_seconds": 3.017,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 907,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

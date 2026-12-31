@@ -1,0 +1,35 @@
+#include <stddef.h>
+
+/*
+ * Given two arrays of strings, return the array whose strings have the smaller
+ * total number of characters. If both arrays have the same total number of
+ * characters, return the first one.
+ *
+ * lst1 holds len1 strings and lst2 holds len2 strings. Either length may be 0.
+ * The strings are NUL-terminated, valid UTF-8. A character is a Unicode code
+ * point, not a byte: "é" counts as 1 character although it takes 2 bytes.
+ *
+ * The function returns lst1 or lst2 itself, and stores the number of strings
+ * of the returned array in *out_len. Nothing is copied or allocated: the
+ * arrays and the strings still belong to the caller, who has no extra memory
+ * to free.
+ *
+ * Examples (arrays shown as {...}, lengths omitted):
+ *   total_match({}, {})                                 => {}
+ *   total_match({"hi", "admin"}, {"hI", "Hi"})          => {"hI", "Hi"}
+ *   total_match({"hi", "admin"}, {"hi", "hi", "admin", "project"})
+ *                                                       => {"hi", "admin"}
+ *   total_match({"hi", "admin"}, {"hI", "hi", "hi"})    => {"hI", "hi", "hi"}
+ *   total_match({"4"}, {"1", "2", "3", "4", "5"})       => {"4"}
+ */
+const char *const *total_match(const char *const *lst1, size_t len1,
+                               const char *const *lst2, size_t len2,
+                               size_t *out_len)
+{
+    (void)lst1;
+    (void)len1;
+    (void)lst2;
+    (void)len2;
+    *out_len = 0;
+    return NULL;
+}

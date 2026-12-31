@@ -1,0 +1,204 @@
+{
+ "task_id": "HumanEval/39",
+ "language": "octave",
+ "entry_point": "prime_fib",
+ "question": "question.m",
+ "solution": "prime_fib.m",
+ "first_solution": "adapter/first_solution.m",
+ "valid": true,
+ "tests": [
+  "test_solution.m"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.103,
+   "summary": {
+    "rendered": 12,
+    "chunks": 1,
+    "files": [
+     "test_solution.m"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.22,
+   "run_seconds": 1.68,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.21,
+   "run_seconds": 0.215,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "error: not implemented\nerror: called from\n    prime_fib at line 14 column 5\n    test_solution>check at line 41 column 5\n    test_solution>chunk_0000 at line 7 column 3\n    test_solution at line 2 column 3\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 12,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 11,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.109,
+    "summary": {
+     "rendered": 12,
+     "chunks": 1,
+     "files": [
+      "test_solution.m"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.139,
+   "run_seconds": 1.825,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 11,
+   "failed_cases": [
+    11
+   ],
+   "failure_text": "error: case 11: prime_fib(12) returned 99194853094755497 (class int64), expected 198389706189510995 (class int64)\nerror: called from\n    test_solution>check at line 44 column 9\n    test_solution>chunk_0000 at line 29 column 3\n    test_solution at line 2 column 3\n",
+   "failed_step": "run",
+   "output": "ok 0 f4f4146e5ccffe22e9ac376d0ba9727f\nok 1 f4f4146e5ccffe22e9ac376d0ba9727f\nok 2 f4f4146e5ccffe22e9ac376d0ba9727f\nok 3 f4f4146e5ccffe22e9ac376d0ba9727f\nok 4 f4f4146e5ccffe22e9ac376d0ba9727f\nok 5 f4f4146e5ccffe22e9ac376d0ba9727f\nok 6 f4f4146e5ccffe22e9ac376d0ba9727f\nok 7 f4f4146e5ccffe22e9ac376d0ba9727f\nok 8 f4f4146e5ccffe22e9ac376d0ba9727f\nok 9 f4f4146e5ccffe22e9ac376d0ba9727f\nok 10 f4f4146e5ccffe22e9ac376d0ba9727f\nerror: case 11: prime_fib(12) returned 99194853094755497 (class int64), expected 198389706189510995 (class int64)\nerror: called from\n    test_solution>check at line 44 column 9\n    test_solution>chunk_0000 at line 29 column 3\n    test_solution at line 2 column 3\n",
+   "ok": {
+    "printed": 11,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int53",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 12,
+   "kept": 12,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 12,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "44b561d5718e4cee",
+  "test_sha256": {
+   "test_solution.m": "4cbf2b98844b50d29ea0f0a683bfcb9af3d3d659b6cd3e2c75ce70ca3a7d661b"
+  }
+ },
+ "cases": {
+  "total": 12,
+  "kept": 12,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "octave-cli",
+   "--norc",
+   "--no-history",
+   "--quiet",
+   "--eval",
+   "__parse_file__('prime_fib.m')"
+  ]
+ ],
+ "run": [
+  "octave-cli",
+  "--norc",
+  "--no-history",
+  "--quiet",
+  "--eval",
+  "test_solution"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "55b02e69f58c5ff3",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.221,
+   "run_seconds": 2.337,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

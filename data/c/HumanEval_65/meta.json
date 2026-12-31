@@ -1,0 +1,246 @@
+{
+ "task_id": "HumanEval/65",
+ "language": "c",
+ "entry_point": "circular_shift",
+ "question": "question.c",
+ "solution": "solution.c",
+ "first_solution": "adapter/first_solution.c",
+ "valid": true,
+ "tests": [
+  "test.c"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.106,
+   "summary": {
+    "rendered": 840,
+    "chunks": 17,
+    "files": [
+     "test.c"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.437,
+   "run_seconds": 0.013,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 840,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.168,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 0,
+   "failed_cases": [
+    0
+   ],
+   "failure_text": "case 0: got NULL, expected \"001\"\n",
+   "failed_step": "run",
+   "output": "case 0: got NULL, expected \"001\"\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 840,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 986,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 840,
+     "chunks": 17,
+     "files": [
+      "test.c"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.469,
+   "run_seconds": 0.007,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 986,
+   "failed_cases": [
+    986
+   ],
+   "failure_text": "case 986: got \"297654321\", expected \"297654321x\"\n",
+   "failed_step": "run",
+   "output": "ok 0 0ce496e06348d5cc11ef12e1649ef553\nok 1 0ce496e06348d5cc11ef12e1649ef553\nok 2 0ce496e06348d5cc11ef12e1649ef553\nok 3 0ce496e06348d5cc11ef12e1649ef553\nok 4 0ce496e06348d5cc11ef12e1649ef553\nok 5 0ce496e06348d5cc11ef12e1649ef553\nok 6 0ce496e06348d5cc11ef12e1649ef553\nok 7 0ce496e06348d5cc11ef12e1649ef553\nok 8 0ce496e06348d5cc11ef12e1649ef553\nok 9 0ce496e06348d5cc11ef12e1649ef553\nok 10 0ce496e06348d5cc11ef12e1649ef553\nok 11 0ce496e06348d5cc11ef12e1649ef553\nok 12 0ce496e06348d5cc11ef12e1649ef553\nok 13 0ce496e06348d5cc11ef12e1649ef553\nok 14 0ce496e06348d5cc11ef12e1649ef553\nok 15 0ce496e06348d5cc11ef12e1649ef553\nok 16 0ce496e06348d5cc11ef12e1649ef553\nok 17 0ce496e06348d5cc11ef12e1649ef553\nok 18 0ce496e06348d5cc11ef12e1649ef553\nok 19 0ce496e06348d5cc11ef12e1649ef553\nok 20 0ce496e06348d5cc11ef12e1649ef553\nok 21 0ce496e06348d5cc11ef12e1649ef553\nok 22 0ce496e06348d5cc11ef12e1649ef553\nok 23 0ce496e06348d5cc11ef12e1649ef553\nok 24 0ce496e06348d5cc11ef12e1649ef553\nok 25 0ce496e06348d5cc11ef12e1649ef553\nok 26 0ce496e06348d5cc11ef12e1649ef553\nok 27 0ce496e06348d5cc11ef12e1649ef553\nok 28 0ce496e06348d5cc11ef12e1649ef553\nok 29 0ce496e06348d5cc11ef12e1649ef553\nok 30 0ce496e06348d5cc11ef12e1649ef553\nok 31 0ce496e06348d5cc11ef12e1649ef553\nok 32 0ce496e06348d5cc11ef12e1649ef553\nok 33 0ce496e06348d5cc11ef12e1649ef553\nok 34 0ce496e06348d5cc11ef12e1649ef553\nok 35 0ce496e06348d5cc11ef12e1649ef553\nok 36 0ce496e06348d5cc11ef12e1649ef553\nok 37 0ce496e06348d5cc11ef12e1649ef553\nok 38 0ce496e06348d5cc11ef12e1649ef553\nok 39 0ce496e06348d5cc11ef12e1649ef553\nok 40 0ce496e06348d5cc11ef12e1649ef553\nok 41 0ce496e06348d5cc11ef12e1649ef553\nok 42 0ce496e06348d5cc11ef12e1649ef553\nok 43 0ce496e06348d5cc11ef12e1649ef553\nok 44 0ce496e06348d5cc11ef12e1649ef553\nok 45 0ce496e06348d5cc11ef12e1649ef553\nok 46 0ce496e06348d5cc11ef12e1649ef553\nok 47 0ce496e06348d5cc11ef12e1649ef553\nok 48 0ce496e06348d5cc11ef12e1649ef553\nok 49 0ce496e06348d5cc11ef12e1649ef553\nok 50 0ce496e06348d5cc11ef12e1649ef553\nok 51 0ce496e06348d5c\n[...]\ne496e06348d5cc11ef12e1649ef553\nok 928 0ce496e06348d5cc11ef12e1649ef553\nok 929 0ce496e06348d5cc11ef12e1649ef553\nok 931 0ce496e06348d5cc11ef12e1649ef553\nok 932 0ce496e06348d5cc11ef12e1649ef553\nok 934 0ce496e06348d5cc11ef12e1649ef553\nok 935 0ce496e06348d5cc11ef12e1649ef553\nok 936 0ce496e06348d5cc11ef12e1649ef553\nok 937 0ce496e06348d5cc11ef12e1649ef553\nok 939 0ce496e06348d5cc11ef12e1649ef553\nok 940 0ce496e06348d5cc11ef12e1649ef553\nok 941 0ce496e06348d5cc11ef12e1649ef553\nok 942 0ce496e06348d5cc11ef12e1649ef553\nok 943 0ce496e06348d5cc11ef12e1649ef553\nok 944 0ce496e06348d5cc11ef12e1649ef553\nok 946 0ce496e06348d5cc11ef12e1649ef553\nok 947 0ce496e06348d5cc11ef12e1649ef553\nok 948 0ce496e06348d5cc11ef12e1649ef553\nok 949 0ce496e06348d5cc11ef12e1649ef553\nok 950 0ce496e06348d5cc11ef12e1649ef553\nok 951 0ce496e06348d5cc11ef12e1649ef553\nok 952 0ce496e06348d5cc11ef12e1649ef553\nok 953 0ce496e06348d5cc11ef12e1649ef553\nok 955 0ce496e06348d5cc11ef12e1649ef553\nok 956 0ce496e06348d5cc11ef12e1649ef553\nok 957 0ce496e06348d5cc11ef12e1649ef553\nok 958 0ce496e06348d5cc11ef12e1649ef553\nok 959 0ce496e06348d5cc11ef12e1649ef553\nok 960 0ce496e06348d5cc11ef12e1649ef553\nok 962 0ce496e06348d5cc11ef12e1649ef553\nok 963 0ce496e06348d5cc11ef12e1649ef553\nok 965 0ce496e06348d5cc11ef12e1649ef553\nok 967 0ce496e06348d5cc11ef12e1649ef553\nok 968 0ce496e06348d5cc11ef12e1649ef553\nok 969 0ce496e06348d5cc11ef12e1649ef553\nok 970 0ce496e06348d5cc11ef12e1649ef553\nok 971 0ce496e06348d5cc11ef12e1649ef553\nok 972 0ce496e06348d5cc11ef12e1649ef553\nok 974 0ce496e06348d5cc11ef12e1649ef553\nok 975 0ce496e06348d5cc11ef12e1649ef553\nok 976 0ce496e06348d5cc11ef12e1649ef553\nok 977 0ce496e06348d5cc11ef12e1649ef553\nok 978 0ce496e06348d5cc11ef12e1649ef553\nok 979 0ce496e06348d5cc11ef12e1649ef553\nok 981 0ce496e06348d5cc11ef12e1649ef553\nok 982 0ce496e06348d5cc11ef12e1649ef553\nok 983 0ce496e06348d5cc11ef12e1649ef553\nok 984 0ce496e06348d5cc11ef12e1649ef553\nok 985 0ce496e06348d5cc11ef12e1649ef553\ncase 986: got \"297654321\", expected \"297654321x\"\n",
+   "ok": {
+    "printed": 839,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": {
+   "cases": 147,
+   "render": {
+    "passed": true,
+    "seconds": 0.67,
+    "timed_out": false
+   },
+   "summary": {
+    "rendered": 0,
+    "refused": 147,
+    "refused_cases": [
+     97,
+     102,
+     104,
+     106,
+     108,
+     109,
+     113,
+     115,
+     118,
+     122
+    ],
+    "error": "render failed on the case number 97: ValueError: 85858585858585858585858585 is not an int64",
+    "failed": 0,
+    "failed_cases": [],
+    "failure": null,
+    "changed": []
+   },
+   "built": false,
+   "passed": false,
+   "build_seconds": 0,
+   "run_seconds": null,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 987,
+   "kept": 840,
+   "skipped": {
+    "size": 0,
+    "integer range": 147,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 840,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "1f0e41ef56ddbae0",
+  "test_sha256": {
+   "test.c": "584f2971c5d1bbde0546c5cff2ada38b42b463fa7fa980aa7bea7eec7dd9b1c5"
+  }
+ },
+ "cases": {
+  "total": 987,
+  "kept": 840,
+  "skipped": {
+   "size": 0,
+   "integer range": 147,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "gcc",
+   "-std=c17",
+   "-O1",
+   "-o",
+   "test",
+   "test.c",
+   "-lm"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "022fe6b1ab7fc5cf",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.506,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 840,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

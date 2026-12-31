@@ -1,0 +1,6 @@
+#!/bin/sh
+# Compile F# files into test.dll, against the reference assemblies of .NET 10 and FSharp.Core.
+set -e
+dotnet /opt/dotnet-sdk/FSharp/fsc.dll --nologo --noframework --simpleresolution --targetprofile:netcore \
+    --target:exe --out:test.dll -r:/opt/dotnet-sdk/FSharp/FSharp.Core.dll @/opt/hep/dotnet-refs.rsp "$@"
+cp /opt/dotnet-sdk/FSharp/FSharp.Core.dll .

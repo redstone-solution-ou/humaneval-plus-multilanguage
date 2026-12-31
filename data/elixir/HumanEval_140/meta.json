@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/140",
+ "language": "elixir",
+ "entry_point": "fix_spaces",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.137,
+   "summary": {
+    "rendered": 1004,
+    "chunks": 21,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.191,
+   "run_seconds": 2.101,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1004,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.951,
+   "run_seconds": 1.964,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"text\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 27 │   def fix_spaces(text) do\n    │                  ~~~~\n    │\n    └─ solution.ex:27:18: Solution.fix_spaces/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"Example\", \"Example\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"  spaces  everThis is  a This is  a  tes testy  where  \", \"__spaces__everThis_is__a_This_is__a__tes_testy__where__\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"This is  This is  a T  spaces  eveThisTh is is  a This is  a  tes test is  a This  This is  a This ishappy 123  a  tes test  spaceNoSpacesHere is  a  tesHello r   spaces  eveThis is  a This This iThis is  Hey   e there!a This is  a  tes tests  a This is  a  tes test  spaceNoSpacesHellThish isThis is  a Hello r  World tsTesting     1  2   3 a  This is  a ssttessto r   WorldHere is  a  tes testry  where   Word testry  where  his is  a  tes testa  tes\", \"This_is__This_is__a_T__spaces__eveThisTh_is_is__a_This_is__a__tes_test_is__a_This__This_is__a_This_ishappy_123__a__tes_test__spaceNoSpacesHere_is__a__tesHello_r-spaces__eveThis_is__a_This_This_iThis_is__Hey-e_there!a_This_is__a__tes_tests__a_This_is__a__tes_test__spaceNoSpacesHellThish_isThis_is__a_Hello_r__World_tsTesting-1__2-3_a__This_is__a_ssttessto_r-WorldHere_is__a__tes_testry__where-Word_testry__where__his_is__a__tes_testa__tes\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:\n[...]\n0, \"3tenceds\", \"3tenceds\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, \"am    A-gapsB- ExamExaple\", \"am-A-gapsB-_ExamExaple\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"t Biig gaps    between wordshis    in thce  his\", \"t_Biig_gaps-between_wordshis-in_thce__his\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"3tencehhce\", \"3tencehhce\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"   Exa 1 2 2\\nmple\\tE  Big gaps    betwe2Big gapmpsen3tenEExceees-between words xExxEA-xEaExae   in thceeen words   o in thce          xample   3\", \"-Exa_1_2_2\\nmple\\tE__Big_gaps-betwe2Big_gapmpsen3tenEExceees-between_words_xExxEA-xEaExae-in_thceeen_words-o_in_thce-xample-3\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1972: (test)\n\n\n\n 21) test cases 0020 (SolutionTest)\n     test.exs:2074\n     ** (RuntimeError) not implemented\n     code: check(1000, \"E   Ethcele  1 enlae\", \"E-Ethcele__1_enlae\")\n     stacktrace:\n       solution.ex:28: Solution.fix_spaces/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:2075: (test)\n\n\nFinished in 0.7 seconds (0.7s on load, 0.00s async, 0.00s sync)\n21 tests, 21 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1004,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1003,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1004,
+     "chunks": 21,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.925,
+   "run_seconds": 2.778,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1003,
+   "failed_cases": [
+    1003
+   ],
+   "failure_text": "     case 1003: got \"1nceees\", expected \"1nceeesx\"\n     code: check(1003, \"1nceees\", \"1nceeesx\")\n     stacktrace:\n       test.exs:2081: (test)\n\n\nFinished in 0.9 seconds (0.8s on load, 0.00s async, 0.05s sync)\n21 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 6730fd8682cb8b65437ca50b4f6d743f\nok 1 6730fd8682cb8b65437ca50b4f6d743f\nok 2 6730fd8682cb8b65437ca50b4f6d743f\nok 3 6730fd8682cb8b65437ca50b4f6d743f\nok 4 6730fd8682cb8b65437ca50b4f6d743f\nok 5 6730fd8682cb8b65437ca50b4f6d743f\nok 6 6730fd8682cb8b65437ca50b4f6d743f\nok 7 6730fd8682cb8b65437ca50b4f6d743f\nok 8 6730fd8682cb8b65437ca50b4f6d743f\nok 9 6730fd8682cb8b65437ca50b4f6d743f\nok 10 6730fd8682cb8b65437ca50b4f6d743f\nok 11 6730fd8682cb8b65437ca50b4f6d743f\nok 12 6730fd8682cb8b65437ca50b4f6d743f\nok 13 6730fd8682cb8b65437ca50b4f6d743f\nok 14 6730fd8682cb8b65437ca50b4f6d743f\nok 15 6730fd8682cb8b65437ca50b4f6d743f\nok 16 6730fd8682cb8b65437ca50b4f6d743f\nok 17 6730fd8682cb8b65437ca50b4f6d743f\nok 18 6730fd8682cb8b65437ca50b4f6d743f\nok 19 6730fd8682cb8b65437ca50b4f6d743f\nok 20 6730fd8682cb8b65437ca50b4f6d743f\nok 21 6730fd8682cb8b65437ca50b4f6d743f\nok 22 6730fd8682cb8b65437ca50b4f6d743f\nok 23 6730fd8682cb8b65437ca50b4f6d743f\nok 24 6730fd8682cb8b65437ca50b4f6d743f\nok 25 6730fd8682cb8b65437ca50b4f6d743f\nok 26 6730fd8682cb8b65437ca50b4f6d743f\nok 27 6730fd8682cb8b65437ca50b4f6d743f\nok 28 6730fd8682cb8b65437ca50b4f6d743f\nok 29 6730fd8682cb8b65437ca50b4f6d743f\nok 30 6730fd8682cb8b65437ca50b4f6d743f\nok 31 6730fd8682cb8b65437ca50b4f6d743f\nok 32 6730fd8682cb8b65437ca50b4f6d743f\nok 33 6730fd8682cb8b65437ca50b4f6d743f\nok 34 6730fd8682cb8b65437ca50b4f6d743f\nok 35 6730fd8682cb8b65437ca50b4f6d743f\nok 36 6730fd8682cb8b65437ca50b4f6d743f\nok 37 6730fd8682cb8b65437ca50b4f6d743f\nok 38 6730fd8682cb8b65437ca50b4f6d743f\nok 39 6730fd8682cb8b65437ca50b4f6d743f\nok 40 6730fd8682cb8b65437ca50b4f6d743f\nok 41 6730fd8682cb8b65437ca50b4f6d743f\nok 42 6730fd8682cb8b65437ca50b4f6d743f\nok 43 6730fd8682cb8b65437ca50b4f6d743f\nok 44 6730fd8682cb8b65437ca50b4f6d743f\nok 45 6730fd8682cb8b65437ca50b4f6d743f\nok 46 6730fd8682cb8b65437ca50b4f6d743f\nok 47 6730fd8682cb8b65437ca50b4f6d743f\nok 48 6730fd8682cb8b65437ca50b4f6d743f\nok 49 6730fd8682cb8b65437ca50b4f6d743f\n.ok 50 6730fd868\n[...]\n0fd8682cb8b65437ca50b4f6d743f\nok 961 6730fd8682cb8b65437ca50b4f6d743f\nok 962 6730fd8682cb8b65437ca50b4f6d743f\nok 963 6730fd8682cb8b65437ca50b4f6d743f\nok 964 6730fd8682cb8b65437ca50b4f6d743f\nok 965 6730fd8682cb8b65437ca50b4f6d743f\nok 966 6730fd8682cb8b65437ca50b4f6d743f\nok 967 6730fd8682cb8b65437ca50b4f6d743f\nok 968 6730fd8682cb8b65437ca50b4f6d743f\nok 969 6730fd8682cb8b65437ca50b4f6d743f\nok 970 6730fd8682cb8b65437ca50b4f6d743f\nok 971 6730fd8682cb8b65437ca50b4f6d743f\nok 972 6730fd8682cb8b65437ca50b4f6d743f\nok 973 6730fd8682cb8b65437ca50b4f6d743f\nok 974 6730fd8682cb8b65437ca50b4f6d743f\nok 975 6730fd8682cb8b65437ca50b4f6d743f\nok 976 6730fd8682cb8b65437ca50b4f6d743f\nok 977 6730fd8682cb8b65437ca50b4f6d743f\nok 978 6730fd8682cb8b65437ca50b4f6d743f\nok 979 6730fd8682cb8b65437ca50b4f6d743f\nok 980 6730fd8682cb8b65437ca50b4f6d743f\nok 981 6730fd8682cb8b65437ca50b4f6d743f\nok 982 6730fd8682cb8b65437ca50b4f6d743f\nok 983 6730fd8682cb8b65437ca50b4f6d743f\nok 984 6730fd8682cb8b65437ca50b4f6d743f\nok 985 6730fd8682cb8b65437ca50b4f6d743f\nok 986 6730fd8682cb8b65437ca50b4f6d743f\nok 987 6730fd8682cb8b65437ca50b4f6d743f\nok 988 6730fd8682cb8b65437ca50b4f6d743f\nok 989 6730fd8682cb8b65437ca50b4f6d743f\nok 990 6730fd8682cb8b65437ca50b4f6d743f\nok 991 6730fd8682cb8b65437ca50b4f6d743f\nok 992 6730fd8682cb8b65437ca50b4f6d743f\nok 993 6730fd8682cb8b65437ca50b4f6d743f\nok 994 6730fd8682cb8b65437ca50b4f6d743f\nok 995 6730fd8682cb8b65437ca50b4f6d743f\nok 996 6730fd8682cb8b65437ca50b4f6d743f\nok 997 6730fd8682cb8b65437ca50b4f6d743f\nok 998 6730fd8682cb8b65437ca50b4f6d743f\nok 999 6730fd8682cb8b65437ca50b4f6d743f\n.ok 1000 6730fd8682cb8b65437ca50b4f6d743f\nok 1001 6730fd8682cb8b65437ca50b4f6d743f\nok 1002 6730fd8682cb8b65437ca50b4f6d743f\n\n\n  1) test cases 0020 (SolutionTest)\n     test.exs:2074\n     case 1003: got \"1nceees\", expected \"1nceeesx\"\n     code: check(1003, \"1nceees\", \"1nceeesx\")\n     stacktrace:\n       test.exs:2081: (test)\n\n\nFinished in 0.9 seconds (0.8s on load, 0.00s async, 0.05s sync)\n21 tests, 1 failure\n",
+   "ok": {
+    "printed": 1003,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1004,
+   "kept": 1004,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1004,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "5ae07ccb13006ce0",
+  "test_sha256": {
+   "test.exs": "a9eca223db294bd953b8e16686160ce31159703b2cb8d9eb6098a8ffae0dd8ba"
+  }
+ },
+ "cases": {
+  "total": 1004,
+  "kept": 1004,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "6ed52e4316f376db",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.457,
+   "run_seconds": 5.508,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1004,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

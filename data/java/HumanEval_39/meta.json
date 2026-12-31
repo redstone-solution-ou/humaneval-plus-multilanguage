@@ -1,0 +1,208 @@
+{
+ "task_id": "HumanEval/39",
+ "language": "java",
+ "entry_point": "prime_fib",
+ "question": "question.java",
+ "solution": "Solution.java",
+ "first_solution": "adapter/first_solution.java",
+ "valid": true,
+ "tests": [
+  "SolutionTest.java"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.119,
+   "summary": {
+    "rendered": 12,
+    "chunks": 1,
+    "files": [
+     "SolutionTest.java"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.397,
+   "run_seconds": 0.136,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.492,
+   "run_seconds": 0.109,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Exception in thread \"main\" java.lang.UnsupportedOperationException: not implemented\n\tat Solution.primeFib(Solution.java:20)\n\tat SolutionTest.check(SolutionTest.java:8)\n\tat SolutionTest$Chunk0000.run(SolutionTest.java:16)\n\tat SolutionTest.main(SolutionTest.java:44)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 12,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 11,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 12,
+     "chunks": 1,
+     "files": [
+      "SolutionTest.java"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.615,
+   "run_seconds": 0.124,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 11,
+   "failed_cases": [
+    11
+   ],
+   "failure_text": "Exception in thread \"main\" java.lang.AssertionError: case 11: got 99194853094755497, expected 198389706189510995\n\tat SolutionTest.check(SolutionTest.java:10)\n\tat SolutionTest$Chunk0000.run(SolutionTest.java:38)\n\tat SolutionTest.main(SolutionTest.java:44)\n",
+   "failed_step": "run",
+   "output": "ok 0 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 1 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 2 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 3 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 4 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 5 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 6 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 7 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 8 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 9 8ff4a5558c575ddb86fa0f7bfe30d4dd\nok 10 8ff4a5558c575ddb86fa0f7bfe30d4dd\nException in thread \"main\" java.lang.AssertionError: case 11: got 99194853094755497, expected 198389706189510995\n\tat SolutionTest.check(SolutionTest.java:10)\n\tat SolutionTest$Chunk0000.run(SolutionTest.java:38)\n\tat SolutionTest.main(SolutionTest.java:44)\n",
+   "ok": {
+    "printed": 11,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 12,
+   "kept": 12,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 12,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "ea8e5f40e9857efb",
+  "test_sha256": {
+   "SolutionTest.java": "c3fbf56470ebcb20ab6a9ce5f8a028c2caa67f9b2db64b85f02c1896e2a9e69a"
+  }
+ },
+ "cases": {
+  "total": 12,
+  "kept": 12,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "javac",
+   "-encoding",
+   "UTF-8",
+   "-J-Xmx2g",
+   "-d",
+   "out",
+   "Solution.java",
+   "SolutionTest.java"
+  ]
+ ],
+ "run": [
+  "java",
+  "-Xmx2g",
+  "-Xss16m",
+  "-XX:+UseSerialGC",
+  "-XX:TieredStopAtLevel=1",
+  "-cp",
+  "out",
+  "SolutionTest"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "ca64276fa17a779b",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.944,
+   "run_seconds": 0.186,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

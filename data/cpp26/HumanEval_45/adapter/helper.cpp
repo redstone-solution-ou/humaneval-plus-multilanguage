@@ -1,0 +1,23 @@
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <print>
+
+static bool test_close(double result, double expected) {
+    if (std::isnan(expected)) {
+        return std::isnan(result);
+    }
+    if (std::isinf(expected) || !std::isfinite(result)) {
+        return result == expected;
+    }
+    return std::abs(result - expected) <= 1e-06 + 1e-7 * std::abs(expected);
+}
+
+static void test_check(int c, double a, double h, double expected) {
+    const double result = triangle_area(a, h);
+    if (!test_close(result, expected)) {
+        std::println(stderr, "case {}: triangle_area({}, {}) returned {}, expected {}",
+                     c, a, h, result, expected);
+        std::exit(1);
+    }
+}

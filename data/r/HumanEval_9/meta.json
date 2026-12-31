@@ -1,0 +1,199 @@
+{
+ "task_id": "HumanEval/9",
+ "language": "r",
+ "entry_point": "rolling_max",
+ "question": "question.R",
+ "solution": "solution.R",
+ "first_solution": "adapter/first_solution.R",
+ "valid": true,
+ "tests": [
+  "test.R"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.204,
+   "summary": {
+    "rendered": 962,
+    "chunks": 20,
+    "files": [
+     "test.R"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.277,
+   "run_seconds": 4.798,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 962,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.238,
+   "run_seconds": 1.212,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Error in rolling_max(numbers) : not implemented\nCalls: chunk_0000 -> check -> rolling_max\nExecution halted\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 962,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 961,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.205,
+    "summary": {
+     "rendered": 962,
+     "chunks": 20,
+     "files": [
+      "test.R"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.275,
+   "run_seconds": 4.943,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 961,
+   "failed_cases": [
+    961
+   ],
+   "failure_text": "Error: case 961: got c(5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 91), expected c(5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92)\nExecution halted\n",
+   "failed_step": "run",
+   "output": "ok 0 83d0550d5efc5ce0453fa9b32789b7b8\nok 1 83d0550d5efc5ce0453fa9b32789b7b8\nok 2 83d0550d5efc5ce0453fa9b32789b7b8\nok 3 83d0550d5efc5ce0453fa9b32789b7b8\nok 4 83d0550d5efc5ce0453fa9b32789b7b8\nok 5 83d0550d5efc5ce0453fa9b32789b7b8\nok 6 83d0550d5efc5ce0453fa9b32789b7b8\nok 7 83d0550d5efc5ce0453fa9b32789b7b8\nok 8 83d0550d5efc5ce0453fa9b32789b7b8\nok 9 83d0550d5efc5ce0453fa9b32789b7b8\nok 10 83d0550d5efc5ce0453fa9b32789b7b8\nok 11 83d0550d5efc5ce0453fa9b32789b7b8\nok 12 83d0550d5efc5ce0453fa9b32789b7b8\nok 13 83d0550d5efc5ce0453fa9b32789b7b8\nok 14 83d0550d5efc5ce0453fa9b32789b7b8\nok 15 83d0550d5efc5ce0453fa9b32789b7b8\nok 16 83d0550d5efc5ce0453fa9b32789b7b8\nok 17 83d0550d5efc5ce0453fa9b32789b7b8\nok 18 83d0550d5efc5ce0453fa9b32789b7b8\nok 19 83d0550d5efc5ce0453fa9b32789b7b8\nok 20 83d0550d5efc5ce0453fa9b32789b7b8\nok 21 83d0550d5efc5ce0453fa9b32789b7b8\nok 22 83d0550d5efc5ce0453fa9b32789b7b8\nok 23 83d0550d5efc5ce0453fa9b32789b7b8\nok 24 83d0550d5efc5ce0453fa9b32789b7b8\nok 25 83d0550d5efc5ce0453fa9b32789b7b8\nok 26 83d0550d5efc5ce0453fa9b32789b7b8\nok 27 83d0550d5efc5ce0453fa9b32789b7b8\nok 28 83d0550d5efc5ce0453fa9b32789b7b8\nok 29 83d0550d5efc5ce0453fa9b32789b7b8\nok 30 83d0550d5efc5ce0453fa9b32789b7b8\nok 31 83d0550d5efc5ce0453fa9b32789b7b8\nok 32 83d0550d5efc5ce0453fa9b32789b7b8\nok 33 83d0550d5efc5ce0453fa9b32789b7b8\nok 34 83d0550d5efc5ce0453fa9b32789b7b8\nok 35 83d0550d5efc5ce0453fa9b32789b7b8\nok 36 83d0550d5efc5ce0453fa9b32789b7b8\nok 37 83d0550d5efc5ce0453fa9b32789b7b8\nok 38 83d0550d5efc5ce0453fa9b32789b7b8\nok 39 83d0550d5efc5ce0453fa9b32789b7b8\nok 40 83d0550d5efc5ce0453fa9b32789b7b8\nok 41 83d0550d5efc5ce0453fa9b32789b7b8\nok 42 83d0550d5efc5ce0453fa9b32789b7b8\nok 43 83d0550d5efc5ce0453fa9b32789b7b8\nok 44 83d0550d5efc5ce0453fa9b32789b7b8\nok 45 83d0550d5efc5ce0453fa9b32789b7b8\nok 46 83d0550d5efc5ce0453fa9b32789b7b8\nok 47 83d0550d5efc5ce0453fa9b32789b7b8\nok 48 83d0550d5efc5ce0453fa9b32789b7b8\nok 49 83d0550d5efc5ce0453fa9b32789b7b8\nok 50 83d0550d5efc5ce0453fa9b32789b7b8\nok 51 83d0550d5efc5ce\n[...]\n9b7b8\nok 915 83d0550d5efc5ce0453fa9b32789b7b8\nok 916 83d0550d5efc5ce0453fa9b32789b7b8\nok 917 83d0550d5efc5ce0453fa9b32789b7b8\nok 918 83d0550d5efc5ce0453fa9b32789b7b8\nok 919 83d0550d5efc5ce0453fa9b32789b7b8\nok 920 83d0550d5efc5ce0453fa9b32789b7b8\nok 921 83d0550d5efc5ce0453fa9b32789b7b8\nok 922 83d0550d5efc5ce0453fa9b32789b7b8\nok 923 83d0550d5efc5ce0453fa9b32789b7b8\nok 924 83d0550d5efc5ce0453fa9b32789b7b8\nok 925 83d0550d5efc5ce0453fa9b32789b7b8\nok 926 83d0550d5efc5ce0453fa9b32789b7b8\nok 927 83d0550d5efc5ce0453fa9b32789b7b8\nok 928 83d0550d5efc5ce0453fa9b32789b7b8\nok 929 83d0550d5efc5ce0453fa9b32789b7b8\nok 930 83d0550d5efc5ce0453fa9b32789b7b8\nok 931 83d0550d5efc5ce0453fa9b32789b7b8\nok 932 83d0550d5efc5ce0453fa9b32789b7b8\nok 933 83d0550d5efc5ce0453fa9b32789b7b8\nok 934 83d0550d5efc5ce0453fa9b32789b7b8\nok 935 83d0550d5efc5ce0453fa9b32789b7b8\nok 936 83d0550d5efc5ce0453fa9b32789b7b8\nok 937 83d0550d5efc5ce0453fa9b32789b7b8\nok 938 83d0550d5efc5ce0453fa9b32789b7b8\nok 939 83d0550d5efc5ce0453fa9b32789b7b8\nok 940 83d0550d5efc5ce0453fa9b32789b7b8\nok 941 83d0550d5efc5ce0453fa9b32789b7b8\nok 942 83d0550d5efc5ce0453fa9b32789b7b8\nok 943 83d0550d5efc5ce0453fa9b32789b7b8\nok 944 83d0550d5efc5ce0453fa9b32789b7b8\nok 945 83d0550d5efc5ce0453fa9b32789b7b8\nok 946 83d0550d5efc5ce0453fa9b32789b7b8\nok 947 83d0550d5efc5ce0453fa9b32789b7b8\nok 948 83d0550d5efc5ce0453fa9b32789b7b8\nok 949 83d0550d5efc5ce0453fa9b32789b7b8\nok 950 83d0550d5efc5ce0453fa9b32789b7b8\nok 951 83d0550d5efc5ce0453fa9b32789b7b8\nok 952 83d0550d5efc5ce0453fa9b32789b7b8\nok 953 83d0550d5efc5ce0453fa9b32789b7b8\nok 954 83d0550d5efc5ce0453fa9b32789b7b8\nok 955 83d0550d5efc5ce0453fa9b32789b7b8\nok 956 83d0550d5efc5ce0453fa9b32789b7b8\nok 957 83d0550d5efc5ce0453fa9b32789b7b8\nok 958 83d0550d5efc5ce0453fa9b32789b7b8\nok 959 83d0550d5efc5ce0453fa9b32789b7b8\nok 960 83d0550d5efc5ce0453fa9b32789b7b8\nError: case 961: got c(5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 91), expected c(5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92)\nExecution halted\n",
+   "ok": {
+    "printed": 961,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int53",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 962,
+   "kept": 962,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 962,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "92829160be032014",
+  "test_sha256": {
+   "test.R": "1c0e1368ddeb15181e2548fc6c1c720a56d748afc7471af02b85cb3829b26a40"
+  }
+ },
+ "cases": {
+  "total": 962,
+  "kept": 962,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "Rscript",
+   "--vanilla",
+   "-e",
+   "source(\"solution.R\")"
+  ]
+ ],
+ "run": [
+  "Rscript",
+  "--vanilla",
+  "test.R"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "eca1d0d49d8ee3f5",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.321,
+   "run_seconds": 5.791,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 962,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

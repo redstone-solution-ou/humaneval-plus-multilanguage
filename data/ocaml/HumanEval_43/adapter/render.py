@@ -1,0 +1,3 @@
+def render(case, args, expected):
+    items = L.list([L.int(int(x)) for x in args[0]])
+    return f"check {case} {items} {L.bool(expected)}"

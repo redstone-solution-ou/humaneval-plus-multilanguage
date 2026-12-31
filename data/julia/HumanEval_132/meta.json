@@ -1,0 +1,233 @@
+{
+ "task_id": "HumanEval/132",
+ "language": "julia",
+ "entry_point": "is_nested",
+ "question": "question.jl",
+ "solution": "solution.jl",
+ "first_solution": "adapter/first_solution.jl",
+ "valid": true,
+ "tests": [
+  "runtests.jl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.139,
+   "summary": {
+    "rendered": 1010,
+    "chunks": 21,
+    "files": [
+     "runtests.jl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.318,
+   "run_seconds": 1.447,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1010,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.323,
+   "run_seconds": 2.405,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "ERROR: LoadError: not implemented\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] is_nested(brackets::String)\n   @ Main ~/job/question/solution.jl:29\n [3] check(c::Int64, brackets::String, expected::Bool)\n   @ Main ~/job/question/runtests.jl:5\n [4] chunk_0000()\n   @ Main ~/job/question/runtests.jl:13\n [5] top-level scope\n   @ ~/job/question/runtests.jl:2095\n [6] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [8] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/question/runtests.jl:2095\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1010,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1009,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.121,
+    "summary": {
+     "rendered": 1010,
+     "chunks": 21,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.338,
+   "run_seconds": 3.222,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1009,
+   "failed_cases": [
+    1009
+   ],
+   "failure_text": "ERROR: LoadError: case 1009: is_nested(\"[[[[]]][[[[[[[]]]][[[[]][[][]][[[[[[[[][]][][[][[[]][[[]]]][[[]]][]]][[[]]][[]]]\") returned true, expected false\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, brackets::String, expected::Bool)\n   @ Main ~/job/changed/runtests.jl:7\n [3] chunk_0020()\n   @ Main ~/job/changed/runtests.jl:2091\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:2115\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:2115\nok 821 dbb56df86e166392bbefbf4b92042a30\nok 822 dbb56df86e166392bbefbf4b92042a30\nok 823 dbb56df86e166392bbefbf4b92042a30\nok 824 dbb56df86e166392bbefbf4b92042a30\nok 825 dbb56df86e166392bbefbf4b92042a30\nok 826 dbb56df86e166392bbefbf4b92042a30\nok 827 dbb56df86e166392bbefbf4b92042a30\nok 828 dbb56df86e166392bbefbf4b92042a30\nok 829 dbb56df86e166392bbefbf4b92042a30\nok 830 dbb56df86e166392bbefbf4b92042a30\nok 831 dbb56df86e166392bbefbf4b92042a30\nok 832 dbb56df86e166392bbefbf4b92042a30\nok 833 dbb56df86e166392bbefbf4b92042a30\nok 834 dbb56df86e166392bbefbf4b92042a30\nok 835 dbb56df86e166392bbefbf4b92042a30\nok 836 dbb56df86e166392bbefbf4b92042a30\nok 837 dbb56df86e166392bbefbf4b92042a30\nok 838 dbb56df86e166392bbefbf4b92042a30\nok 839 dbb56df86e166392bbefbf4b92042a30\nok 840 dbb56df86e166392bbefbf4b92042a30\nok 841 dbb56df86e166392bbefbf4b92042a30\nok 842 dbb56df86e166392bbefbf4b92042a30\nok 843 dbb56df86e166392bbefbf4b92042a30\nok 844 dbb56df86e166392bbefbf4b92042a30\nok 845 dbb56df86e166392bbefbf4b92042a30\nok 846 dbb56df86e166392bbefbf4b92042a30\nok 847 dbb56df86e166392bbefbf4b92042a30\nok 848 dbb56df86e166392bbefbf4b92042a30\nok 849 dbb56df86e166392bbefbf4b92042a30\nok 850 dbb56df86e166392bbefbf4b92042a30\nok 851 dbb56df86e166392bbefbf4b92042a30\nok 852 dbb56df86e166392bbefbf4b92042a30\nok 853 dbb56df86e166392bbefbf4b92042a30\nok 854 dbb56df86e166392bbefbf4b92042a30\nok 855 dbb56df86e166392bbefbf4b92042a30\nok 856 dbb56df86e166392bbefbf4b92042a30\nok 857 dbb56df86e166392bbefbf4b92042a30\nok 858 dbb56df86e166392bbefbf4b92042a30\nok 859 dbb56df86e166392bbefbf4b92042a30\nok 860 dbb56df86e166392bbefbf4b92042a30\nok 861 dbb56df86e166392bbefbf4b92042a30\nok 862 dbb56df86e166392bbefbf4b92042a30\nok 863 dbb56df86e166392bbefbf4b92042a30\nok 864 dbb56df86e166392bbefbf4b92042a30\nok 865 dbb56df86e166392bbefbf4b92042a30\nok 866 dbb56df86e166392bbefbf4b92042a30\nok 867 dbb56df86e166392bbefbf4b92042a30\nok 868 dbb56df86e166392bbefbf4b92042a30\nok 869 dbb56df86e166392bbefbf4b92042a30\nok 870 dbb56df86e166392bbefbf4b92042a30\nok 871 dbb56df86e166392bbefbf4b92042a30\nok 872 dbb56df86e166392bbefbf4b92042a30\nok 873 dbb56df86e166392bbefbf4b92042a30\nok 874 dbb56df86e166392bbefbf4b92042a30\nok 875 dbb56df86e166392bbefbf4b92042a30\nok 876 dbb56df86e166392bbefbf4b92042a30\nok 877 dbb56df86e166392bbefbf4b92042a30\nok 878 dbb56df86e166392bbefbf4b92042a30\nok 879 dbb56df86e166392bbefbf",
+   "failed_step": "run",
+   "output": "ok 0 dbb56df86e166392bbefbf4b92042a30\nok 1 dbb56df86e166392bbefbf4b92042a30\nok 2 dbb56df86e166392bbefbf4b92042a30\nok 3 dbb56df86e166392bbefbf4b92042a30\nok 4 dbb56df86e166392bbefbf4b92042a30\nok 5 dbb56df86e166392bbefbf4b92042a30\nok 6 dbb56df86e166392bbefbf4b92042a30\nok 7 dbb56df86e166392bbefbf4b92042a30\nok 8 dbb56df86e166392bbefbf4b92042a30\nok 9 dbb56df86e166392bbefbf4b92042a30\nok 10 dbb56df86e166392bbefbf4b92042a30\nok 11 dbb56df86e166392bbefbf4b92042a30\nok 12 dbb56df86e166392bbefbf4b92042a30\nok 13 dbb56df86e166392bbefbf4b92042a30\nok 14 dbb56df86e166392bbefbf4b92042a30\nok 15 dbb56df86e166392bbefbf4b92042a30\nok 16 dbb56df86e166392bbefbf4b92042a30\nok 17 dbb56df86e166392bbefbf4b92042a30\nok 18 dbb56df86e166392bbefbf4b92042a30\nok 19 dbb56df86e166392bbefbf4b92042a30\nok 20 dbb56df86e166392bbefbf4b92042a30\nok 21 dbb56df86e166392bbefbf4b92042a30\nok 22 dbb56df86e166392bbefbf4b92042a30\nok 23 dbb56df86e166392bbefbf4b92042a30\nok 24 dbb56df86e166392bbefbf4b92042a30\nok 25 dbb56df86e166392bbefbf4b92042a30\nok 26 dbb56df86e166392bbefbf4b92042a30\nok 27 dbb56df86e166392bbefbf4b92042a30\nok 28 dbb56df86e166392bbefbf4b92042a30\nok 29 dbb56df86e166392bbefbf4b92042a30\nok 30 dbb56df86e166392bbefbf4b92042a30\nok 31 dbb56df86e166392bbefbf4b92042a30\nok 32 dbb56df86e166392bbefbf4b92042a30\nok 33 dbb56df86e166392bbefbf4b92042a30\nok 34 dbb56df86e166392bbefbf4b92042a30\nok 35 dbb56df86e166392bbefbf4b92042a30\nok 36 dbb56df86e166392bbefbf4b92042a30\nok 37 dbb56df86e166392bbefbf4b92042a30\nok 38 dbb56df86e166392bbefbf4b92042a30\nok 39 dbb56df86e166392bbefbf4b92042a30\nok 40 dbb56df86e166392bbefbf4b92042a30\nok 41 dbb56df86e166392bbefbf4b92042a30\nok 42 dbb56df86e166392bbefbf4b92042a30\nok 43 dbb56df86e166392bbefbf4b92042a30\nok 44 dbb56df86e166392bbefbf4b92042a30\nok 45 dbb56df86e166392bbefbf4b92042a30\nok 46 dbb56df86e166392bbefbf4b92042a30\nok 47 dbb56df86e166392bbefbf4b92042a30\nok 48 dbb56df86e166392bbefbf4b92042a30\nok 49 dbb56df86e166392bbefbf4b92042a30\nok 50 dbb56df86e166392bbefbf4b92042a30\nok 51 dbb56df86e16639\n[...]\nb56df86e166392bbefbf4b92042a30\nok 960 dbb56df86e166392bbefbf4b92042a30\nok 961 dbb56df86e166392bbefbf4b92042a30\nok 962 dbb56df86e166392bbefbf4b92042a30\nok 963 dbb56df86e166392bbefbf4b92042a30\nok 964 dbb56df86e166392bbefbf4b92042a30\nok 965 dbb56df86e166392bbefbf4b92042a30\nok 966 dbb56df86e166392bbefbf4b92042a30\nok 967 dbb56df86e166392bbefbf4b92042a30\nok 968 dbb56df86e166392bbefbf4b92042a30\nok 969 dbb56df86e166392bbefbf4b92042a30\nok 970 dbb56df86e166392bbefbf4b92042a30\nok 971 dbb56df86e166392bbefbf4b92042a30\nok 972 dbb56df86e166392bbefbf4b92042a30\nok 973 dbb56df86e166392bbefbf4b92042a30\nok 974 dbb56df86e166392bbefbf4b92042a30\nok 975 dbb56df86e166392bbefbf4b92042a30\nok 976 dbb56df86e166392bbefbf4b92042a30\nok 977 dbb56df86e166392bbefbf4b92042a30\nok 978 dbb56df86e166392bbefbf4b92042a30\nok 979 dbb56df86e166392bbefbf4b92042a30\nok 980 dbb56df86e166392bbefbf4b92042a30\nok 981 dbb56df86e166392bbefbf4b92042a30\nok 982 dbb56df86e166392bbefbf4b92042a30\nok 983 dbb56df86e166392bbefbf4b92042a30\nok 984 dbb56df86e166392bbefbf4b92042a30\nok 985 dbb56df86e166392bbefbf4b92042a30\nok 986 dbb56df86e166392bbefbf4b92042a30\nok 987 dbb56df86e166392bbefbf4b92042a30\nok 988 dbb56df86e166392bbefbf4b92042a30\nok 989 dbb56df86e166392bbefbf4b92042a30\nok 990 dbb56df86e166392bbefbf4b92042a30\nok 991 dbb56df86e166392bbefbf4b92042a30\nok 992 dbb56df86e166392bbefbf4b92042a30\nok 993 dbb56df86e166392bbefbf4b92042a30\nok 994 dbb56df86e166392bbefbf4b92042a30\nok 995 dbb56df86e166392bbefbf4b92042a30\nok 996 dbb56df86e166392bbefbf4b92042a30\nok 997 dbb56df86e166392bbefbf4b92042a30\nok 998 dbb56df86e166392bbefbf4b92042a30\nok 999 dbb56df86e166392bbefbf4b92042a30\nok 1000 dbb56df86e166392bbefbf4b92042a30\nok 1001 dbb56df86e166392bbefbf4b92042a30\nok 1002 dbb56df86e166392bbefbf4b92042a30\nok 1003 dbb56df86e166392bbefbf4b92042a30\nok 1004 dbb56df86e166392bbefbf4b92042a30\nok 1005 dbb56df86e166392bbefbf4b92042a30\nok 1006 dbb56df86e166392bbefbf4b92042a30\nok 1007 dbb56df86e166392bbefbf4b92042a30\nok 1008 dbb56df86e166392bbefbf4b92042a30\n",
+   "ok": {
+    "printed": 1009,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1010,
+   "kept": 1010,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1010,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "bd139eb59014016d",
+  "test_sha256": {
+   "runtests.jl": "0f7d7d22d489f5feca3f8e1a103f430dd8cb69c393d5ac0479179923727ad9a3"
+  }
+ },
+ "cases": {
+  "total": 1010,
+  "kept": 1010,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "julia",
+   "--startup-file=no",
+   "--history-file=no",
+   "-e",
+   "include(\"solution.jl\")"
+  ]
+ ],
+ "run": [
+  "julia",
+  "--startup-file=no",
+  "--history-file=no",
+  "runtests.jl"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "f8dd6a9f44ba335a",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.439,
+   "run_seconds": 1.642,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1010,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution tested whether \"[[]]\" is a scattered subsequence, but the reference needs a contiguous balanced group with nesting depth of 2 or more (so \"[][][]\" is false); the solution now follows the reference and the doc comment states this reading.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the paragraph that defines the subsequence as a contiguous balanced group and its \"[][][]\" example, which prompt.py does not give.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution required a contiguous nested group, while a subsequence need not be contiguous, so it now tests that \"[[]]\" is a subsequence of the string.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:29:45+00:00"
+  }
+ ]
+}

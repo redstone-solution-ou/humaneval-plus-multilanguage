@@ -1,0 +1,198 @@
+{
+ "task_id": "HumanEval/39",
+ "language": "python",
+ "entry_point": "prime_fib",
+ "question": "question.py",
+ "solution": "solution.py",
+ "first_solution": "adapter/first_solution.py",
+ "valid": true,
+ "tests": [
+  "test_solution.py"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.104,
+   "summary": {
+    "rendered": 12,
+    "chunks": 1,
+    "files": [
+     "test_solution.py"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.106,
+   "run_seconds": 0.11,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.105,
+   "run_seconds": 0.104,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "E\n======================================================================\nERROR: test_0000 (__main__.TestSolution.test_0000)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 53, in test_0000\n    check(0, [1], 2)\n    ~~~~~^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 17, in prime_fib\n    raise NotImplementedError\nNotImplementedError\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 12,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 11,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 12,
+     "chunks": 1,
+     "files": [
+      "test_solution.py"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.067,
+   "run_seconds": 0.073,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 11,
+   "failed_cases": [
+    11
+   ],
+   "failure_text": "AssertionError: case 11: got 99194853094755497, expected 198389706189510995\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\nok 0 3dc7786537c8619e769862d68adc5ed6\nok 1 3dc7786537c8619e769862d68adc5ed6\nok 2 3dc7786537c8619e769862d68adc5ed6\nok 3 3dc7786537c8619e769862d68adc5ed6\nok 4 3dc7786537c8619e769862d68adc5ed6\nok 5 3dc7786537c8619e769862d68adc5ed6\nok 6 3dc7786537c8619e769862d68adc5ed6\nok 7 3dc7786537c8619e769862d68adc5ed6\nok 8 3dc7786537c8619e769862d68adc5ed6\nok 9 3dc7786537c8619e769862d68adc5ed6\nok 10 3dc7786537c8619e769862d68adc5ed6\n",
+   "failed_step": "run",
+   "output": "F\n======================================================================\nFAIL: test_0000 (__main__.TestSolution.test_0000)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/changed/test_solution.py\", line 75, in test_0000\n    check(11, [12], 198389706189510995)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/changed/test_solution.py\", line 48, in check\n    raise AssertionError(f\"case {case}: got {out!r}, expected {expected!r}\")\nAssertionError: case 11: got 99194853094755497, expected 198389706189510995\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\nok 0 3dc7786537c8619e769862d68adc5ed6\nok 1 3dc7786537c8619e769862d68adc5ed6\nok 2 3dc7786537c8619e769862d68adc5ed6\nok 3 3dc7786537c8619e769862d68adc5ed6\nok 4 3dc7786537c8619e769862d68adc5ed6\nok 5 3dc7786537c8619e769862d68adc5ed6\nok 6 3dc7786537c8619e769862d68adc5ed6\nok 7 3dc7786537c8619e769862d68adc5ed6\nok 8 3dc7786537c8619e769862d68adc5ed6\nok 9 3dc7786537c8619e769862d68adc5ed6\nok 10 3dc7786537c8619e769862d68adc5ed6\n",
+   "ok": {
+    "printed": 11,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": null,
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 12,
+   "kept": 12,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 12,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "a7735552b8b7b1b6",
+  "test_sha256": {
+   "test_solution.py": "5c6d2a778996eaf961c3bec34deeceacf50ca649e16748c8cc5fe7dd7bf92c62"
+  }
+ },
+ "cases": {
+  "total": 12,
+  "kept": 12,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "python3",
+   "-m",
+   "py_compile",
+   "solution.py"
+  ]
+ ],
+ "run": [
+  "python3",
+  "-E",
+  "-s",
+  "-B",
+  "test_solution.py"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "9c9ae511b11ae838",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.12,
+   "run_seconds": 0.167,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,507 @@
+#include "solution.c"
+#include <math.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <inttypes.h>
+
+static void test_print_array(const int64_t *items, size_t len)
+{
+    fprintf(stderr, "[");
+    if (items != NULL) {
+        for (size_t i = 0; i < len; i++) {
+            fprintf(stderr, "%s%" PRId64, i > 0 ? ", " : "", items[i]);
+        }
+    }
+    fprintf(stderr, "]");
+}
+
+static void test_check(int c, const char *music_string, const int64_t *expected, size_t expected_len)
+{
+    size_t len = 0;
+    int64_t *result = parse_music(music_string, &len);
+
+    bool ok = len == expected_len && (len == 0 || result != NULL);
+    for (size_t i = 0; ok && i < len; i++) {
+        ok = result[i] == expected[i];
+    }
+
+    if (!ok) {
+        fprintf(stderr, "case %d: got ", c);
+        if (result == NULL && len > 0) {
+            fprintf(stderr, "NULL");
+        } else {
+            test_print_array(result, len);
+        }
+        fprintf(stderr, " (length %zu), expected ", len);
+        test_print_array(expected, expected_len);
+        fprintf(stderr, " (length %zu)\n", expected_len);
+        exit(1);
+    }
+    free(result);
+}
+
+static void hep_chunk_0000(void) {
+    test_check(0, "", (int64_t[]){0}, 0);
+    printf("ok 0 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(1, "o o o o", (int64_t[]){4LL, 4LL, 4LL, 4LL}, 4);
+    printf("ok 1 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(2, ".| .| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL}, 4);
+    printf("ok 2 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(3, "o| o| .| .| o o o o", (int64_t[]){2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL}, 8);
+    printf("ok 3 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(4, "o| .| o| .| o o| o o|", (int64_t[]){2LL, 1LL, 2LL, 1LL, 4LL, 2LL, 4LL, 2LL}, 8);
+    printf("ok 4 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(5, "o o| o| o|", (int64_t[]){4LL, 2LL, 2LL, 2LL}, 4);
+    printf("ok 5 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(6, ".| .| o| o| .|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 1LL}, 5);
+    printf("ok 6 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(7, "o| o| o| .| o| .|", (int64_t[]){2LL, 2LL, 2LL, 1LL, 2LL, 1LL}, 6);
+    printf("ok 7 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(8, ".| .| o| o| o| o| .| .| o| o| o| o| o| o| o o o o", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL}, 18);
+    printf("ok 8 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(9, ".| .| o| o| .| .| o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL}, 8);
+    printf("ok 9 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(10, "o| .| .| .| o| o|", (int64_t[]){2LL, 1LL, 1LL, 1LL, 2LL, 2LL}, 6);
+    printf("ok 10 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(11, "o| o| o| o| .| .| .| .|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 8);
+    printf("ok 11 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(12, ".| o| .| o| o| .| o| .|", (int64_t[]){1LL, 2LL, 1LL, 2LL, 2LL, 1LL, 2LL, 1LL}, 8);
+    printf("ok 12 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(13, "o o| o| o| o| o| o| o|", (int64_t[]){4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 8);
+    printf("ok 13 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(14, ".| .| o| o| o| o| o| .| o| o| o| o| o| o o o o o o o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL}, 21);
+    printf("ok 14 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(15, ".| .| o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL}, 4);
+    printf("ok 15 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(16, "o| o| o| o| o| o| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 7);
+    printf("ok 16 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(17, "o| o| o| o| .| .| .|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL}, 7);
+    printf("ok 17 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(18, "o o| o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 6);
+    printf("ok 18 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(19, "o| o|", (int64_t[]){2LL, 2LL}, 2);
+    printf("ok 19 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(20, ".| .| o|", (int64_t[]){1LL, 1LL, 2LL}, 3);
+    printf("ok 20 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(21, "o| .| .| .| o| o| .| .| o| o|", (int64_t[]){2LL, 1LL, 1LL, 1LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL}, 10);
+    printf("ok 21 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(22, "o| o| o| o| o| .| .| .| .| o| .| o| .|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 2LL, 1LL, 2LL, 1LL}, 13);
+    printf("ok 22 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(23, "o o| o| o| o|", (int64_t[]){4LL, 2LL, 2LL, 2LL, 2LL}, 5);
+    printf("ok 23 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(24, "o| o| o| o| o| o", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 6);
+    printf("ok 24 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(25, "o| o| o| .|", (int64_t[]){2LL, 2LL, 2LL, 1LL}, 4);
+    printf("ok 25 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(26, "o| o| o|", (int64_t[]){2LL, 2LL, 2LL}, 3);
+    printf("ok 26 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(27, "o o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 2LL, 4LL}, 5);
+    printf("ok 27 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(28, "o| o| o| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL}, 4);
+    printf("ok 28 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(29, "o| .| .| o| o|", (int64_t[]){2LL, 1LL, 1LL, 2LL, 2LL}, 5);
+    printf("ok 29 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(30, "o| o| o| o| o| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 6);
+    printf("ok 30 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(31, "o|", (int64_t[]){2LL}, 1);
+    printf("ok 31 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(32, "o o| o| .| .| o| o| o| o| o| .| o| o| o| o| o| o o o o o o o| o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 27);
+    printf("ok 32 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(33, "o| o", (int64_t[]){2LL, 4LL}, 2);
+    printf("ok 33 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(34, "o| .| .| o| o| .| .| o| o|", (int64_t[]){2LL, 1LL, 1LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL}, 9);
+    printf("ok 34 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(35, ".| .| o| o| o| o o o", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL}, 8);
+    printf("ok 35 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(36, "o| o| o| o", (int64_t[]){2LL, 2LL, 2LL, 4LL}, 4);
+    printf("ok 36 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(37, "o o| o", (int64_t[]){4LL, 2LL, 4LL}, 3);
+    printf("ok 37 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(38, "o| .| .| .| o|", (int64_t[]){2LL, 1LL, 1LL, 1LL, 2LL}, 5);
+    printf("ok 38 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(39, "o o| o| .| .| o| o| o| o| o| .| o o o o o o o o| o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 23);
+    printf("ok 39 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(40, "o", (int64_t[]){4LL}, 1);
+    printf("ok 40 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(41, "o o", (int64_t[]){4LL, 4LL}, 2);
+    printf("ok 41 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(42, "o o| o| .| o| o| o| o| o| o o o o o o o| o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 20);
+    printf("ok 42 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(43, ".| .| o| o| o", (int64_t[]){1LL, 1LL, 2LL, 2LL, 4LL}, 5);
+    printf("ok 43 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(44, "o o| o| o", (int64_t[]){4LL, 2LL, 2LL, 4LL}, 4);
+    printf("ok 44 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(45, "o| .| .| o| o| .| .| o|", (int64_t[]){2LL, 1LL, 1LL, 2LL, 2LL, 1LL, 1LL, 2LL}, 8);
+    printf("ok 45 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(46, "o| .|", (int64_t[]){2LL, 1LL}, 2);
+    printf("ok 46 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(47, "o| .| .| o| o| .| o|", (int64_t[]){2LL, 1LL, 1LL, 2LL, 2LL, 1LL, 2LL}, 7);
+    printf("ok 47 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(48, ".| .| o| o| o| o| .| .| o| o| o| o| o| o| o o o| .| .| .| o| o| o", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 2LL, 1LL, 1LL, 1LL, 2LL, 2LL, 4LL}, 23);
+    printf("ok 48 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(49, ".| .| o| o| o o o", (int64_t[]){1LL, 1LL, 2LL, 2LL, 4LL, 4LL, 4LL}, 7);
+    printf("ok 49 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+static void hep_chunk_0001(void) {
+    test_check(50, "o o| o| .| o| o| o| o| o| o| o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 14);
+    printf("ok 50 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(51, "o| o o| o| o| o| o|", (int64_t[]){2LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 7);
+    printf("ok 51 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(52, ".| .| o| o| o| o| o| .| o| o| o| o| o| o o o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 2LL, 2LL}, 17);
+    printf("ok 52 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(53, "o o| o| o o| o", (int64_t[]){4LL, 2LL, 2LL, 4LL, 2LL, 4LL}, 6);
+    printf("ok 53 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(54, "o| .| o| .|", (int64_t[]){2LL, 1LL, 2LL, 1LL}, 4);
+    printf("ok 54 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(55, "o| o o| o|", (int64_t[]){2LL, 4LL, 2LL, 2LL}, 4);
+    printf("ok 55 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(56, "o| .| .| o|", (int64_t[]){2LL, 1LL, 1LL, 2LL}, 4);
+    printf("ok 56 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(57, "o| o| o| o| .| o| .|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 1LL}, 7);
+    printf("ok 57 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(58, ".| .| o", (int64_t[]){1LL, 1LL, 4LL}, 3);
+    printf("ok 58 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(59, "o| o| o| o| o| o| o| .| .| .| .|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 11);
+    printf("ok 59 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(60, "o| o o| o| .| .| o| o| o| o| o| .| o| o| o| o| o| o o o o o o o| o| o| o| o|", (int64_t[]){2LL, 4LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 28);
+    printf("ok 60 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(61, "o| o| o", (int64_t[]){2LL, 2LL, 4LL}, 3);
+    printf("ok 61 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(62, "o| .| o| o| o| o|", (int64_t[]){2LL, 1LL, 2LL, 2LL, 2LL, 2LL}, 6);
+    printf("ok 62 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(63, "o| o| o| o o| o| o| o| o| o| o| .| o| .| o| o|", (int64_t[]){2LL, 2LL, 2LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 1LL, 2LL, 2LL}, 16);
+    printf("ok 63 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(64, ".| .| o| o| o| o", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 4LL}, 6);
+    printf("ok 64 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(65, "o| o| .|", (int64_t[]){2LL, 2LL, 1LL}, 3);
+    printf("ok 65 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(66, "o o| o| .| .| o| o| o| o| o| .| o| o| o| o| o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 19);
+    printf("ok 66 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(67, "o o| o| o o", (int64_t[]){4LL, 2LL, 2LL, 4LL, 4LL}, 5);
+    printf("ok 67 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(68, "o| o| o| o| o| o| o| .| .| .| .| o| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 2LL, 2LL}, 13);
+    printf("ok 68 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(69, "o| .| .| .| o| o| o o| o", (int64_t[]){2LL, 1LL, 1LL, 1LL, 2LL, 2LL, 4LL, 2LL, 4LL}, 9);
+    printf("ok 69 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(70, "o| .| .| .| .| o| o|", (int64_t[]){2LL, 1LL, 1LL, 1LL, 1LL, 2LL, 2LL}, 7);
+    printf("ok 70 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(71, ".| .| o| o| .| .| o| o o| o| .| .| o| o| o| o| o| .| o| o| o| o| o| o o o o o o o| o| o| o| o| .| o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 1LL, 1LL, 2LL, 4LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 2LL}, 37);
+    printf("ok 71 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(72, "o o| o| .| .| o| o| o| o| o| o| o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 15);
+    printf("ok 72 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(73, "o o| .|", (int64_t[]){4LL, 2LL, 1LL}, 3);
+    printf("ok 73 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(74, "o o o", (int64_t[]){4LL, 4LL, 4LL}, 3);
+    printf("ok 74 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(75, "o o|", (int64_t[]){4LL, 2LL}, 2);
+    printf("ok 75 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(76, ".| .| o| o| o| o| .| .| o| o| o| o| o| o| o o o| .| .| .| o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 2LL, 1LL, 1LL, 1LL, 2LL, 2LL}, 22);
+    printf("ok 76 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(77, "o o| o| .| o o| o| o", (int64_t[]){4LL, 2LL, 2LL, 1LL, 4LL, 2LL, 2LL, 4LL}, 8);
+    printf("ok 77 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(78, "o| o o|", (int64_t[]){2LL, 4LL, 2LL}, 3);
+    printf("ok 78 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(79, ".| .| o| o", (int64_t[]){1LL, 1LL, 2LL, 4LL}, 4);
+    printf("ok 79 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(80, "o| o| o| o| .| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 1LL, 2LL}, 6);
+    printf("ok 80 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(81, "o o| o| o o o", (int64_t[]){4LL, 2LL, 2LL, 4LL, 4LL, 4LL}, 6);
+    printf("ok 81 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(82, "o| .| .| o| o| .| o", (int64_t[]){2LL, 1LL, 1LL, 2LL, 2LL, 1LL, 4LL}, 7);
+    printf("ok 82 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(83, ".| .| o| o| o| o| .| .| o| o| o| o o o", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL}, 14);
+    printf("ok 83 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(84, "o| o| o| o| o| o| o| o| o| .| .| .|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL}, 12);
+    printf("ok 84 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(85, "o o| o| .| o| o| o| o| o| o| o| o", (int64_t[]){4LL, 2LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 12);
+    printf("ok 85 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(86, "o| o .| o| .|", (int64_t[]){2LL, 4LL, 1LL, 2LL, 1LL}, 5);
+    printf("ok 86 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(87, "o| o| o| o| .| .| .| .| o| .| o| .|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 2LL, 1LL, 2LL, 1LL}, 12);
+    printf("ok 87 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(88, "o .|", (int64_t[]){4LL, 1LL}, 2);
+    printf("ok 88 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(89, ".| .| o o", (int64_t[]){1LL, 1LL, 4LL, 4LL}, 4);
+    printf("ok 89 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(90, "o| o| o| .| o| .| o| .|", (int64_t[]){2LL, 2LL, 2LL, 1LL, 2LL, 1LL, 2LL, 1LL}, 8);
+    printf("ok 90 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(91, "o| o .|", (int64_t[]){2LL, 4LL, 1LL}, 3);
+    printf("ok 91 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(92, ".| .| o| o| o| o| .| .| o| o| o| o| o| o| o o| .| .| .| o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 2LL, 2LL}, 21);
+    printf("ok 92 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(93, "o| .| .| o| o| o|", (int64_t[]){2LL, 1LL, 1LL, 2LL, 2LL, 2LL}, 6);
+    printf("ok 93 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(94, ".| .| o| o| o| o| .| .| o| o| o| o| o o| o o o| .| .| .| o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 1LL, 1LL, 2LL, 2LL}, 22);
+    printf("ok 94 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(95, ".| o", (int64_t[]){1LL, 4LL}, 2);
+    printf("ok 95 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(96, ".| .| o .|", (int64_t[]){1LL, 1LL, 4LL, 1LL}, 4);
+    printf("ok 96 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(97, ".| .| o| o| o|", (int64_t[]){1LL, 1LL, 2LL, 2LL, 2LL}, 5);
+    printf("ok 97 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(98, "o| .| .| .| .| o| .| o| .|", (int64_t[]){2LL, 1LL, 1LL, 1LL, 1LL, 2LL, 1LL, 2LL, 1LL}, 9);
+    printf("ok 98 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(99, "o| o| .| o|", (int64_t[]){2LL, 2LL, 1LL, 2LL}, 4);
+    printf("ok 99 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+static void hep_chunk_0002(void) {
+    test_check(100, "o| .| .| o| o| o| o| o| .|", (int64_t[]){2LL, 1LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL}, 9);
+    printf("ok 100 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(101, "o| o| o| o| o| .| .| .| .| o| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 2LL, 2LL}, 11);
+    printf("ok 101 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(102, "o| o| o| o| o o| o| o| o| o| o| o| .| o| .| o| o| o| o| o| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 2LL, 1LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 21);
+    printf("ok 102 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(103, "o o o o| o o| o| o| .| .|", (int64_t[]){4LL, 4LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 10);
+    printf("ok 103 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(104, "o| .| o| .| .| o| .| .| o| .| o| .| o| .| o| .| .| o|", (int64_t[]){2LL, 1LL, 2LL, 1LL, 1LL, 2LL, 1LL, 1LL, 2LL, 1LL, 2LL, 1LL, 2LL, 1LL, 2LL, 1LL, 1LL, 2LL}, 18);
+    printf("ok 104 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(105, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 38);
+    printf("ok 105 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(106, ".| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL}, 21);
+    printf("ok 106 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(107, "o o o| o o| o| o|", (int64_t[]){4LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL}, 7);
+    printf("ok 107 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(108, "o| o| o| o| o| o| o| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 8);
+    printf("ok 108 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(109, ".| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 23);
+    printf("ok 109 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(110, ".| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 46);
+    printf("ok 110 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(111, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 134);
+    printf("ok 111 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(112, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL}, 28);
+    printf("ok 112 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(113, "o o| o| o| o| o|", (int64_t[]){4LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 6);
+    printf("ok 113 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(114, "o| o| o| o| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL}, 28);
+    printf("ok 114 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(115, ".|", (int64_t[]){1LL}, 1);
+    printf("ok 115 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(116, "o o| o o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 22);
+    printf("ok 116 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(117, ".| .| .| .| o o o o o o o| o| o o o o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 23);
+    printf("ok 117 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(118, "o| .| o| .| .| o| .| .| o .| o| .| o| .| .| o|", (int64_t[]){2LL, 1LL, 2LL, 1LL, 1LL, 2LL, 1LL, 1LL, 4LL, 1LL, 2LL, 1LL, 2LL, 1LL, 1LL, 2LL}, 16);
+    printf("ok 118 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(119, "o| o| o| o| o| o| o| o", (int64_t[]){2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 4LL}, 8);
+    printf("ok 119 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(120, "o| o| o o| o| o", (int64_t[]){2LL, 2LL, 4LL, 2LL, 2LL, 4LL}, 6);
+    printf("ok 120 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(121, "o| o| o| o| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 2LL}, 27);
+    printf("ok 121 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(122, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL}, 135);
+    printf("ok 122 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(123, "o o o o o o| o| o| .| .|", (int64_t[]){4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 10);
+    printf("ok 123 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(124, "o o o| o| .| .|", (int64_t[]){4LL, 4LL, 2LL, 2LL, 1LL, 1LL}, 6);
+    printf("ok 124 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(125, "o o| o| o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", (int64_t[]){4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 22);
+    printf("ok 125 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(126, ".| .|", (int64_t[]){1LL, 1LL}, 2);
+    printf("ok 126 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(127, "o o| o o| o o| o o| o o| o o| o o| o| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 1LL}, 16);
+    printf("ok 127 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(128, "o| o o| o o| o| o|", (int64_t[]){2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL}, 7);
+    printf("ok 128 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(129, "o o o| o| o|", (int64_t[]){4LL, 4LL, 2LL, 2LL, 2LL}, 5);
+    printf("ok 129 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(130, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o o| o o| o| o| .| .| o| o", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 4LL}, 36);
+    printf("ok 130 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(131, "o| o| o o| o| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){2LL, 2LL, 4LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 28);
+    printf("ok 131 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(132, "o o| o o| o o| o| o| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 10);
+    printf("ok 132 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(133, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL}, 79);
+    printf("ok 133 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(134, "o| o| o o o o o o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 22);
+    printf("ok 134 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(135, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| o", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL}, 62);
+    printf("ok 135 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(136, "o| .| o| .| .| o| .| .| o| .| o| .| o| .| o| .| .| o", (int64_t[]){2LL, 1LL, 2LL, 1LL, 1LL, 2LL, 1LL, 1LL, 2LL, 1LL, 2LL, 1LL, 2LL, 1LL, 2LL, 1LL, 1LL, 4LL}, 18);
+    printf("ok 136 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(137, ".| .| .| .| o o o o o o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 17);
+    printf("ok 137 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(138, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 144);
+    printf("ok 138 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(139, ".| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 32);
+    printf("ok 139 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(140, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 142);
+    printf("ok 140 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(141, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o| .| o", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 2LL, 1LL, 4LL}, 35);
+    printf("ok 141 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(142, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o o| o| o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .| o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL}, 84);
+    printf("ok 142 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(143, "o| o| o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o o| o| o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .| o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o| o o o o o o o| o| o| .| .| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL}, 99);
+    printf("ok 143 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(144, "o o o| o o| o|", (int64_t[]){4LL, 4LL, 2LL, 4LL, 2LL, 2LL}, 6);
+    printf("ok 144 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(145, "o o| o| o o| o| o| .| .|", (int64_t[]){4LL, 2LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 9);
+    printf("ok 145 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(146, "o| o o| o o| o|", (int64_t[]){2LL, 4LL, 2LL, 4LL, 2LL, 2LL}, 6);
+    printf("ok 146 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(147, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .| o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 282);
+    printf("ok 147 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(148, ".| .| .| .| o o o o| o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 23);
+    printf("ok 148 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(149, "o o o| o o| o", (int64_t[]){4LL, 4LL, 2LL, 4LL, 2LL, 4LL}, 6);
+    printf("ok 149 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+static void hep_chunk_0003(void) {
+    test_check(150, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o| o| o| o| .| .| o", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL}, 135);
+    printf("ok 150 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(151, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 102);
+    printf("ok 151 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(152, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| o", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL}, 74);
+    printf("ok 152 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(153, "o o o| o|", (int64_t[]){4LL, 4LL, 2LL, 2LL}, 4);
+    printf("ok 153 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(154, "o o| .| .|", (int64_t[]){4LL, 2LL, 1LL, 1LL}, 4);
+    printf("ok 154 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(155, "o o| o| o| o o| o o| o o| o o| o o| o o| .| .| .| .|", (int64_t[]){4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 20);
+    printf("ok 155 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(156, "o o| o| o| o o| o o| o o| o o| o o| o o| o o| .| .|", (int64_t[]){4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL}, 20);
+    printf("ok 156 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(157, "o| o| o o o o o o o o o| o o o o o o| o| o|", (int64_t[]){2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL}, 19);
+    printf("ok 157 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(158, "o o| o o| o o| o o| o| o o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 29);
+    printf("ok 158 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(159, "o| o o| .| .| o|", (int64_t[]){2LL, 4LL, 2LL, 1LL, 1LL, 2LL}, 6);
+    printf("ok 159 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(160, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| o o| o| o| o| o o| o| o| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 2LL, 2LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 105);
+    printf("ok 160 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(161, "o| o| o o o o o o o o o| o o o| o o| o| o| o| o|", (int64_t[]){2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 20);
+    printf("ok 161 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(162, "o| o| o| o| o o| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| o|", (int64_t[]){2LL, 2LL, 2LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 2LL}, 28);
+    printf("ok 162 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(163, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o| o o o o o o o| o| o| .| .|", (int64_t[]){2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 93);
+    printf("ok 163 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(164, "o o o o o|", (int64_t[]){4LL, 4LL, 4LL, 4LL, 2LL}, 5);
+    printf("ok 164 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(165, "o o o o o o o o", (int64_t[]){4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL}, 8);
+    printf("ok 165 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(166, "o o o| o| o .| .| .| .| o o| o .| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o| o| o| o| o o o o o o o o o o o o o o o o o o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o|", (int64_t[]){4LL, 4LL, 2LL, 2LL, 4LL, 1LL, 1LL, 1LL, 1LL, 4LL, 2LL, 4LL, 1LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL, 2LL}, 119);
+    printf("ok 166 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(167, "o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o", (int64_t[]){4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL}, 106);
+    printf("ok 167 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(168, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o| o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 38);
+    printf("ok 168 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(169, "o o o| o o|", (int64_t[]){4LL, 4LL, 2LL, 4LL, 2LL}, 5);
+    printf("ok 169 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(170, ".| o o| o o o| .| o o| o o o| o o o| o", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL}, 16);
+    printf("ok 170 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(171, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o| o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 26);
+    printf("ok 171 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(172, "o o o| o", (int64_t[]){4LL, 4LL, 2LL, 4LL}, 4);
+    printf("ok 172 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(173, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o| o o| o| o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 82);
+    printf("ok 173 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(174, ".| .| .| .| o o o o o o o o| o o o o o o o| o| o .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 22);
+    printf("ok 174 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(175, "o o o| o o", (int64_t[]){4LL, 4LL, 2LL, 4LL, 4LL}, 5);
+    printf("ok 175 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(176, "o o| o o| o| o|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 2LL, 2LL}, 6);
+    printf("ok 176 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(177, ".| o| o| o| .| .|", (int64_t[]){1LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 6);
+    printf("ok 177 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(178, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o o| o o o o o o o| o| o .|", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 45);
+    printf("ok 178 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(179, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o| o| o .|", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 44);
+    printf("ok 179 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(180, "o o| o o| o| o", (int64_t[]){4LL, 2LL, 4LL, 2LL, 2LL, 4LL}, 6);
+    printf("ok 180 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(181, "o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o| o| o .|", (int64_t[]){4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 47);
+    printf("ok 181 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(182, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 4LL}, 21);
+    printf("ok 182 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(183, ".| .| .| .| o o o o o o o o| o o o o o| o o| o| o .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 22);
+    printf("ok 183 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(184, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o| o o| o o o| o o o o o o o o| o o o o o o o| o| o .|", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 2LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 45);
+    printf("ok 184 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(185, "o o| o o| o o| o o| o o| o o| o o| o| o o| o o| o o| o o| o o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 29);
+    printf("ok 185 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(186, ".| .| .| .| o o o o o o o o| o o o o o| o o| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 2LL, 1LL}, 20);
+    printf("ok 186 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(187, "o o| o o| o|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 2LL}, 5);
+    printf("ok 187 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(188, "o o| o o| o o| o o| o o| o o| o| o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o| o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 38);
+    printf("ok 188 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(189, "o o o| o .| .| .| .| o o o o o o o o| o o o o o o o| o| o", (int64_t[]){4LL, 4LL, 2LL, 4LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL}, 25);
+    printf("ok 189 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(190, ".| o o| o o o| .| o o| o o o| .| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o| o| o .|", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 42);
+    printf("ok 190 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(191, "o o| o o| o", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL}, 5);
+    printf("ok 191 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(192, ".| .| .| .| o o o o o o o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 1LL, 1LL}, 13);
+    printf("ok 192 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(193, ".| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 44);
+    printf("ok 193 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(194, ".| o| o| o .|", (int64_t[]){1LL, 2LL, 2LL, 4LL, 1LL}, 5);
+    printf("ok 194 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(195, ".| .| .| .| o o o o o o o o| o o o| o .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 1LL}, 17);
+    printf("ok 195 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(196, "o o o o| o|", (int64_t[]){4LL, 4LL, 4LL, 2LL, 2LL}, 5);
+    printf("ok 196 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(197, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o o| o .|", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 1LL}, 44);
+    printf("ok 197 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(198, "o o| o o| o o| o o| o o| o o| o| o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL}, 33);
+    printf("ok 198 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(199, ".| .| .| .| .| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o| o| o .| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL, 1LL, 1LL}, 50);
+    printf("ok 199 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+static void hep_chunk_0004(void) {
+    test_check(200, "o o| o o| o o| o o| o o| o o| o| o| o o o| o .| .| .| .| o o o o o o o o| o o o o o o o| o| o o| o| .| .| .| .|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 4LL, 4LL, 2LL, 4LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 2LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 45);
+    printf("ok 200 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(201, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o o| o o o o o o| o| o .|", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 44);
+    printf("ok 201 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(202, "o o| o|", (int64_t[]){4LL, 2LL, 2LL}, 3);
+    printf("ok 202 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(203, ".| o o| o o o| .| o o| o o o| .| o o o o o o| o| o .|", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 4LL, 1LL}, 22);
+    printf("ok 203 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(204, "o o| o o| o o| o o| o o| o o| o| o| o o| o o| o o| o o| o o| o|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL}, 25);
+    printf("ok 204 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(205, "o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o|", (int64_t[]){4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 2LL}, 21);
+    printf("ok 205 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(206, ".| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL}, 17);
+    printf("ok 206 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(207, ".| .| .| .| o o| o o o o o o| o o o o o| o o| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 2LL, 1LL}, 20);
+    printf("ok 207 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(208, ".| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o| o o o o o o o| o| o| .| o o o| o", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 4LL, 4LL, 2LL, 4LL}, 47);
+    printf("ok 208 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(209, ".| .| .| .| o o o o o o o o| o o o o o .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 1LL}, 18);
+    printf("ok 209 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(210, "o o| o o| o o| o o| o o| o o o| o o| o o| o o| o o| o o| o|", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 2LL}, 24);
+    printf("ok 210 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(211, "o| o o", (int64_t[]){2LL, 4LL, 4LL}, 3);
+    printf("ok 211 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(212, ".| .| .| .| o o o o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 22);
+    printf("ok 212 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(213, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o", (int64_t[]){4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL}, 70);
+    printf("ok 213 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(214, ".| .| .| .| .| .| .| .| o| o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o| o o o o o o o| o| o| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 4LL, 4LL, 4LL, 4LL, 4LL, 4LL, 2LL, 2LL, 2LL, 1LL, 1LL}, 44);
+    printf("ok 214 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(215, "o o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", (int64_t[]){4LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 4LL, 2LL, 1LL, 1LL, 1LL, 1LL}, 41);
+    printf("ok 215 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(216, ".| o o| o o o| .| o o| o o o o| o .|", (int64_t[]){1LL, 4LL, 2LL, 4LL, 4LL, 2LL, 1LL, 4LL, 2LL, 4LL, 4LL, 4LL, 2LL, 4LL, 1LL}, 15);
+    printf("ok 216 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(217, ".| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .|", (int64_t[]){1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL, 1LL}, 16);
+    printf("ok 217 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+int main(void) {
+    hep_chunk_0000();
+    hep_chunk_0001();
+    hep_chunk_0002();
+    hep_chunk_0003();
+    hep_chunk_0004();
+    puts("OK");
+    return 0;
+}

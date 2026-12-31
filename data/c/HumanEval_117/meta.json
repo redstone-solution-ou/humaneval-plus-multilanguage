@@ -1,0 +1,200 @@
+{
+ "task_id": "HumanEval/117",
+ "language": "c",
+ "entry_point": "select_words",
+ "question": "question.c",
+ "solution": "solution.c",
+ "first_solution": "adapter/first_solution.c",
+ "valid": true,
+ "tests": [
+  "test.c"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.173,
+   "summary": {
+    "rendered": 1007,
+    "chunks": 21,
+    "files": [
+     "test.c"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.809,
+   "run_seconds": 0.006,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1007,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.145,
+   "run_seconds": 0.204,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1007,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 985,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.139,
+    "summary": {
+     "rendered": 1007,
+     "chunks": 21,
+     "files": [
+      "test.c"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.741,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 985,
+   "failed_cases": [
+    985
+   ],
+   "failure_text": "case 985: got [\"fox\", \"over\", \"dog\"], expected [\"fox\", \"over\", \"dogx\"]\n",
+   "failed_step": "run",
+   "output": "ok 0 5e3ebf67e4ac0a5344477356c7c819ad\nok 1 5e3ebf67e4ac0a5344477356c7c819ad\nok 2 5e3ebf67e4ac0a5344477356c7c819ad\nok 3 5e3ebf67e4ac0a5344477356c7c819ad\nok 4 5e3ebf67e4ac0a5344477356c7c819ad\nok 5 5e3ebf67e4ac0a5344477356c7c819ad\nok 6 5e3ebf67e4ac0a5344477356c7c819ad\nok 7 5e3ebf67e4ac0a5344477356c7c819ad\nok 8 5e3ebf67e4ac0a5344477356c7c819ad\nok 9 5e3ebf67e4ac0a5344477356c7c819ad\nok 10 5e3ebf67e4ac0a5344477356c7c819ad\nok 11 5e3ebf67e4ac0a5344477356c7c819ad\nok 12 5e3ebf67e4ac0a5344477356c7c819ad\nok 13 5e3ebf67e4ac0a5344477356c7c819ad\nok 14 5e3ebf67e4ac0a5344477356c7c819ad\nok 15 5e3ebf67e4ac0a5344477356c7c819ad\nok 16 5e3ebf67e4ac0a5344477356c7c819ad\nok 17 5e3ebf67e4ac0a5344477356c7c819ad\nok 18 5e3ebf67e4ac0a5344477356c7c819ad\nok 19 5e3ebf67e4ac0a5344477356c7c819ad\nok 20 5e3ebf67e4ac0a5344477356c7c819ad\nok 21 5e3ebf67e4ac0a5344477356c7c819ad\nok 22 5e3ebf67e4ac0a5344477356c7c819ad\nok 23 5e3ebf67e4ac0a5344477356c7c819ad\nok 24 5e3ebf67e4ac0a5344477356c7c819ad\nok 25 5e3ebf67e4ac0a5344477356c7c819ad\nok 26 5e3ebf67e4ac0a5344477356c7c819ad\nok 27 5e3ebf67e4ac0a5344477356c7c819ad\nok 28 5e3ebf67e4ac0a5344477356c7c819ad\nok 29 5e3ebf67e4ac0a5344477356c7c819ad\nok 30 5e3ebf67e4ac0a5344477356c7c819ad\nok 31 5e3ebf67e4ac0a5344477356c7c819ad\nok 32 5e3ebf67e4ac0a5344477356c7c819ad\nok 33 5e3ebf67e4ac0a5344477356c7c819ad\nok 34 5e3ebf67e4ac0a5344477356c7c819ad\nok 35 5e3ebf67e4ac0a5344477356c7c819ad\nok 36 5e3ebf67e4ac0a5344477356c7c819ad\nok 37 5e3ebf67e4ac0a5344477356c7c819ad\nok 38 5e3ebf67e4ac0a5344477356c7c819ad\nok 39 5e3ebf67e4ac0a5344477356c7c819ad\nok 40 5e3ebf67e4ac0a5344477356c7c819ad\nok 41 5e3ebf67e4ac0a5344477356c7c819ad\nok 42 5e3ebf67e4ac0a5344477356c7c819ad\nok 43 5e3ebf67e4ac0a5344477356c7c819ad\nok 44 5e3ebf67e4ac0a5344477356c7c819ad\nok 45 5e3ebf67e4ac0a5344477356c7c819ad\nok 46 5e3ebf67e4ac0a5344477356c7c819ad\nok 47 5e3ebf67e4ac0a5344477356c7c819ad\nok 48 5e3ebf67e4ac0a5344477356c7c819ad\nok 49 5e3ebf67e4ac0a5344477356c7c819ad\nok 50 5e3ebf67e4ac0a5344477356c7c819ad\nok 51 5e3ebf67e4ac0a5\n[...]\nd\nok 958 5e3ebf67e4ac0a5344477356c7c819ad\nok 959 5e3ebf67e4ac0a5344477356c7c819ad\nok 960 5e3ebf67e4ac0a5344477356c7c819ad\nok 961 5e3ebf67e4ac0a5344477356c7c819ad\nok 962 5e3ebf67e4ac0a5344477356c7c819ad\nok 963 5e3ebf67e4ac0a5344477356c7c819ad\nok 964 5e3ebf67e4ac0a5344477356c7c819ad\nok 965 5e3ebf67e4ac0a5344477356c7c819ad\nok 966 5e3ebf67e4ac0a5344477356c7c819ad\nok 967 5e3ebf67e4ac0a5344477356c7c819ad\nok 968 5e3ebf67e4ac0a5344477356c7c819ad\nok 969 5e3ebf67e4ac0a5344477356c7c819ad\nok 970 5e3ebf67e4ac0a5344477356c7c819ad\nok 971 5e3ebf67e4ac0a5344477356c7c819ad\nok 972 5e3ebf67e4ac0a5344477356c7c819ad\nok 973 5e3ebf67e4ac0a5344477356c7c819ad\nok 974 5e3ebf67e4ac0a5344477356c7c819ad\nok 975 5e3ebf67e4ac0a5344477356c7c819ad\nok 976 5e3ebf67e4ac0a5344477356c7c819ad\nok 977 5e3ebf67e4ac0a5344477356c7c819ad\nok 978 5e3ebf67e4ac0a5344477356c7c819ad\nok 979 5e3ebf67e4ac0a5344477356c7c819ad\nok 980 5e3ebf67e4ac0a5344477356c7c819ad\nok 981 5e3ebf67e4ac0a5344477356c7c819ad\nok 982 5e3ebf67e4ac0a5344477356c7c819ad\nok 983 5e3ebf67e4ac0a5344477356c7c819ad\nok 984 5e3ebf67e4ac0a5344477356c7c819ad\nok 986 5e3ebf67e4ac0a5344477356c7c819ad\nok 987 5e3ebf67e4ac0a5344477356c7c819ad\nok 988 5e3ebf67e4ac0a5344477356c7c819ad\nok 989 5e3ebf67e4ac0a5344477356c7c819ad\nok 990 5e3ebf67e4ac0a5344477356c7c819ad\nok 991 5e3ebf67e4ac0a5344477356c7c819ad\nok 992 5e3ebf67e4ac0a5344477356c7c819ad\nok 993 5e3ebf67e4ac0a5344477356c7c819ad\nok 994 5e3ebf67e4ac0a5344477356c7c819ad\nok 995 5e3ebf67e4ac0a5344477356c7c819ad\nok 996 5e3ebf67e4ac0a5344477356c7c819ad\nok 997 5e3ebf67e4ac0a5344477356c7c819ad\nok 998 5e3ebf67e4ac0a5344477356c7c819ad\nok 999 5e3ebf67e4ac0a5344477356c7c819ad\nok 1000 5e3ebf67e4ac0a5344477356c7c819ad\nok 1001 5e3ebf67e4ac0a5344477356c7c819ad\nok 1002 5e3ebf67e4ac0a5344477356c7c819ad\nok 1003 5e3ebf67e4ac0a5344477356c7c819ad\nok 1004 5e3ebf67e4ac0a5344477356c7c819ad\nok 1005 5e3ebf67e4ac0a5344477356c7c819ad\nok 1006 5e3ebf67e4ac0a5344477356c7c819ad\ncase 985: got [\"fox\", \"over\", \"dog\"], expected [\"fox\", \"over\", \"dogx\"]\n",
+   "ok": {
+    "printed": 1006,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1007,
+   "kept": 1007,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1007,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "a4b7558c986c3dad",
+  "test_sha256": {
+   "test.c": "d94cd2a01a40db06d03b29e99fc587cb0b74545c25ee852d7a854b29a150cd78"
+  }
+ },
+ "cases": {
+  "total": 1007,
+  "kept": 1007,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "gcc",
+   "-std=c17",
+   "-O1",
+   "-o",
+   "test",
+   "test.c",
+   "-lm"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "c373224a00ece733",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.812,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1007,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

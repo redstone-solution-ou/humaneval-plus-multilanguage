@@ -1,0 +1,231 @@
+{
+ "task_id": "HumanEval/141",
+ "language": "go",
+ "entry_point": "file_name_check",
+ "question": "question.go",
+ "solution": "solution.go",
+ "first_solution": "adapter/first_solution.go",
+ "valid": true,
+ "tests": [
+  "solution_test.go"
+ ],
+ "fixed_files": [
+  "go.mod"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.113,
+   "summary": {
+    "rendered": 1033,
+    "chunks": 21,
+    "files": [
+     "solution_test.go"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.057,
+   "run_seconds": 0.017,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1033,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.826,
+   "run_seconds": 0.012,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\npanic: not implemented [recovered, repanicked]\n\ngoroutine 7 [running]:\ntesting.tRunner.func1.2({0x566fc0, 0x5c7b10})\n\t/usr/lib/go-1.26/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/usr/lib/go-1.26/src/testing/testing.go:1977 +0x349\npanic({0x566fc0?, 0x5c7b10?})\n\t/usr/lib/go-1.26/src/runtime/panic.go:860 +0x13a\nsolution.FileNameCheck(...)\n\t/tmp/job/question/solution.go:21\nsolution.check(0x0?, 0x0?, {0x57bc96acf50?, 0x57bc96acf60?}, {0x4ea653?, 0x4a39f3?})\n\t/tmp/job/question/solution_test.go:12 +0x29\nsolution.TestChunk0000(0x57bc9790248)\n\t/tmp/job/question/solution_test.go:19 +0x37\ntesting.tRunner(0x57bc9790248, 0x5c6330)\n\t/usr/lib/go-1.26/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/lib/go-1.26/src/testing/testing.go:2101 +0x4c5\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1033,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1032,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.116,
+    "summary": {
+     "rendered": 1033,
+     "chunks": 21,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.914,
+   "run_seconds": 0.021,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1032,
+   "failed_cases": [
+    1032
+   ],
+   "failure_text": "    solution_test.go:2143: case 1032: FileNameCheck(\"x123٤.txt\") = \"Yes\", expected \"Yesx\"\nFAIL\n",
+   "failed_step": "run",
+   "output": "ok 0 61719e20ae53b18b2899fd6b169f063e\nok 1 61719e20ae53b18b2899fd6b169f063e\nok 2 61719e20ae53b18b2899fd6b169f063e\nok 3 61719e20ae53b18b2899fd6b169f063e\nok 4 61719e20ae53b18b2899fd6b169f063e\nok 5 61719e20ae53b18b2899fd6b169f063e\nok 6 61719e20ae53b18b2899fd6b169f063e\nok 7 61719e20ae53b18b2899fd6b169f063e\nok 8 61719e20ae53b18b2899fd6b169f063e\nok 9 61719e20ae53b18b2899fd6b169f063e\nok 10 61719e20ae53b18b2899fd6b169f063e\nok 11 61719e20ae53b18b2899fd6b169f063e\nok 12 61719e20ae53b18b2899fd6b169f063e\nok 13 61719e20ae53b18b2899fd6b169f063e\nok 14 61719e20ae53b18b2899fd6b169f063e\nok 15 61719e20ae53b18b2899fd6b169f063e\nok 16 61719e20ae53b18b2899fd6b169f063e\nok 17 61719e20ae53b18b2899fd6b169f063e\nok 18 61719e20ae53b18b2899fd6b169f063e\nok 19 61719e20ae53b18b2899fd6b169f063e\nok 20 61719e20ae53b18b2899fd6b169f063e\nok 21 61719e20ae53b18b2899fd6b169f063e\nok 22 61719e20ae53b18b2899fd6b169f063e\nok 23 61719e20ae53b18b2899fd6b169f063e\nok 24 61719e20ae53b18b2899fd6b169f063e\nok 25 61719e20ae53b18b2899fd6b169f063e\nok 26 61719e20ae53b18b2899fd6b169f063e\nok 27 61719e20ae53b18b2899fd6b169f063e\nok 28 61719e20ae53b18b2899fd6b169f063e\nok 29 61719e20ae53b18b2899fd6b169f063e\nok 30 61719e20ae53b18b2899fd6b169f063e\nok 31 61719e20ae53b18b2899fd6b169f063e\nok 32 61719e20ae53b18b2899fd6b169f063e\nok 33 61719e20ae53b18b2899fd6b169f063e\nok 34 61719e20ae53b18b2899fd6b169f063e\nok 35 61719e20ae53b18b2899fd6b169f063e\nok 36 61719e20ae53b18b2899fd6b169f063e\nok 37 61719e20ae53b18b2899fd6b169f063e\nok 38 61719e20ae53b18b2899fd6b169f063e\nok 39 61719e20ae53b18b2899fd6b169f063e\nok 40 61719e20ae53b18b2899fd6b169f063e\nok 41 61719e20ae53b18b2899fd6b169f063e\nok 42 61719e20ae53b18b2899fd6b169f063e\nok 43 61719e20ae53b18b2899fd6b169f063e\nok 44 61719e20ae53b18b2899fd6b169f063e\nok 45 61719e20ae53b18b2899fd6b169f063e\nok 46 61719e20ae53b18b2899fd6b169f063e\nok 47 61719e20ae53b18b2899fd6b169f063e\nok 48 61719e20ae53b18b2899fd6b169f063e\nok 49 61719e20ae53b18b2899fd6b169f063e\nok 50 61719e20ae53b18b2899fd6b169f063e\nok 51 61719e20ae53b18\n[...]\n\nok 986 61719e20ae53b18b2899fd6b169f063e\nok 987 61719e20ae53b18b2899fd6b169f063e\nok 988 61719e20ae53b18b2899fd6b169f063e\nok 989 61719e20ae53b18b2899fd6b169f063e\nok 990 61719e20ae53b18b2899fd6b169f063e\nok 991 61719e20ae53b18b2899fd6b169f063e\nok 992 61719e20ae53b18b2899fd6b169f063e\nok 993 61719e20ae53b18b2899fd6b169f063e\nok 994 61719e20ae53b18b2899fd6b169f063e\nok 995 61719e20ae53b18b2899fd6b169f063e\nok 996 61719e20ae53b18b2899fd6b169f063e\nok 997 61719e20ae53b18b2899fd6b169f063e\nok 998 61719e20ae53b18b2899fd6b169f063e\nok 999 61719e20ae53b18b2899fd6b169f063e\nok 1000 61719e20ae53b18b2899fd6b169f063e\nok 1001 61719e20ae53b18b2899fd6b169f063e\nok 1002 61719e20ae53b18b2899fd6b169f063e\nok 1003 61719e20ae53b18b2899fd6b169f063e\nok 1004 61719e20ae53b18b2899fd6b169f063e\nok 1005 61719e20ae53b18b2899fd6b169f063e\nok 1006 61719e20ae53b18b2899fd6b169f063e\nok 1007 61719e20ae53b18b2899fd6b169f063e\nok 1008 61719e20ae53b18b2899fd6b169f063e\nok 1009 61719e20ae53b18b2899fd6b169f063e\nok 1010 61719e20ae53b18b2899fd6b169f063e\nok 1011 61719e20ae53b18b2899fd6b169f063e\nok 1012 61719e20ae53b18b2899fd6b169f063e\nok 1013 61719e20ae53b18b2899fd6b169f063e\nok 1014 61719e20ae53b18b2899fd6b169f063e\nok 1015 61719e20ae53b18b2899fd6b169f063e\nok 1016 61719e20ae53b18b2899fd6b169f063e\nok 1017 61719e20ae53b18b2899fd6b169f063e\nok 1018 61719e20ae53b18b2899fd6b169f063e\nok 1019 61719e20ae53b18b2899fd6b169f063e\nok 1020 61719e20ae53b18b2899fd6b169f063e\nok 1021 61719e20ae53b18b2899fd6b169f063e\nok 1022 61719e20ae53b18b2899fd6b169f063e\nok 1023 61719e20ae53b18b2899fd6b169f063e\nok 1024 61719e20ae53b18b2899fd6b169f063e\nok 1025 61719e20ae53b18b2899fd6b169f063e\nok 1026 61719e20ae53b18b2899fd6b169f063e\nok 1027 61719e20ae53b18b2899fd6b169f063e\nok 1028 61719e20ae53b18b2899fd6b169f063e\nok 1029 61719e20ae53b18b2899fd6b169f063e\nok 1030 61719e20ae53b18b2899fd6b169f063e\nok 1031 61719e20ae53b18b2899fd6b169f063e\n--- FAIL: TestChunk0020 (0.00s)\n    solution_test.go:2143: case 1032: FileNameCheck(\"x123٤.txt\") = \"Yes\", expected \"Yesx\"\nFAIL\n",
+   "ok": {
+    "printed": 1032,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1033,
+   "kept": 1033,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1033,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "427f6a24d74e3c2a",
+  "test_sha256": {
+   "go.mod": "2cfd56280714a3f67d5efe66409b180ff6dfc2600530eb0bee721660a7de2632",
+   "solution_test.go": "71427d3463a1d062606409b90f8d1cd4e26d889508ecebd7582c914df86a94fc"
+  }
+ },
+ "cases": {
+  "total": 1033,
+  "kept": 1033,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-go-build"
+  ]
+ ],
+ "run": [
+  "./test.bin",
+  "-test.count=1"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "b4261f51a0d83917",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.532,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1033,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "The question restricted letters and digits to ASCII, but the Python problem accepts any Unicode letter at the start (\"éxample.exe\" is valid), so the doc comment and the solution now use unicode.IsLetter and unicode.IsDigit.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the statement that any Unicode letter or digit counts and the \"éxample.exe\" example, which prompt.py does not give.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution accepted any Unicode letter and counted any Unicode digit, while prompt.py asks for a letter of 'a'-'z' or 'A'-'Z' and the digits '0'-'9'; it now uses the ASCII ranges (the question also says again that the letter is from the Latin alphabet).",
+   "changed": [
+    "question",
+    "solution"
+   ],
+   "at": "2026-12-29T22:27:32+00:00"
+  }
+ ]
+}

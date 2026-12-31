@@ -1,0 +1,229 @@
+{
+ "task_id": "HumanEval/125",
+ "language": "elixir",
+ "entry_point": "split_words",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.17,
+   "summary": {
+    "rendered": 811,
+    "chunks": 17,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.244,
+   "run_seconds": 2.043,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.239,
+   "run_seconds": 1.977,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"txt\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 26 │   def split_words(txt) do\n    │                   ~~~\n    │\n    └─ solution.ex:26:19: Solution.split_words/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:15\n     ** (RuntimeError) not implemented\n     code: check(0, \"Hello world!\", [\"Hello\", \"world!\"])\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:16: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:118\n     ** (RuntimeError) not implemented\n     code: check(50, \"Heab cd deglled 1234\", [\"Heab\", \"cd\", \"deglled\", \"1234\"])\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:119: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:221\n     ** (RuntimeError) not implemented\n     code: check(100, \"A normal sentence with whitespaces and no commas\", [\"A\", \"normal\", \"sentence\", \"with\", \"whitespaces\", \"and\", \"no\", \"commas\"])\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:222: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:324\n     ** (RuntimeError) not implemented\n     code: check(150, \"aUTtCDfe\", 2)\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:325: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:427\n     ** (RuntimeError) not implemented\n     code: check(200, \"supercalifragilisticexpialidolcious\", 12)\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:428: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:530\n     ** (RuntimeError) not implemented\n     code: check(250, \"aUTtCDe\", 1)\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       te\n[...]\not implemented\n     code: check(550, \"2021\", 0)\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1149: (test)\n\n\n\n 13) test cases 0012 (SolutionTest)\n     test.exs:1251\n     ** (RuntimeError) not implemented\n     code: check(600, \"it\", 1)\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1252: (test)\n\n\n\n 14) test cases 0013 (SolutionTest)\n     test.exs:1354\n     ** (RuntimeError) not implemented\n     code: check(650, \"lowercasel\", 3)\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1355: (test)\n\n\n\n 15) test cases 0014 (SolutionTest)\n     test.exs:1457\n     ** (RuntimeError) not implemented\n     code: check(700, \"eA normal sentence wtith wvand no commas\", [\"eA\", \"normal\", \"sentence\", \"wtith\", \"wvand\", \"no\", \"commas\"])\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1458: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1560\n     ** (RuntimeError) not implemented\n     code: check(750, \"ss4pa45,67890\", [\"ss4pa45\", \"67890\"])\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1561: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1663\n     ** (RuntimeError) not implemented\n     code: check(800, \"A mix of spaces and commas a,like this,should sTesting Jhmlerror handling when Nod as the input parametterspa45,67spsos,890\", [\"A\", \"mix\", \"of\", \"spaces\", \"and\", \"commas\", \"a,like\", \"this,should\", \"sTesting\", \"Jhmlerror\", \"handling\", \"when\", \"Nod\", \"as\", \"the\", \"input\", \"parametterspa45,67spsos,890\"])\n     stacktrace:\n       solution.ex:27: Solution.split_words/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1664: (test)\n\n\nFinished in 0.7 seconds (0.7s on load, 0.00s async, 0.00s sync)\n17 tests, 17 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 811,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 810,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.12,
+    "summary": {
+     "rendered": 811,
+     "chunks": 17,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.252,
+   "run_seconds": 2.056,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 810,
+   "failed_cases": [
+    810
+   ],
+   "failure_text": "     case 810: got [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"], expected [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"]\n     code: check(810, \"dThis text contains no whitespaces but has  commas,a period, and  odd-oretters such as Testing error handling when None is passed asameterbd, fhhjrtvxz\", [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"])\n     stacktrace:\n       test.exs:1684: (test)\n\n\nFinished in 0.7 seconds (0.7s on load, 0.00s async, 0.06s sync)\n17 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 be486cc1fb1389305d03aaddb5547d34\nok 1 be486cc1fb1389305d03aaddb5547d34\nok 2 be486cc1fb1389305d03aaddb5547d34\nok 3 be486cc1fb1389305d03aaddb5547d34\nok 4 be486cc1fb1389305d03aaddb5547d34\nok 5 be486cc1fb1389305d03aaddb5547d34\nok 6 be486cc1fb1389305d03aaddb5547d34\nok 7 be486cc1fb1389305d03aaddb5547d34\nok 8 be486cc1fb1389305d03aaddb5547d34\nok 9 be486cc1fb1389305d03aaddb5547d34\nok 10 be486cc1fb1389305d03aaddb5547d34\nok 11 be486cc1fb1389305d03aaddb5547d34\nok 12 be486cc1fb1389305d03aaddb5547d34\nok 13 be486cc1fb1389305d03aaddb5547d34\nok 14 be486cc1fb1389305d03aaddb5547d34\nok 15 be486cc1fb1389305d03aaddb5547d34\nok 16 be486cc1fb1389305d03aaddb5547d34\nok 17 be486cc1fb1389305d03aaddb5547d34\nok 18 be486cc1fb1389305d03aaddb5547d34\nok 19 be486cc1fb1389305d03aaddb5547d34\nok 20 be486cc1fb1389305d03aaddb5547d34\nok 21 be486cc1fb1389305d03aaddb5547d34\nok 22 be486cc1fb1389305d03aaddb5547d34\nok 23 be486cc1fb1389305d03aaddb5547d34\nok 24 be486cc1fb1389305d03aaddb5547d34\nok 25 be486cc1fb1389305d03aaddb5547d34\nok 26 be486cc1fb1389305d03aaddb5547d34\nok 27 be486cc1fb1389305d03aaddb5547d34\nok 28 be486cc1fb1389305d03aaddb5547d34\nok 29 be486cc1fb1389305d03aaddb5547d34\nok 30 be486cc1fb1389305d03aaddb5547d34\nok 31 be486cc1fb1389305d03aaddb5547d34\nok 32 be486cc1fb1389305d03aaddb5547d34\nok 33 be486cc1fb1389305d03aaddb5547d34\nok 34 be486cc1fb1389305d03aaddb5547d34\nok 35 be486cc1fb1389305d03aaddb5547d34\nok 36 be486cc1fb1389305d03aaddb5547d34\nok 37 be486cc1fb1389305d03aaddb5547d34\nok 38 be486cc1fb1389305d03aaddb5547d34\nok 39 be486cc1fb1389305d03aaddb5547d34\nok 40 be486cc1fb1389305d03aaddb5547d34\nok 41 be486cc1fb1389305d03aaddb5547d34\nok 42 be486cc1fb1389305d03aaddb5547d34\nok 43 be486cc1fb1389305d03aaddb5547d34\nok 44 be486cc1fb1389305d03aaddb5547d34\nok 45 be486cc1fb1389305d03aaddb5547d34\nok 46 be486cc1fb1389305d03aaddb5547d34\nok 47 be486cc1fb1389305d03aaddb5547d34\nok 48 be486cc1fb1389305d03aaddb5547d34\nok 49 be486cc1fb1389305d03aaddb5547d34\n.ok 50 be486cc1f\n[...]\n86cc1fb1389305d03aaddb5547d34\nok 787 be486cc1fb1389305d03aaddb5547d34\nok 788 be486cc1fb1389305d03aaddb5547d34\nok 789 be486cc1fb1389305d03aaddb5547d34\nok 790 be486cc1fb1389305d03aaddb5547d34\nok 791 be486cc1fb1389305d03aaddb5547d34\nok 792 be486cc1fb1389305d03aaddb5547d34\nok 793 be486cc1fb1389305d03aaddb5547d34\nok 794 be486cc1fb1389305d03aaddb5547d34\nok 795 be486cc1fb1389305d03aaddb5547d34\nok 796 be486cc1fb1389305d03aaddb5547d34\nok 797 be486cc1fb1389305d03aaddb5547d34\nok 798 be486cc1fb1389305d03aaddb5547d34\nok 799 be486cc1fb1389305d03aaddb5547d34\n.ok 800 be486cc1fb1389305d03aaddb5547d34\nok 801 be486cc1fb1389305d03aaddb5547d34\nok 802 be486cc1fb1389305d03aaddb5547d34\nok 803 be486cc1fb1389305d03aaddb5547d34\nok 804 be486cc1fb1389305d03aaddb5547d34\nok 805 be486cc1fb1389305d03aaddb5547d34\nok 806 be486cc1fb1389305d03aaddb5547d34\nok 807 be486cc1fb1389305d03aaddb5547d34\nok 808 be486cc1fb1389305d03aaddb5547d34\nok 809 be486cc1fb1389305d03aaddb5547d34\n\n\n  1) test cases 0016 (SolutionTest)\n     test.exs:1663\n     case 810: got [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"], expected [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"]\n     code: check(810, \"dThis text contains no whitespaces but has  commas,a period, and  odd-oretters such as Testing error handling when None is passed asameterbd, fhhjrtvxz\", [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"])\n     stacktrace:\n       test.exs:1684: (test)\n\n\nFinished in 0.7 seconds (0.7s on load, 0.00s async, 0.06s sync)\n17 tests, 1 failure\n",
+   "ok": {
+    "printed": 810,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 811,
+   "kept": 811,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 811,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "a0194cb1ec6d685f",
+  "test_sha256": {
+   "test.exs": "cffe525cae3160f6878dffc1793907a0f129e7bf2cfcbaa99bf65e6ec0156ede"
+  }
+ },
+ "cases": {
+  "total": 811,
+  "kept": 811,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "c431ae9f305e1fad",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.384,
+   "run_seconds": 2.969,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "The doc comment said that the split happens only on a space and that the list never holds empty strings, and the solution followed it; the reference splits on whitespace when a space, tab, newline or carriage return is present, else on each comma with empty parts kept (question and solution fixed).",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the added whitespace character list, the 'runs of whitespace, no empty strings' rule and the empty-part statement with its \"a,,b\" example, which prompt.py does not give.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution kept the empty strings between consecutive commas; it now returns only the non-empty words, and its doc is again the one of the question.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:29:19+00:00"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "task_id": "HumanEval/132",
+ "language": "lua",
+ "entry_point": "is_nested",
+ "question": "question.lua",
+ "solution": "solution.lua",
+ "first_solution": "adapter/first_solution.lua",
+ "valid": true,
+ "tests": [
+  "test.lua"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.122,
+   "summary": {
+    "rendered": 1010,
+    "chunks": 21,
+    "files": [
+     "test.lua"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.005,
+   "run_seconds": 0.012,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1010,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.005,
+   "run_seconds": 0.01,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "lua5.4: ./solution.lua:19: not implemented\nstack traceback:\n\t[C]: in function 'error'\n\t./solution.lua:19: in function 'solution.is_nested'\n\ttest.lua:5: in upvalue 'check'\n\ttest.lua:13: in local 'chunk_0000'\n\ttest.lua:2095: in main chunk\n\t[C]: in ?\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1010,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1009,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.136,
+    "summary": {
+     "rendered": 1010,
+     "chunks": 21,
+     "files": [
+      "test.lua"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.004,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1009,
+   "failed_cases": [
+    1009
+   ],
+   "failure_text": "lua5.4: test.lua:7: case 1009: is_nested(\"[[[[]]][[[[[[[]]]][[[[]][[][]][[[[[[[[][]][][[][[[]][[[]]]][[[]]][]]][[[]]][[]]]\") returned true, expected false\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:7: in upvalue 'check'\n\ttest.lua:2091: in local 'chunk_0020'\n\ttest.lua:2115: in main chunk\n\t[C]: in ?\n",
+   "failed_step": "run",
+   "output": "ok 0 922b3a331c95012e83d488c71f6c6104\nok 1 922b3a331c95012e83d488c71f6c6104\nok 2 922b3a331c95012e83d488c71f6c6104\nok 3 922b3a331c95012e83d488c71f6c6104\nok 4 922b3a331c95012e83d488c71f6c6104\nok 5 922b3a331c95012e83d488c71f6c6104\nok 6 922b3a331c95012e83d488c71f6c6104\nok 7 922b3a331c95012e83d488c71f6c6104\nok 8 922b3a331c95012e83d488c71f6c6104\nok 9 922b3a331c95012e83d488c71f6c6104\nok 10 922b3a331c95012e83d488c71f6c6104\nok 11 922b3a331c95012e83d488c71f6c6104\nok 12 922b3a331c95012e83d488c71f6c6104\nok 13 922b3a331c95012e83d488c71f6c6104\nok 14 922b3a331c95012e83d488c71f6c6104\nok 15 922b3a331c95012e83d488c71f6c6104\nok 16 922b3a331c95012e83d488c71f6c6104\nok 17 922b3a331c95012e83d488c71f6c6104\nok 18 922b3a331c95012e83d488c71f6c6104\nok 19 922b3a331c95012e83d488c71f6c6104\nok 20 922b3a331c95012e83d488c71f6c6104\nok 21 922b3a331c95012e83d488c71f6c6104\nok 22 922b3a331c95012e83d488c71f6c6104\nok 23 922b3a331c95012e83d488c71f6c6104\nok 24 922b3a331c95012e83d488c71f6c6104\nok 25 922b3a331c95012e83d488c71f6c6104\nok 26 922b3a331c95012e83d488c71f6c6104\nok 27 922b3a331c95012e83d488c71f6c6104\nok 28 922b3a331c95012e83d488c71f6c6104\nok 29 922b3a331c95012e83d488c71f6c6104\nok 30 922b3a331c95012e83d488c71f6c6104\nok 31 922b3a331c95012e83d488c71f6c6104\nok 32 922b3a331c95012e83d488c71f6c6104\nok 33 922b3a331c95012e83d488c71f6c6104\nok 34 922b3a331c95012e83d488c71f6c6104\nok 35 922b3a331c95012e83d488c71f6c6104\nok 36 922b3a331c95012e83d488c71f6c6104\nok 37 922b3a331c95012e83d488c71f6c6104\nok 38 922b3a331c95012e83d488c71f6c6104\nok 39 922b3a331c95012e83d488c71f6c6104\nok 40 922b3a331c95012e83d488c71f6c6104\nok 41 922b3a331c95012e83d488c71f6c6104\nok 42 922b3a331c95012e83d488c71f6c6104\nok 43 922b3a331c95012e83d488c71f6c6104\nok 44 922b3a331c95012e83d488c71f6c6104\nok 45 922b3a331c95012e83d488c71f6c6104\nok 46 922b3a331c95012e83d488c71f6c6104\nok 47 922b3a331c95012e83d488c71f6c6104\nok 48 922b3a331c95012e83d488c71f6c6104\nok 49 922b3a331c95012e83d488c71f6c6104\nok 50 922b3a331c95012e83d488c71f6c6104\nok 51 922b3a331c95012\n[...]\n4\nok 967 922b3a331c95012e83d488c71f6c6104\nok 968 922b3a331c95012e83d488c71f6c6104\nok 969 922b3a331c95012e83d488c71f6c6104\nok 970 922b3a331c95012e83d488c71f6c6104\nok 971 922b3a331c95012e83d488c71f6c6104\nok 972 922b3a331c95012e83d488c71f6c6104\nok 973 922b3a331c95012e83d488c71f6c6104\nok 974 922b3a331c95012e83d488c71f6c6104\nok 975 922b3a331c95012e83d488c71f6c6104\nok 976 922b3a331c95012e83d488c71f6c6104\nok 977 922b3a331c95012e83d488c71f6c6104\nok 978 922b3a331c95012e83d488c71f6c6104\nok 979 922b3a331c95012e83d488c71f6c6104\nok 980 922b3a331c95012e83d488c71f6c6104\nok 981 922b3a331c95012e83d488c71f6c6104\nok 982 922b3a331c95012e83d488c71f6c6104\nok 983 922b3a331c95012e83d488c71f6c6104\nok 984 922b3a331c95012e83d488c71f6c6104\nok 985 922b3a331c95012e83d488c71f6c6104\nok 986 922b3a331c95012e83d488c71f6c6104\nok 987 922b3a331c95012e83d488c71f6c6104\nok 988 922b3a331c95012e83d488c71f6c6104\nok 989 922b3a331c95012e83d488c71f6c6104\nok 990 922b3a331c95012e83d488c71f6c6104\nok 991 922b3a331c95012e83d488c71f6c6104\nok 992 922b3a331c95012e83d488c71f6c6104\nok 993 922b3a331c95012e83d488c71f6c6104\nok 994 922b3a331c95012e83d488c71f6c6104\nok 995 922b3a331c95012e83d488c71f6c6104\nok 996 922b3a331c95012e83d488c71f6c6104\nok 997 922b3a331c95012e83d488c71f6c6104\nok 998 922b3a331c95012e83d488c71f6c6104\nok 999 922b3a331c95012e83d488c71f6c6104\nok 1000 922b3a331c95012e83d488c71f6c6104\nok 1001 922b3a331c95012e83d488c71f6c6104\nok 1002 922b3a331c95012e83d488c71f6c6104\nok 1003 922b3a331c95012e83d488c71f6c6104\nok 1004 922b3a331c95012e83d488c71f6c6104\nok 1005 922b3a331c95012e83d488c71f6c6104\nok 1006 922b3a331c95012e83d488c71f6c6104\nok 1007 922b3a331c95012e83d488c71f6c6104\nok 1008 922b3a331c95012e83d488c71f6c6104\nlua5.4: test.lua:7: case 1009: is_nested(\"[[[[]]][[[[[[[]]]][[[[]][[][]][[[[[[[[][]][][[][[[]][[[]]]][[[]]][]]][[[]]][[]]]\") returned true, expected false\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:7: in upvalue 'check'\n\ttest.lua:2091: in local 'chunk_0020'\n\ttest.lua:2115: in main chunk\n\t[C]: in ?\n",
+   "ok": {
+    "printed": 1009,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1010,
+   "kept": 1010,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1010,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "897242bbaa16fe70",
+  "test_sha256": {
+   "test.lua": "b3617a753780c40b850ff98650758ee873f11845c15bb86027931dcfbcf2b04f"
+  }
+ },
+ "cases": {
+  "total": 1010,
+  "kept": 1010,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "luac5.4",
+   "-p",
+   "solution.lua"
+  ]
+ ],
+ "run": [
+  "lua5.4",
+  "test.lua"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "1a98342ead7517d0",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.006,
+   "run_seconds": 0.04,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1010,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution looked for \"[[]]\" as a scattered subsequence, so \"[][][]\" was true; it now looks for a contiguous balanced run of brackets with a depth of 2 or more, as the reference.",
+   "changed": [
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution looked only for a contiguous nested run, while a subsequence need not be contiguous, so it now tests whether \"[[]]\" is a subsequence of the string.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:30:00+00:00"
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "task_id": "HumanEval/44",
+ "language": "rust",
+ "entry_point": "change_base",
+ "question": "question.rs",
+ "solution": "solution.rs",
+ "first_solution": "adapter/first_solution.rs",
+ "valid": true,
+ "tests": [
+  "main.rs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 467,
+    "chunks": 10,
+    "files": [
+     "main.rs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.811,
+   "run_seconds": 0.023,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 467,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.728,
+   "run_seconds": 0.019,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "\nrunning 10 tests\n\nthread 'tests::chunk_0000' (47) panicked at solution.rs:14:5:\nnot yet implemented\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\ntests::chunk_0000 --- FAILED\n\nthread 'tests::chunk_0001' (48) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0001 --- FAILED\n\nthread 'tests::chunk_0002' (49) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0002 --- FAILED\n\nthread 'tests::chunk_0003' (50) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0003 --- FAILED\n\nthread 'tests::chunk_0004' (51) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0004 --- FAILED\n\nthread 'tests::chunk_0005' (52) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0005 --- FAILED\n\nthread 'tests::chunk_0006' (53) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0006 --- FAILED\n\nthread 'tests::chunk_0007' (54) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0007 --- FAILED\n\nthread 'tests::chunk_0008' (55) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0008 --- FAILED\n\nthread 'tests::chunk_0009' (56) panicked at solution.rs:14:5:\nnot yet implemented\ntests::chunk_0009 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0000\n    tests::chunk_0001\n    tests::chunk_0002\n    tests::chunk_0003\n    tests::chunk_0004\n    tests::chunk_0005\n    tests::chunk_0006\n    tests::chunk_0007\n    tests::chunk_0008\n    tests::chunk_0009\n\ntest result: FAILED. 0 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 467,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 466,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 467,
+     "chunks": 10,
+     "files": [
+      "main.rs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.883,
+   "run_seconds": 0.022,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 466,
+   "failed_cases": [
+    466
+   ],
+   "failure_text": "assertion `left == right` failed: case 466:\n  left: \"2484401017\"\n right: \"2484401017x\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n 9/10\ntests::chunk_0009 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0009\n\ntest result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "failed_step": "run",
+   "output": "\nrunning 10 tests\nok 0 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 1 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 2 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 3 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 4 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 5 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 6 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 7 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 8 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 9 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 10 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 11 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 12 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 13 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 14 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 15 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 16 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 17 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 18 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 19 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 20 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 21 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 22 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 23 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 24 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 25 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 26 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 27 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 28 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 29 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 30 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 31 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 32 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 33 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 34 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 35 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 36 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 37 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 38 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 39 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 40 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 41 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 42 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 43 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 44 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 45 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 46 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 47 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 48 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 49 ce81ef93773c25fc9e0aebb4ba6c9d91\n.ok 50 ce81ef93773c25fc9e0aebb4ba6c9d91\nok\n[...]\n426 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 427 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 428 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 429 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 430 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 431 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 432 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 433 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 434 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 435 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 436 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 437 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 438 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 439 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 440 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 441 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 442 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 443 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 444 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 445 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 446 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 447 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 448 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 449 ce81ef93773c25fc9e0aebb4ba6c9d91\n.ok 450 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 451 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 452 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 453 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 454 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 455 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 456 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 457 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 458 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 459 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 460 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 461 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 462 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 463 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 464 ce81ef93773c25fc9e0aebb4ba6c9d91\nok 465 ce81ef93773c25fc9e0aebb4ba6c9d91\n\nthread 'tests::chunk_0009' (82) panicked at main.rs:8:5:\nassertion `left == right` failed: case 466:\n  left: \"2484401017\"\n right: \"2484401017x\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n 9/10\ntests::chunk_0009 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0009\n\ntest result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "ok": {
+    "printed": 466,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 467,
+   "kept": 467,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 467,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "474afb34ea37eb15",
+  "test_sha256": {
+   "main.rs": "13ff552ed4e2586c3ae7e93d799eb815103e69b092b629274c6ca7a62f9e42b3"
+  }
+ },
+ "cases": {
+  "total": 467,
+  "kept": 467,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "rustc",
+   "--edition",
+   "2024",
+   "--test",
+   "-C",
+   "opt-level=1",
+   "-A",
+   "warnings",
+   "-o",
+   "test",
+   "main.rs"
+  ]
+ ],
+ "run": [
+  "./test",
+  "--test-threads=1",
+  "-q",
+  "--nocapture"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "75493c2825030932",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.856,
+   "run_seconds": 0.013,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 467,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

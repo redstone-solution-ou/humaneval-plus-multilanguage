@@ -1,0 +1,203 @@
+{
+ "task_id": "HumanEval/138",
+ "language": "typescript",
+ "entry_point": "is_equal_to_sum_even",
+ "question": "question.ts",
+ "solution": "solution.ts",
+ "first_solution": "adapter/first_solution.ts",
+ "valid": true,
+ "tests": [
+  "test.ts"
+ ],
+ "fixed_files": [
+  "package.json",
+  "tsconfig.json"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.105,
+   "summary": {
+    "rendered": 113,
+    "chunks": 3,
+    "files": [
+     "test.ts"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.18,
+   "run_seconds": 0.208,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 113,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.167,
+   "run_seconds": 0.406,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "TAP version 13\n# Subtest: cases 0000\nnot ok 1 - cases 0000\n  ---\n  duration_ms: 2.725285\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:9:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.isEqualToSumEven (file:///tmp/job/question/out/solution.js:11:11)\n    check (file:///tmp/job/question/out/test.js:4:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:10:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: cases 0001\nnot ok 2 - cases 0001\n  ---\n  duration_ms: 0.413182\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:111:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.isEqualToSumEven (file:///tmp/job/question/out/solution.js:11:11)\n    check (file:///tmp/job/question/out/test.js:4:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:112:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: cases 0002\nnot ok 3 - cases 0002\n  ---\n  duration_ms: 0.305368\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:213:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.isEqualToSumEven (file:///tmp/job/question/out/solution.js:11:11)\n    check (file:///tmp/job/question/out/test.js:4:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:214:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 0\n# fail 3\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 29.830666\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 113,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 112,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 113,
+     "chunks": 3,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.177,
+   "run_seconds": 0.314,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 112,
+   "failed_cases": [
+    112
+   ],
+   "failure_text": "  error: 'case 112: got false, expected true'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/changed/out/test.js:6:15)\n    TestContext.<anonymous> (file:///tmp/job/changed/out/test.js:238:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 18.758974\n",
+   "failed_step": "run",
+   "output": "ok 0 2024722724ffd9f1f78977b8204c2ba5\nok 1 2024722724ffd9f1f78977b8204c2ba5\nok 2 2024722724ffd9f1f78977b8204c2ba5\nok 3 2024722724ffd9f1f78977b8204c2ba5\nok 4 2024722724ffd9f1f78977b8204c2ba5\nok 5 2024722724ffd9f1f78977b8204c2ba5\nok 6 2024722724ffd9f1f78977b8204c2ba5\nok 7 2024722724ffd9f1f78977b8204c2ba5\nok 8 2024722724ffd9f1f78977b8204c2ba5\nok 9 2024722724ffd9f1f78977b8204c2ba5\nok 10 2024722724ffd9f1f78977b8204c2ba5\nok 11 2024722724ffd9f1f78977b8204c2ba5\nok 12 2024722724ffd9f1f78977b8204c2ba5\nok 13 2024722724ffd9f1f78977b8204c2ba5\nok 14 2024722724ffd9f1f78977b8204c2ba5\nok 15 2024722724ffd9f1f78977b8204c2ba5\nok 16 2024722724ffd9f1f78977b8204c2ba5\nok 17 2024722724ffd9f1f78977b8204c2ba5\nok 18 2024722724ffd9f1f78977b8204c2ba5\nok 19 2024722724ffd9f1f78977b8204c2ba5\nok 20 2024722724ffd9f1f78977b8204c2ba5\nok 21 2024722724ffd9f1f78977b8204c2ba5\nok 22 2024722724ffd9f1f78977b8204c2ba5\nok 23 2024722724ffd9f1f78977b8204c2ba5\nok 24 2024722724ffd9f1f78977b8204c2ba5\nok 25 2024722724ffd9f1f78977b8204c2ba5\nok 26 2024722724ffd9f1f78977b8204c2ba5\nok 27 2024722724ffd9f1f78977b8204c2ba5\nok 28 2024722724ffd9f1f78977b8204c2ba5\nok 29 2024722724ffd9f1f78977b8204c2ba5\nok 30 2024722724ffd9f1f78977b8204c2ba5\nok 31 2024722724ffd9f1f78977b8204c2ba5\nok 32 2024722724ffd9f1f78977b8204c2ba5\nok 33 2024722724ffd9f1f78977b8204c2ba5\nok 34 2024722724ffd9f1f78977b8204c2ba5\nok 35 2024722724ffd9f1f78977b8204c2ba5\nok 36 2024722724ffd9f1f78977b8204c2ba5\nok 37 2024722724ffd9f1f78977b8204c2ba5\nok 38 2024722724ffd9f1f78977b8204c2ba5\nok 39 2024722724ffd9f1f78977b8204c2ba5\nok 40 2024722724ffd9f1f78977b8204c2ba5\nok 41 2024722724ffd9f1f78977b8204c2ba5\nok 42 2024722724ffd9f1f78977b8204c2ba5\nok 43 2024722724ffd9f1f78977b8204c2ba5\nok 44 2024722724ffd9f1f78977b8204c2ba5\nok 45 2024722724ffd9f1f78977b8204c2ba5\nok 46 2024722724ffd9f1f78977b8204c2ba5\nok 47 2024722724ffd9f1f78977b8204c2ba5\nok 48 2024722724ffd9f1f78977b8204c2ba5\nok 49 2024722724ffd9f1f78977b8204c2ba5\nok 50 2024722724ffd9f1f78977b8204c2ba5\nok 51 2024722724ffd9f\n[...]\nok 88 2024722724ffd9f1f78977b8204c2ba5\nok 89 2024722724ffd9f1f78977b8204c2ba5\nok 90 2024722724ffd9f1f78977b8204c2ba5\nok 91 2024722724ffd9f1f78977b8204c2ba5\nok 92 2024722724ffd9f1f78977b8204c2ba5\nok 93 2024722724ffd9f1f78977b8204c2ba5\nok 94 2024722724ffd9f1f78977b8204c2ba5\nok 95 2024722724ffd9f1f78977b8204c2ba5\nok 96 2024722724ffd9f1f78977b8204c2ba5\nok 97 2024722724ffd9f1f78977b8204c2ba5\nok 98 2024722724ffd9f1f78977b8204c2ba5\nok 99 2024722724ffd9f1f78977b8204c2ba5\nok 100 2024722724ffd9f1f78977b8204c2ba5\nok 101 2024722724ffd9f1f78977b8204c2ba5\nok 102 2024722724ffd9f1f78977b8204c2ba5\nok 103 2024722724ffd9f1f78977b8204c2ba5\nok 104 2024722724ffd9f1f78977b8204c2ba5\nok 105 2024722724ffd9f1f78977b8204c2ba5\nok 106 2024722724ffd9f1f78977b8204c2ba5\nok 107 2024722724ffd9f1f78977b8204c2ba5\nok 108 2024722724ffd9f1f78977b8204c2ba5\nok 109 2024722724ffd9f1f78977b8204c2ba5\nok 110 2024722724ffd9f1f78977b8204c2ba5\nok 111 2024722724ffd9f1f78977b8204c2ba5\nTAP version 13\n# Subtest: cases 0000\nok 1 - cases 0000\n  ---\n  duration_ms: 3.851104\n  type: 'test'\n  ...\n# Subtest: cases 0001\nok 2 - cases 0001\n  ---\n  duration_ms: 0.70284\n  type: 'test'\n  ...\n# Subtest: cases 0002\nnot ok 3 - cases 0002\n  ---\n  duration_ms: 0.520264\n  type: 'test'\n  location: '/tmp/job/changed/out/test.js:213:1'\n  failureType: 'testCodeFailure'\n  error: 'case 112: got false, expected true'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/changed/out/test.js:6:15)\n    TestContext.<anonymous> (file:///tmp/job/changed/out/test.js:238:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 18.758974\n",
+   "ok": {
+    "printed": 112,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int53",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 113,
+   "kept": 113,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 113,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "d8569b555a60be56",
+  "test_sha256": {
+   "package.json": "48e847860dd4f0907ce91e346dbb00a4a12213163ad3d80a953c343eb9a11979",
+   "test.ts": "047ce9a13da3bffe297de8e322b5a1c937e202daae8d641c6fbb5a11eeadb484",
+   "tsconfig.json": "93d2cb8db8888b1797f48e7a082144c1b5c6e410782bd56c00500bcf1061e2e7"
+  }
+ },
+ "cases": {
+  "total": 113,
+  "kept": 113,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "tsc",
+   "-p",
+   "tsconfig.json"
+  ]
+ ],
+ "run": [
+  "node",
+  "--max-old-space-size=4096",
+  "out/test.js"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "752a6f8b4c8be07b",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.387,
+   "run_seconds": 0.273,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 113,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/75",
+ "language": "swift",
+ "entry_point": "is_multiply_prime",
+ "question": "question.swift",
+ "solution": "solution.swift",
+ "first_solution": "adapter/first_solution.swift",
+ "valid": true,
+ "tests": [
+  "main.swift"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.106,
+   "summary": {
+    "rendered": 95,
+    "chunks": 2,
+    "files": [
+     "main.swift"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 3.067,
+   "run_seconds": 0.021,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 95,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.177,
+   "run_seconds": 0.139,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test/solution.swift:12: Fatal error: not implemented\n\n*** Signal 4: Backtracing from 0x744eb2cbb9c8... done ***\n\n*** Program crashed: Illegal instruction at 0x0000744eb2cbb9c8 ***\n\nThread 0 \"test\" crashed:\n\n0      0x0000744eb2cbb9c8 <unknown> in libswiftCore.so\n1 [ra] 0x00005bc7c2ed04ef isMultiplyPrime(_:) + 126 in test\n2 [ra] 0x00005bc7c2ed7b7b check(_:_:_:) + 74 in test\n3 [ra] 0x00005bc7c2ed051d hepChunk0000() + 44 in test\n4 [ra] 0x00005bc7c2ed7e1d main + 12 in test\n5 [ra] 0x0000744eb1563601 <unknown> in libc.so.6\n6 [ra] 0x0000744eb1563718 <unknown> in libc.so.6\n\n\nRegisters:\n\nrax 0x0000000000000000  0\nrdx 0x0000000000000002  2\nrcx 0x00000005bc7c8c67  24637115495\nrbx 0x000000000000000f  15\nrsi 0x806465746e656d61  9251631085268594017\nrdi 0x00005bc7c8c670f0  10 00 0f 00 0f 00 10 00 10 00 10 00 10 00 10 00  ················\nrbp 0x00007ffc188930a0  e0 30 89 18 fc 7f 00 00 ef 04 ed c2 c7 5b 00 00  à0··ü···ï·íÂÇ[··\nrsp 0x00007ffc18893030  00 00 00 00 00 ff 00 00 00 00 00 00 00 00 00 00  ·····ÿ··········\n r8 0x0000000000000030  48\n r9 0x567d9f808072ac0b  6232312833610263563\nr10 0x0000000000000031  49\nr11 0x0000000000000000  0\nr12 0x00007ffc18894578  df 4d 89 18 fc 7f 00 00 00 00 00 00 00 00 00 00  ßM··ü···········\nr13 0x0000000000000001  1\nr14 0x0000744eb3137000  e0 82 13 b3 4e 74 00 00 15 00 00 00 00 00 00 00  à··³Nt··········\nr15 0x00005bc7c2edacc0  00 02 ed c2 c7 5b 00 00 01 00 00 00 00 00 00 00  ··íÂÇ[··········\nrip 0x0000744eb2cbb9c8  0f 0b 48 8d 35 4f 5c fb ff 48 8d 55 a0 45 31 e4  ··H·5O\\ûÿH·U E1ä\n\nrflags 0x0000000000010206  PF\n\ncs 0x0033  fs 0x0000  gs 0x0000\n\n\nImages (17 omitted):\n\n0x00005bc7c2ecf000–0x00005bc7c2ed7edd 4f2359a542231c0b7cdc756364a342c20ad0350b test            /tmp/job/question/test\n0x0000744eb1539000–0x0000744eb16f8a19 c96de875d90910195ef443d3f35dd3e378f42bdd libc.so.6       /usr/lib/x86_64-linux-gnu/libc.so.6\n0x0000744eb29dd000–0x0000744eb2f78e98 03ee739e8f20db6242092bcd85a11db26fafc201 libswiftCore.so /usr/libexec/swift/lib/swift/linux/libswiftCore.so\n\nBacktrace took 0.00s\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 95,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 94,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.107,
+    "summary": {
+     "rendered": 95,
+     "chunks": 2,
+     "files": [
+      "main.swift"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.319,
+   "run_seconds": 0.036,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 94,
+   "failed_cases": [
+    94
+   ],
+   "failure_text": "case 94: got false, expected true\n",
+   "failed_step": "run",
+   "output": "ok 0 789491b0a296d71e3cd0cda4ee77905c\nok 1 789491b0a296d71e3cd0cda4ee77905c\nok 2 789491b0a296d71e3cd0cda4ee77905c\nok 3 789491b0a296d71e3cd0cda4ee77905c\nok 4 789491b0a296d71e3cd0cda4ee77905c\nok 5 789491b0a296d71e3cd0cda4ee77905c\nok 6 789491b0a296d71e3cd0cda4ee77905c\nok 7 789491b0a296d71e3cd0cda4ee77905c\nok 8 789491b0a296d71e3cd0cda4ee77905c\nok 9 789491b0a296d71e3cd0cda4ee77905c\nok 10 789491b0a296d71e3cd0cda4ee77905c\nok 11 789491b0a296d71e3cd0cda4ee77905c\nok 12 789491b0a296d71e3cd0cda4ee77905c\nok 13 789491b0a296d71e3cd0cda4ee77905c\nok 14 789491b0a296d71e3cd0cda4ee77905c\nok 15 789491b0a296d71e3cd0cda4ee77905c\nok 16 789491b0a296d71e3cd0cda4ee77905c\nok 17 789491b0a296d71e3cd0cda4ee77905c\nok 18 789491b0a296d71e3cd0cda4ee77905c\nok 19 789491b0a296d71e3cd0cda4ee77905c\nok 20 789491b0a296d71e3cd0cda4ee77905c\nok 21 789491b0a296d71e3cd0cda4ee77905c\nok 22 789491b0a296d71e3cd0cda4ee77905c\nok 23 789491b0a296d71e3cd0cda4ee77905c\nok 24 789491b0a296d71e3cd0cda4ee77905c\nok 25 789491b0a296d71e3cd0cda4ee77905c\nok 26 789491b0a296d71e3cd0cda4ee77905c\nok 27 789491b0a296d71e3cd0cda4ee77905c\nok 28 789491b0a296d71e3cd0cda4ee77905c\nok 29 789491b0a296d71e3cd0cda4ee77905c\nok 30 789491b0a296d71e3cd0cda4ee77905c\nok 31 789491b0a296d71e3cd0cda4ee77905c\nok 32 789491b0a296d71e3cd0cda4ee77905c\nok 33 789491b0a296d71e3cd0cda4ee77905c\nok 34 789491b0a296d71e3cd0cda4ee77905c\nok 35 789491b0a296d71e3cd0cda4ee77905c\nok 36 789491b0a296d71e3cd0cda4ee77905c\nok 37 789491b0a296d71e3cd0cda4ee77905c\nok 38 789491b0a296d71e3cd0cda4ee77905c\nok 39 789491b0a296d71e3cd0cda4ee77905c\nok 40 789491b0a296d71e3cd0cda4ee77905c\nok 41 789491b0a296d71e3cd0cda4ee77905c\nok 42 789491b0a296d71e3cd0cda4ee77905c\nok 43 789491b0a296d71e3cd0cda4ee77905c\nok 44 789491b0a296d71e3cd0cda4ee77905c\nok 45 789491b0a296d71e3cd0cda4ee77905c\nok 46 789491b0a296d71e3cd0cda4ee77905c\nok 47 789491b0a296d71e3cd0cda4ee77905c\nok 48 789491b0a296d71e3cd0cda4ee77905c\nok 49 789491b0a296d71e3cd0cda4ee77905c\nok 50 789491b0a296d71e3cd0cda4ee77905c\nok 51 789491b0a296d71e3cd0cda4ee77905c\nok 52 789491b0a296d71e3cd0cda4ee77905c\nok 53 789491b0a296d71e3cd0cda4ee77905c\nok 54 789491b0a296d71e3cd0cda4ee77905c\nok 55 789491b0a296d71e3cd0cda4ee77905c\nok 56 789491b0a296d71e3cd0cda4ee77905c\nok 57 789491b0a296d71e3cd0cda4ee77905c\nok 58 789491b0a296d71e3cd0cda4ee77905c\nok 59 789491b0a296d71e3cd0cda4ee77905c\nok 60 789491b0a296d71e3cd0cda4ee77905c\nok 61 789491b0a296d71e3cd0cda4ee77905c\nok 62 789491b0a296d71e3cd0cda4ee77905c\nok 63 789491b0a296d71e3cd0cda4ee77905c\nok 64 789491b0a296d71e3cd0cda4ee77905c\nok 65 789491b0a296d71e3cd0cda4ee77905c\nok 66 789491b0a296d71e3cd0cda4ee77905c\nok 67 789491b0a296d71e3cd0cda4ee77905c\nok 68 789491b0a296d71e3cd0cda4ee77905c\nok 69 789491b0a296d71e3cd0cda4ee77905c\nok 70 789491b0a296d71e3cd0cda4ee77905c\nok 71 789491b0a296d71e3cd0cda4ee77905c\nok 72 789491b0a296d71e3cd0cda4ee77905c\nok 73 789491b0a296d71e3cd0cda4ee77905c\nok 74 789491b0a296d71e3cd0cda4ee77905c\nok 75 789491b0a296d71e3cd0cda4ee77905c\nok 76 789491b0a296d71e3cd0cda4ee77905c\nok 77 789491b0a296d71e3cd0cda4ee77905c\nok 78 789491b0a296d71e3cd0cda4ee77905c\nok 79 789491b0a296d71e3cd0cda4ee77905c\nok 80 789491b0a296d71e3cd0cda4ee77905c\nok 81 789491b0a296d71e3cd0cda4ee77905c\nok 82 789491b0a296d71e3cd0cda4ee77905c\nok 83 789491b0a296d71e3cd0cda4ee77905c\nok 84 789491b0a296d71e3cd0cda4ee77905c\nok 85 789491b0a296d71e3cd0cda4ee77905c\nok 86 789491b0a296d71e3cd0cda4ee77905c\nok 87 789491b0a296d71e3cd0cda4ee77905c\nok 88 789491b0a296d71e3cd0cda4ee77905c\nok 89 789491b0a296d71e3cd0cda4ee77905c\nok 90 789491b0a296d71e3cd0cda4ee77905c\nok 91 789491b0a296d71e3cd0cda4ee77905c\nok 92 789491b0a296d71e3cd0cda4ee77905c\nok 93 789491b0a296d71e3cd0cda4ee77905c\ncase 94: got false, expected true\n",
+   "ok": {
+    "printed": 94,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 95,
+   "kept": 95,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 95,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "fa020d05b7caeb9e",
+  "test_sha256": {
+   "main.swift": "49414ab0ac0fd213d261370b643276cf61c73b586437b517b37f35248f2c3576"
+  }
+ },
+ "cases": {
+  "total": 95,
+  "kept": 95,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "swiftc",
+   "-Onone",
+   "-module-cache-path",
+   "/tmp/swift-cache",
+   "-o",
+   "test",
+   "solution.swift",
+   "main.swift"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "715706422299bf49",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 3.989,
+   "run_seconds": 0.023,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 95,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

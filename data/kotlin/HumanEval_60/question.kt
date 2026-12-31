@@ -1,0 +1,15 @@
+/**
+ * Returns the sum of the integers from 1 to [n], inclusive.
+ *
+ * Examples:
+ * ```
+ * sumToN(30L) == 465L
+ * sumToN(100L) == 5050L
+ * sumToN(5L) == 15L
+ * sumToN(10L) == 55L
+ * sumToN(1L) == 1L
+ * ```
+ */
+fun sumToN(n: Long): Long {
+    TODO("not implemented")
+}

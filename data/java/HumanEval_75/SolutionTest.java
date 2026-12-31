@@ -1,0 +1,220 @@
+import java.math.*;
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class SolutionTest {
+    static void check(int c, long a, boolean expected) {
+        boolean result = Solution.isMultiplyPrime(a);
+        if (result != expected) {
+            throw new AssertionError("case " + c + ": isMultiplyPrime(" + a + ") returned " + result
+                    + ", expected " + expected);
+        }
+    }
+
+    static final class Chunk0000 {
+        static void run() {
+            check(0, 5L, false);
+            System.out.println("ok 0 HEP_OK_TOKEN");
+            check(1, 30L, true);
+            System.out.println("ok 1 HEP_OK_TOKEN");
+            check(2, 8L, true);
+            System.out.println("ok 2 HEP_OK_TOKEN");
+            check(3, 10L, false);
+            System.out.println("ok 3 HEP_OK_TOKEN");
+            check(4, 33L, false);
+            System.out.println("ok 4 HEP_OK_TOKEN");
+            check(5, 49L, false);
+            System.out.println("ok 5 HEP_OK_TOKEN");
+            check(6, 77L, false);
+            System.out.println("ok 6 HEP_OK_TOKEN");
+            check(7, 91L, false);
+            System.out.println("ok 7 HEP_OK_TOKEN");
+            check(8, 99L, true);
+            System.out.println("ok 8 HEP_OK_TOKEN");
+            check(9, 6L, false);
+            System.out.println("ok 9 HEP_OK_TOKEN");
+            check(10, 90L, false);
+            System.out.println("ok 10 HEP_OK_TOKEN");
+            check(11, 98L, true);
+            System.out.println("ok 11 HEP_OK_TOKEN");
+            check(12, 25L, false);
+            System.out.println("ok 12 HEP_OK_TOKEN");
+            check(13, 21L, false);
+            System.out.println("ok 13 HEP_OK_TOKEN");
+            check(14, 48L, false);
+            System.out.println("ok 14 HEP_OK_TOKEN");
+            check(15, 20L, true);
+            System.out.println("ok 15 HEP_OK_TOKEN");
+            check(16, 22L, false);
+            System.out.println("ok 16 HEP_OK_TOKEN");
+            check(17, 32L, false);
+            System.out.println("ok 17 HEP_OK_TOKEN");
+            check(18, 26L, false);
+            System.out.println("ok 18 HEP_OK_TOKEN");
+            check(19, 78L, true);
+            System.out.println("ok 19 HEP_OK_TOKEN");
+            check(20, 19L, false);
+            System.out.println("ok 20 HEP_OK_TOKEN");
+            check(21, 47L, false);
+            System.out.println("ok 21 HEP_OK_TOKEN");
+            check(22, 31L, false);
+            System.out.println("ok 22 HEP_OK_TOKEN");
+            check(23, 29L, false);
+            System.out.println("ok 23 HEP_OK_TOKEN");
+            check(24, -98L, false);
+            System.out.println("ok 24 HEP_OK_TOKEN");
+            check(25, -37L, false);
+            System.out.println("ok 25 HEP_OK_TOKEN");
+            check(26, -38L, false);
+            System.out.println("ok 26 HEP_OK_TOKEN");
+            check(27, 28L, true);
+            System.out.println("ok 27 HEP_OK_TOKEN");
+            check(28, 18L, true);
+            System.out.println("ok 28 HEP_OK_TOKEN");
+            check(29, 23L, false);
+            System.out.println("ok 29 HEP_OK_TOKEN");
+            check(30, -92L, false);
+            System.out.println("ok 30 HEP_OK_TOKEN");
+            check(31, -2L, false);
+            System.out.println("ok 31 HEP_OK_TOKEN");
+            check(32, 57L, false);
+            System.out.println("ok 32 HEP_OK_TOKEN");
+            check(33, -99L, false);
+            System.out.println("ok 33 HEP_OK_TOKEN");
+            check(34, 58L, false);
+            System.out.println("ok 34 HEP_OK_TOKEN");
+            check(35, 56L, false);
+            System.out.println("ok 35 HEP_OK_TOKEN");
+            check(36, -1L, false);
+            System.out.println("ok 36 HEP_OK_TOKEN");
+            check(37, 92L, true);
+            System.out.println("ok 37 HEP_OK_TOKEN");
+            check(38, 1L, false);
+            System.out.println("ok 38 HEP_OK_TOKEN");
+            check(39, -80L, false);
+            System.out.println("ok 39 HEP_OK_TOKEN");
+            check(40, 34L, false);
+            System.out.println("ok 40 HEP_OK_TOKEN");
+            check(41, -75L, false);
+            System.out.println("ok 41 HEP_OK_TOKEN");
+            check(42, -100L, false);
+            System.out.println("ok 42 HEP_OK_TOKEN");
+            check(43, -95L, false);
+            System.out.println("ok 43 HEP_OK_TOKEN");
+            check(44, 16L, false);
+            System.out.println("ok 44 HEP_OK_TOKEN");
+            check(45, -94L, false);
+            System.out.println("ok 45 HEP_OK_TOKEN");
+            check(46, 17L, false);
+            System.out.println("ok 46 HEP_OK_TOKEN");
+            check(47, 59L, false);
+            System.out.println("ok 47 HEP_OK_TOKEN");
+            check(48, -7L, false);
+            System.out.println("ok 48 HEP_OK_TOKEN");
+            check(49, 93L, false);
+            System.out.println("ok 49 HEP_OK_TOKEN");
+        }
+    }
+
+    static final class Chunk0001 {
+        static void run() {
+            check(50, -82L, false);
+            System.out.println("ok 50 HEP_OK_TOKEN");
+            check(51, -15L, false);
+            System.out.println("ok 51 HEP_OK_TOKEN");
+            check(52, -81L, false);
+            System.out.println("ok 52 HEP_OK_TOKEN");
+            check(53, -96L, false);
+            System.out.println("ok 53 HEP_OK_TOKEN");
+            check(54, -74L, false);
+            System.out.println("ok 54 HEP_OK_TOKEN");
+            check(55, 2L, false);
+            System.out.println("ok 55 HEP_OK_TOKEN");
+            check(56, 3L, false);
+            System.out.println("ok 56 HEP_OK_TOKEN");
+            check(57, 7L, false);
+            System.out.println("ok 57 HEP_OK_TOKEN");
+            check(58, 97L, false);
+            System.out.println("ok 58 HEP_OK_TOKEN");
+            check(59, 42L, true);
+            System.out.println("ok 59 HEP_OK_TOKEN");
+            check(60, -101L, false);
+            System.out.println("ok 60 HEP_OK_TOKEN");
+            check(61, 43L, false);
+            System.out.println("ok 61 HEP_OK_TOKEN");
+            check(62, 44L, true);
+            System.out.println("ok 62 HEP_OK_TOKEN");
+            check(63, 45L, true);
+            System.out.println("ok 63 HEP_OK_TOKEN");
+            check(64, -56L, false);
+            System.out.println("ok 64 HEP_OK_TOKEN");
+            check(65, 60L, false);
+            System.out.println("ok 65 HEP_OK_TOKEN");
+            check(66, -55L, false);
+            System.out.println("ok 66 HEP_OK_TOKEN");
+            check(67, 46L, false);
+            System.out.println("ok 67 HEP_OK_TOKEN");
+            check(68, 62L, false);
+            System.out.println("ok 68 HEP_OK_TOKEN");
+            check(69, 55L, false);
+            System.out.println("ok 69 HEP_OK_TOKEN");
+            check(70, 61L, false);
+            System.out.println("ok 70 HEP_OK_TOKEN");
+            check(71, 41L, false);
+            System.out.println("ok 71 HEP_OK_TOKEN");
+            check(72, 40L, false);
+            System.out.println("ok 72 HEP_OK_TOKEN");
+            check(73, -57L, false);
+            System.out.println("ok 73 HEP_OK_TOKEN");
+            check(74, 63L, true);
+            System.out.println("ok 74 HEP_OK_TOKEN");
+            check(75, -102L, false);
+            System.out.println("ok 75 HEP_OK_TOKEN");
+            check(76, 52L, true);
+            System.out.println("ok 76 HEP_OK_TOKEN");
+            check(77, -72L, false);
+            System.out.println("ok 77 HEP_OK_TOKEN");
+            check(78, -97L, false);
+            System.out.println("ok 78 HEP_OK_TOKEN");
+            check(79, 94L, false);
+            System.out.println("ok 79 HEP_OK_TOKEN");
+            check(80, 12L, true);
+            System.out.println("ok 80 HEP_OK_TOKEN");
+            check(81, 89L, false);
+            System.out.println("ok 81 HEP_OK_TOKEN");
+            check(82, 53L, false);
+            System.out.println("ok 82 HEP_OK_TOKEN");
+            check(83, 0L, false);
+            System.out.println("ok 83 HEP_OK_TOKEN");
+            check(84, 64L, false);
+            System.out.println("ok 84 HEP_OK_TOKEN");
+            check(85, -58L, false);
+            System.out.println("ok 85 HEP_OK_TOKEN");
+            check(86, 65L, false);
+            System.out.println("ok 86 HEP_OK_TOKEN");
+            check(87, -71L, false);
+            System.out.println("ok 87 HEP_OK_TOKEN");
+            check(88, 95L, false);
+            System.out.println("ok 88 HEP_OK_TOKEN");
+            check(89, 35L, false);
+            System.out.println("ok 89 HEP_OK_TOKEN");
+            check(90, -70L, false);
+            System.out.println("ok 90 HEP_OK_TOKEN");
+            check(91, 96L, false);
+            System.out.println("ok 91 HEP_OK_TOKEN");
+            check(92, -59L, false);
+            System.out.println("ok 92 HEP_OK_TOKEN");
+            check(93, 15L, false);
+            System.out.println("ok 93 HEP_OK_TOKEN");
+            check(94, -33L, false);
+            System.out.println("ok 94 HEP_OK_TOKEN");
+        }
+    }
+
+    public static void main(String[] args) {
+        Chunk0000.run();
+        Chunk0001.run();
+        System.out.println("OK");
+    }
+}

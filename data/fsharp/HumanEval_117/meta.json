@@ -1,0 +1,196 @@
+{
+ "task_id": "HumanEval/117",
+ "language": "fsharp",
+ "entry_point": "select_words",
+ "question": "question.fs",
+ "solution": "Solution.fs",
+ "first_solution": "adapter/first_solution.fs",
+ "valid": true,
+ "tests": [
+  "Test.fs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.169,
+   "summary": {
+    "rendered": 1007,
+    "chunks": 21,
+    "files": [
+     "Test.fs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 6.816,
+   "run_seconds": 0.208,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1007,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 6.997,
+   "run_seconds": 0.207,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: not implemented\n   at Test.check(Int32 c, String s, Int64 n, FSharpList`1 expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1007,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 985,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.135,
+    "summary": {
+     "rendered": 1007,
+     "chunks": 21,
+     "files": [
+      "Test.fs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 7.049,
+   "run_seconds": 0.318,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 985,
+   "failed_cases": [
+    985
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 985: selectWords \"T he quick brown fox jumped over tzy dog\" 2 returned [\"fox\"; \"over\"; \"dog\"], expected [\"fox\"; \"over\"; \"dogx\"]\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, String s, Int64 n, FSharpList`1 expected)\n   at Test.chunk0020()\n   at Test.main(String[] _arg1)\n",
+   "failed_step": "run",
+   "output": "ok 0 b364e8754537ac94f2429356128d668d\nok 1 b364e8754537ac94f2429356128d668d\nok 2 b364e8754537ac94f2429356128d668d\nok 3 b364e8754537ac94f2429356128d668d\nok 4 b364e8754537ac94f2429356128d668d\nok 5 b364e8754537ac94f2429356128d668d\nok 6 b364e8754537ac94f2429356128d668d\nok 7 b364e8754537ac94f2429356128d668d\nok 8 b364e8754537ac94f2429356128d668d\nok 9 b364e8754537ac94f2429356128d668d\nok 10 b364e8754537ac94f2429356128d668d\nok 11 b364e8754537ac94f2429356128d668d\nok 12 b364e8754537ac94f2429356128d668d\nok 13 b364e8754537ac94f2429356128d668d\nok 14 b364e8754537ac94f2429356128d668d\nok 15 b364e8754537ac94f2429356128d668d\nok 16 b364e8754537ac94f2429356128d668d\nok 17 b364e8754537ac94f2429356128d668d\nok 18 b364e8754537ac94f2429356128d668d\nok 19 b364e8754537ac94f2429356128d668d\nok 20 b364e8754537ac94f2429356128d668d\nok 21 b364e8754537ac94f2429356128d668d\nok 22 b364e8754537ac94f2429356128d668d\nok 23 b364e8754537ac94f2429356128d668d\nok 24 b364e8754537ac94f2429356128d668d\nok 25 b364e8754537ac94f2429356128d668d\nok 26 b364e8754537ac94f2429356128d668d\nok 27 b364e8754537ac94f2429356128d668d\nok 28 b364e8754537ac94f2429356128d668d\nok 29 b364e8754537ac94f2429356128d668d\nok 30 b364e8754537ac94f2429356128d668d\nok 31 b364e8754537ac94f2429356128d668d\nok 32 b364e8754537ac94f2429356128d668d\nok 33 b364e8754537ac94f2429356128d668d\nok 34 b364e8754537ac94f2429356128d668d\nok 35 b364e8754537ac94f2429356128d668d\nok 36 b364e8754537ac94f2429356128d668d\nok 37 b364e8754537ac94f2429356128d668d\nok 38 b364e8754537ac94f2429356128d668d\nok 39 b364e8754537ac94f2429356128d668d\nok 40 b364e8754537ac94f2429356128d668d\nok 41 b364e8754537ac94f2429356128d668d\nok 42 b364e8754537ac94f2429356128d668d\nok 43 b364e8754537ac94f2429356128d668d\nok 44 b364e8754537ac94f2429356128d668d\nok 45 b364e8754537ac94f2429356128d668d\nok 46 b364e8754537ac94f2429356128d668d\nok 47 b364e8754537ac94f2429356128d668d\nok 48 b364e8754537ac94f2429356128d668d\nok 49 b364e8754537ac94f2429356128d668d\nok 50 b364e8754537ac94f2429356128d668d\nok 51 b364e8754537ac9\n[...]\n\nok 966 b364e8754537ac94f2429356128d668d\nok 967 b364e8754537ac94f2429356128d668d\nok 968 b364e8754537ac94f2429356128d668d\nok 969 b364e8754537ac94f2429356128d668d\nok 970 b364e8754537ac94f2429356128d668d\nok 971 b364e8754537ac94f2429356128d668d\nok 972 b364e8754537ac94f2429356128d668d\nok 973 b364e8754537ac94f2429356128d668d\nok 974 b364e8754537ac94f2429356128d668d\nok 975 b364e8754537ac94f2429356128d668d\nok 976 b364e8754537ac94f2429356128d668d\nok 977 b364e8754537ac94f2429356128d668d\nok 978 b364e8754537ac94f2429356128d668d\nok 979 b364e8754537ac94f2429356128d668d\nok 980 b364e8754537ac94f2429356128d668d\nok 981 b364e8754537ac94f2429356128d668d\nok 982 b364e8754537ac94f2429356128d668d\nok 983 b364e8754537ac94f2429356128d668d\nok 984 b364e8754537ac94f2429356128d668d\nok 986 b364e8754537ac94f2429356128d668d\nok 987 b364e8754537ac94f2429356128d668d\nok 988 b364e8754537ac94f2429356128d668d\nok 989 b364e8754537ac94f2429356128d668d\nok 990 b364e8754537ac94f2429356128d668d\nok 991 b364e8754537ac94f2429356128d668d\nok 992 b364e8754537ac94f2429356128d668d\nok 993 b364e8754537ac94f2429356128d668d\nok 994 b364e8754537ac94f2429356128d668d\nok 995 b364e8754537ac94f2429356128d668d\nok 996 b364e8754537ac94f2429356128d668d\nok 997 b364e8754537ac94f2429356128d668d\nok 998 b364e8754537ac94f2429356128d668d\nok 999 b364e8754537ac94f2429356128d668d\nok 1000 b364e8754537ac94f2429356128d668d\nok 1001 b364e8754537ac94f2429356128d668d\nok 1002 b364e8754537ac94f2429356128d668d\nok 1003 b364e8754537ac94f2429356128d668d\nok 1004 b364e8754537ac94f2429356128d668d\nok 1005 b364e8754537ac94f2429356128d668d\nok 1006 b364e8754537ac94f2429356128d668d\nUnhandled exception. System.Exception: case 985: selectWords \"T he quick brown fox jumped over tzy dog\" 2 returned [\"fox\"; \"over\"; \"dog\"], expected [\"fox\"; \"over\"; \"dogx\"]\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, String s, Int64 n, FSharpList`1 expected)\n   at Test.chunk0020()\n   at Test.main(String[] _arg1)\n",
+   "ok": {
+    "printed": 1006,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1007,
+   "kept": 1007,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1007,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "4171aaef0d42edea",
+  "test_sha256": {
+   "Test.fs": "04af4cf457734c36402d4e5b02c7a84c447d53972c6a628ff8900b1ce649d5ba"
+  }
+ },
+ "cases": {
+  "total": 1007,
+  "kept": 1007,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-fsc",
+   "Solution.fs",
+   "Test.fs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "7cc4930b29f5ed9f",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 12.105,
+   "run_seconds": 0.441,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1007,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "task_id": "HumanEval/39",
+ "language": "ocaml",
+ "entry_point": "prime_fib",
+ "question": "question.ml",
+ "solution": "solution.ml",
+ "first_solution": "adapter/first_solution.ml",
+ "valid": true,
+ "tests": [
+  "test.ml"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.106,
+   "summary": {
+    "rendered": 12,
+    "chunks": 1,
+    "files": [
+     "test.ml"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.369,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.372,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Fatal error: exception Failure(\"not implemented\")\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 12,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 11,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 12,
+     "chunks": 1,
+     "files": [
+      "test.ml"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.387,
+   "run_seconds": 0.012,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 11,
+   "failed_cases": [
+    11
+   ],
+   "failure_text": "case 11: prime_fib 12 returned 99194853094755497, expected 198389706189510995\n",
+   "failed_step": "run",
+   "output": "ok 0 32ac24df7d6a9dba67a8502d3e72d5e1\nok 1 32ac24df7d6a9dba67a8502d3e72d5e1\nok 2 32ac24df7d6a9dba67a8502d3e72d5e1\nok 3 32ac24df7d6a9dba67a8502d3e72d5e1\nok 4 32ac24df7d6a9dba67a8502d3e72d5e1\nok 5 32ac24df7d6a9dba67a8502d3e72d5e1\nok 6 32ac24df7d6a9dba67a8502d3e72d5e1\nok 7 32ac24df7d6a9dba67a8502d3e72d5e1\nok 8 32ac24df7d6a9dba67a8502d3e72d5e1\nok 9 32ac24df7d6a9dba67a8502d3e72d5e1\nok 10 32ac24df7d6a9dba67a8502d3e72d5e1\ncase 11: prime_fib 12 returned 99194853094755497, expected 198389706189510995\n",
+   "ok": {
+    "printed": 11,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int63",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 12,
+   "kept": 12,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 12,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "cb3eba51f41e5bb7",
+  "test_sha256": {
+   "test.ml": "da7dbc2dc7c02d7a315461863db31e432fe9e41dcda14ca168d670aaf101b502"
+  }
+ },
+ "cases": {
+  "total": 12,
+  "kept": 12,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "ocamlopt",
+   "-I",
+   "+str",
+   "-I",
+   "+unix",
+   "str.cmxa",
+   "unix.cmxa",
+   "solution.ml",
+   "test.ml",
+   "-o",
+   "test"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "f62f6c3d78ecf72b",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.519,
+   "run_seconds": 0.011,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "task_id": "HumanEval/14",
+ "language": "c",
+ "entry_point": "all_prefixes",
+ "question": "question.c",
+ "solution": "solution.c",
+ "first_solution": "adapter/first_solution.c",
+ "valid": true,
+ "tests": [
+  "test.c"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.827,
+   "summary": {
+    "rendered": 903,
+    "chunks": 96,
+    "files": [
+     "test.c"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.83,
+   "run_seconds": 0.018,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 903,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.784,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1,
+   "failed_cases": [
+    1
+   ],
+   "failure_text": "case 1: got NULL (count 0), expected [\"a\", \"as\", \"asd\", \"asdf\", \"asdfg\", \"asdfgh\"] (count 6)\n",
+   "failed_step": "run",
+   "output": "ok 0 d796d8f3f2727056d8c4274d82b8fbc6\ncase 1: got NULL (count 0), expected [\"a\", \"as\", \"asd\", \"asdf\", \"asdfg\", \"asdfgh\"] (count 6)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 1,
+    "missing": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "missing_count": 902,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 904,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.914,
+    "summary": {
+     "rendered": 903,
+     "chunks": 96,
+     "files": [
+      "test.c"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.689,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 904,
+   "failed_cases": [
+    904
+   ],
+   "failure_text": "case 904: got [\"A\", \"AZ\", \"AZY\", \"AZYX\", \"AZYXW\", \"AZYXWV\", \"AZYXWVU\", \"AZYXWVUT\", \"AZYXWVUTS\", \"AZYXWVUTSR\", \"AZYXWVUTSRQ\", \"AZYXWVUTSRQP\", \"AZYXWVUTSRQPO\", \"AZYXWVUTSRQPON\", \"AZYXWVUTSRQPONM\", \"AZYXWVUTSRQPONML\", \"AZYXWVUTSRQPONMLK\", \"AZYXWVUTSRQPONMLKJ\", \"AZYXWVUTSRQPONMLKJI\", \"AZYXWVUTSRQPONMLKJIH\", \"AZYXWVUTSRQPONMLKJIHG\", \"AZYXWVUTSRQPONMLKJIHGF\", \"AZYXWVUTSRQPONMLKJIHGFE\", \"AZYXWVUTSRQPONMLKJIHGFED\", \"AZYXWVUTSRQPONMLKJIHGFEDC\", \"AZYXWVUTSRQPONMLKJIHGFEDCB\", \"AZYXWVUTSRQPONMLKJIHGFEDCBA\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAt\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtE\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtES\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtEST\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESTh\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThi\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThis\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisT\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTi\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiH\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHe\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHel\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ß\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘“\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«æ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«æl\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““",
+   "failed_step": "run",
+   "output": "ok 0 ed6d70fa248c5dddf39652a3d6415fcd\nok 1 ed6d70fa248c5dddf39652a3d6415fcd\nok 2 ed6d70fa248c5dddf39652a3d6415fcd\nok 3 ed6d70fa248c5dddf39652a3d6415fcd\nok 4 ed6d70fa248c5dddf39652a3d6415fcd\nok 5 ed6d70fa248c5dddf39652a3d6415fcd\nok 6 ed6d70fa248c5dddf39652a3d6415fcd\nok 7 ed6d70fa248c5dddf39652a3d6415fcd\nok 8 ed6d70fa248c5dddf39652a3d6415fcd\nok 9 ed6d70fa248c5dddf39652a3d6415fcd\nok 10 ed6d70fa248c5dddf39652a3d6415fcd\nok 11 ed6d70fa248c5dddf39652a3d6415fcd\nok 12 ed6d70fa248c5dddf39652a3d6415fcd\nok 13 ed6d70fa248c5dddf39652a3d6415fcd\nok 14 ed6d70fa248c5dddf39652a3d6415fcd\nok 15 ed6d70fa248c5dddf39652a3d6415fcd\nok 16 ed6d70fa248c5dddf39652a3d6415fcd\nok 17 ed6d70fa248c5dddf39652a3d6415fcd\nok 18 ed6d70fa248c5dddf39652a3d6415fcd\nok 19 ed6d70fa248c5dddf39652a3d6415fcd\nok 20 ed6d70fa248c5dddf39652a3d6415fcd\nok 21 ed6d70fa248c5dddf39652a3d6415fcd\nok 22 ed6d70fa248c5dddf39652a3d6415fcd\nok 23 ed6d70fa248c5dddf39652a3d6415fcd\nok 24 ed6d70fa248c5dddf39652a3d6415fcd\nok 25 ed6d70fa248c5dddf39652a3d6415fcd\nok 26 ed6d70fa248c5dddf39652a3d6415fcd\nok 27 ed6d70fa248c5dddf39652a3d6415fcd\nok 28 ed6d70fa248c5dddf39652a3d6415fcd\nok 29 ed6d70fa248c5dddf39652a3d6415fcd\nok 30 ed6d70fa248c5dddf39652a3d6415fcd\nok 31 ed6d70fa248c5dddf39652a3d6415fcd\nok 32 ed6d70fa248c5dddf39652a3d6415fcd\nok 33 ed6d70fa248c5dddf39652a3d6415fcd\nok 34 ed6d70fa248c5dddf39652a3d6415fcd\nok 35 ed6d70fa248c5dddf39652a3d6415fcd\nok 36 ed6d70fa248c5dddf39652a3d6415fcd\nok 37 ed6d70fa248c5dddf39652a3d6415fcd\nok 38 ed6d70fa248c5dddf39652a3d6415fcd\nok 39 ed6d70fa248c5dddf39652a3d6415fcd\nok 40 ed6d70fa248c5dddf39652a3d6415fcd\nok 41 ed6d70fa248c5dddf39652a3d6415fcd\nok 42 ed6d70fa248c5dddf39652a3d6415fcd\nok 43 ed6d70fa248c5dddf39652a3d6415fcd\nok 44 ed6d70fa248c5dddf39652a3d6415fcd\nok 45 ed6d70fa248c5dddf39652a3d6415fcd\nok 46 ed6d70fa248c5dddf39652a3d6415fcd\nok 47 ed6d70fa248c5dddf39652a3d6415fcd\nok 48 ed6d70fa248c5dddf39652a3d6415fcd\nok 49 ed6d70fa248c5dddf39652a3d6415fcd\nok 50 ed6d70fa248c5dddf39652a3d6415fcd\nok 51 ed6d70fa248c5dd\n[...]\nMLKgzxIHqPON\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONM\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONML\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLK\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJI\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIH\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHG\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGF\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFE\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFED\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDN\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNC\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCB\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCBA\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCBAo\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCBAow\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCBAowlx\"] (count 120)\n",
+   "ok": {
+    "printed": 902,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 905,
+   "kept": 903,
+   "skipped": {
+    "size": 2,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 903,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "4871f15939c261e9",
+  "test_sha256": {
+   "test.c": "6f574b855f701a10825feaf4806120f8cf47409481cd1eda30ef195376516e63"
+  }
+ },
+ "cases": {
+  "total": 905,
+  "kept": 903,
+  "skipped": {
+   "size": 2,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "gcc",
+   "-std=c17",
+   "-O1",
+   "-o",
+   "test",
+   "test.c",
+   "-lm"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "f7c2e76a45a7ab08",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.715,
+   "run_seconds": 0.011,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 903,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

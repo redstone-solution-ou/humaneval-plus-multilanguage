@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/113",
+ "language": "swift",
+ "entry_point": "odd_count",
+ "question": "question.swift",
+ "solution": "solution.swift",
+ "first_solution": "adapter/first_solution.swift",
+ "valid": true,
+ "tests": [
+  "main.swift"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.267,
+   "summary": {
+    "rendered": 986,
+    "chunks": 20,
+    "files": [
+     "main.swift"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 11.028,
+   "run_seconds": 0.071,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 986,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 8.614,
+   "run_seconds": 0.169,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test/solution.swift:17: Fatal error: not implemented\n\n*** Signal 4: Backtracing from 0x7799592959c8... done ***\n\n*** Program crashed: Illegal instruction at 0x00007799592959c8 ***\n\nThread 0 \"test\" crashed:\n\n0      0x00007799592959c8 <unknown> in libswiftCore.so\n1 [ra] 0x000062b69319b58f oddCount(_:) + 126 in test\n2 [ra] 0x000062b6932a45c6 check(_:_:_:) + 117 in test\n3 [ra] 0x000062b69319b6b1 hepChunk0000() + 288 in test\n4 [ra] 0x000062b6932a4a6d main + 12 in test\n5 [ra] 0x0000779957b3d601 <unknown> in libc.so.6\n6 [ra] 0x0000779957b3d718 <unknown> in libc.so.6\n\n\nRegisters:\n\nrax 0x0000000000000000  0\nrdx 0x0000000000000002  2\nrcx 0x000000062b6ad52b  26498225451\nrbx 0x000000000000000f  15\nrsi 0x806465746e656d61  9251631085268594017\nrdi 0x000062b6ad52a0f0  0d 00 0f 00 0f 00 0e 00 0f 00 0f 00 10 00 10 00  ················\nrbp 0x00007ffda50fcce0  20 cd 0f a5 fd 7f 00 00 8f b5 19 93 b6 62 00 00   Í·¥ý····µ··¶b··\nrsp 0x00007ffda50fcc70  b0 cd 0f a5 fd 7f 00 00 28 03 40 59 99 77 00 00  °Í·¥ý···(·@Y·w··\n r8 0x0000000000000030  48\n r9 0x5660bcdef4484364  6224182350793163620\nr10 0x0000000000000031  49\nr11 0x0000000000000000  0\nr12 0x00007ffda50febb8  df 0d 10 a5 fd 7f 00 00 00 00 00 00 00 00 00 00  ß··¥ý···········\nr13 0x0000000000000001  1\nr14 0x0000779959711000  e0 22 71 59 99 77 00 00 15 00 00 00 00 00 00 00  à\"qY·w··········\nr15 0x000062b6932b4c98  a0 b2 19 93 b6 62 00 00 64 ef 59 59 99 77 00 00   ²··¶b··dïYY·w··\nrip 0x00007799592959c8  0f 0b 48 8d 35 4f 5c fb ff 48 8d 55 a0 45 31 e4  ··H·5O\\ûÿH·U E1ä\n\nrflags 0x0000000000010202  \n\ncs 0x0033  fs 0x0000  gs 0x0000\n\n\nImages (17 omitted):\n\n0x000062b693199000–0x000062b6932a4ea1 1cedd9bf6fb47f39dc2af855d2f819671e4c6676 test            /tmp/job/question/test\n0x0000779957b13000–0x0000779957cd2a19 c96de875d90910195ef443d3f35dd3e378f42bdd libc.so.6       /usr/lib/x86_64-linux-gnu/libc.so.6\n0x0000779958fb7000–0x0000779959552e98 03ee739e8f20db6242092bcd85a11db26fafc201 libswiftCore.so /usr/libexec/swift/lib/swift/linux/libswiftCore.so\n\nBacktrace took 0.00s\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 986,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 985,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.238,
+    "summary": {
+     "rendered": 986,
+     "chunks": 20,
+     "files": [
+      "main.swift"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 8.96,
+   "run_seconds": 0.07,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 985,
+   "failed_cases": [
+    985
+   ],
+   "failure_text": "case 985: got [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\"], expected [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.x\"]\n",
+   "failed_step": "run",
+   "output": "ok 0 18e3bea06c5016222ec9abdd46ab7999\nok 1 18e3bea06c5016222ec9abdd46ab7999\nok 2 18e3bea06c5016222ec9abdd46ab7999\nok 3 18e3bea06c5016222ec9abdd46ab7999\nok 4 18e3bea06c5016222ec9abdd46ab7999\nok 5 18e3bea06c5016222ec9abdd46ab7999\nok 6 18e3bea06c5016222ec9abdd46ab7999\nok 7 18e3bea06c5016222ec9abdd46ab7999\nok 8 18e3bea06c5016222ec9abdd46ab7999\nok 9 18e3bea06c5016222ec9abdd46ab7999\nok 10 18e3bea06c5016222ec9abdd46ab7999\nok 11 18e3bea06c5016222ec9abdd46ab7999\nok 12 18e3bea06c5016222ec9abdd46ab7999\nok 13 18e3bea06c5016222ec9abdd46ab7999\nok 14 18e3bea06c5016222ec9abdd46ab7999\nok 15 18e3bea06c5016222ec9abdd46ab7999\nok 16 18e3bea06c5016222ec9abdd46ab7999\nok 17 18e3bea06c5016222ec9abdd46ab7999\nok 18 18e3bea06c5016222ec9abdd46ab7999\nok 19 18e3bea06c5016222ec9abdd46ab7999\nok 20 18e3bea06c5016222ec9abdd46ab7999\nok 21 18e3bea06c5016222ec9abdd46ab7999\nok 22 18e3bea06c5016222ec9abdd46ab7999\nok 23 18e3bea06c5016222ec9abdd46ab7999\nok 24 18e3bea06c5016222ec9abdd46ab7999\nok 25 18e3bea06c5016222ec9abdd46ab7999\nok 26 18e3bea06c5016222ec9abdd46ab7999\nok 27 18e3bea06c5016222ec9abdd46ab7999\nok 28 18e3bea06c5016222ec9abdd46ab7999\nok 29 18e3bea06c5016222ec9abdd46ab7999\nok 30 18e3bea06c5016222ec9abdd46ab7999\nok 31 18e3bea06c5016222ec9abdd46ab7999\nok 32 18e3bea06c5016222ec9abdd46ab7999\nok 33 18e3bea06c5016222ec9abdd46ab7999\nok 34 18e3bea06c5016222ec9abdd46ab7999\nok 35 18e3bea06c5016222ec9abdd46ab7999\nok 36 18e3bea06c5016222ec9abdd46ab7999\nok 37 18e3bea06c5016222ec9abdd46ab7999\nok 38 18e3bea06c5016222ec9abdd46ab7999\nok 39 18e3bea06c5016222ec9abdd46ab7999\nok 40 18e3bea06c5016222ec9abdd46ab7999\nok 41 18e3bea06c5016222ec9abdd46ab7999\nok 42 18e3bea06c5016222ec9abdd46ab7999\nok 43 18e3bea06c5016222ec9abdd46ab7999\nok 44 18e3bea06c5016222ec9abdd46ab7999\nok 45 18e3bea06c5016222ec9abdd46ab7999\nok 46 18e3bea06c5016222ec9abdd46ab7999\nok 47 18e3bea06c5016222ec9abdd46ab7999\nok 48 18e3bea06c5016222ec9abdd46ab7999\nok 49 18e3bea06c5016222ec9abdd46ab7999\nok 50 18e3bea06c5016222ec9abdd46ab7999\nok 51 18e3bea06c50162\n[...]\nabdd46ab7999\nok 957 18e3bea06c5016222ec9abdd46ab7999\nok 958 18e3bea06c5016222ec9abdd46ab7999\nok 959 18e3bea06c5016222ec9abdd46ab7999\nok 960 18e3bea06c5016222ec9abdd46ab7999\nok 961 18e3bea06c5016222ec9abdd46ab7999\nok 962 18e3bea06c5016222ec9abdd46ab7999\nok 963 18e3bea06c5016222ec9abdd46ab7999\nok 964 18e3bea06c5016222ec9abdd46ab7999\nok 965 18e3bea06c5016222ec9abdd46ab7999\nok 966 18e3bea06c5016222ec9abdd46ab7999\nok 967 18e3bea06c5016222ec9abdd46ab7999\nok 968 18e3bea06c5016222ec9abdd46ab7999\nok 969 18e3bea06c5016222ec9abdd46ab7999\nok 970 18e3bea06c5016222ec9abdd46ab7999\nok 971 18e3bea06c5016222ec9abdd46ab7999\nok 972 18e3bea06c5016222ec9abdd46ab7999\nok 973 18e3bea06c5016222ec9abdd46ab7999\nok 974 18e3bea06c5016222ec9abdd46ab7999\nok 975 18e3bea06c5016222ec9abdd46ab7999\nok 976 18e3bea06c5016222ec9abdd46ab7999\nok 977 18e3bea06c5016222ec9abdd46ab7999\nok 978 18e3bea06c5016222ec9abdd46ab7999\nok 979 18e3bea06c5016222ec9abdd46ab7999\nok 980 18e3bea06c5016222ec9abdd46ab7999\nok 981 18e3bea06c5016222ec9abdd46ab7999\nok 982 18e3bea06c5016222ec9abdd46ab7999\nok 983 18e3bea06c5016222ec9abdd46ab7999\nok 984 18e3bea06c5016222ec9abdd46ab7999\ncase 985: got [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\"], expected [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.x\"]\n",
+   "ok": {
+    "printed": 985,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 986,
+   "kept": 986,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 986,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "986f41f0143abab6",
+  "test_sha256": {
+   "main.swift": "62fbd9f2a5dfeb3f3ffbd26379998aded591973af5a0aa8a2a44451283c8f0bf"
+  }
+ },
+ "cases": {
+  "total": 986,
+  "kept": 986,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "swiftc",
+   "-Onone",
+   "-module-cache-path",
+   "/tmp/swift-cache",
+   "-o",
+   "test",
+   "solution.swift",
+   "main.swift"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "0333404fddeda49e",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 13.264,
+   "run_seconds": 0.068,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 986,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

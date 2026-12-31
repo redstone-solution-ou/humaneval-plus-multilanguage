@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Checks whether every opening bracket has a corresponding closing bracket.
+ *
+ * Examples:
+ *
+ *     correct_bracketing("<");      // false
+ *     correct_bracketing("<>");     // true
+ *     correct_bracketing("<<><>>"); // true
+ *     correct_bracketing("><<>");   // false
+ *
+ * @param string $brackets A string of "<" and ">".
+ *
+ * @return bool True if the brackets are correctly matched, false otherwise.
+ */
+function correct_bracketing(string $brackets): bool
+{
+    throw new \LogicException("not implemented");
+}

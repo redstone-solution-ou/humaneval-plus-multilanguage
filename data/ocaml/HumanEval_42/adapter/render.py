@@ -1,0 +1,5 @@
+def render(case, args, expected) -> str:
+    def int_list(values):
+        return L.list([L.int(v) for v in values])
+
+    return f"check {L.int(case)} {int_list(args[0])} {int_list(expected)}"

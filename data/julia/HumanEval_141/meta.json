@@ -1,0 +1,233 @@
+{
+ "task_id": "HumanEval/141",
+ "language": "julia",
+ "entry_point": "file_name_check",
+ "question": "question.jl",
+ "solution": "solution.jl",
+ "first_solution": "adapter/first_solution.jl",
+ "valid": true,
+ "tests": [
+  "runtests.jl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.135,
+   "summary": {
+    "rendered": 1033,
+    "chunks": 21,
+    "files": [
+     "runtests.jl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.239,
+   "run_seconds": 2.757,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1033,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.313,
+   "run_seconds": 2.583,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "ERROR: LoadError: not implemented\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] file_name_check(file_name::String)\n   @ Main ~/job/question/solution.jl:27\n [3] check(c::Int64, file_name::String, expected::String)\n   @ Main ~/job/question/runtests.jl:5\n [4] chunk_0000()\n   @ Main ~/job/question/runtests.jl:13\n [5] top-level scope\n   @ ~/job/question/runtests.jl:2141\n [6] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [8] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/question/runtests.jl:2141\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1033,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1032,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.113,
+    "summary": {
+     "rendered": 1033,
+     "chunks": 21,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.318,
+   "run_seconds": 4.846,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1032,
+   "failed_cases": [
+    1032
+   ],
+   "failure_text": "ERROR: LoadError: case 1032: got \"Yes\", expected \"Yesx\"\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check\n   @ ~/job/changed/runtests.jl:7 [inlined]\n [3] chunk_0020()\n   @ Main ~/job/changed/runtests.jl:2137\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:2161\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:2161\nok 821 ff69dbfe95ee447936b137d8a7a3dd5d\nok 822 ff69dbfe95ee447936b137d8a7a3dd5d\nok 823 ff69dbfe95ee447936b137d8a7a3dd5d\nok 824 ff69dbfe95ee447936b137d8a7a3dd5d\nok 825 ff69dbfe95ee447936b137d8a7a3dd5d\nok 826 ff69dbfe95ee447936b137d8a7a3dd5d\nok 827 ff69dbfe95ee447936b137d8a7a3dd5d\nok 828 ff69dbfe95ee447936b137d8a7a3dd5d\nok 829 ff69dbfe95ee447936b137d8a7a3dd5d\nok 830 ff69dbfe95ee447936b137d8a7a3dd5d\nok 831 ff69dbfe95ee447936b137d8a7a3dd5d\nok 832 ff69dbfe95ee447936b137d8a7a3dd5d\nok 833 ff69dbfe95ee447936b137d8a7a3dd5d\nok 834 ff69dbfe95ee447936b137d8a7a3dd5d\nok 835 ff69dbfe95ee447936b137d8a7a3dd5d\nok 836 ff69dbfe95ee447936b137d8a7a3dd5d\nok 837 ff69dbfe95ee447936b137d8a7a3dd5d\nok 838 ff69dbfe95ee447936b137d8a7a3dd5d\nok 839 ff69dbfe95ee447936b137d8a7a3dd5d\nok 840 ff69dbfe95ee447936b137d8a7a3dd5d\nok 841 ff69dbfe95ee447936b137d8a7a3dd5d\nok 842 ff69dbfe95ee447936b137d8a7a3dd5d\nok 843 ff69dbfe95ee447936b137d8a7a3dd5d\nok 844 ff69dbfe95ee447936b137d8a7a3dd5d\nok 845 ff69dbfe95ee447936b137d8a7a3dd5d\nok 846 ff69dbfe95ee447936b137d8a7a3dd5d\nok 847 ff69dbfe95ee447936b137d8a7a3dd5d\nok 848 ff69dbfe95ee447936b137d8a7a3dd5d\nok 849 ff69dbfe95ee447936b137d8a7a3dd5d\nok 850 ff69dbfe95ee447936b137d8a7a3dd5d\nok 851 ff69dbfe95ee447936b137d8a7a3dd5d\nok 852 ff69dbfe95ee447936b137d8a7a3dd5d\nok 853 ff69dbfe95ee447936b137d8a7a3dd5d\nok 854 ff69dbfe95ee447936b137d8a7a3dd5d\nok 855 ff69dbfe95ee447936b137d8a7a3dd5d\nok 856 ff69dbfe95ee447936b137d8a7a3dd5d\nok 857 ff69dbfe95ee447936b137d8a7a3dd5d\nok 858 ff69dbfe95ee447936b137d8a7a3dd5d\nok 859 ff69dbfe95ee447936b137d8a7a3dd5d\nok 860 ff69dbfe95ee447936b137d8a7a3dd5d\nok 861 ff69dbfe95ee447936b137d8a7a3dd5d\nok 862 ff69dbfe95ee447936b137d8a7a3dd5d\nok 863 ff69dbfe95ee447936b137d8a7a3dd5d\nok 864 ff69dbfe95ee447936b137d8a7a3dd5d\nok 865 ff69dbfe95ee447936b137d8a7a3dd5d\nok 866 ff69dbfe95ee447936b137d8a7a3dd5d\nok 867 ff69dbfe95ee447936b137d8a7a3dd5d\nok 868 ff69dbfe95ee447936b137d8a7a3dd5d\nok 869 ff69dbfe95ee447936b137d8a7a3dd5d\nok 870 ff69dbfe95ee447936b137d8a7a3dd5d\nok 871 ff69dbfe95ee447936b137d8a7a3dd5d\nok 872 ff69dbfe95ee447936b137d8a7a3dd5d\nok 873 ff69dbfe95ee447936b137d8a7a3dd5d\nok 874 ff69dbfe95ee447936b137d8a7a3dd5d\nok 875 ff69dbfe95ee447936b137d8a7a3dd5d\nok 876 ff69dbfe95ee447936b137d8a7a3dd5d\nok 877 ff69dbfe95ee447936b137d8a7a3dd5d\nok 878 ff69dbfe95ee447936b137d8a7a3dd5d\nok 879 ff69dbfe95ee447936b137d8a7a3dd5d\nok 880 ff69dbfe95ee447936b137d8a7a3dd5d\nok 881 ff69dbfe95ee447936b137d8a7a3dd5d\nok 882 ff69dbfe95ee447936b137d8a7a3dd5d\nok 88",
+   "failed_step": "run",
+   "output": "ok 0 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1 ff69dbfe95ee447936b137d8a7a3dd5d\nok 2 ff69dbfe95ee447936b137d8a7a3dd5d\nok 3 ff69dbfe95ee447936b137d8a7a3dd5d\nok 4 ff69dbfe95ee447936b137d8a7a3dd5d\nok 5 ff69dbfe95ee447936b137d8a7a3dd5d\nok 6 ff69dbfe95ee447936b137d8a7a3dd5d\nok 7 ff69dbfe95ee447936b137d8a7a3dd5d\nok 8 ff69dbfe95ee447936b137d8a7a3dd5d\nok 9 ff69dbfe95ee447936b137d8a7a3dd5d\nok 10 ff69dbfe95ee447936b137d8a7a3dd5d\nok 11 ff69dbfe95ee447936b137d8a7a3dd5d\nok 12 ff69dbfe95ee447936b137d8a7a3dd5d\nok 13 ff69dbfe95ee447936b137d8a7a3dd5d\nok 14 ff69dbfe95ee447936b137d8a7a3dd5d\nok 15 ff69dbfe95ee447936b137d8a7a3dd5d\nok 16 ff69dbfe95ee447936b137d8a7a3dd5d\nok 17 ff69dbfe95ee447936b137d8a7a3dd5d\nok 18 ff69dbfe95ee447936b137d8a7a3dd5d\nok 19 ff69dbfe95ee447936b137d8a7a3dd5d\nok 20 ff69dbfe95ee447936b137d8a7a3dd5d\nok 21 ff69dbfe95ee447936b137d8a7a3dd5d\nok 22 ff69dbfe95ee447936b137d8a7a3dd5d\nok 23 ff69dbfe95ee447936b137d8a7a3dd5d\nok 24 ff69dbfe95ee447936b137d8a7a3dd5d\nok 25 ff69dbfe95ee447936b137d8a7a3dd5d\nok 26 ff69dbfe95ee447936b137d8a7a3dd5d\nok 27 ff69dbfe95ee447936b137d8a7a3dd5d\nok 28 ff69dbfe95ee447936b137d8a7a3dd5d\nok 29 ff69dbfe95ee447936b137d8a7a3dd5d\nok 30 ff69dbfe95ee447936b137d8a7a3dd5d\nok 31 ff69dbfe95ee447936b137d8a7a3dd5d\nok 32 ff69dbfe95ee447936b137d8a7a3dd5d\nok 33 ff69dbfe95ee447936b137d8a7a3dd5d\nok 34 ff69dbfe95ee447936b137d8a7a3dd5d\nok 35 ff69dbfe95ee447936b137d8a7a3dd5d\nok 36 ff69dbfe95ee447936b137d8a7a3dd5d\nok 37 ff69dbfe95ee447936b137d8a7a3dd5d\nok 38 ff69dbfe95ee447936b137d8a7a3dd5d\nok 39 ff69dbfe95ee447936b137d8a7a3dd5d\nok 40 ff69dbfe95ee447936b137d8a7a3dd5d\nok 41 ff69dbfe95ee447936b137d8a7a3dd5d\nok 42 ff69dbfe95ee447936b137d8a7a3dd5d\nok 43 ff69dbfe95ee447936b137d8a7a3dd5d\nok 44 ff69dbfe95ee447936b137d8a7a3dd5d\nok 45 ff69dbfe95ee447936b137d8a7a3dd5d\nok 46 ff69dbfe95ee447936b137d8a7a3dd5d\nok 47 ff69dbfe95ee447936b137d8a7a3dd5d\nok 48 ff69dbfe95ee447936b137d8a7a3dd5d\nok 49 ff69dbfe95ee447936b137d8a7a3dd5d\nok 50 ff69dbfe95ee447936b137d8a7a3dd5d\nok 51 ff69dbfe95ee447\n[...]\n7a3dd5d\nok 983 ff69dbfe95ee447936b137d8a7a3dd5d\nok 984 ff69dbfe95ee447936b137d8a7a3dd5d\nok 985 ff69dbfe95ee447936b137d8a7a3dd5d\nok 986 ff69dbfe95ee447936b137d8a7a3dd5d\nok 987 ff69dbfe95ee447936b137d8a7a3dd5d\nok 988 ff69dbfe95ee447936b137d8a7a3dd5d\nok 989 ff69dbfe95ee447936b137d8a7a3dd5d\nok 990 ff69dbfe95ee447936b137d8a7a3dd5d\nok 991 ff69dbfe95ee447936b137d8a7a3dd5d\nok 992 ff69dbfe95ee447936b137d8a7a3dd5d\nok 993 ff69dbfe95ee447936b137d8a7a3dd5d\nok 994 ff69dbfe95ee447936b137d8a7a3dd5d\nok 995 ff69dbfe95ee447936b137d8a7a3dd5d\nok 996 ff69dbfe95ee447936b137d8a7a3dd5d\nok 997 ff69dbfe95ee447936b137d8a7a3dd5d\nok 998 ff69dbfe95ee447936b137d8a7a3dd5d\nok 999 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1000 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1001 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1002 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1003 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1004 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1005 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1006 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1007 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1008 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1009 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1010 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1011 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1012 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1013 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1014 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1015 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1016 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1017 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1018 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1019 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1020 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1021 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1022 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1023 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1024 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1025 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1026 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1027 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1028 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1029 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1030 ff69dbfe95ee447936b137d8a7a3dd5d\nok 1031 ff69dbfe95ee447936b137d8a7a3dd5d\n",
+   "ok": {
+    "printed": 1032,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1033,
+   "kept": 1033,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1033,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "ceab54213397275e",
+  "test_sha256": {
+   "runtests.jl": "8cf9cbd04171a1b301fc5c092a3ef3c39325369bfd6821f25a9abd721add8678"
+  }
+ },
+ "cases": {
+  "total": 1033,
+  "kept": 1033,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "julia",
+   "--startup-file=no",
+   "--history-file=no",
+   "-e",
+   "include(\"solution.jl\")"
+  ]
+ ],
+ "run": [
+  "julia",
+  "--startup-file=no",
+  "--history-file=no",
+  "runtests.jl"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "35afa854899f05ba",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.346,
+   "run_seconds": 3.183,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1033,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution accepted only 'a'-'z' and 'A'-'Z' as the first character, but the reference accepts any Unicode letter (\"éxample.exe\" is \"Yes\"); the solution now uses isletter and the doc comment states it.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the statement that any other Unicode letter such as 'é' is accepted as first character, and restored the Latin alphabet wording of prompt.py.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution accepted any Unicode letter (isletter) as the first character, while prompt.py requires a letter of the Latin alphabet 'a'-'z' or 'A'-'Z'.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:29:56+00:00"
+  }
+ ]
+}

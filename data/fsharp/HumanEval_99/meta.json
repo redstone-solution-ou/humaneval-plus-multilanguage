@@ -1,0 +1,233 @@
+{
+ "task_id": "HumanEval/99",
+ "language": "fsharp",
+ "entry_point": "closest_integer",
+ "question": "question.fs",
+ "solution": "Solution.fs",
+ "first_solution": "adapter/first_solution.fs",
+ "valid": true,
+ "tests": [
+  "Test.fs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 714,
+    "chunks": 15,
+    "files": [
+     "Test.fs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 6.28,
+   "run_seconds": 0.14,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 714,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 5.598,
+   "run_seconds": 0.209,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: not implemented\n   at Test.check(Int32 c, String value, BigInteger expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 714,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 713,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 714,
+     "chunks": 15,
+     "files": [
+      "Test.fs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 5.76,
+   "run_seconds": 0.508,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 713,
+   "failed_cases": [
+    713
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 713: closestInteger \"-1.2345678900000000001\" returned -1, expected 0\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, String value, BigInteger expected)\n   at Test.chunk0014()\n   at Test.main(String[] _arg1)\n",
+   "failed_step": "run",
+   "output": "ok 0 37a30c390dd804e80b10952b3f9f4981\nok 1 37a30c390dd804e80b10952b3f9f4981\nok 2 37a30c390dd804e80b10952b3f9f4981\nok 3 37a30c390dd804e80b10952b3f9f4981\nok 4 37a30c390dd804e80b10952b3f9f4981\nok 5 37a30c390dd804e80b10952b3f9f4981\nok 6 37a30c390dd804e80b10952b3f9f4981\nok 7 37a30c390dd804e80b10952b3f9f4981\nok 8 37a30c390dd804e80b10952b3f9f4981\nok 9 37a30c390dd804e80b10952b3f9f4981\nok 10 37a30c390dd804e80b10952b3f9f4981\nok 11 37a30c390dd804e80b10952b3f9f4981\nok 12 37a30c390dd804e80b10952b3f9f4981\nok 13 37a30c390dd804e80b10952b3f9f4981\nok 14 37a30c390dd804e80b10952b3f9f4981\nok 15 37a30c390dd804e80b10952b3f9f4981\nok 16 37a30c390dd804e80b10952b3f9f4981\nok 17 37a30c390dd804e80b10952b3f9f4981\nok 18 37a30c390dd804e80b10952b3f9f4981\nok 19 37a30c390dd804e80b10952b3f9f4981\nok 20 37a30c390dd804e80b10952b3f9f4981\nok 21 37a30c390dd804e80b10952b3f9f4981\nok 22 37a30c390dd804e80b10952b3f9f4981\nok 23 37a30c390dd804e80b10952b3f9f4981\nok 24 37a30c390dd804e80b10952b3f9f4981\nok 25 37a30c390dd804e80b10952b3f9f4981\nok 26 37a30c390dd804e80b10952b3f9f4981\nok 27 37a30c390dd804e80b10952b3f9f4981\nok 28 37a30c390dd804e80b10952b3f9f4981\nok 29 37a30c390dd804e80b10952b3f9f4981\nok 30 37a30c390dd804e80b10952b3f9f4981\nok 31 37a30c390dd804e80b10952b3f9f4981\nok 32 37a30c390dd804e80b10952b3f9f4981\nok 33 37a30c390dd804e80b10952b3f9f4981\nok 34 37a30c390dd804e80b10952b3f9f4981\nok 35 37a30c390dd804e80b10952b3f9f4981\nok 36 37a30c390dd804e80b10952b3f9f4981\nok 37 37a30c390dd804e80b10952b3f9f4981\nok 38 37a30c390dd804e80b10952b3f9f4981\nok 39 37a30c390dd804e80b10952b3f9f4981\nok 40 37a30c390dd804e80b10952b3f9f4981\nok 41 37a30c390dd804e80b10952b3f9f4981\nok 42 37a30c390dd804e80b10952b3f9f4981\nok 43 37a30c390dd804e80b10952b3f9f4981\nok 44 37a30c390dd804e80b10952b3f9f4981\nok 45 37a30c390dd804e80b10952b3f9f4981\nok 46 37a30c390dd804e80b10952b3f9f4981\nok 47 37a30c390dd804e80b10952b3f9f4981\nok 48 37a30c390dd804e80b10952b3f9f4981\nok 49 37a30c390dd804e80b10952b3f9f4981\nok 50 37a30c390dd804e80b10952b3f9f4981\nok 51 37a30c390dd804e\n[...]\n 37a30c390dd804e80b10952b3f9f4981\nok 672 37a30c390dd804e80b10952b3f9f4981\nok 673 37a30c390dd804e80b10952b3f9f4981\nok 674 37a30c390dd804e80b10952b3f9f4981\nok 675 37a30c390dd804e80b10952b3f9f4981\nok 676 37a30c390dd804e80b10952b3f9f4981\nok 677 37a30c390dd804e80b10952b3f9f4981\nok 678 37a30c390dd804e80b10952b3f9f4981\nok 679 37a30c390dd804e80b10952b3f9f4981\nok 680 37a30c390dd804e80b10952b3f9f4981\nok 681 37a30c390dd804e80b10952b3f9f4981\nok 682 37a30c390dd804e80b10952b3f9f4981\nok 683 37a30c390dd804e80b10952b3f9f4981\nok 684 37a30c390dd804e80b10952b3f9f4981\nok 685 37a30c390dd804e80b10952b3f9f4981\nok 686 37a30c390dd804e80b10952b3f9f4981\nok 687 37a30c390dd804e80b10952b3f9f4981\nok 688 37a30c390dd804e80b10952b3f9f4981\nok 689 37a30c390dd804e80b10952b3f9f4981\nok 690 37a30c390dd804e80b10952b3f9f4981\nok 691 37a30c390dd804e80b10952b3f9f4981\nok 692 37a30c390dd804e80b10952b3f9f4981\nok 693 37a30c390dd804e80b10952b3f9f4981\nok 694 37a30c390dd804e80b10952b3f9f4981\nok 695 37a30c390dd804e80b10952b3f9f4981\nok 696 37a30c390dd804e80b10952b3f9f4981\nok 697 37a30c390dd804e80b10952b3f9f4981\nok 698 37a30c390dd804e80b10952b3f9f4981\nok 699 37a30c390dd804e80b10952b3f9f4981\nok 700 37a30c390dd804e80b10952b3f9f4981\nok 701 37a30c390dd804e80b10952b3f9f4981\nok 702 37a30c390dd804e80b10952b3f9f4981\nok 703 37a30c390dd804e80b10952b3f9f4981\nok 704 37a30c390dd804e80b10952b3f9f4981\nok 705 37a30c390dd804e80b10952b3f9f4981\nok 706 37a30c390dd804e80b10952b3f9f4981\nok 707 37a30c390dd804e80b10952b3f9f4981\nok 708 37a30c390dd804e80b10952b3f9f4981\nok 709 37a30c390dd804e80b10952b3f9f4981\nok 710 37a30c390dd804e80b10952b3f9f4981\nok 711 37a30c390dd804e80b10952b3f9f4981\nok 712 37a30c390dd804e80b10952b3f9f4981\nUnhandled exception. System.Exception: case 713: closestInteger \"-1.2345678900000000001\" returned -1, expected 0\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, String value, BigInteger expected)\n   at Test.chunk0014()\n   at Test.main(String[] _arg1)\n",
+   "ok": {
+    "printed": 713,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 714,
+   "kept": 714,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 714,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "251b7a643bb6c1af",
+  "test_sha256": {
+   "Test.fs": "4444d058b3b4023df4eaffe4b60055ab7ee76ce4e7979eff8ad13055fc643c57"
+  }
+ },
+ "cases": {
+  "total": 714,
+  "kept": 714,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-fsc",
+   "Solution.fs",
+   "Test.fs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": false,
+  "final_inputs": "4bd76fc85e3fd246",
+  "final_result": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 10.732,
+   "run_seconds": 0.277,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 173,
+   "failed_cases": [
+    173
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 173: closestInteger \"-578000000007654321.12345\" returned -578000000007654272, expected -578000000007654321\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, String value, BigInteger expected)\n   at Test.chunk0003()\n   at Test.main(String[] _arg1)\n",
+   "failed_step": "run",
+   "output": "ok 0 5925f808ab5c507faa54150a458685b6\nok 1 5925f808ab5c507faa54150a458685b6\nok 2 5925f808ab5c507faa54150a458685b6\nok 3 5925f808ab5c507faa54150a458685b6\nok 4 5925f808ab5c507faa54150a458685b6\nok 5 5925f808ab5c507faa54150a458685b6\nok 6 5925f808ab5c507faa54150a458685b6\nok 7 5925f808ab5c507faa54150a458685b6\nok 8 5925f808ab5c507faa54150a458685b6\nok 9 5925f808ab5c507faa54150a458685b6\nok 10 5925f808ab5c507faa54150a458685b6\nok 11 5925f808ab5c507faa54150a458685b6\nok 12 5925f808ab5c507faa54150a458685b6\nok 13 5925f808ab5c507faa54150a458685b6\nok 14 5925f808ab5c507faa54150a458685b6\nok 15 5925f808ab5c507faa54150a458685b6\nok 16 5925f808ab5c507faa54150a458685b6\nok 17 5925f808ab5c507faa54150a458685b6\nok 18 5925f808ab5c507faa54150a458685b6\nok 19 5925f808ab5c507faa54150a458685b6\nok 20 5925f808ab5c507faa54150a458685b6\nok 21 5925f808ab5c507faa54150a458685b6\nok 22 5925f808ab5c507faa54150a458685b6\nok 23 5925f808ab5c507faa54150a458685b6\nok 24 5925f808ab5c507faa54150a458685b6\nok 25 5925f808ab5c507faa54150a458685b6\nok 26 5925f808ab5c507faa54150a458685b6\nok 27 5925f808ab5c507faa54150a458685b6\nok 28 5925f808ab5c507faa54150a458685b6\nok 29 5925f808ab5c507faa54150a458685b6\nok 30 5925f808ab5c507faa54150a458685b6\nok 31 5925f808ab5c507faa54150a458685b6\nok 32 5925f808ab5c507faa54150a458685b6\nok 33 5925f808ab5c507faa54150a458685b6\nok 34 5925f808ab5c507faa54150a458685b6\nok 35 5925f808ab5c507faa54150a458685b6\nok 36 5925f808ab5c507faa54150a458685b6\nok 37 5925f808ab5c507faa54150a458685b6\nok 38 5925f808ab5c507faa54150a458685b6\nok 39 5925f808ab5c507faa54150a458685b6\nok 40 5925f808ab5c507faa54150a458685b6\nok 41 5925f808ab5c507faa54150a458685b6\nok 42 5925f808ab5c507faa54150a458685b6\nok 43 5925f808ab5c507faa54150a458685b6\nok 44 5925f808ab5c507faa54150a458685b6\nok 45 5925f808ab5c507faa54150a458685b6\nok 46 5925f808ab5c507faa54150a458685b6\nok 47 5925f808ab5c507faa54150a458685b6\nok 48 5925f808ab5c507faa54150a458685b6\nok 49 5925f808ab5c507faa54150a458685b6\nok 50 5925f808ab5c507faa54150a458685b6\nok 51 5925f808ab5c507\n[...]\n32 5925f808ab5c507faa54150a458685b6\nok 133 5925f808ab5c507faa54150a458685b6\nok 134 5925f808ab5c507faa54150a458685b6\nok 135 5925f808ab5c507faa54150a458685b6\nok 136 5925f808ab5c507faa54150a458685b6\nok 137 5925f808ab5c507faa54150a458685b6\nok 138 5925f808ab5c507faa54150a458685b6\nok 139 5925f808ab5c507faa54150a458685b6\nok 140 5925f808ab5c507faa54150a458685b6\nok 141 5925f808ab5c507faa54150a458685b6\nok 142 5925f808ab5c507faa54150a458685b6\nok 143 5925f808ab5c507faa54150a458685b6\nok 144 5925f808ab5c507faa54150a458685b6\nok 145 5925f808ab5c507faa54150a458685b6\nok 146 5925f808ab5c507faa54150a458685b6\nok 147 5925f808ab5c507faa54150a458685b6\nok 148 5925f808ab5c507faa54150a458685b6\nok 149 5925f808ab5c507faa54150a458685b6\nok 150 5925f808ab5c507faa54150a458685b6\nok 151 5925f808ab5c507faa54150a458685b6\nok 152 5925f808ab5c507faa54150a458685b6\nok 153 5925f808ab5c507faa54150a458685b6\nok 154 5925f808ab5c507faa54150a458685b6\nok 155 5925f808ab5c507faa54150a458685b6\nok 156 5925f808ab5c507faa54150a458685b6\nok 157 5925f808ab5c507faa54150a458685b6\nok 158 5925f808ab5c507faa54150a458685b6\nok 159 5925f808ab5c507faa54150a458685b6\nok 160 5925f808ab5c507faa54150a458685b6\nok 161 5925f808ab5c507faa54150a458685b6\nok 162 5925f808ab5c507faa54150a458685b6\nok 163 5925f808ab5c507faa54150a458685b6\nok 164 5925f808ab5c507faa54150a458685b6\nok 165 5925f808ab5c507faa54150a458685b6\nok 166 5925f808ab5c507faa54150a458685b6\nok 167 5925f808ab5c507faa54150a458685b6\nok 168 5925f808ab5c507faa54150a458685b6\nok 169 5925f808ab5c507faa54150a458685b6\nok 170 5925f808ab5c507faa54150a458685b6\nok 171 5925f808ab5c507faa54150a458685b6\nok 172 5925f808ab5c507faa54150a458685b6\nUnhandled exception. System.Exception: case 173: closestInteger \"-578000000007654321.12345\" returned -578000000007654272, expected -578000000007654321\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, String value, BigInteger expected)\n   at Test.chunk0003()\n   at Test.main(String[] _arg1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 173,
+    "missing": [
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182
+    ],
+    "missing_count": 541,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the added paragraph about reading the number as a float with an exact integer result and the \"1e23\" example, which prompt.py does not give.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution read the number as a double and lost the low digits of long numbers; it now rounds the exact decimal text with bigint arithmetic, and its doc comment no longer adds the float rule.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:26:25+00:00"
+  }
+ ]
+}

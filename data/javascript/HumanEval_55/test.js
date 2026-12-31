@@ -1,0 +1,105 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import * as solution from "./solution.js";
+
+function check(c, n, expected) {
+  const result = solution.fib(n);
+  if (result !== expected) {
+    throw new Error(
+      `case ${c}: fib(${n}) returned ${String(result)} (${typeof result}), expected ${String(expected)} (${typeof expected})`,
+    );
+  }
+}
+
+test("cases 0000", () => {
+  check(0, 10, 55n);
+  console.log("ok 0 HEP_OK_TOKEN");
+  check(1, 1, 1n);
+  console.log("ok 1 HEP_OK_TOKEN");
+  check(2, 8, 21n);
+  console.log("ok 2 HEP_OK_TOKEN");
+  check(3, 11, 89n);
+  console.log("ok 3 HEP_OK_TOKEN");
+  check(4, 12, 144n);
+  console.log("ok 4 HEP_OK_TOKEN");
+  check(5, 0, 0n);
+  console.log("ok 5 HEP_OK_TOKEN");
+  check(6, 0, 0n);
+  console.log("ok 6 HEP_OK_TOKEN");
+  check(7, 1, 1n);
+  console.log("ok 7 HEP_OK_TOKEN");
+  check(8, 16, 987n);
+  console.log("ok 8 HEP_OK_TOKEN");
+  check(9, 2, 1n);
+  console.log("ok 9 HEP_OK_TOKEN");
+  check(10, 17, 1597n);
+  console.log("ok 10 HEP_OK_TOKEN");
+  check(11, 15, 610n);
+  console.log("ok 11 HEP_OK_TOKEN");
+  check(12, 14, 377n);
+  console.log("ok 12 HEP_OK_TOKEN");
+  check(13, 63, 6557470319842n);
+  console.log("ok 13 HEP_OK_TOKEN");
+  check(14, 64, 10610209857723n);
+  console.log("ok 14 HEP_OK_TOKEN");
+  check(15, 13, 233n);
+  console.log("ok 15 HEP_OK_TOKEN");
+  check(16, 3, 2n);
+  console.log("ok 16 HEP_OK_TOKEN");
+  check(17, 71, 308061521170129n);
+  console.log("ok 17 HEP_OK_TOKEN");
+  check(18, 72, 498454011879264n);
+  console.log("ok 18 HEP_OK_TOKEN");
+  check(19, 70, 190392490709135n);
+  console.log("ok 19 HEP_OK_TOKEN");
+  check(20, 35, 9227465n);
+  console.log("ok 20 HEP_OK_TOKEN");
+  check(21, 62, 4052739537881n);
+  console.log("ok 21 HEP_OK_TOKEN");
+  check(22, 69, 117669030460994n);
+  console.log("ok 22 HEP_OK_TOKEN");
+  check(23, 36, 14930352n);
+  console.log("ok 23 HEP_OK_TOKEN");
+  check(24, 34, 5702887n);
+  console.log("ok 24 HEP_OK_TOKEN");
+  check(25, 61, 2504730781961n);
+  console.log("ok 25 HEP_OK_TOKEN");
+  check(26, 67, 44945570212853n);
+  console.log("ok 26 HEP_OK_TOKEN");
+  check(27, 4, 3n);
+  console.log("ok 27 HEP_OK_TOKEN");
+  check(28, 5, 5n);
+  console.log("ok 28 HEP_OK_TOKEN");
+  check(29, 66, 27777890035288n);
+  console.log("ok 29 HEP_OK_TOKEN");
+  check(30, 65, 17167680177565n);
+  console.log("ok 30 HEP_OK_TOKEN");
+  check(31, 74, 1304969544928657n);
+  console.log("ok 31 HEP_OK_TOKEN");
+  check(32, 73, 806515533049393n);
+  console.log("ok 32 HEP_OK_TOKEN");
+  check(33, 75, 2111485077978050n);
+  console.log("ok 33 HEP_OK_TOKEN");
+  check(34, 44, 701408733n);
+  console.log("ok 34 HEP_OK_TOKEN");
+  check(35, 28, 317811n);
+  console.log("ok 35 HEP_OK_TOKEN");
+  check(36, 18, 2584n);
+  console.log("ok 36 HEP_OK_TOKEN");
+  check(37, 6, 8n);
+  console.log("ok 37 HEP_OK_TOKEN");
+  check(38, 45, 1134903170n);
+  console.log("ok 38 HEP_OK_TOKEN");
+  check(39, 68, 72723460248141n);
+  console.log("ok 39 HEP_OK_TOKEN");
+  check(40, 29, 514229n);
+  console.log("ok 40 HEP_OK_TOKEN");
+  check(41, 7, 13n);
+  console.log("ok 41 HEP_OK_TOKEN");
+  check(42, 27, 196418n);
+  console.log("ok 42 HEP_OK_TOKEN");
+  check(43, 86, 420196140727489673n);
+  console.log("ok 43 HEP_OK_TOKEN");
+  check(44, 60, 1548008755920n);
+  console.log("ok 44 HEP_OK_TOKEN");
+});

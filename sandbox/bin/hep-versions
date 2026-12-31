@@ -1,0 +1,31 @@
+#!/bin/sh
+# Print the version of each toolchain of the image.
+v() { printf '%s: ' "$1"; shift; "$@" 2>&1 | head -n 1; }
+v python python3 --version
+v node node --version
+v tsc tsc --version
+v java java -version
+v dotnet dotnet --version
+v gcc gcc-15 --version
+v g++ g++-15 --version
+v rustc rustc --version
+v ghc ghc --version
+v ocaml ocamlopt -version
+v clojure sh -c 'ls /usr/share/java/clojure-1*.jar 2>/dev/null || ls /usr/share/java/clojure.jar'
+v scala scalac -version
+v go go version
+v kotlin kotlinc -version
+v php php --version
+v ruby ruby --version
+v minitest sh -c 'ruby -e "require \"minitest\"; puts Minitest::VERSION"'
+v elixir sh -c 'elixir --version | tail -n 1'
+v erlang erl -noshell -eval 'io:format("~s~n", [erlang:system_info(otp_release)]), halt().'
+v julia julia --version
+v r R --version
+v octave octave-cli --version
+v lua lua5.4 -v
+v perl perl -e 'print "$^V\n"'
+v bash bash --version
+v swift swiftc --version
+v gawk gawk --version
+v bc bc --version

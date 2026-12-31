@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/117",
+ "language": "elixir",
+ "entry_point": "select_words",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.124,
+   "summary": {
+    "rendered": 1007,
+    "chunks": 21,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.22,
+   "run_seconds": 2.129,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1007,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.951,
+   "run_seconds": 2.001,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"n\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 30 │   def select_words(s, n) do\n    │                       ~\n    │\n    └─ solution.ex:30:23: Solution.select_words/2\n\n    warning: variable \"s\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 30 │   def select_words(s, n) do\n    │                    ~\n    │\n    └─ solution.ex:30:20: Solution.select_words/2\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"Mary had a little lamb\", 4, [\"little\"])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"apple banana cherapple banaapple banana chethe cat ine hatrrypypna cherryana cherryry\", 2, [\"cat\"])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"ThE qUiCk BrOwN fOx JuMpS oVPython isp a popular program ming languageeR tHe LaZy DoG\", 6, [\"oVPython\"])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"guuuh\", 1, [])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"ab cdf gh ij\", 3, [\"cdf\"])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: So\n[...]\nxQwertyuiopasdfghjklzxcvbnm\", 9, [])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1457: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1559\n     ** (RuntimeError) not implemented\n     code: check(750, \"quAjUmPEedBCDEFQuicowcd\", 4, [])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, \"lazzy\", 4, [\"lazzy\"])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"wn\", 11, [])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"Toohe quick xbrown fox jumped overQwertyuiopasdfghjklzxcvbnm tzy dog\", 1, [])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"the\", 12, [])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1972: (test)\n\n\n\n 21) test cases 0020 (SolutionTest)\n     test.exs:2074\n     ** (RuntimeError) not implemented\n     code: check(1000, \"aaa eee iii overthexQwertyuiopasdfghjklzxcvbnmooo uuu\", 3, [])\n     stacktrace:\n       solution.ex:31: Solution.select_words/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:2075: (test)\n\n\nFinished in 0.8 seconds (0.8s on load, 0.00s async, 0.01s sync)\n21 tests, 21 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1007,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 985,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.143,
+    "summary": {
+     "rendered": 1007,
+     "chunks": 21,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.178,
+   "run_seconds": 3.221,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 985,
+   "failed_cases": [
+    985
+   ],
+   "failure_text": "     case 985: select_words(\"T he quick brown fox jumped over tzy dog\", 2) returned [\"fox\", \"over\", \"dog\"], expected [\"fox\", \"over\", \"dogx\"]\n     code: check(985, \"T he quick brown fox jumped over tzy dog\", 2, [\"fox\", \"over\", \"dogx\"])\n     stacktrace:\n       test.exs:2087: (test)\n\n\nFinished in 1.3 seconds (1.0s on load, 0.00s async, 0.3s sync)\n21 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 a8506260284012dba6d69d8db1f9339d\nok 1 a8506260284012dba6d69d8db1f9339d\nok 2 a8506260284012dba6d69d8db1f9339d\nok 3 a8506260284012dba6d69d8db1f9339d\nok 4 a8506260284012dba6d69d8db1f9339d\nok 5 a8506260284012dba6d69d8db1f9339d\nok 6 a8506260284012dba6d69d8db1f9339d\nok 7 a8506260284012dba6d69d8db1f9339d\nok 8 a8506260284012dba6d69d8db1f9339d\nok 9 a8506260284012dba6d69d8db1f9339d\nok 10 a8506260284012dba6d69d8db1f9339d\nok 11 a8506260284012dba6d69d8db1f9339d\nok 12 a8506260284012dba6d69d8db1f9339d\nok 13 a8506260284012dba6d69d8db1f9339d\nok 14 a8506260284012dba6d69d8db1f9339d\nok 15 a8506260284012dba6d69d8db1f9339d\nok 16 a8506260284012dba6d69d8db1f9339d\nok 17 a8506260284012dba6d69d8db1f9339d\nok 18 a8506260284012dba6d69d8db1f9339d\nok 19 a8506260284012dba6d69d8db1f9339d\nok 20 a8506260284012dba6d69d8db1f9339d\nok 21 a8506260284012dba6d69d8db1f9339d\nok 22 a8506260284012dba6d69d8db1f9339d\nok 23 a8506260284012dba6d69d8db1f9339d\nok 24 a8506260284012dba6d69d8db1f9339d\nok 25 a8506260284012dba6d69d8db1f9339d\nok 26 a8506260284012dba6d69d8db1f9339d\nok 27 a8506260284012dba6d69d8db1f9339d\nok 28 a8506260284012dba6d69d8db1f9339d\nok 29 a8506260284012dba6d69d8db1f9339d\nok 30 a8506260284012dba6d69d8db1f9339d\nok 31 a8506260284012dba6d69d8db1f9339d\nok 32 a8506260284012dba6d69d8db1f9339d\nok 33 a8506260284012dba6d69d8db1f9339d\nok 34 a8506260284012dba6d69d8db1f9339d\nok 35 a8506260284012dba6d69d8db1f9339d\nok 36 a8506260284012dba6d69d8db1f9339d\nok 37 a8506260284012dba6d69d8db1f9339d\nok 38 a8506260284012dba6d69d8db1f9339d\nok 39 a8506260284012dba6d69d8db1f9339d\nok 40 a8506260284012dba6d69d8db1f9339d\nok 41 a8506260284012dba6d69d8db1f9339d\nok 42 a8506260284012dba6d69d8db1f9339d\nok 43 a8506260284012dba6d69d8db1f9339d\nok 44 a8506260284012dba6d69d8db1f9339d\nok 45 a8506260284012dba6d69d8db1f9339d\nok 46 a8506260284012dba6d69d8db1f9339d\nok 47 a8506260284012dba6d69d8db1f9339d\nok 48 a8506260284012dba6d69d8db1f9339d\nok 49 a8506260284012dba6d69d8db1f9339d\n.ok 50 a85062602\n[...]\nb1f9339d\nok 967 a8506260284012dba6d69d8db1f9339d\nok 968 a8506260284012dba6d69d8db1f9339d\nok 969 a8506260284012dba6d69d8db1f9339d\nok 970 a8506260284012dba6d69d8db1f9339d\nok 971 a8506260284012dba6d69d8db1f9339d\nok 972 a8506260284012dba6d69d8db1f9339d\nok 973 a8506260284012dba6d69d8db1f9339d\nok 974 a8506260284012dba6d69d8db1f9339d\nok 975 a8506260284012dba6d69d8db1f9339d\nok 976 a8506260284012dba6d69d8db1f9339d\nok 977 a8506260284012dba6d69d8db1f9339d\nok 978 a8506260284012dba6d69d8db1f9339d\nok 979 a8506260284012dba6d69d8db1f9339d\nok 980 a8506260284012dba6d69d8db1f9339d\nok 981 a8506260284012dba6d69d8db1f9339d\nok 982 a8506260284012dba6d69d8db1f9339d\nok 983 a8506260284012dba6d69d8db1f9339d\nok 984 a8506260284012dba6d69d8db1f9339d\nok 986 a8506260284012dba6d69d8db1f9339d\nok 987 a8506260284012dba6d69d8db1f9339d\nok 988 a8506260284012dba6d69d8db1f9339d\nok 989 a8506260284012dba6d69d8db1f9339d\nok 990 a8506260284012dba6d69d8db1f9339d\nok 991 a8506260284012dba6d69d8db1f9339d\nok 992 a8506260284012dba6d69d8db1f9339d\nok 993 a8506260284012dba6d69d8db1f9339d\nok 994 a8506260284012dba6d69d8db1f9339d\nok 995 a8506260284012dba6d69d8db1f9339d\nok 996 a8506260284012dba6d69d8db1f9339d\nok 997 a8506260284012dba6d69d8db1f9339d\nok 998 a8506260284012dba6d69d8db1f9339d\nok 999 a8506260284012dba6d69d8db1f9339d\nok 1000 a8506260284012dba6d69d8db1f9339d\n.ok 1001 a8506260284012dba6d69d8db1f9339d\nok 1002 a8506260284012dba6d69d8db1f9339d\nok 1003 a8506260284012dba6d69d8db1f9339d\nok 1004 a8506260284012dba6d69d8db1f9339d\nok 1005 a8506260284012dba6d69d8db1f9339d\nok 1006 a8506260284012dba6d69d8db1f9339d\n\n\n  1) test cases 0020 (SolutionTest)\n     test.exs:2074\n     case 985: select_words(\"T he quick brown fox jumped over tzy dog\", 2) returned [\"fox\", \"over\", \"dog\"], expected [\"fox\", \"over\", \"dogx\"]\n     code: check(985, \"T he quick brown fox jumped over tzy dog\", 2, [\"fox\", \"over\", \"dogx\"])\n     stacktrace:\n       test.exs:2087: (test)\n\n\nFinished in 1.3 seconds (1.0s on load, 0.00s async, 0.3s sync)\n21 tests, 1 failure\n",
+   "ok": {
+    "printed": 1006,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1007,
+   "kept": 1007,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1007,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "11b56c3a407d8b1a",
+  "test_sha256": {
+   "test.exs": "5a6ff7ceae7c0bfad6846abbc8f957168860bf4a458a1d7a988a8185cea06c9e"
+  }
+ },
+ "cases": {
+  "total": 1007,
+  "kept": 1007,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "95302a9dfb1823dd",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.458,
+   "run_seconds": 3.197,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1007,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

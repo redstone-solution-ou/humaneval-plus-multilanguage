@@ -1,0 +1,198 @@
+{
+ "task_id": "HumanEval/7",
+ "language": "python",
+ "entry_point": "filter_by_substring",
+ "question": "question.py",
+ "solution": "solution.py",
+ "first_solution": "adapter/first_solution.py",
+ "valid": true,
+ "tests": [
+  "test_solution.py"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.168,
+   "summary": {
+    "rendered": 182,
+    "chunks": 4,
+    "files": [
+     "test_solution.py"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.108,
+   "run_seconds": 0.105,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 182,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.108,
+   "run_seconds": 0.113,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "EEEE\n======================================================================\nERROR: test_0000 (__main__.TestSolution.test_0000)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 53, in test_0000\n    check(0, [[], 'john'], [])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 11, in filter_by_substring\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0001 (__main__.TestSolution.test_0001)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 155, in test_0001\n    check(50, [['abcdefg'], 'universally'], [])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 11, in filter_by_substring\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0002 (__main__.TestSolution.test_0002)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 257, in test_0002\n    check(100, [['The Shawshank Redemption', ' The Godfather ', 'The Dark Knight', '  The Lord of the Rings   ', '   Star Wars', ' Inception     ', 'Forrest Gump'], ' l.'], [])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 11, in filter_by_substring\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0003 (__main__.TestSolution.test_0003)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 359, in test_0003\n    check(150, [['abcdefg', 'abcdefg'], 'To be or not to be, that is the question.'], [])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 11, in filter_by_substring\n    raise NotImplementedError\nNotImplementedError\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nFAILED (errors=4)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 182,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 177,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.111,
+    "summary": {
+     "rendered": 182,
+     "chunks": 4,
+     "files": [
+      "test_solution.py"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.104,
+   "run_seconds": 0.105,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 177,
+   "failed_cases": [
+    177
+   ],
+   "failure_text": "AssertionError: case 177: got ['The Godfather', 'The Dark Knight', 'The Lord of the Rings', 'pyeathesersrity,'], expected ['The Godfather', 'The Dark Knight', 'The Lord of the Rings', 'pyeathesersrity,x']\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nFAILED (failures=1)\nok 0 962623a19c38d0f031873a3759526fef\nok 1 962623a19c38d0f031873a3759526fef\nok 2 962623a19c38d0f031873a3759526fef\nok 3 962623a19c38d0f031873a3759526fef\nok 4 962623a19c38d0f031873a3759526fef\nok 5 962623a19c38d0f031873a3759526fef\nok 6 962623a19c38d0f031873a3759526fef\nok 7 962623a19c38d0f031873a3759526fef\nok 8 962623a19c38d0f031873a3759526fef\nok 9 962623a19c38d0f031873a3759526fef\nok 10 962623a19c38d0f031873a3759526fef\nok 11 962623a19c38d0f031873a3759526fef\nok 12 962623a19c38d0f031873a3759526fef\nok 13 962623a19c38d0f031873a3759526fef\nok 14 962623a19c38d0f031873a3759526fef\nok 15 962623a19c38d0f031873a3759526fef\nok 16 962623a19c38d0f031873a3759526fef\nok 17 962623a19c38d0f031873a3759526fef\nok 18 962623a19c38d0f031873a3759526fef\nok 19 962623a19c38d0f031873a3759526fef\nok 20 962623a19c38d0f031873a3759526fef\nok 21 962623a19c38d0f031873a3759526fef\nok 22 962623a19c38d0f031873a3759526fef\nok 23 962623a19c38d0f031873a3759526fef\nok 24 962623a19c38d0f031873a3759526fef\nok 25 962623a19c38d0f031873a3759526fef\nok 26 962623a19c38d0f031873a3759526fef\nok 27 962623a19c38d0f031873a3759526fef\nok 28 962623a19c38d0f031873a3759526fef\nok 29 962623a19c38d0f031873a3759526fef\nok 30 962623a19c38d0f031873a3759526fef\nok 31 962623a19c38d0f031873a3759526fef\nok 32 962623a19c38d0f031873a3759526fef\nok 33 962623a19c38d0f031873a3759526fef\nok 34 962623a19c38d0f031873a3759526fef\nok 35 962623a19c38d0f031873a3759526fef\nok 36 962623a19c38d0f031873a3759526fef\nok 37 962623a19c38d0f031873a3759526fef\nok 38 962623a19c38d0f031873a3759526fef\nok 39 962623a19c38d0f031873a3759526fef\nok 40 962623a19c38d0f031873a3759526fef\nok 41 962623a19c38d0f031873a3759526fef\nok 42 962623a19c38d0f031873a3759526fef\nok 43 962623a19c38d0f031873a3759526fef\nok 44 962623a19c38d0f031873a3759526fef\nok 45 962623a19c38d0f031873a3759526fef\nok 46 962623a19c38d0f031873a3759526fef\nok 47 962623a19c38d0f031873a3759526fef\nok 48 962623a19c38d0f031873a3759526fef\nok 49 962623a19c38d0f031873a3759526fef\nok 50 962623a19c38d0f031873a3759526fef\nok 51 962623a19c38d0f031873a3759526fef\nok 52 962623a19c38d0f031873a3759526fef\nok 53 962623a19c38d0f031873a3759526fef\nok 54 962623a19c38d0f031873a3759526fef\nok 55 962623a19c38d0f031873a3759526fef\nok 56 962623a19c38d0f031873a3759526fef\nok 57 962623a19c38d0f031873a3759526fef\nok 58 962623a19c38d0f031873a3759526fef\nok 59 962623a19c38d0f031873a3759526fef\nok 60 962623a19c38d0f031873a3759526fef\nok 61 962623a19c38d0f031873a3759526fef\nok 62 962623a19c38d0f031873a3759526fef\nok 63 962623a19c38d0f031873a3759526fef\nok 64 962623a19c38d0f031873a3759526fef\nok 65 962623a19c38d0f031873a3759526fef\nok 66 962623a19c38d0f031873a3759526fef\nok 67 962623a19c38d0f031873a3759526fef\nok 68 962623a19c38d0f031873a3759526fef",
+   "failed_step": "run",
+   "output": "...F\n======================================================================\nFAIL: test_0003 (__main__.TestSolution.test_0003)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/changed/test_solution.py\", line 421, in test_0003\n    check(177, [['The Godfather', 'The Dark Knight', 'The Lord of the Rings', 'union,', 'pyeathesersrity,', 'Forrest Gump', 'union,'], 'h'], ['The Godfather', 'The Dark Knight', 'The Lord of the Rings', 'pyeathesersrity,x'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/changed/test_solution.py\", line 48, in check\n    raise AssertionError(f\"case {case}: got {out!r}, expected {expected!r}\")\nAssertionError: case 177: got ['The Godfather', 'The Dark Knight', 'The Lord of the Rings', 'pyeathesersrity,'], expected ['The Godfather', 'The Dark Knight', 'The Lord of the Rings', 'pyeathesersrity,x']\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nFAILED (failures=1)\nok 0 962623a19c38d0f031873a3759526fef\nok 1 962623a19c38d0f031873a3759526fef\nok 2 962623a19c38d0f031873a3759526fef\nok 3 962623a19c38d0f031873a3759526fef\nok 4 962623a19c38d0f031873a3759526fef\nok 5 962623a19c38d0f031873a3759526fef\nok 6 962623a19c38d0f031873a3759526fef\nok 7 962623a19c38d0f031873a3759526fef\nok 8 962623a19c38d0f031873a3759526fef\nok 9 962623a19c38d0f031873a3759526fef\nok 10 962623a19c38d0f031873a3759526fef\nok 11 962623a19c38d0f031873a3759526fef\nok 12 962623a19c38d0f031873a3759526fef\nok 13 962623a19c38d0f031873a3759526fef\nok 14 962623a19c38d0f031873a3759526fef\nok 15 962623a19c38d0f031873a3759526fef\nok 16 962623a19c38d0f031873a3759526fef\nok 17 962623a19c38d0f031873a3759526fef\nok 18 962623a19c38d0f031873a3759526fef\nok 19 962623a19c38d0f031873a3759526fef\nok 20 962623a19c38d0f0\n[...]\nok 131 962623a19c38d0f031873a3759526fef\nok 132 962623a19c38d0f031873a3759526fef\nok 133 962623a19c38d0f031873a3759526fef\nok 134 962623a19c38d0f031873a3759526fef\nok 135 962623a19c38d0f031873a3759526fef\nok 136 962623a19c38d0f031873a3759526fef\nok 137 962623a19c38d0f031873a3759526fef\nok 138 962623a19c38d0f031873a3759526fef\nok 139 962623a19c38d0f031873a3759526fef\nok 140 962623a19c38d0f031873a3759526fef\nok 141 962623a19c38d0f031873a3759526fef\nok 142 962623a19c38d0f031873a3759526fef\nok 143 962623a19c38d0f031873a3759526fef\nok 144 962623a19c38d0f031873a3759526fef\nok 145 962623a19c38d0f031873a3759526fef\nok 146 962623a19c38d0f031873a3759526fef\nok 147 962623a19c38d0f031873a3759526fef\nok 148 962623a19c38d0f031873a3759526fef\nok 149 962623a19c38d0f031873a3759526fef\nok 150 962623a19c38d0f031873a3759526fef\nok 151 962623a19c38d0f031873a3759526fef\nok 152 962623a19c38d0f031873a3759526fef\nok 153 962623a19c38d0f031873a3759526fef\nok 154 962623a19c38d0f031873a3759526fef\nok 155 962623a19c38d0f031873a3759526fef\nok 156 962623a19c38d0f031873a3759526fef\nok 157 962623a19c38d0f031873a3759526fef\nok 158 962623a19c38d0f031873a3759526fef\nok 159 962623a19c38d0f031873a3759526fef\nok 160 962623a19c38d0f031873a3759526fef\nok 161 962623a19c38d0f031873a3759526fef\nok 162 962623a19c38d0f031873a3759526fef\nok 163 962623a19c38d0f031873a3759526fef\nok 164 962623a19c38d0f031873a3759526fef\nok 165 962623a19c38d0f031873a3759526fef\nok 166 962623a19c38d0f031873a3759526fef\nok 167 962623a19c38d0f031873a3759526fef\nok 168 962623a19c38d0f031873a3759526fef\nok 169 962623a19c38d0f031873a3759526fef\nok 170 962623a19c38d0f031873a3759526fef\nok 171 962623a19c38d0f031873a3759526fef\nok 172 962623a19c38d0f031873a3759526fef\nok 173 962623a19c38d0f031873a3759526fef\nok 174 962623a19c38d0f031873a3759526fef\nok 175 962623a19c38d0f031873a3759526fef\nok 176 962623a19c38d0f031873a3759526fef\nok 178 962623a19c38d0f031873a3759526fef\nok 179 962623a19c38d0f031873a3759526fef\nok 180 962623a19c38d0f031873a3759526fef\nok 181 962623a19c38d0f031873a3759526fef\n",
+   "ok": {
+    "printed": 181,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": null,
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 182,
+   "kept": 182,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 182,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "fefba606a8b4d8ef",
+  "test_sha256": {
+   "test_solution.py": "539d9b30fafc29500c08b0575d1403519aebf4fa99f89a52ba1313fe9b3c9dea"
+  }
+ },
+ "cases": {
+  "total": 182,
+  "kept": 182,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "python3",
+   "-m",
+   "py_compile",
+   "solution.py"
+  ]
+ ],
+ "run": [
+  "python3",
+  "-E",
+  "-s",
+  "-B",
+  "test_solution.py"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "d0d58557d2be93af",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.073,
+   "run_seconds": 0.174,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 182,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

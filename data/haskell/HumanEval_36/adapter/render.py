@@ -1,0 +1,2 @@
+def render(case, args, expected):
+    return "check {} {} {}".format(L.int(case), L.int(args[0]), L.int(expected))

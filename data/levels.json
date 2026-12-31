@@ -1,0 +1,833 @@
+{
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "counts": {
+  "very easy": 70,
+  "easy": 91,
+  "medium": 3,
+  "hard": 0,
+  "very hard": 0
+ },
+ "problems": {
+  "HumanEval/0": {
+   "level": "very easy",
+   "reason": "It takes one direct step, either comparing all pairs in a simple nested loop or sorting and checking adjacent differences, and lists with fewer than two elements need no special handling.",
+   "prompt_sha256": "365b0627fafe5426d8200663171455ab227a3471ac3ca0cb26b0b772f431f708"
+  },
+  "HumanEval/1": {
+   "level": "easy",
+   "reason": "It needs only one pass with a depth counter, skipping spaces and cutting a group each time the depth returns to zero, which an experienced programmer writes in a few minutes.",
+   "prompt_sha256": "6ab0388bdbcec11546018614e3c9096fbeeb7aa435a57ae20b6d6a5eb8f05b16"
+  },
+  "HumanEval/2": {
+   "level": "very easy",
+   "reason": "The solution is a single direct expression, `number % 1.0`, and the input is guaranteed positive, so there is no tricky case.",
+   "prompt_sha256": "a738adf421af43caeeae53f560b23877aabd650e79c57aa1a8c5603d46b989f7"
+  },
+  "HumanEval/3": {
+   "level": "very easy",
+   "reason": "It needs only one simple loop that keeps a running sum and returns True as soon as the sum is negative, with no tricky case, since an empty list naturally gives False.",
+   "prompt_sha256": "8241542076930f9adda9f2a6bc6d670ce13b3bd753ab2842494f104e9bc21dd9"
+  },
+  "HumanEval/4": {
+   "level": "very easy",
+   "reason": "The docstring gives the exact formula, so the solution is just computing the mean and then averaging the absolute differences in one line, with no tricky case specified.",
+   "prompt_sha256": "5c6084c7f2eda5d52a88c6d7e67344363183ea9c71cf63cb860b2988a64a0c0c"
+  },
+  "HumanEval/5": {
+   "level": "easy",
+   "reason": "It takes a simple loop, with one detail to get right: no trailing delimiter after the last element and correct handling of the empty list.",
+   "prompt_sha256": "8d750ac7eb3765929fbe4be43ac49cb8eb73f0dcc63da5fe0c6580eeea71965e"
+  },
+  "HumanEval/6": {
+   "level": "easy",
+   "reason": "It only needs a split on spaces and a running depth counter with a maximum per group, with the minor detail of ignoring empty groups.",
+   "prompt_sha256": "1f604480f8441eddddd536154299776f6cdd4f7fc4f86f2b8be7d4e0c732e111"
+  },
+  "HumanEval/7": {
+   "level": "very easy",
+   "reason": "It is a single list comprehension using Python's `in` operator, and the empty list needs no special handling.",
+   "prompt_sha256": "b6c5bbfc229c069bd489acb6037290808b20ed792a3664893e2a76bb25905131"
+  },
+  "HumanEval/8": {
+   "level": "very easy",
+   "reason": "The task needs only one simple loop (or `sum` and `math.prod`), and the natural initial values 0 and 1 already handle the empty list.",
+   "prompt_sha256": "bbf28f403a34bc18a0ccd483b97ceece81d6675459f74e4d153bbc94cbe81fe2"
+  },
+  "HumanEval/9": {
+   "level": "very easy",
+   "reason": "It is a single running-maximum loop, or one call to `itertools.accumulate(numbers, max)`, and the empty list needs no special handling.",
+   "prompt_sha256": "2e4dfc1974788bc5f5d899adc2564f43b8a002c2e421f39fd4952ac0af568661"
+  },
+  "HumanEval/10": {
+   "level": "easy",
+   "reason": "The docstring gives the algorithm outright, so it only takes a simple loop over suffixes using the provided palindrome check, plus appending the reversed prefix and handling the empty string correctly.",
+   "prompt_sha256": "f87c11c2b38b4ac7513e7a52d88e063c95416b0ecdffeb97da9c4b19f7cec7da"
+  },
+  "HumanEval/11": {
+   "level": "very easy",
+   "reason": "It takes a single comprehension over the zipped strings that compares characters and joins the results, with no tricky case.",
+   "prompt_sha256": "76fd0fe1a33bc415170eb76966396356a385264d99cf5b7e80eb7ff70add5d99"
+  },
+  "HumanEval/12": {
+   "level": "very easy",
+   "reason": "It is a single standard library call, `max(strings, key=len, default=None)`, which already returns the first longest string on ties and handles the empty list.",
+   "prompt_sha256": "8b0bcc9c9b7f74b804f5ae33a63a29563b48e729c6f4580c87a7eaa4a64c2abc"
+  },
+  "HumanEval/13": {
+   "level": "very easy",
+   "reason": "It is solved by one call to `math.gcd` or a single short Euclidean loop, with no tricky case to handle.",
+   "prompt_sha256": "a012d9b6164e3ef341f2190a772e4a9fb0e02dabe51d72763b05a91d9a5b1fa3"
+  },
+  "HumanEval/14": {
+   "level": "very easy",
+   "reason": "It is a single list comprehension over slice lengths, and the empty string naturally gives an empty list with no special handling.",
+   "prompt_sha256": "750e6a9b2d73557295a87823c60f876cbaea0c049b9958de2f86001d4e45bc0d"
+  },
+  "HumanEval/15": {
+   "level": "very easy",
+   "reason": "It is a single join over range(n + 1) converted to strings, with the only detail being the inclusive upper bound, which the examples make explicit.",
+   "prompt_sha256": "ce0b9f72c7e2df276de07af4132310f6efe3c83a0009a5928c93c7f99c3a528b"
+  },
+  "HumanEval/16": {
+   "level": "very easy",
+   "reason": "The solution is a single direct expression, `len(set(string.lower()))`, with no tricky case, since the empty string naturally gives 0.",
+   "prompt_sha256": "50fdf258d13bb34d9de769178093b07039e2c3213ab5a7f1879f9e6e06d6dd9d"
+  },
+  "HumanEval/17": {
+   "level": "very easy",
+   "reason": "It only requires splitting the string on whitespace and mapping each token through a three-entry dictionary, and the empty input is handled naturally by split().",
+   "prompt_sha256": "61ff4a3d635a68f53ef58d39518ad0c2d23b2a5519be1f9f5e76bc206391aa1c"
+  },
+  "HumanEval/18": {
+   "level": "easy",
+   "reason": "A single loop over start positions with a prefix comparison solves it, but one detail must be right: overlapping matches must be counted, so the standard `str.count` gives the wrong answer.",
+   "prompt_sha256": "e12d58f93b42168d21ee2399c79ac7604419036cbf1abc6fe8044e8ec9b6c5a6"
+  },
+  "HumanEval/19": {
+   "level": "easy",
+   "reason": "It takes only a few simple steps: split the string, sort the words with a word-to-value mapping as the key, and join them again, with the empty input handled naturally by split.",
+   "prompt_sha256": "f52f58aa2d42f1e71a8ec77e2c6a5bc4af6155180398491921febeb5d736566e"
+  },
+  "HumanEval/20": {
+   "level": "easy",
+   "reason": "It only requires sorting the list and scanning adjacent pairs for the minimum difference, with the small detail of handling duplicates and returning the pair in order.",
+   "prompt_sha256": "d0342f1b107361b7700af1f99e823c943e87cafd457bd2cb9f068e398001416b"
+  },
+  "HumanEval/21": {
+   "level": "very easy",
+   "reason": "It takes only the built-in min and max and one list comprehension applying (x - min) / (max - min), with the at-least-two-elements guarantee removing most edge cases.",
+   "prompt_sha256": "ca89258ef56802057fc1f32416a05e16d09eec885b08c60b54fb2d104f2f2985"
+  },
+  "HumanEval/22": {
+   "level": "very easy",
+   "reason": "It is a single list comprehension with an isinstance check, and the only possible subtlety (booleans being a subclass of int) is not raised by the statement.",
+   "prompt_sha256": "6d761838bb983734f204b925b5a03ca0aa571798eeb02d884f549ac8b1e88348"
+  },
+  "HumanEval/23": {
+   "level": "very easy",
+   "reason": "The task is solved by a single call to the built-in `len` function, with no tricky cases, since the empty string is handled naturally.",
+   "prompt_sha256": "5d86b17b10a24458e88b0543bb063b3b20d256c693457369d1652b5e75ad4f49"
+  },
+  "HumanEval/24": {
+   "level": "very easy",
+   "reason": "A single simple loop from n-1 downward (or over candidate divisors) with one modulo check solves it directly, with no tricky case in the statement.",
+   "prompt_sha256": "c8c2beaaab7fc322f06cf98adc1c7c490e49eb43fe6625dd5703c8c27d5b5450"
+  },
+  "HumanEval/25": {
+   "level": "easy",
+   "reason": "It is standard trial division with a nested loop, where the only details to get right are the repeated factors, the square-root bound and appending the leftover prime greater than 1.",
+   "prompt_sha256": "0fd34dc397929818ed7448fbef09ec5a8cdede7596ed230c8c37e7bfb9454bd1"
+  },
+  "HumanEval/26": {
+   "level": "very easy",
+   "reason": "It takes only a count of the elements and one list comprehension that keeps those with count 1, and the example makes clear that all copies of a repeated value are removed.",
+   "prompt_sha256": "299bbabefc58c6f8c5cce2f79d44a66e796a37b9b74b81bc9145e010bff50fae"
+  },
+  "HumanEval/27": {
+   "level": "very easy",
+   "reason": "The task is solved by a single standard library call, `string.swapcase()`, with no tricky case to handle.",
+   "prompt_sha256": "f3e852c85c6c21b31a5e405daa76f825ad2f8570b098a2341f8b19e5e61b99cc"
+  },
+  "HumanEval/28": {
+   "level": "very easy",
+   "reason": "The task is solved by a single standard library operation, `''.join(strings)`, which also handles the empty list with no special case.",
+   "prompt_sha256": "941832896a289072d793d501d1a69dddd973cb09905532db60965d8071c77528"
+  },
+  "HumanEval/29": {
+   "level": "very easy",
+   "reason": "It is a single list comprehension using the standard `str.startswith` method, with no tricky edge cases.",
+   "prompt_sha256": "41e111837fb818ee1e8f31202e6a2203caf96ab1da28c1dce129077e7b5f7fea"
+  },
+  "HumanEval/30": {
+   "level": "very easy",
+   "reason": "It is a single list comprehension with one condition (x > 0), and the examples already show that zero is excluded and order is preserved.",
+   "prompt_sha256": "b7779b36f35014b937b71b700c278493e71344cb8c5006a47c0c29a3427de51e"
+  },
+  "HumanEval/31": {
+   "level": "easy",
+   "reason": "It needs only a standard trial-division loop up to the square root, plus one detail to get right: numbers below 2 must return False.",
+   "prompt_sha256": "5a30fe9f7dfa77147105be45ea9bbb8935cc5f35074bd5fddc4669c7f084fb3e"
+  },
+  "HumanEval/32": {
+   "level": "medium",
+   "reason": "The solution needs a small numeric method: an odd-degree polynomial guarantees a sign change, so one must expand a bracket until the signs differ and then bisect, with care for the sign of the leading coefficient, convergence and which root is returned in the second example.",
+   "prompt_sha256": "2d0a57c9dfdefa02a62fc22db70f26562ba1c5d076734d4e1586a35dfd40baf2"
+  },
+  "HumanEval/33": {
+   "level": "easy",
+   "reason": "It takes only a few direct steps (extract every third element, sort them, and write them back into a copy), with the slice assignment `l[::3] = sorted(l[::3])` handling all lengths, so the only detail to get right is that the indices, not the values, are divisible by three.",
+   "prompt_sha256": "c3fa1428762d516b4c487a2bf607229e6ee941d1bb662dc1fa121e68b737e2a7"
+  },
+  "HumanEval/34": {
+   "level": "very easy",
+   "reason": "The task is solved by one direct standard library expression, `sorted(set(l))`, with no tricky edge case.",
+   "prompt_sha256": "96311259fd807a1fc3a72b797e4f98ad0e775221ac6a3d08bf8ffe45de5f64bd"
+  },
+  "HumanEval/35": {
+   "level": "very easy",
+   "reason": "The task is solved by a single call to the built-in `max` or one simple loop, with no tricky case in the statement.",
+   "prompt_sha256": "9cab7d1a4b1349040d85aa99014d8a9884863446f3ddfc39e1094d4f8f27621b"
+  },
+  "HumanEval/36": {
+   "level": "very easy",
+   "reason": "It takes a single loop over range(n) with one divisibility condition and a count of '7' in the string form of each number, with no tricky edge cases.",
+   "prompt_sha256": "e51ce817b361b1fe873bcf344261be4253be498e683aa68953f46da502a60120"
+  },
+  "HumanEval/37": {
+   "level": "very easy",
+   "reason": "The task is a direct slice assignment with a standard library sort, `l[::2] = sorted(l[::2])` on a copy, and it has no tricky edge cases because empty and odd-length lists work naturally.",
+   "prompt_sha256": "ae3d4039040c56e94f89e5676c7b943618a56c899909d8e2a609cc6d239edf3e"
+  },
+  "HumanEval/38": {
+   "level": "easy",
+   "reason": "The solution mirrors the given encoder by splitting into groups of three and rotating full groups the opposite way, with only the rotation direction and the short last group to get right.",
+   "prompt_sha256": "e6a2ba600130b70d7d42d80906b3a7dc86637c4d40fff04aa095b498d447529a"
+  },
+  "HumanEval/39": {
+   "level": "easy",
+   "reason": "It combines two standard pieces, a Fibonacci generator and a primality test, in one counting loop, with the only details being to start at 2 without duplicates and to use a primality check that stops at the square root so larger terms stay fast.",
+   "prompt_sha256": "32e0bbc88af5be6399ac34afa94e0e531e15ad0519fbfc960457c52831653a3e"
+  },
+  "HumanEval/40": {
+   "level": "easy",
+   "reason": "A triple nested loop or `itertools.combinations(l, 3)` with a sum check solves it, and the only detail to get right is that \"distinct elements\" means distinct positions, not distinct values, as the example with two 1s shows.",
+   "prompt_sha256": "82cfc633a365df0406b3827877029f436f3117b69f617c4cdb5724a7d18aab61"
+  },
+  "HumanEval/41": {
+   "level": "very easy",
+   "reason": "Every left-to-right car meets every right-to-left car exactly once, so the answer is simply n squared, a single expression with no tricky cases.",
+   "prompt_sha256": "1cdb7b85fe087ff721de0139f00349e73ddd2e11b88facd9e0b4bf214be0e46b"
+  },
+  "HumanEval/42": {
+   "level": "very easy",
+   "reason": "The task is a single list comprehension adding 1 to each element, with no tricky cases, since an empty list works naturally.",
+   "prompt_sha256": "75c02506bd1ae811f39538b2f237b81dbda0d527967014740cfe26af99b7af00"
+  },
+  "HumanEval/43": {
+   "level": "easy",
+   "reason": "It needs only a simple loop with a set or a nested pair check, but there is one detail to get right: \"distinct elements\" means distinct positions, so a single zero must not pair with itself.",
+   "prompt_sha256": "ef80f17f1b2e75c0fe624723014f9010cc14ec00372b81507577d88896ad1128"
+  },
+  "HumanEval/44": {
+   "level": "easy",
+   "reason": "It is a short, well-known repeated division loop that collects remainders, where the only details to get right are the digit order and the zero input.",
+   "prompt_sha256": "47d5d3717132c420c602343cbe66bd0117e88393e94d647869b55bef64ea2281"
+  },
+  "HumanEval/45": {
+   "level": "very easy",
+   "reason": "The solution is a single arithmetic expression, a * h / 2, with no tricky cases.",
+   "prompt_sha256": "00a67e2ab3de1275e81ea43c4607d3b1be86711e3bcecb5040a647e880cc029b"
+  },
+  "HumanEval/46": {
+   "level": "easy",
+   "reason": "The recurrence is given explicitly and needs only a simple iterative loop with four rolling variables, with the small detail of handling the base cases for n < 4 correctly.",
+   "prompt_sha256": "89abada64ed38524fd6946bd71ffae35116f73d625d1076560cf66561880b025"
+  },
+  "HumanEval/47": {
+   "level": "very easy",
+   "reason": "A single standard library call, `statistics.median`, solves it and matches both examples, and the manual version is only a sort plus one odd/even condition.",
+   "prompt_sha256": "1dbd5f857363dc48e434a40cd2b0f9eefa4fc160b3242d12a74262ee6fb39403"
+  },
+  "HumanEval/48": {
+   "level": "very easy",
+   "reason": "The solution is a single direct comparison of the string with its reverse (`text == text[::-1]`), and the empty string needs no special handling.",
+   "prompt_sha256": "e8b97efff1122dd09057f4961b5c4404c31105e8e9dbb4a55ba95ccf30674610"
+  },
+  "HumanEval/49": {
+   "level": "very easy",
+   "reason": "It is solved in one direct step with the built-in `pow(2, n, p)` or a simple loop that multiplies by 2 and reduces modulo p, with no tricky case beyond n = 0, which both handle naturally.",
+   "prompt_sha256": "0695633117e9198ae33e4366a5098e57be4002d132418e94a6e9b0dbe4e5b250"
+  },
+  "HumanEval/50": {
+   "level": "very easy",
+   "reason": "The encoder is given, so decoding only requires copying its one-line expression and changing +5 to -5, with Python's modulo handling the wraparound correctly.",
+   "prompt_sha256": "bf080d22a7d6e87131779c77df7b706c366a48da9c8628f0d3972c20ffa9fae5"
+  },
+  "HumanEval/51": {
+   "level": "very easy",
+   "reason": "It is a single filter over the characters of the string with one membership test against the vowels in both cases, and the empty string and newlines need no special handling.",
+   "prompt_sha256": "5226a7490ab7e0725643dd2d26520d3df705e34afdcd7b28aba7f640bcb17e41"
+  },
+  "HumanEval/52": {
+   "level": "very easy",
+   "reason": "It is a single pass over the list with one comparison, expressible as `all(x < t for x in l)`, and the empty list is handled naturally with no tricky case.",
+   "prompt_sha256": "f14725c3305c55e87504b936c45c9e3e077b9f00e1bf46df580c1047b9566254"
+  },
+  "HumanEval/53": {
+   "level": "very easy",
+   "reason": "The task is a single direct step, returning `x + y`, with no tricky cases.",
+   "prompt_sha256": "a3e0539293e8c1913c52ea5d23104914fe294a67054c537a088a1ba87f7c0527"
+  },
+  "HumanEval/54": {
+   "level": "very easy",
+   "reason": "The solution is a single direct comparison of the two sets of characters, `set(s0) == set(s1)`, with no tricky cases.",
+   "prompt_sha256": "046e35957e1372029685498bd6de6145ad9ee6bdcbc128f4522fc1eb7dffd4b9"
+  },
+  "HumanEval/55": {
+   "level": "very easy",
+   "reason": "The function needs only one simple loop that updates two variables, with the standard base cases handled naturally and no tricky edge cases.",
+   "prompt_sha256": "a4bd22a5913fc0472ddd19c7517c23f907b10512f3171c88dda6d58f3e15848c"
+  },
+  "HumanEval/56": {
+   "level": "easy",
+   "reason": "It needs only a single loop with a depth counter, with one detail to get right: returning False as soon as the depth goes negative, as well as checking that it ends at zero.",
+   "prompt_sha256": "35f3b6034447f9cf979f93bfa24549de198cd410abd12ced52daaa022aac53f2"
+  },
+  "HumanEval/57": {
+   "level": "very easy",
+   "reason": "It takes one direct check, comparing the list to its sorted version in ascending or descending order, and empty lists or equal elements need no special handling.",
+   "prompt_sha256": "a9be2971afccfed6807e05cbc59900d803e5fbde8821a9c865d3a13ffc4ecf64"
+  },
+  "HumanEval/58": {
+   "level": "very easy",
+   "reason": "The solution is a single direct expression, `sorted(set(l1) & set(l2))`, which handles uniqueness, intersection and order with no tricky case.",
+   "prompt_sha256": "cdbf96db132f1ad446969a89face6daecd315292729bf31e89de5960aa7f8c7f"
+  },
+  "HumanEval/59": {
+   "level": "easy",
+   "reason": "It needs only a short trial-division loop that divides out each factor and handles the remaining cofactor greater than 1, a well-known pattern with one small detail to get right.",
+   "prompt_sha256": "9ced7ad4a8fd78d8266cb705114e41420089983ad5ea5aa488fcc9cb61efd8ec"
+  },
+  "HumanEval/60": {
+   "level": "very easy",
+   "reason": "The task is a single direct expression, such as `sum(range(1, n + 1))` or `n * (n + 1) // 2`, with no tricky case.",
+   "prompt_sha256": "73a815a16e46b920f489189f164366db2b13d254c72ce8f0e22ce4b664d14703"
+  },
+  "HumanEval/61": {
+   "level": "easy",
+   "reason": "A single loop with a depth counter solves it, with only two details to get right: returning False as soon as the depth goes negative, and checking that it is zero at the end.",
+   "prompt_sha256": "f7b4b2604c862a6afaed5e625fed16b6845bafffdff7c2a2dc234bb7702a2eb7"
+  },
+  "HumanEval/62": {
+   "level": "very easy",
+   "reason": "It takes a single list comprehension multiplying each coefficient by its index and dropping the first, and empty or constant inputs naturally give an empty list.",
+   "prompt_sha256": "fe96cc60a66124a2c84b4f481bdb6aec3cdf10e880f9104f8ffb24c15d36007d"
+  },
+  "HumanEval/63": {
+   "level": "very easy",
+   "reason": "The recurrence and base cases are given explicitly, so the solution is one simple loop that updates three variables, with no tricky case.",
+   "prompt_sha256": "0bae60f954576f5a8b68683ff4f8e157df893ada897a246b7a5b36835f623251"
+  },
+  "HumanEval/64": {
+   "level": "easy",
+   "reason": "It is a simple vowel count with a few details to get right: case-insensitivity (shown only in the example), the special rule for a final 'y', and safe handling of an empty string.",
+   "prompt_sha256": "7e1a2bd87c85d42ff091d38856243fa166c3e8ed8f2152e37eb8faf79ca21f79"
+  },
+  "HumanEval/65": {
+   "level": "easy",
+   "reason": "It only needs a string conversion and slicing, but there are details to get right: the special case where shift exceeds the number of digits returns the reversed digits, and a shift equal to the length must return the number unchanged.",
+   "prompt_sha256": "8c4b6974ab97fb19e479e269651eb19f4f6867e6f6493ae0693450a878ef0ec8"
+  },
+  "HumanEval/66": {
+   "level": "very easy",
+   "reason": "It takes a single pass over the string, summing `ord(c)` for characters where `c.isupper()` is true, and the empty string naturally gives 0 with no special handling.",
+   "prompt_sha256": "307b8f01f27042706786c104365f24b7915063bc52e10de575cbf2f722f4aa62"
+  },
+  "HumanEval/67": {
+   "level": "very easy",
+   "reason": "The solution is a single direct step: extract the two integers from a fixed-format string with a split or regex and subtract them from n, with no tricky cases.",
+   "prompt_sha256": "211beb34859d9294f4c62b415c29fbc90993a423d39df4412201969f6c57bd48"
+  },
+  "HumanEval/68": {
+   "level": "easy",
+   "reason": "It takes a single pass to find the smallest even value and its first index, with only small details to handle: the tie-break by index and returning an empty list when the array is empty or has no even values.",
+   "prompt_sha256": "c50768f9e0a85c71dc4f5ab7c4bd9edb1463ed3f3d392874276cd420d1536fc6"
+  },
+  "HumanEval/69": {
+   "level": "easy",
+   "reason": "It only takes counting frequencies, filtering the values whose count is at least the value itself, and returning the maximum with a default of -1, which is a few simple steps with one small edge case.",
+   "prompt_sha256": "610c066517cedb75f9c021dd2f306bd8fc8104cf33b5f6076d4f6baf4c8a478e"
+  },
+  "HumanEval/70": {
+   "level": "easy",
+   "reason": "It only requires sorting the list and alternately taking from the front and the back, with minor care for odd lengths and empty input.",
+   "prompt_sha256": "964ac46feb975c581fd8bc3ee15d421297006a24b92b8cbfa111177638083294"
+  },
+  "HumanEval/71": {
+   "level": "easy",
+   "reason": "It takes a triangle inequality check, Heron's formula, and rounding to 2 decimals, which is a few direct steps with the validity condition and the -1 return as the only details to get right.",
+   "prompt_sha256": "a07280a9aa708b7fedd4279857e9ca45210fb72382662cd5a6f3bbae5fde6400"
+  },
+  "HumanEval/72": {
+   "level": "very easy",
+   "reason": "The solution is one direct boolean expression, `q == q[::-1] and sum(q) <= w`, with no tricky case.",
+   "prompt_sha256": "b7e5ef36a3d2aa0a76613c64469d3bfcf79a3ce65905b0051fd8bc810a97dc49"
+  },
+  "HumanEval/73": {
+   "level": "very easy",
+   "reason": "It only needs one simple loop that counts the mismatched pairs between the first half and the mirrored second half, and empty or odd-length arrays need no special handling.",
+   "prompt_sha256": "fadeea10f5270c326d9e1da36b9b096721f2808f61a83ff60a602c0a5c5f60b0"
+  },
+  "HumanEval/74": {
+   "level": "very easy",
+   "reason": "It only requires summing the string lengths of each list and one comparison, with the tie rule handled directly by using `<=`.",
+   "prompt_sha256": "2a331c2aad09cc6720c77960f07713b73d0f19ae5d44d4af101601350a99a2fc"
+  },
+  "HumanEval/75": {
+   "level": "easy",
+   "reason": "It only takes a short trial-division factorization that counts prime factors with multiplicity and checks that the count equals 3, with the small detail that repeated primes (such as 8 = 2*2*2) count and that values below 2 must return false.",
+   "prompt_sha256": "be9a02468ece5ac0de254d7207e61fa1e8c64d58b37f9f1487b2514fea5edcef"
+  },
+  "HumanEval/76": {
+   "level": "easy",
+   "reason": "It needs only a short loop that multiplies or divides by n, but the edge cases n = 1 (infinite loop), x = 1 and n = 0 or negative values need some care.",
+   "prompt_sha256": "e45f7dbef589726f258ba2acbf05d7b6881fab2ef9306b220ff4a7c4cdd941e5"
+  },
+  "HumanEval/77": {
+   "level": "easy",
+   "reason": "The task is a short check, but it requires handling negative integers and avoiding floating-point cube root errors by rounding or using an integer search.",
+   "prompt_sha256": "cddd8378cb134c12954ee939ae229ec00fa8c49806f7d8ae44880edb557363bf"
+  },
+  "HumanEval/78": {
+   "level": "very easy",
+   "reason": "The statement lists the exact prime digits, so the solution is a single loop counting the characters that belong to \"2357BD\", and the empty string needs no special handling.",
+   "prompt_sha256": "3125bb8a27137c5128ad5749ee068844aee75721d6f0909a79c350d8da8c5061"
+  },
+  "HumanEval/79": {
+   "level": "very easy",
+   "reason": "The task is a single direct step: convert the number with the standard library's binary formatting and wrap the result in \"db\" on both sides, with no tricky case.",
+   "prompt_sha256": "12a8fb08bf9d9db03abb9cc7c39e02eb80638e94ea7a44b877049cd0b8a5158f"
+  },
+  "HumanEval/80": {
+   "level": "easy",
+   "reason": "It needs only a length check and one loop over windows of three characters, with the small detail that all three letters must be pairwise distinct, including the first and third.",
+   "prompt_sha256": "362ea14c47d223b52bd0d55fa4e40dba0263cd5b8e0a72807ef93a28c5df7f8f"
+  },
+  "HumanEval/81": {
+   "level": "easy",
+   "reason": "It is a single loop with a threshold lookup, where the only detail to get right is the strict comparisons and the exact cases for 4.0 and 0.0.",
+   "prompt_sha256": "7a5ddd37174a20b5027125dd05f0a6ec68ea955a89863764ba9b8c4006b83ac4"
+  },
+  "HumanEval/82": {
+   "level": "easy",
+   "reason": "It only needs a basic primality check on the string's length, with one detail to get right: lengths 0 and 1 must return False.",
+   "prompt_sha256": "79ae1dcbfaa7b2fea4ade5a50c9211cb1ce595bbcd2f9e3c42d45ce6bb037e7a"
+  },
+  "HumanEval/83": {
+   "level": "easy",
+   "reason": "The solution is a short closed formula (18 * 10^(n-2)) from simple inclusion-exclusion, with one special case to get right at n = 1.",
+   "prompt_sha256": "2944b964b1d41499cf97fa60cbe4ef19abfdc96d5f129bb3bda6940b7cea6d37"
+  },
+  "HumanEval/84": {
+   "level": "very easy",
+   "reason": "The solution is one direct line that sums the decimal digits and converts the result to binary with `bin(...)[2:]`, and N = 0 works without special handling.",
+   "prompt_sha256": "23ee8e0ea360b0f8d6b2fc55995be09fbe193d7cc5ef94fb716d12f9ead90f05"
+  },
+  "HumanEval/85": {
+   "level": "very easy",
+   "reason": "It takes a single pass over the odd-indexed elements with one parity condition, which is a one-line sum with no tricky edge cases.",
+   "prompt_sha256": "6b9a2cce5c68966a5ec47175c79c2ca96891ea587965b98d60582d5149e23731"
+  },
+  "HumanEval/86": {
+   "level": "easy",
+   "reason": "It is a one-line split, sort and join, with a single detail to get right: splitting on ' ' explicitly so that multiple blank spaces are preserved.",
+   "prompt_sha256": "42113970a86d1e3d1b852d8efef8821403902c8d56ad8e294c85b3c8ea3ef07b"
+  },
+  "HumanEval/87": {
+   "level": "easy",
+   "reason": "It takes a simple nested loop over the rows with columns traversed in reverse, and the only detail to get right is the mixed sort order (rows ascending, columns descending), as empty rows need no special handling.",
+   "prompt_sha256": "9ae9751bf52cdd3c1d64d315c78b11fa0973fba0a1b5160241c912d380f9c20b"
+  },
+  "HumanEval/88": {
+   "level": "easy",
+   "reason": "The task is a single call to sorted with a reverse flag set by the parity of the first plus last element, with the empty array as the one edge case to handle.",
+   "prompt_sha256": "0c4fa0b6a5690e69bfb98fca0e72f5ce4617add05a9f0dd548dc1164f7cee7b0"
+  },
+  "HumanEval/89": {
+   "level": "easy",
+   "reason": "It is a simple Caesar cipher with a shift of 4 and wraparound, where the only details are decoding the \"two multiplied to two places\" wording and handling the modulo and non-letter characters.",
+   "prompt_sha256": "ecf3251b91c825d54c3138286695be5cd99d7df0cd629f60e85585562b0ad159"
+  },
+  "HumanEval/90": {
+   "level": "easy",
+   "reason": "It only needs deduplicating, sorting and picking the second element, with the small details of handling duplicates and returning None when fewer than two distinct values exist.",
+   "prompt_sha256": "baabcc72a1814f874e9a6090dcccd3b8e6747a431c91bc9ee192bb66724885c7"
+  },
+  "HumanEval/91": {
+   "level": "easy",
+   "reason": "It takes only a few steps (split on three delimiters, strip whitespace, check the first word), with one detail to get right: matching \"I\" as a whole word rather than as a prefix of words like \"It\" or \"In\".",
+   "prompt_sha256": "a583a0ebd20fcf052ef878658229eeaab88149e6b57232b867e7964423794b6b"
+  },
+  "HumanEval/92": {
+   "level": "very easy",
+   "reason": "It needs only one type check for integers and one condition with three simple sum comparisons, and the examples already show the non-integer case.",
+   "prompt_sha256": "155321bbdab0f6e5f281e6e273cf69b7cdde33567306b469b824886d95e06036"
+  },
+  "HumanEval/93": {
+   "level": "easy",
+   "reason": "It only needs a case swap and a vowel replacement by a shift of 2 letters in one pass, with the small detail of preserving the swapped case for both upper and lower vowels and leaving spaces unchanged.",
+   "prompt_sha256": "8f1d5fbd2b1f0e2a3a40192b5b018be221ad3d3b7d25174bcb37eefc8ee8b76b"
+  },
+  "HumanEval/94": {
+   "level": "easy",
+   "reason": "It combines a few standard steps (a primality test that handles 0 and 1, taking the maximum, and summing the digits), with no non-obvious rule or algorithm.",
+   "prompt_sha256": "3d7d6ff7630e122f27d1cc264a7e28730262ca12ea8beea7d4350e1301bbdd6d"
+  },
+  "HumanEval/95": {
+   "level": "easy",
+   "reason": "It needs only a simple pass over the keys, but with a few conditions to get right: the empty dictionary, non-string keys, and requiring all keys to share the same case rather than each being lower or upper individually.",
+   "prompt_sha256": "14b56c4f4ccbfd0165156d53e9534ed0fd4fb82eed19b04e1e64c46111092030"
+  },
+  "HumanEval/96": {
+   "level": "easy",
+   "reason": "It needs only a simple primality test or sieve over the numbers from 2 to n-1, with small details to get right such as the exclusive upper bound and inputs 0 and 1.",
+   "prompt_sha256": "85fd5a9b7a5170b7188fed8e1eceb0999b0e23da83a078bce643142e279b5a4c"
+  },
+  "HumanEval/97": {
+   "level": "very easy",
+   "reason": "It is a single expression, abs(a) % 10 * (abs(b) % 10), and the only subtlety, negative inputs, is shown explicitly in the examples.",
+   "prompt_sha256": "d25d254e710462421d99dfb3c8101fb3b138648ce4bcfed2c530f35d0034593c"
+  },
+  "HumanEval/98": {
+   "level": "very easy",
+   "reason": "It takes a single loop (or one-line sum) over the even-indexed characters with a simple membership check in \"AEIOU\", and there are no tricky edge cases.",
+   "prompt_sha256": "a48a182498cc93294b2e083ffee2a6c6043f5de58bdaee33d8afecf3033962cd"
+  },
+  "HumanEval/99": {
+   "level": "easy",
+   "reason": "The task is only parsing a string and rounding it, but Python's built-in round uses banker's rounding, so the programmer must handle ties away from zero and negative numbers correctly.",
+   "prompt_sha256": "80fd5ab6a4a146c87f24a5a860e8910a1683b1c8643eb69d09bc76b92ced2f98"
+  },
+  "HumanEval/100": {
+   "level": "very easy",
+   "reason": "The solution is a single list comprehension, `[n + 2*i for i in range(n)]`, because the next number of the same parity is always the current one plus 2, and there is no tricky edge case.",
+   "prompt_sha256": "3a41b0469c90bccdbd4f6d5b232162e743bb991e451bbc0cd70f4921b5052527"
+  },
+  "HumanEval/101": {
+   "level": "very easy",
+   "reason": "Replacing commas with spaces and calling the standard split() solves it in one line, and split() already handles repeated separators and empty input.",
+   "prompt_sha256": "f8b31c1bcfb6da4c3b759fd9a04bcb8cfa676636575a566313666454384ede70"
+  },
+  "HumanEval/102": {
+   "level": "easy",
+   "reason": "It only needs a parity check on y and a comparison with x, but one must handle the empty range and the case where x equals y and is odd.",
+   "prompt_sha256": "fdc1ab873288beadde17013ee72c74f4d89cb90f1913786d9cedcd9b5297da10"
+  },
+  "HumanEval/103": {
+   "level": "easy",
+   "reason": "The solution is a single condition plus the closed-form average (n + m) / 2 and a call to bin, with only the rounding rule at .5 (banker's rounding, as shown by 26.5 giving 26) needing some care.",
+   "prompt_sha256": "68b4baf41c02e91ac53fc5831029503e125d5aef60b6252129080919a62ca60d"
+  },
+  "HumanEval/104": {
+   "level": "easy",
+   "reason": "It only needs a filter that checks that every digit of each number is odd, followed by a sort, which is a couple of simple steps with no tricky edge cases.",
+   "prompt_sha256": "a0e09eef8effe73561495d80553f05e0fb4b5d5f64e232527b05499cc45858b9"
+  },
+  "HumanEval/105": {
+   "level": "easy",
+   "reason": "The task chains a few simple steps (filter to 1–9, sort in descending order, map to names), and the only detail to get right is ignoring out-of-range values.",
+   "prompt_sha256": "da7e8832a3c610772142d6c1d1c5f003d5bcfbfc3cabc7f105559ab859e20a9c"
+  },
+  "HumanEval/106": {
+   "level": "easy",
+   "reason": "It takes a single loop with a parity condition and running or direct computation of factorial and sum, the only detail to get right being the 1-based indexing.",
+   "prompt_sha256": "f2f417cbce1c5ecaa9ae4b5af7a97d558b2172b34216949a68abbe74f39f3406"
+  },
+  "HumanEval/107": {
+   "level": "very easy",
+   "reason": "With n at most 1000, a single loop from 1 to n with a string-reversal palindrome check and a parity count solves it directly, and the only detail is to include n itself.",
+   "prompt_sha256": "0553abccaeb8d0755cb9d57575844e017998d4ffc25dc6a6c04b132e411f6b48"
+  },
+  "HumanEval/108": {
+   "level": "easy",
+   "reason": "It is a simple count over digit sums, with one detail to get right: the first digit of a negative number counts as negative while the remaining digits stay positive.",
+   "prompt_sha256": "d638fbf4b8256931328fe11b36056f3d306a13f8d430058492ec43737283f596"
+  },
+  "HumanEval/109": {
+   "level": "easy",
+   "reason": "The task reduces to checking whether the array is a rotation of its sorted version, for example by counting descents cyclically or trying each rotation, with only the empty input as a small detail to handle.",
+   "prompt_sha256": "d18931f239fffb510a12cc8c6c4dbcc959d2133585f397b6c004f39274487b0e"
+  },
+  "HumanEval/110": {
+   "level": "easy",
+   "reason": "It only requires noticing that the answer is \"YES\" exactly when the total count of even numbers across both lists is at least the length of lst1, which takes a simple count and one comparison.",
+   "prompt_sha256": "1ba3b1089f3d21d229723c6044f5ce54518f8772842a01d5d756e530b4b15351"
+  },
+  "HumanEval/111": {
+   "level": "easy",
+   "reason": "It takes only a few steps: split the string, count the letters, find the maximum and keep the ties, with one detail to get right, the empty input.",
+   "prompt_sha256": "00163d2a51813b8055c5316aa7371d29e642deb26b4f344efb43a9d66a862408"
+  },
+  "HumanEval/112": {
+   "level": "very easy",
+   "reason": "The task is a one-line character filter followed by a direct comparison with the reversed string, and empty inputs need no special handling.",
+   "prompt_sha256": "8409519cc5602ebdb9464e99bebb5a8849ea4af3a2e185a3a98db93e29432fcc"
+  },
+  "HumanEval/113": {
+   "level": "easy",
+   "reason": "It only needs counting odd digits per string and formatting a sentence, with the one detail of replacing exactly the right i's in the template (for example, not the \"i\" in a way that breaks the expected wording shown in the examples).",
+   "prompt_sha256": "cbea60f5a6b150435e595ef43eb2b4f4e8e3ae3a42b1a16562f5f32123187b57"
+  },
+  "HumanEval/114": {
+   "level": "easy",
+   "reason": "It is a direct application of Kadane's well-known algorithm with a minimum instead of a maximum, a single short loop whose only detail is handling the non-empty sub-array requirement when all numbers are positive.",
+   "prompt_sha256": "31b8f05cc5e7960b1c8e8883be7735280dba2fe789be891b9d702bb9651c3882"
+  },
+  "HumanEval/115": {
+   "level": "easy",
+   "reason": "The solution is a single sum over rows of the ceiling of the row's unit count divided by the capacity, with the one detail that rounding up must happen per well and not on the total.",
+   "prompt_sha256": "c81e3d50bd6c1c1cd6c758ca0b3f1db8943118d73a1ce79b31d3de87e09e94b3"
+  },
+  "HumanEval/116": {
+   "level": "easy",
+   "reason": "It is a single sort with a composite key (count of ones, then value), but the programmer must get the tie-break right and handle negative numbers, which appear in the examples despite the \"non-negative\" statement and work with bin(x).count('1').",
+   "prompt_sha256": "cd5027f6e88277289990714edd1356c8818af8059a503b9769ed99a033c3d8fd"
+  },
+  "HumanEval/117": {
+   "level": "easy",
+   "reason": "It takes a split, a consonant count per word and a filter, with only the small details of handling uppercase vowels and treating \"y\" as a consonant to get right.",
+   "prompt_sha256": "d183517e7e30087473104db76426eb88d71b1e9f012f2abdf406fd3ba1dcb35f"
+  },
+  "HumanEval/118": {
+   "level": "easy",
+   "reason": "It takes a single right-to-left scan over the interior characters, checking that each is a vowel with consonant neighbours, with only small details to get right such as upper and lower case, excluded end positions and short words.",
+   "prompt_sha256": "58b5979695df1d73b563510292f0ed84ac3dae7a5e779125bd235698642f6524"
+  },
+  "HumanEval/119": {
+   "level": "easy",
+   "reason": "It takes a simple balance-counter check that never goes negative and ends at zero, applied to the two possible concatenation orders, which is a few steps with one detail to get right.",
+   "prompt_sha256": "6b93a50191ea2a43fef7073e013bae83f6614d847f1f2e1cfd9d8266b672b940"
+  },
+  "HumanEval/120": {
+   "level": "easy",
+   "reason": "The solution is just sorting and slicing the last k elements, but the k = 0 case is a detail to get right because arr[-0:] returns the whole list instead of an empty one.",
+   "prompt_sha256": "39fbee91e9385e9c06e9a4291756ac75316a2704105a517c5364480cc52ba5da"
+  },
+  "HumanEval/121": {
+   "level": "very easy",
+   "reason": "It is a single pass over the even-indexed elements with one oddness condition, writable as a one-line sum with no tricky edge cases.",
+   "prompt_sha256": "4a683d7e1792c8dcfab8338002eeca41a1e9f6346bfa627c88547659cc2913df"
+  },
+  "HumanEval/122": {
+   "level": "easy",
+   "reason": "It is a single filter-and-sum over the first k elements, with one detail to get right: negative numbers, where the digit count must ignore the minus sign (for example by using abs).",
+   "prompt_sha256": "40198a8fac0a9bea6e96de4dafcba02fba72be2ad2f88519d56d43978c385a32"
+  },
+  "HumanEval/123": {
+   "level": "easy",
+   "reason": "It takes a simple loop that simulates the sequence, collects the odd terms and sorts them, with only small details to get right, such as including the final 1, handling n = 1 and using integer division.",
+   "prompt_sha256": "39f6baad8517f3a02f16e80dfc2535e62e89b60fe0457c1179804a696d70728a"
+  },
+  "HumanEval/124": {
+   "level": "easy",
+   "reason": "It needs only a format check on mm-dd-yyyy and a few range conditions by month, with small details to get right such as empty input, wrong separators and non-digit characters.",
+   "prompt_sha256": "aa8c6badebf9c9addd78b6aef30fe8ac31fb9b98c92a768dfa1831e5fbf16079"
+  },
+  "HumanEval/125": {
+   "level": "easy",
+   "reason": "It needs only three simple branches using standard split operations and a one-line count, with minor details to get right, such as the odd-index parity of letters and the whitespace check.",
+   "prompt_sha256": "241e57c4af4c097a8c9a38d3ae3cc674b8e6c52c890578619138e364456400af"
+  },
+  "HumanEval/126": {
+   "level": "easy",
+   "reason": "It needs only a simple ascending-order check plus one detail to get right: \"more than 1 duplicate\" means a number may appear twice but not three times.",
+   "prompt_sha256": "182aacb6188ad9b7ec6c6799d51ce622348745933f3f9b671c1dd4c03973403b"
+  },
+  "HumanEval/127": {
+   "level": "easy",
+   "reason": "It takes only a max/min intersection computation followed by a simple primality test, with small details to get right such as length being end minus start and handling lengths below 2 or negative.",
+   "prompt_sha256": "2f6fb62ccbfb6d52dd531255764150a086a57e9eec754455a3c356553eb7491d"
+  },
+  "HumanEval/128": {
+   "level": "easy",
+   "reason": "It only needs a sum of absolute values multiplied by a sign product, with small details to handle for zeros and the empty array returning None.",
+   "prompt_sha256": "1555718f3edb1e42f83abc6e23faf67c3643a37f906c969b9e5a69b46ee2b811"
+  },
+  "HumanEval/129": {
+   "level": "medium",
+   "reason": "The code is short, but the solver must see that the minimum path starts at 1 and alternates between 1 and its smallest neighbor, an insight that is not stated and that replaces an exponential path search, while also handling grid borders and the parity of k.",
+   "prompt_sha256": "c0e8f581523dee0ffb6a086ee72d529b555a6d616ae3da92f2b1c72678f075cc"
+  },
+  "HumanEval/130": {
+   "level": "easy",
+   "reason": "The solution is a simple loop with an even/odd rule, but one must notice that tri(n + 1) for odd n is computed directly from the even formula, and handle the base cases n = 0 and n = 1.",
+   "prompt_sha256": "d860f06ec560250dc9bde4bf9966d139ce1f0c7da4c87dffb9b9d475a11cc4c4"
+  },
+  "HumanEval/131": {
+   "level": "easy",
+   "reason": "It takes one simple loop over the digits with a parity filter, plus one detail to get right: returning 0 instead of 1 when there are no odd digits.",
+   "prompt_sha256": "9d279a80fb268bf5cf83ee8b13aa4eaaa86a67ffa92485ceedfed53bb1d1a90b"
+  },
+  "HumanEval/132": {
+   "level": "medium",
+   "reason": "The code is short, but the solver must see that the task reduces to finding \"[[]]\" as a non-contiguous subsequence, which is not obvious from the wording and is easily confused with ordinary balanced-bracket matching.",
+   "prompt_sha256": "a42f5e18226480680b7be70c3fe5ed14f338a0f999610eef26302a5736936567"
+  },
+  "HumanEval/133": {
+   "level": "very easy",
+   "reason": "It is a single pass that applies the standard library's math.ceil to each element, squares it and sums the results, and the empty list and negative numbers need no special handling.",
+   "prompt_sha256": "dfb845cd78cade8ef4c50ea9829d7b31e295558a79cfe68e0dd24c69389586f4"
+  },
+  "HumanEval/134": {
+   "level": "easy",
+   "reason": "It takes only a check that the last character is a letter and that it is preceded by a space or stands alone, but the empty string, trailing space and single-character inputs need some care.",
+   "prompt_sha256": "1d0e0467901303ebb61b52827e1a3e6da645439b05be0f909295436d5843a720"
+  },
+  "HumanEval/135": {
+   "level": "very easy",
+   "reason": "A single loop comparing each element with its predecessor and keeping the last index where it is smaller solves it, and the -1 default handles the empty and sorted cases naturally.",
+   "prompt_sha256": "9f8b3d78e008ea3fb793cbe5f40fbc17e92397fa33aca12641b263e7ae05a853"
+  },
+  "HumanEval/136": {
+   "level": "easy",
+   "reason": "It only needs two filters with max and min, plus the small details of excluding zero and returning None when a group is empty.",
+   "prompt_sha256": "4a04b880b584a65790d6397da2e6281fc76a8146c822d1eda7127e20912f9b6e"
+  },
+  "HumanEval/137": {
+   "level": "easy",
+   "reason": "It only needs normalizing string inputs by replacing a comma with a dot, converting to float, comparing, and returning the original value, with the one detail of preserving the input type and handling equality.",
+   "prompt_sha256": "f47f200b144c832254796d27c1222dae9a4fed66b7c495b69e1d0c200a108fa5"
+  },
+  "HumanEval/138": {
+   "level": "very easy",
+   "reason": "The solution is a single condition, n >= 8 and n % 2 == 0, which follows directly from the smallest sum 2+2+2+2 and needs only a trivial observation.",
+   "prompt_sha256": "11581f32fd263ced2f42c7ee732048f0229eaa7c6ef095450e13d3a84c6bf545"
+  },
+  "HumanEval/139": {
+   "level": "very easy",
+   "reason": "A single simple loop that accumulates a running factorial and multiplies it into the result solves it, with no tricky edge cases.",
+   "prompt_sha256": "d5767bcde88f90c7dbca8797e08a3681053b8fc2c9ddb10156ea92f2e9facccd"
+  },
+  "HumanEval/140": {
+   "level": "easy",
+   "reason": "It needs a single regex substitution or a short scan, with one detail to get right: runs of more than two spaces become a single dash, while runs of one or two become one underscore per space.",
+   "prompt_sha256": "4468ba368fcb65c9da62a58d5a97e3d8d38839cca01bd3b3ba9b381a2aeb9d37"
+  },
+  "HumanEval/141": {
+   "level": "easy",
+   "reason": "It only needs a few direct checks (digit count, single dot, first character an ASCII letter, allowed extension), with minor details such as an empty prefix and Latin-only letters to get right.",
+   "prompt_sha256": "4e3b7308db2a8a685b643076c8398bed73beb79773041f74de9c7d2fe0e03e66"
+  },
+  "HumanEval/142": {
+   "level": "easy",
+   "reason": "It is a single loop over indexes with three simple branches fully specified in the statement, the only detail being that multiples of 3 take precedence over multiples of 4.",
+   "prompt_sha256": "af9a5b3d3c0fe61fa7fa6200308e37bb89257cef5a3645a8e380d8eae2924b8d"
+  },
+  "HumanEval/143": {
+   "level": "easy",
+   "reason": "It takes only a few standard steps (split, test each word length for primality, join), with one detail to get right: length 1 is not prime.",
+   "prompt_sha256": "ae4baf9b4bcb047942dbc5cf483826c699d41c446aad4fbbb2573a317c0e1e7d"
+  },
+  "HumanEval/144": {
+   "level": "easy",
+   "reason": "It only needs splitting two strings on \"/\", converting to integers, and checking that the product of numerators is divisible by the product of denominators, with the one detail of using integer modulo rather than float division.",
+   "prompt_sha256": "b4e6d33a52909af7b8ed2762f7dcb0d39a0f50eef9eb3963b05c744dd23e53ad"
+  },
+  "HumanEval/145": {
+   "level": "easy",
+   "reason": "It is a stable sort with a digit-sum key, but the programmer must infer from the example that the first digit of a negative number counts as negative (e.g. -12 gives -1+2=1), which is one tricky detail to get right.",
+   "prompt_sha256": "418d68986fecb3d53cec6d2e3a3bb1197314ae2ae7505addb72de4393dcc8ea7"
+  },
+  "HumanEval/146": {
+   "level": "easy",
+   "reason": "It needs a single loop with a few simple conditions (greater than 10, first digit odd, last digit odd), with only the small detail of extracting the first digit, for example through string conversion.",
+   "prompt_sha256": "e964fcc4f7d83653b753f215cc59d2a486992944f6fa5ccb8e169c7c3febb82f"
+  },
+  "HumanEval/147": {
+   "level": "easy",
+   "reason": "A direct brute-force triple loop solves it, and even the efficient version only needs the simple observation that a[i] mod 3 is 0 when i ≡ 2 (mod 3) and 1 otherwise, followed by summing two binomial coefficients.",
+   "prompt_sha256": "cbe099ae2301dfeeb9b0410f5d77f8804e83ca3cbe204662f2362f22150dda3a"
+  },
+  "HumanEval/148": {
+   "level": "easy",
+   "reason": "It only needs an ordered list of planets, a validity check, index lookup with the two positions put in order, and an exclusive slice, with small details such as reversed arguments and invalid names.",
+   "prompt_sha256": "acaae242999106692c0c232d735168f2aab729516a0fa4050ebd919ceefe0c1b"
+  },
+  "HumanEval/149": {
+   "level": "easy",
+   "reason": "It takes only a filter on even length and a sort with the compound key (length, alphabetical), so the one detail to get right is the tie-breaking order.",
+   "prompt_sha256": "56a266beeb7d611a90acf5f9a4c1db04b187f7c0e9b7eeb00ab28558ccbc06d8"
+  },
+  "HumanEval/150": {
+   "level": "easy",
+   "reason": "It only needs a simple trial-division primality test followed by a conditional return, with the small detail of treating n less than 2 as not prime.",
+   "prompt_sha256": "2bce44584ad72802196011eb04639eb0872d60cbc074af8fbef5ac2a9722d3a2"
+  },
+  "HumanEval/151": {
+   "level": "easy",
+   "reason": "It is a single filter-and-sum over the list, but the programmer must combine several conditions correctly (odd, non-negative, and integer rather than float), which adds a small detail beyond a one-step loop.",
+   "prompt_sha256": "6cb3b902b63390b5509158bcb19f0d311300a6c8df17f5f444ee5acaf14d4199"
+  },
+  "HumanEval/152": {
+   "level": "very easy",
+   "reason": "The task is a single element-wise absolute difference over two equal-length lists, solved by one zip comprehension with no tricky cases.",
+   "prompt_sha256": "bf7ae7d233f8f926cb3922362cf30d7cf46429e3936af106d03665aea433870d"
+  },
+  "HumanEval/153": {
+   "level": "easy",
+   "reason": "It takes a few simple steps: count uppercase and lowercase letters, take the maximum with the first-in-list tie-break (which Python's max gives by default), and format the string.",
+   "prompt_sha256": "91708cf75f62bea800f87fa6203c1b2f04d7c8123ff3cc4a464728f25425795c"
+  },
+  "HumanEval/154": {
+   "level": "easy",
+   "reason": "It only requires generating each rotation of the second word and checking substring membership in the first, with the empty second word as the one small detail to handle.",
+   "prompt_sha256": "d4d746f802faedb224fa206d65283284884a10a3cbbcc32501184440847b746a"
+  },
+  "HumanEval/155": {
+   "level": "very easy",
+   "reason": "It takes one simple loop over the digits of the absolute value with a parity check, and the only detail, the negative sign, is shown in the example and handled by abs().",
+   "prompt_sha256": "1c2ed967a8b4830c1b23167c10443c2b8f6e00e07a6cb9b7f973a6935a1b5ebd"
+  },
+  "HumanEval/156": {
+   "level": "easy",
+   "reason": "It is a well-known greedy loop over a value-to-symbol table, where the only detail to get right is including the subtractive forms (iv, ix, xl, xc, cd, cm) and returning lowercase.",
+   "prompt_sha256": "0894a44efe7c6b6323033f7d28f97abfced6bb1cee7a29ac2032fbd9027e6cbe"
+  },
+  "HumanEval/157": {
+   "level": "very easy",
+   "reason": "The solution is a single direct condition checking the Pythagorean theorem for the three possible hypotenuses (or after sorting the sides), with no tricky case beyond the unspecified order of the sides.",
+   "prompt_sha256": "a4bf95afc13167e8a50d65e665845cd5572e7bfbd597b800587b1ce920aa9be3"
+  },
+  "HumanEval/158": {
+   "level": "easy",
+   "reason": "It needs only one selection by number of unique characters with a lexicographical tie-break, which a sort or min with a key of (-len(set(w)), w) handles, so the tie-break direction is the only detail to get right.",
+   "prompt_sha256": "d74331d2b3644356edb80f5659dba461679814c3c2154e7ab26c824901bd4845"
+  },
+  "HumanEval/159": {
+   "level": "very easy",
+   "reason": "The solution is one direct step: take the minimum of need and remaining, add it to number and subtract it from remaining, with no tricky edge case.",
+   "prompt_sha256": "8c350683f9d1e8ab9aae1753b560419d5f1bbc3766db026b0c20f92a69bac1c7"
+  },
+  "HumanEval/160": {
+   "level": "easy",
+   "reason": "It only takes interleaving the operands and operators into a string and calling eval, which handles precedence and the right associativity of `**`, so the one detail to get right is relying on Python's own evaluation rather than folding left to right.",
+   "prompt_sha256": "deb1b8aca3fc466ce700f0b0141567740969ace03dfb0e392eefb9bfa5537266"
+  },
+  "HumanEval/161": {
+   "level": "easy",
+   "reason": "It takes a simple case swap plus one condition, checking whether any letter exists and reversing the string if not, all of which standard string methods handle directly.",
+   "prompt_sha256": "d98aafc6da61927aa3a3beeb465c41561bd9afa90a51b1f5c693c3b08f7bd3b0"
+  },
+  "HumanEval/162": {
+   "level": "very easy",
+   "reason": "It takes a single standard library call (hashlib.md5 on the encoded text, then hexdigest) plus one explicitly stated condition returning None for an empty string.",
+   "prompt_sha256": "943d865bec063b031e4584fdc313c662d648baffa53c4021b3b1a917811b916f"
+  },
+  "HumanEval/163": {
+   "level": "easy",
+   "reason": "It is a simple filter over a range, but one must handle swapped bounds and notice that only single even digits (2, 4, 6, 8) count, so that 10 to 14 returns an empty list.",
+   "prompt_sha256": "99fe2080a992de781492f1140a8d7f9e13c445cfa1faf02c95cfe2897721f17f"
+  }
+ }
+}

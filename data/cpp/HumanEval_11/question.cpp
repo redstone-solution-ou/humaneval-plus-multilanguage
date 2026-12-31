@@ -1,0 +1,12 @@
+#include <stdexcept>
+#include <string>
+
+/// Performs a binary XOR on two strings and returns the result as a string.
+///
+/// Both inputs, `a` and `b`, consist only of the characters '0' and '1'.
+///
+/// Example:
+///   string_xor("010", "110") returns "100"
+std::string string_xor(const std::string& a, const std::string& b) {
+    throw std::logic_error("not implemented");
+}

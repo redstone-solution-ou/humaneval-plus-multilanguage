@@ -1,0 +1,4 @@
+#!/bin/sh
+# Compile C# files into test.dll, against the reference assemblies of .NET 10.
+exec dotnet /opt/dotnet-sdk/Roslyn/bincore/csc.dll -nologo -noconfig -langversion:latest -nullable:enable \
+    -target:exe -out:test.dll @/opt/hep/dotnet-refs.rsp "$@"

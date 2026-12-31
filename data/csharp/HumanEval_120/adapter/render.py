@@ -1,0 +1,6 @@
+def render(case, args, expected) -> str:
+    def array(values):
+        return "new long[] { " + ", ".join(L.long(v) for v in values) + " }"
+
+    arr, k = args
+    return f"Check({L.int(case)}, {array(arr)}, {L.long(k)}, {array(expected)})"

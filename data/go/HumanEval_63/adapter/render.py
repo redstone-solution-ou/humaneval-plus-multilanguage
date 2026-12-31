@@ -1,0 +1,4 @@
+def render(case, args, expected) -> str:
+    n = L.int(int(args[0]))
+    want = L.str(str(int(expected)))
+    return f"check(t, {case}, {n}, {want})"

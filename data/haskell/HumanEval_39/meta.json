@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/39",
+ "language": "haskell",
+ "entry_point": "prime_fib",
+ "question": "question.hs",
+ "solution": "Solution.hs",
+ "first_solution": "adapter/first_solution.hs",
+ "valid": true,
+ "tests": [
+  "Main.hs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.106,
+   "summary": {
+    "rendered": 12,
+    "chunks": 1,
+    "files": [
+     "Main.hs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.145,
+   "run_seconds": 0.013,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.052,
+   "run_seconds": 0.013,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test: not implemented\nCallStack (from HasCallStack):\n  error, called at ./Solution.hs:19:14 in main:Solution\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:204:5 in ghc-internal:GHC.Internal.Exception\n  error, called at ./Solution.hs:19:14 in main:Solution\n\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 12,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 11,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.107,
+    "summary": {
+     "rendered": 12,
+     "chunks": 1,
+     "files": [
+      "Main.hs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.224,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 11,
+   "failed_cases": [
+    11
+   ],
+   "failure_text": "case 11: got 99194853094755497, expected 198389706189510995\n",
+   "failed_step": "run",
+   "output": "ok 0 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 1 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 2 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 3 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 4 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 5 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 6 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 7 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 8 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 9 20dbaeb2eaba4c71acbbfcdbe7c1d519\nok 10 20dbaeb2eaba4c71acbbfcdbe7c1d519\ncase 11: got 99194853094755497, expected 198389706189510995\n",
+   "ok": {
+    "printed": 11,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 12,
+   "kept": 12,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 12,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "707454d9a8e24522",
+  "test_sha256": {
+   "Main.hs": "0a2a890b3ae0364d79ecafa981159e15c3390b39f9123bdadf282c61a1ceb6c6"
+  }
+ },
+ "cases": {
+  "total": 12,
+  "kept": 12,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "ghc",
+   "-O0",
+   "-outputdir",
+   "build",
+   "-o",
+   "test",
+   "-with-rtsopts=-M4g -K1g",
+   "Main.hs"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "625e5f851b872909",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.423,
+   "run_seconds": 0.024,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

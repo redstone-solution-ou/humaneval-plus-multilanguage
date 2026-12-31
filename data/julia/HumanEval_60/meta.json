@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/60",
+ "language": "julia",
+ "entry_point": "sum_to_n",
+ "question": "question.jl",
+ "solution": "solution.jl",
+ "first_solution": "adapter/first_solution.jl",
+ "valid": true,
+ "tests": [
+  "runtests.jl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 160,
+    "chunks": 4,
+    "files": [
+     "runtests.jl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.306,
+   "run_seconds": 0.613,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 160,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.244,
+   "run_seconds": 2.271,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "ERROR: LoadError: not implemented\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] sum_to_n(n::Int64)\n   @ Main ~/job/question/solution.jl:25\n [3] check(c::Int64, n::Int64, expected::Int64)\n   @ Main ~/job/question/runtests.jl:5\n [4] chunk_0000()\n   @ Main ~/job/question/runtests.jl:13\n [5] top-level scope\n   @ ~/job/question/runtests.jl:344\n [6] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [8] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/question/runtests.jl:344\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 160,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 159,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 160,
+     "chunks": 4,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.322,
+   "run_seconds": 2.393,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 159,
+   "failed_cases": [
+    159
+   ],
+   "failure_text": "ERROR: LoadError: case 159: got 505515, expected 505516\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, n::Int64, expected::Int64)\n   @ Main ~/job/changed/runtests.jl:7\n [3] chunk_0003()\n   @ Main ~/job/changed/runtests.jl:340\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:347\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:347\nok 0 37216c6954f1737b7b24e77c159fad5a\nok 1 37216c6954f1737b7b24e77c159fad5a\nok 2 37216c6954f1737b7b24e77c159fad5a\nok 3 37216c6954f1737b7b24e77c159fad5a\nok 4 37216c6954f1737b7b24e77c159fad5a\nok 5 37216c6954f1737b7b24e77c159fad5a\nok 6 37216c6954f1737b7b24e77c159fad5a\nok 7 37216c6954f1737b7b24e77c159fad5a\nok 8 37216c6954f1737b7b24e77c159fad5a\nok 9 37216c6954f1737b7b24e77c159fad5a\nok 10 37216c6954f1737b7b24e77c159fad5a\nok 11 37216c6954f1737b7b24e77c159fad5a\nok 12 37216c6954f1737b7b24e77c159fad5a\nok 13 37216c6954f1737b7b24e77c159fad5a\nok 14 37216c6954f1737b7b24e77c159fad5a\nok 15 37216c6954f1737b7b24e77c159fad5a\nok 16 37216c6954f1737b7b24e77c159fad5a\nok 17 37216c6954f1737b7b24e77c159fad5a\nok 18 37216c6954f1737b7b24e77c159fad5a\nok 19 37216c6954f1737b7b24e77c159fad5a\nok 20 37216c6954f1737b7b24e77c159fad5a\nok 21 37216c6954f1737b7b24e77c159fad5a\nok 22 37216c6954f1737b7b24e77c159fad5a\nok 23 37216c6954f1737b7b24e77c159fad5a\nok 24 37216c6954f1737b7b24e77c159fad5a\nok 25 37216c6954f1737b7b24e77c159fad5a\nok 26 37216c6954f1737b7b24e77c159fad5a\nok 27 37216c6954f1737b7b24e77c159fad5a\nok 28 37216c6954f1737b7b24e77c159fad5a\nok 29 37216c6954f1737b7b24e77c159fad5a\nok 30 37216c6954f1737b7b24e77c159fad5a\nok 31 37216c6954f1737b7b24e77c159fad5a\nok 32 37216c6954f1737b7b24e77c159fad5a\nok 33 37216c6954f1737b7b24e77c159fad5a\nok 34 37216c6954f1737b7b24e77c159fad5a\nok 35 37216c6954f1737b7b24e77c159fad5a\nok 36 37216c6954f1737b7b24e77c159fad5a\nok 37 37216c6954f1737b7b24e77c159fad5a\nok 38 37216c6954f1737b7b24e77c159fad5a\nok 39 37216c6954f1737b7b24e77c159fad5a\nok 40 37216c6954f1737b7b24e77c159fad5a\nok 41 37216c6954f1737b7b24e77c159fad5a\nok 42 37216c6954f1737b7b24e77c159fad5a\nok 43 37216c6954f1737b7b24e77c159fad5a\nok 44 37216c6954f1737b7b24e77c159fad5a\nok 45 37216c6954f1737b7b24e77c159fad5a\nok 46 37216c6954f1737b7b24e77c159fad5a\nok 47 37216c6954f1737b7b24e77c159fad5a\nok 48 37216c6954f1737b7b24e77c159fad5a\nok 49 37216c6954f1737b7b24e77c159fad5a\nok 50 37216c6954f1737b7b24e77c159fad5a\nok 51 37216c6954f1737b7b24e77c159fad5a\nok 52 37216c6954f1737b7b24e77c159fad5a\nok 53 37216c6954f1737b7b24e77c159fad5a\nok 54 37216c6954f1737b7b24e77c159fad5a\nok 55 37216c6954f1737b7b24e77c159fad5a\nok 56 37216c6954f1737b7b24e77c159fad5a\nok 57 37216c6954f1737b7b24e77c159fad5a\nok 58 37216c6954f1737b7b24e77c159fad5a\nok 59 37216c6954f1737b7b24e77c159fad5a\nok 60 37216c6954f1737b7b24e77c159fad5a\nok 61 37216c6954f1737b7b24e77c159fad5a\nok 62 37216c6954f1737b7b24e77c159fad5a\nok 63 372",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 159: got 505515, expected 505516\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, n::Int64, expected::Int64)\n   @ Main ~/job/changed/runtests.jl:7\n [3] chunk_0003()\n   @ Main ~/job/changed/runtests.jl:340\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:347\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:347\nok 0 37216c6954f1737b7b24e77c159fad5a\nok 1 37216c6954f1737b7b24e77c159fad5a\nok 2 37216c6954f1737b7b24e77c159fad5a\nok 3 37216c6954f1737b7b24e77c159fad5a\nok 4 37216c6954f1737b7b24e77c159fad5a\nok 5 37216c6954f1737b7b24e77c159fad5a\nok 6 37216c6954f1737b7b24e77c159fad5a\nok 7 37216c6954f1737b7b24e77c159fad5a\nok 8 37216c6954f1737b7b24e77c159fad5a\nok 9 37216c6954f1737b7b24e77c159fad5a\nok 10 37216c6954f1737b7b24e77c159fad5a\nok 11 37216c6954f1737b7b24e77c159fad5a\nok 12 37216c6954f1737b7b24e77c159fad5a\nok 13 37216c6954f1737b7b24e77c159fad5a\nok 14 37216c6954f1737b7b24e77c159fad5a\nok 15 37216c6954f1737b7b24e77c159fad5a\nok 16 37216c6954f1737b7b24e77c159fad5a\nok 17 37216c6954f1737b7b24e77c159fad5a\nok 18 37216c6954f1737b7b24e77c159fad5a\nok 19 37216c6954f1737b7b24e77c159fad5a\nok 20 37216c6954f1737b7b24e77c159fad5a\nok 21 37216c6954f1737b7b24e77c159fad5a\nok 22 37216c6954f1737b7b24e77c159fad5a\nok 23 37216c6954f1737b7b24e77c159fad5a\nok 24 37216c6954f1737b7b24e77c159fad5a\nok 25 37216c6954f1737b7b24e77c159fad5a\nok 26 37216c6954f1737b7b24e77c159fad5a\nok 27 37216c6954f1737b7b24e77c159fad5a\nok 28 37216c6954f1737b7b24e77c159fad5a\nok 29 37216c6954f1737b7b24e77c159fad5a\nok 30 37216c6954f1737b7b24e77c159fad5a\nok 31 37216c6954f1737b7b24e77c159fad5a\nok 32 37216c6954f1737b7b24e77c159fad5a\nok 33 37216c6954f1737b7b24e77c159fad5a\nok 34 37216c6954f1737b7b24e77c159fad5a\nok 35 37216c6954f1737b7b24e77c159fad5a\nok 36 37216c6954f1737b7b24e77c159fad5a\nok 37 37216c6954f1737b7\n[...]\nok 109 37216c6954f1737b7b24e77c159fad5a\nok 110 37216c6954f1737b7b24e77c159fad5a\nok 111 37216c6954f1737b7b24e77c159fad5a\nok 112 37216c6954f1737b7b24e77c159fad5a\nok 113 37216c6954f1737b7b24e77c159fad5a\nok 114 37216c6954f1737b7b24e77c159fad5a\nok 115 37216c6954f1737b7b24e77c159fad5a\nok 116 37216c6954f1737b7b24e77c159fad5a\nok 117 37216c6954f1737b7b24e77c159fad5a\nok 118 37216c6954f1737b7b24e77c159fad5a\nok 119 37216c6954f1737b7b24e77c159fad5a\nok 120 37216c6954f1737b7b24e77c159fad5a\nok 121 37216c6954f1737b7b24e77c159fad5a\nok 122 37216c6954f1737b7b24e77c159fad5a\nok 123 37216c6954f1737b7b24e77c159fad5a\nok 124 37216c6954f1737b7b24e77c159fad5a\nok 125 37216c6954f1737b7b24e77c159fad5a\nok 126 37216c6954f1737b7b24e77c159fad5a\nok 127 37216c6954f1737b7b24e77c159fad5a\nok 128 37216c6954f1737b7b24e77c159fad5a\nok 129 37216c6954f1737b7b24e77c159fad5a\nok 130 37216c6954f1737b7b24e77c159fad5a\nok 131 37216c6954f1737b7b24e77c159fad5a\nok 132 37216c6954f1737b7b24e77c159fad5a\nok 133 37216c6954f1737b7b24e77c159fad5a\nok 134 37216c6954f1737b7b24e77c159fad5a\nok 135 37216c6954f1737b7b24e77c159fad5a\nok 136 37216c6954f1737b7b24e77c159fad5a\nok 137 37216c6954f1737b7b24e77c159fad5a\nok 138 37216c6954f1737b7b24e77c159fad5a\nok 139 37216c6954f1737b7b24e77c159fad5a\nok 140 37216c6954f1737b7b24e77c159fad5a\nok 141 37216c6954f1737b7b24e77c159fad5a\nok 142 37216c6954f1737b7b24e77c159fad5a\nok 143 37216c6954f1737b7b24e77c159fad5a\nok 144 37216c6954f1737b7b24e77c159fad5a\nok 145 37216c6954f1737b7b24e77c159fad5a\nok 146 37216c6954f1737b7b24e77c159fad5a\nok 147 37216c6954f1737b7b24e77c159fad5a\nok 148 37216c6954f1737b7b24e77c159fad5a\nok 149 37216c6954f1737b7b24e77c159fad5a\nok 150 37216c6954f1737b7b24e77c159fad5a\nok 151 37216c6954f1737b7b24e77c159fad5a\nok 152 37216c6954f1737b7b24e77c159fad5a\nok 153 37216c6954f1737b7b24e77c159fad5a\nok 154 37216c6954f1737b7b24e77c159fad5a\nok 155 37216c6954f1737b7b24e77c159fad5a\nok 156 37216c6954f1737b7b24e77c159fad5a\nok 157 37216c6954f1737b7b24e77c159fad5a\nok 158 37216c6954f1737b7b24e77c159fad5a\n",
+   "ok": {
+    "printed": 159,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 160,
+   "kept": 160,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 160,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "4b39b71b668e9787",
+  "test_sha256": {
+   "runtests.jl": "f62a228bba89b6d7860b84bce93acc75bee7f120e869637d1898f6fadd5c7c5b"
+  }
+ },
+ "cases": {
+  "total": 160,
+  "kept": 160,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "julia",
+   "--startup-file=no",
+   "--history-file=no",
+   "-e",
+   "include(\"solution.jl\")"
+  ]
+ ],
+ "run": [
+  "julia",
+  "--startup-file=no",
+  "--history-file=no",
+  "runtests.jl"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "8dec6e0b513c4210",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.379,
+   "run_seconds": 0.915,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 160,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

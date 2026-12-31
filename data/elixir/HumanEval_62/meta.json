@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/62",
+ "language": "elixir",
+ "entry_point": "derivative",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.168,
+   "summary": {
+    "rendered": 953,
+    "chunks": 20,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.079,
+   "run_seconds": 2.442,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 953,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.215,
+   "run_seconds": 2.95,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"coefficients\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 22 │   def derivative(coefficients) do\n    │                  ~~~~~~~~~~~~\n    │\n    └─ solution.ex:22:18: Solution.derivative/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:29\n     ** (RuntimeError) not implemented\n     code: check(0, [3, 1, 2, 4, 5], [1, 4, 12, 20])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:30: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:132\n     ** (RuntimeError) not implemented\n     code: check(50, [6, 0, 0, 0, 6, 0, 0, 0, 0, 1, 7, 0, 0, 0, 8, 0], [0, 0, 0, 24, 0, 0, 0, 0, 9, 70, 0, 0, 0, 112, 0])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:133: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:235\n     ** (RuntimeError) not implemented\n     code: check(100, [2, 0, 0, 3, 0, 1, 0, 0, -2, 0, 6], [0, 0, 9, 0, 5, 0, 0, -16, 0, 60])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:236: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:338\n     ** (RuntimeError) not implemented\n     code: check(150, [3.5, -2.8, -4.4, 0, 3.5], [-2.8, -8.8, 0, 14.0])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:339: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:441\n     ** (RuntimeError) not implemented\n     code: check(200, [10, -25, 0, 63, -40, -8, 10, 0, -25], [-25, 0, 189, -160, -40, 60, 0, -200])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:442: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:544\n     ** (RuntimeError) not implemented\n     code: check(250, [0, 1, 0, 0, 1,\n[...]\ntionTest)\n     test.exs:1471\n     ** (RuntimeError) not implemented\n     code: check(700, [9, 2, 0, 3, 0, 3, 0, 6, 0, 1, 4, 0], [2, 0, 9, 0, 15, 0, 42, 0, 9, 40, 0])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1472: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1574\n     ** (RuntimeError) not implemented\n     code: check(750, [-7, 0, 1, 0, -7, 1, 0, 1, 0, 1, 1], [0, 2, 0, -28, 5, 0, 7, 0, 9, 10])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1575: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1677\n     ** (RuntimeError) not implemented\n     code: check(800, [0, 0, -1, 0, 0, 0, 0, 0, 0, -40], [0, -2, 0, 0, 0, 0, 0, 0, -360])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1678: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1780\n     ** (RuntimeError) not implemented\n     code: check(850, [-1, -3, -2, -5, -4, -5, -3], [-3, -4, -15, -16, -25, -18])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1781: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1883\n     ** (RuntimeError) not implemented\n     code: check(900, [10, -5, 6, 0, 5, 63, 1, -1, 0, -1, 11, 0], [-5, 12, 0, 20, 315, 6, -7, 0, -9, 110, 0])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1884: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1986\n     ** (RuntimeError) not implemented\n     code: check(950, [10, 3, 1, 0, -1, -3, 4, -6, -9, -5], [3, 2, 0, -4, -15, 24, -42, -72, -45])\n     stacktrace:\n       solution.ex:23: Solution.derivative/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1987: (test)\n\n\nFinished in 1.2 seconds (1.2s on load, 0.00s async, 0.00s sync)\n20 tests, 20 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 953,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 952,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.184,
+    "summary": {
+     "rendered": 953,
+     "chunks": 20,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.158,
+   "run_seconds": 2.422,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 952,
+   "failed_cases": [
+    952
+   ],
+   "failure_text": "     case 952: got [-40, -4, -9, -16], expected [-40, -4, -9, -15]\n     code: check(952, [-5, -40, -2, -3, -4], [-40, -4, -9, -15])\n     stacktrace:\n       test.exs:1991: (test)\n\n\nFinished in 1.2 seconds (1.1s on load, 0.00s async, 0.07s sync)\n20 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 b8151d986317ca5b410dd584003f38d8\nok 1 b8151d986317ca5b410dd584003f38d8\nok 2 b8151d986317ca5b410dd584003f38d8\nok 3 b8151d986317ca5b410dd584003f38d8\nok 4 b8151d986317ca5b410dd584003f38d8\nok 5 b8151d986317ca5b410dd584003f38d8\nok 6 b8151d986317ca5b410dd584003f38d8\nok 7 b8151d986317ca5b410dd584003f38d8\nok 8 b8151d986317ca5b410dd584003f38d8\nok 9 b8151d986317ca5b410dd584003f38d8\nok 10 b8151d986317ca5b410dd584003f38d8\nok 11 b8151d986317ca5b410dd584003f38d8\nok 12 b8151d986317ca5b410dd584003f38d8\nok 13 b8151d986317ca5b410dd584003f38d8\nok 14 b8151d986317ca5b410dd584003f38d8\nok 15 b8151d986317ca5b410dd584003f38d8\nok 16 b8151d986317ca5b410dd584003f38d8\nok 17 b8151d986317ca5b410dd584003f38d8\nok 18 b8151d986317ca5b410dd584003f38d8\nok 19 b8151d986317ca5b410dd584003f38d8\nok 20 b8151d986317ca5b410dd584003f38d8\nok 21 b8151d986317ca5b410dd584003f38d8\nok 22 b8151d986317ca5b410dd584003f38d8\nok 23 b8151d986317ca5b410dd584003f38d8\nok 24 b8151d986317ca5b410dd584003f38d8\nok 25 b8151d986317ca5b410dd584003f38d8\nok 26 b8151d986317ca5b410dd584003f38d8\nok 27 b8151d986317ca5b410dd584003f38d8\nok 28 b8151d986317ca5b410dd584003f38d8\nok 29 b8151d986317ca5b410dd584003f38d8\nok 30 b8151d986317ca5b410dd584003f38d8\nok 31 b8151d986317ca5b410dd584003f38d8\nok 32 b8151d986317ca5b410dd584003f38d8\nok 33 b8151d986317ca5b410dd584003f38d8\nok 34 b8151d986317ca5b410dd584003f38d8\nok 35 b8151d986317ca5b410dd584003f38d8\nok 36 b8151d986317ca5b410dd584003f38d8\nok 37 b8151d986317ca5b410dd584003f38d8\nok 38 b8151d986317ca5b410dd584003f38d8\nok 39 b8151d986317ca5b410dd584003f38d8\nok 40 b8151d986317ca5b410dd584003f38d8\nok 41 b8151d986317ca5b410dd584003f38d8\nok 42 b8151d986317ca5b410dd584003f38d8\nok 43 b8151d986317ca5b410dd584003f38d8\nok 44 b8151d986317ca5b410dd584003f38d8\nok 45 b8151d986317ca5b410dd584003f38d8\nok 46 b8151d986317ca5b410dd584003f38d8\nok 47 b8151d986317ca5b410dd584003f38d8\nok 48 b8151d986317ca5b410dd584003f38d8\nok 49 b8151d986317ca5b410dd584003f38d8\n.ok 50 b8151d986\n[...]\n 910 b8151d986317ca5b410dd584003f38d8\nok 911 b8151d986317ca5b410dd584003f38d8\nok 912 b8151d986317ca5b410dd584003f38d8\nok 913 b8151d986317ca5b410dd584003f38d8\nok 914 b8151d986317ca5b410dd584003f38d8\nok 915 b8151d986317ca5b410dd584003f38d8\nok 916 b8151d986317ca5b410dd584003f38d8\nok 917 b8151d986317ca5b410dd584003f38d8\nok 918 b8151d986317ca5b410dd584003f38d8\nok 919 b8151d986317ca5b410dd584003f38d8\nok 920 b8151d986317ca5b410dd584003f38d8\nok 921 b8151d986317ca5b410dd584003f38d8\nok 922 b8151d986317ca5b410dd584003f38d8\nok 923 b8151d986317ca5b410dd584003f38d8\nok 924 b8151d986317ca5b410dd584003f38d8\nok 925 b8151d986317ca5b410dd584003f38d8\nok 926 b8151d986317ca5b410dd584003f38d8\nok 927 b8151d986317ca5b410dd584003f38d8\nok 928 b8151d986317ca5b410dd584003f38d8\nok 929 b8151d986317ca5b410dd584003f38d8\nok 930 b8151d986317ca5b410dd584003f38d8\nok 931 b8151d986317ca5b410dd584003f38d8\nok 932 b8151d986317ca5b410dd584003f38d8\nok 933 b8151d986317ca5b410dd584003f38d8\nok 934 b8151d986317ca5b410dd584003f38d8\nok 935 b8151d986317ca5b410dd584003f38d8\nok 936 b8151d986317ca5b410dd584003f38d8\nok 937 b8151d986317ca5b410dd584003f38d8\nok 938 b8151d986317ca5b410dd584003f38d8\nok 939 b8151d986317ca5b410dd584003f38d8\nok 940 b8151d986317ca5b410dd584003f38d8\nok 941 b8151d986317ca5b410dd584003f38d8\nok 942 b8151d986317ca5b410dd584003f38d8\nok 943 b8151d986317ca5b410dd584003f38d8\nok 944 b8151d986317ca5b410dd584003f38d8\nok 945 b8151d986317ca5b410dd584003f38d8\nok 946 b8151d986317ca5b410dd584003f38d8\nok 947 b8151d986317ca5b410dd584003f38d8\nok 948 b8151d986317ca5b410dd584003f38d8\nok 949 b8151d986317ca5b410dd584003f38d8\n.ok 950 b8151d986317ca5b410dd584003f38d8\nok 951 b8151d986317ca5b410dd584003f38d8\n\n\n  1) test cases 0019 (SolutionTest)\n     test.exs:1986\n     case 952: got [-40, -4, -9, -16], expected [-40, -4, -9, -15]\n     code: check(952, [-5, -40, -2, -3, -4], [-40, -4, -9, -15])\n     stacktrace:\n       test.exs:1991: (test)\n\n\nFinished in 1.2 seconds (1.1s on load, 0.00s async, 0.07s sync)\n20 tests, 1 failure\n",
+   "ok": {
+    "printed": 952,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 953,
+   "kept": 953,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 953,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "92e280f69a329eca",
+  "test_sha256": {
+   "test.exs": "47205348c419e361b261dd1b329d38690081c9b5795f04ad248f2b554972bed5"
+  }
+ },
+ "cases": {
+  "total": 953,
+  "kept": 953,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "19533e886add6f35",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.737,
+   "run_seconds": 3.524,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 953,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

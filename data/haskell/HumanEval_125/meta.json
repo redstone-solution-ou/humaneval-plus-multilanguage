@@ -1,0 +1,223 @@
+{
+ "task_id": "HumanEval/125",
+ "language": "haskell",
+ "entry_point": "split_words",
+ "question": "question.hs",
+ "solution": "Solution.hs",
+ "first_solution": "adapter/first_solution.hs",
+ "valid": true,
+ "tests": [
+  "Main.hs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.138,
+   "summary": {
+    "rendered": 811,
+    "chunks": 17,
+    "files": [
+     "Main.hs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 5.112,
+   "run_seconds": 0.037,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 4.875,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test: not implemented\nCallStack (from HasCallStack):\n  error, called at ./Solution.hs:29:18 in main:Solution\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:204:5 in ghc-internal:GHC.Internal.Exception\n  error, called at ./Solution.hs:29:18 in main:Solution\n\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 811,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 810,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.138,
+    "summary": {
+     "rendered": 811,
+     "chunks": 17,
+     "files": [
+      "Main.hs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 5.073,
+   "run_seconds": 0.043,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 810,
+   "failed_cases": [
+    810
+   ],
+   "failure_text": "case 810: got Words [\"dThis\",\"text\",\"contains\",\"no\",\"whitespaces\",\"but\",\"has\",\"commas,a\",\"period,\",\"and\",\"odd-oretters\",\"such\",\"as\",\"Testing\",\"error\",\"handling\",\"when\",\"None\",\"is\",\"passed\",\"asameterbd,\",\"fhhjrtvxz\"], expected Words [\"dThis\",\"text\",\"contains\",\"no\",\"whitespaces\",\"but\",\"has\",\"commas,a\",\"period,\",\"and\",\"odd-oretters\",\"such\",\"as\",\"Testing\",\"error\",\"handling\",\"when\",\"None\",\"is\",\"passed\",\"asameterbd,\",\"fhhjrtvxzx\"]\n",
+   "failed_step": "run",
+   "output": "ok 0 bac633094f923160c3c6ccd5e9bbcf1c\nok 1 bac633094f923160c3c6ccd5e9bbcf1c\nok 2 bac633094f923160c3c6ccd5e9bbcf1c\nok 3 bac633094f923160c3c6ccd5e9bbcf1c\nok 4 bac633094f923160c3c6ccd5e9bbcf1c\nok 5 bac633094f923160c3c6ccd5e9bbcf1c\nok 6 bac633094f923160c3c6ccd5e9bbcf1c\nok 7 bac633094f923160c3c6ccd5e9bbcf1c\nok 8 bac633094f923160c3c6ccd5e9bbcf1c\nok 9 bac633094f923160c3c6ccd5e9bbcf1c\nok 10 bac633094f923160c3c6ccd5e9bbcf1c\nok 11 bac633094f923160c3c6ccd5e9bbcf1c\nok 12 bac633094f923160c3c6ccd5e9bbcf1c\nok 13 bac633094f923160c3c6ccd5e9bbcf1c\nok 14 bac633094f923160c3c6ccd5e9bbcf1c\nok 15 bac633094f923160c3c6ccd5e9bbcf1c\nok 16 bac633094f923160c3c6ccd5e9bbcf1c\nok 17 bac633094f923160c3c6ccd5e9bbcf1c\nok 18 bac633094f923160c3c6ccd5e9bbcf1c\nok 19 bac633094f923160c3c6ccd5e9bbcf1c\nok 20 bac633094f923160c3c6ccd5e9bbcf1c\nok 21 bac633094f923160c3c6ccd5e9bbcf1c\nok 22 bac633094f923160c3c6ccd5e9bbcf1c\nok 23 bac633094f923160c3c6ccd5e9bbcf1c\nok 24 bac633094f923160c3c6ccd5e9bbcf1c\nok 25 bac633094f923160c3c6ccd5e9bbcf1c\nok 26 bac633094f923160c3c6ccd5e9bbcf1c\nok 27 bac633094f923160c3c6ccd5e9bbcf1c\nok 28 bac633094f923160c3c6ccd5e9bbcf1c\nok 29 bac633094f923160c3c6ccd5e9bbcf1c\nok 30 bac633094f923160c3c6ccd5e9bbcf1c\nok 31 bac633094f923160c3c6ccd5e9bbcf1c\nok 32 bac633094f923160c3c6ccd5e9bbcf1c\nok 33 bac633094f923160c3c6ccd5e9bbcf1c\nok 34 bac633094f923160c3c6ccd5e9bbcf1c\nok 35 bac633094f923160c3c6ccd5e9bbcf1c\nok 36 bac633094f923160c3c6ccd5e9bbcf1c\nok 37 bac633094f923160c3c6ccd5e9bbcf1c\nok 38 bac633094f923160c3c6ccd5e9bbcf1c\nok 39 bac633094f923160c3c6ccd5e9bbcf1c\nok 40 bac633094f923160c3c6ccd5e9bbcf1c\nok 41 bac633094f923160c3c6ccd5e9bbcf1c\nok 42 bac633094f923160c3c6ccd5e9bbcf1c\nok 43 bac633094f923160c3c6ccd5e9bbcf1c\nok 44 bac633094f923160c3c6ccd5e9bbcf1c\nok 45 bac633094f923160c3c6ccd5e9bbcf1c\nok 46 bac633094f923160c3c6ccd5e9bbcf1c\nok 47 bac633094f923160c3c6ccd5e9bbcf1c\nok 48 bac633094f923160c3c6ccd5e9bbcf1c\nok 49 bac633094f923160c3c6ccd5e9bbcf1c\nok 50 bac633094f923160c3c6ccd5e9bbcf1c\nok 51 bac633094f92316\n[...]\nd5e9bbcf1c\nok 771 bac633094f923160c3c6ccd5e9bbcf1c\nok 772 bac633094f923160c3c6ccd5e9bbcf1c\nok 773 bac633094f923160c3c6ccd5e9bbcf1c\nok 774 bac633094f923160c3c6ccd5e9bbcf1c\nok 775 bac633094f923160c3c6ccd5e9bbcf1c\nok 776 bac633094f923160c3c6ccd5e9bbcf1c\nok 777 bac633094f923160c3c6ccd5e9bbcf1c\nok 778 bac633094f923160c3c6ccd5e9bbcf1c\nok 779 bac633094f923160c3c6ccd5e9bbcf1c\nok 780 bac633094f923160c3c6ccd5e9bbcf1c\nok 781 bac633094f923160c3c6ccd5e9bbcf1c\nok 782 bac633094f923160c3c6ccd5e9bbcf1c\nok 783 bac633094f923160c3c6ccd5e9bbcf1c\nok 784 bac633094f923160c3c6ccd5e9bbcf1c\nok 785 bac633094f923160c3c6ccd5e9bbcf1c\nok 786 bac633094f923160c3c6ccd5e9bbcf1c\nok 787 bac633094f923160c3c6ccd5e9bbcf1c\nok 788 bac633094f923160c3c6ccd5e9bbcf1c\nok 789 bac633094f923160c3c6ccd5e9bbcf1c\nok 790 bac633094f923160c3c6ccd5e9bbcf1c\nok 791 bac633094f923160c3c6ccd5e9bbcf1c\nok 792 bac633094f923160c3c6ccd5e9bbcf1c\nok 793 bac633094f923160c3c6ccd5e9bbcf1c\nok 794 bac633094f923160c3c6ccd5e9bbcf1c\nok 795 bac633094f923160c3c6ccd5e9bbcf1c\nok 796 bac633094f923160c3c6ccd5e9bbcf1c\nok 797 bac633094f923160c3c6ccd5e9bbcf1c\nok 798 bac633094f923160c3c6ccd5e9bbcf1c\nok 799 bac633094f923160c3c6ccd5e9bbcf1c\nok 800 bac633094f923160c3c6ccd5e9bbcf1c\nok 801 bac633094f923160c3c6ccd5e9bbcf1c\nok 802 bac633094f923160c3c6ccd5e9bbcf1c\nok 803 bac633094f923160c3c6ccd5e9bbcf1c\nok 804 bac633094f923160c3c6ccd5e9bbcf1c\nok 805 bac633094f923160c3c6ccd5e9bbcf1c\nok 806 bac633094f923160c3c6ccd5e9bbcf1c\nok 807 bac633094f923160c3c6ccd5e9bbcf1c\nok 808 bac633094f923160c3c6ccd5e9bbcf1c\nok 809 bac633094f923160c3c6ccd5e9bbcf1c\ncase 810: got Words [\"dThis\",\"text\",\"contains\",\"no\",\"whitespaces\",\"but\",\"has\",\"commas,a\",\"period,\",\"and\",\"odd-oretters\",\"such\",\"as\",\"Testing\",\"error\",\"handling\",\"when\",\"None\",\"is\",\"passed\",\"asameterbd,\",\"fhhjrtvxz\"], expected Words [\"dThis\",\"text\",\"contains\",\"no\",\"whitespaces\",\"but\",\"has\",\"commas,a\",\"period,\",\"and\",\"odd-oretters\",\"such\",\"as\",\"Testing\",\"error\",\"handling\",\"when\",\"None\",\"is\",\"passed\",\"asameterbd,\",\"fhhjrtvxzx\"]\n",
+   "ok": {
+    "printed": 810,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 811,
+   "kept": 811,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 811,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "65940a2dc12b1956",
+  "test_sha256": {
+   "Main.hs": "4178918852c2ce3e44b552d0cb44d3326ebfaf60471fc79616456af173d39dac"
+  }
+ },
+ "cases": {
+  "total": 811,
+  "kept": 811,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "ghc",
+   "-O0",
+   "-outputdir",
+   "build",
+   "-o",
+   "test",
+   "-with-rtsopts=-M4g -K1g",
+   "Main.hs"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "efb0ded6ac1e3bab",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 5.755,
+   "run_seconds": 0.039,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "The question said that only a space selects the whitespace split and that empty words are never in the list, against the Python problem, and the solution followed it; both now split on commas with the empty words kept when the text has no whitespace.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The comma branch kept the empty parts between adjacent commas, while the reference replaces commas with spaces and splits on whitespace, so no word is empty.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:25:31+00:00"
+  }
+ ]
+}

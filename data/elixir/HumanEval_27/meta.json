@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/27",
+ "language": "elixir",
+ "entry_point": "flip_case",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.138,
+   "summary": {
+    "rendered": 975,
+    "chunks": 20,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.124,
+   "run_seconds": 2.134,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 975,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.401,
+   "run_seconds": 2.92,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"string\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 21 │   def flip_case(string) do\n    │                 ~~~~~~\n    │\n    └─ solution.ex:21:17: Solution.flip_case/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"\", \"\")\n     stacktrace:\n       solution.ex:22: Solution.flip_case/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"toTe me\", \"TOtE ME\")\n     stacktrace:\n       solution.ex:22: Solution.flip_case/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"FunFlippFlipping cases is so easy!i  Cases Is So Easy!\", \"fUNfLIPPfLIPPING CASES IS SO EASY!I  cASES iS sO eASY!\")\n     stacktrace:\n       solution.ex:22: Solution.flip_case/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"tHe q\\u{989}\\u{9a6}\\u{9be}\\u{9b9}\\u{9b0}\\u{9a3}uIck bROwn fOX jUMPed over the LAZY DOG\", \"ThE Q\\u{989}\\u{9a6}\\u{9be}\\u{9b9}\\u{9b0}\\u{9a3}UiCK BroWN Fox JumpED OVER THE lazy dog\")\n     stacktrace:\n       solution.ex:22: Solution.flip_case/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"\\u{41a}\\u{41a}\\u{430}\\u{440}\\u{43b}\", \"\\u{43a}\\u{43a}\\u{410}\\u{420}\\u{41b}\")\n     stacktrace:\n       solution.ex:22: Solution.flip_case/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:427: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:529\n     ** (RuntimeError) not impl\n[...]\n not implemented\n     code: check(900, \"\\u{443}\\u{43a}\\u{440}\\u{43b}\\u{430}\\u{bf}Habla usted espa\\u{f1}ol? S\\u{ed}ente no..\\u{43b}\\u{430}\", \"\\u{423}\\u{41a}\\u{420}\\u{41b}\\u{410}\\u{bf}hABLA USTED ESPA\\u{d1}OL? s\\u{cd}ENTE NO..\\u{41b}\\u{410}\")\n     stacktrace:\n       solution.ex:22: Solution.flip_case/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"tropoc\\u{3c0}\\u{3b5}\\u{3b9}\\u{3c1}\\u{3b1}\\u{3c4}\\u{3ad}\\u{3bf}\\u{3bc}\\u{3b1}\\u{3b9}\\u{98f}\\u{99f}\\u{9bf}\\u{3b3}\\u{3bd}\\u{3ce}\\u{3bc}\\u{3b7}\\u{3bd} \\u{98f}\\u{995}\\u{99f}tHe q\\u{3c4}uIck \\u{3c0}\\u{3b5}\\u{3b9}\\u{3c1}\\u{3b1}\\u{3c4}\\u{3ad}\\u{3bf}\\u{3bc}\\u{3b1}\\u{3b9}\\u{98f}\\u{99f}\\u{9bf}\\u{3b3}\\u{3bd}\\u{3ce}\\u{3bc}\\u{3b7}\\u{3bd} \\u{98f}\\u{995}\\u{99f}tHe q\\u{3c4}uIck bROwn fOX jUMPed ovePr the LAZY DOG\\u{9bf} \\u{989}\\u{9a6}\\u{9be}\\u{9b9}\\u{9b0}Qui\\u{41a}\\u{43b}\\u{430}\\u{440}\\u{44b}\\u{9cd}\\u{9b0} bROwn fOX jUMPed ovePr the L\\u{3bc}AZY DOG\\u{9bf} \\u{989}\\u{9a6}\\u{9be}\\u{9b9}\\u{9b0}Qui\\u{41a}\\u{43b}\\u{430}\\u{440}\\u{44b}\\u{9cd}\\u{9b0}o.ealmente\", \"TROPOC\\u{3a0}\\u{395}\\u{399}\\u{3a1}\\u{391}\\u{3a4}\\u{388}\\u{39f}\\u{39c}\\u{391}\\u{399}\\u{98f}\\u{99f}\\u{9bf}\\u{393}\\u{39d}\\u{38f}\\u{39c}\\u{397}\\u{39d} \\u{98f}\\u{995}\\u{99f}ThE Q\\u{3a4}UiCK \\u{3a0}\\u{395}\\u{399}\\u{3a1}\\u{391}\\u{3a4}\\u{388}\\u{39f}\\u{39c}\\u{391}\\u{399}\\u{98f}\\u{99f}\\u{9bf}\\u{393}\\u{39d}\\u{38f}\\u{39c}\\u{397}\\u{39d} \\u{98f}\\u{995}\\u{99f}ThE Q\\u{3a4}UiCK BroWN Fox JumpED OVEpR THE lazy dog\\u{9bf} \\u{989}\\u{9a6}\\u{9be}\\u{9b9}\\u{9b0}qUI\\u{43a}\\u{41b}\\u{410}\\u{420}\\u{42b}\\u{9cd}\\u{9b0} BroWN Fox JumpED OVEpR THE l\\u{39c}azy dog\\u{9bf} \\u{989}\\u{9a6}\\u{9be}\\u{9b9}\\u{9b0}qUI\\u{43a}\\u{41b}\\u{410}\\u{420}\\u{42b}\\u{9cd}\\u{9b0}O.EALMENTE\")\n     stacktrace:\n       solution.ex:22: Solution.flip_case/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1972: (test)\n\n\nFinished in 0.9 seconds (0.9s on load, 0.00s async, 0.01s sync)\n20 tests, 20 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 975,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 974,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.141,
+    "summary": {
+     "rendered": 975,
+     "chunks": 20,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.876,
+   "run_seconds": 2.823,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 974,
+   "failed_cases": [
+    974
+   ],
+   "failure_text": "     case 974: got \"¿hкАРЛABLA\", expected \"¿hкАРЛABLAx\"\n     code: check(974, \"\\u{bf}H\\u{41a}\\u{430}\\u{440}\\u{43b}abla\", \"\\u{bf}h\\u{43a}\\u{410}\\u{420}\\u{41b}ABLAx\")\n     stacktrace:\n       test.exs:2020: (test)\n\n\nFinished in 1.1 seconds (1.0s on load, 0.00s async, 0.1s sync)\n20 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 ccafabda1e6c6f666b0251f85ccae1f9\nok 1 ccafabda1e6c6f666b0251f85ccae1f9\nok 2 ccafabda1e6c6f666b0251f85ccae1f9\nok 3 ccafabda1e6c6f666b0251f85ccae1f9\nok 4 ccafabda1e6c6f666b0251f85ccae1f9\nok 5 ccafabda1e6c6f666b0251f85ccae1f9\nok 6 ccafabda1e6c6f666b0251f85ccae1f9\nok 7 ccafabda1e6c6f666b0251f85ccae1f9\nok 8 ccafabda1e6c6f666b0251f85ccae1f9\nok 9 ccafabda1e6c6f666b0251f85ccae1f9\nok 10 ccafabda1e6c6f666b0251f85ccae1f9\nok 11 ccafabda1e6c6f666b0251f85ccae1f9\nok 12 ccafabda1e6c6f666b0251f85ccae1f9\nok 13 ccafabda1e6c6f666b0251f85ccae1f9\nok 14 ccafabda1e6c6f666b0251f85ccae1f9\nok 15 ccafabda1e6c6f666b0251f85ccae1f9\nok 16 ccafabda1e6c6f666b0251f85ccae1f9\nok 17 ccafabda1e6c6f666b0251f85ccae1f9\nok 18 ccafabda1e6c6f666b0251f85ccae1f9\nok 19 ccafabda1e6c6f666b0251f85ccae1f9\nok 20 ccafabda1e6c6f666b0251f85ccae1f9\nok 21 ccafabda1e6c6f666b0251f85ccae1f9\nok 22 ccafabda1e6c6f666b0251f85ccae1f9\nok 23 ccafabda1e6c6f666b0251f85ccae1f9\nok 24 ccafabda1e6c6f666b0251f85ccae1f9\nok 25 ccafabda1e6c6f666b0251f85ccae1f9\nok 26 ccafabda1e6c6f666b0251f85ccae1f9\nok 27 ccafabda1e6c6f666b0251f85ccae1f9\nok 28 ccafabda1e6c6f666b0251f85ccae1f9\nok 29 ccafabda1e6c6f666b0251f85ccae1f9\nok 30 ccafabda1e6c6f666b0251f85ccae1f9\nok 31 ccafabda1e6c6f666b0251f85ccae1f9\nok 32 ccafabda1e6c6f666b0251f85ccae1f9\nok 33 ccafabda1e6c6f666b0251f85ccae1f9\nok 34 ccafabda1e6c6f666b0251f85ccae1f9\nok 35 ccafabda1e6c6f666b0251f85ccae1f9\nok 36 ccafabda1e6c6f666b0251f85ccae1f9\nok 37 ccafabda1e6c6f666b0251f85ccae1f9\nok 38 ccafabda1e6c6f666b0251f85ccae1f9\nok 39 ccafabda1e6c6f666b0251f85ccae1f9\nok 40 ccafabda1e6c6f666b0251f85ccae1f9\nok 41 ccafabda1e6c6f666b0251f85ccae1f9\nok 42 ccafabda1e6c6f666b0251f85ccae1f9\nok 43 ccafabda1e6c6f666b0251f85ccae1f9\nok 44 ccafabda1e6c6f666b0251f85ccae1f9\nok 45 ccafabda1e6c6f666b0251f85ccae1f9\nok 46 ccafabda1e6c6f666b0251f85ccae1f9\nok 47 ccafabda1e6c6f666b0251f85ccae1f9\nok 48 ccafabda1e6c6f666b0251f85ccae1f9\nok 49 ccafabda1e6c6f666b0251f85ccae1f9\n.ok 50 ccafabda1\n[...]\nae1f9\nok 933 ccafabda1e6c6f666b0251f85ccae1f9\nok 934 ccafabda1e6c6f666b0251f85ccae1f9\nok 935 ccafabda1e6c6f666b0251f85ccae1f9\nok 936 ccafabda1e6c6f666b0251f85ccae1f9\nok 937 ccafabda1e6c6f666b0251f85ccae1f9\nok 938 ccafabda1e6c6f666b0251f85ccae1f9\nok 939 ccafabda1e6c6f666b0251f85ccae1f9\nok 940 ccafabda1e6c6f666b0251f85ccae1f9\nok 941 ccafabda1e6c6f666b0251f85ccae1f9\nok 942 ccafabda1e6c6f666b0251f85ccae1f9\nok 943 ccafabda1e6c6f666b0251f85ccae1f9\nok 944 ccafabda1e6c6f666b0251f85ccae1f9\nok 945 ccafabda1e6c6f666b0251f85ccae1f9\nok 946 ccafabda1e6c6f666b0251f85ccae1f9\nok 947 ccafabda1e6c6f666b0251f85ccae1f9\nok 948 ccafabda1e6c6f666b0251f85ccae1f9\nok 949 ccafabda1e6c6f666b0251f85ccae1f9\n.ok 950 ccafabda1e6c6f666b0251f85ccae1f9\nok 951 ccafabda1e6c6f666b0251f85ccae1f9\nok 952 ccafabda1e6c6f666b0251f85ccae1f9\nok 953 ccafabda1e6c6f666b0251f85ccae1f9\nok 954 ccafabda1e6c6f666b0251f85ccae1f9\nok 955 ccafabda1e6c6f666b0251f85ccae1f9\nok 956 ccafabda1e6c6f666b0251f85ccae1f9\nok 957 ccafabda1e6c6f666b0251f85ccae1f9\nok 958 ccafabda1e6c6f666b0251f85ccae1f9\nok 959 ccafabda1e6c6f666b0251f85ccae1f9\nok 960 ccafabda1e6c6f666b0251f85ccae1f9\nok 961 ccafabda1e6c6f666b0251f85ccae1f9\nok 962 ccafabda1e6c6f666b0251f85ccae1f9\nok 963 ccafabda1e6c6f666b0251f85ccae1f9\nok 964 ccafabda1e6c6f666b0251f85ccae1f9\nok 965 ccafabda1e6c6f666b0251f85ccae1f9\nok 966 ccafabda1e6c6f666b0251f85ccae1f9\nok 967 ccafabda1e6c6f666b0251f85ccae1f9\nok 968 ccafabda1e6c6f666b0251f85ccae1f9\nok 969 ccafabda1e6c6f666b0251f85ccae1f9\nok 970 ccafabda1e6c6f666b0251f85ccae1f9\nok 971 ccafabda1e6c6f666b0251f85ccae1f9\nok 972 ccafabda1e6c6f666b0251f85ccae1f9\nok 973 ccafabda1e6c6f666b0251f85ccae1f9\n\n\n  1) test cases 0019 (SolutionTest)\n     test.exs:1971\n     case 974: got \"¿hкАРЛABLA\", expected \"¿hкАРЛABLAx\"\n     code: check(974, \"\\u{bf}H\\u{41a}\\u{430}\\u{440}\\u{43b}abla\", \"\\u{bf}h\\u{43a}\\u{410}\\u{420}\\u{41b}ABLAx\")\n     stacktrace:\n       test.exs:2020: (test)\n\n\nFinished in 1.1 seconds (1.0s on load, 0.00s async, 0.1s sync)\n20 tests, 1 failure\n",
+   "ok": {
+    "printed": 974,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 975,
+   "kept": 975,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 975,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "c763b0431c057bc7",
+  "test_sha256": {
+   "test.exs": "ffbcdc0ec2fc63a663f879346c6d3faae6e075b2c5a31bd76b79a83a834e7904"
+  }
+ },
+ "cases": {
+  "total": 975,
+  "kept": 975,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "c44cf3f835b7806b",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.281,
+   "run_seconds": 2.483,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 975,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

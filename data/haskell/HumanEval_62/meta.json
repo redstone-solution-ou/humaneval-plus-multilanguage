@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/62",
+ "language": "haskell",
+ "entry_point": "derivative",
+ "question": "question.hs",
+ "solution": "Solution.hs",
+ "first_solution": "adapter/first_solution.hs",
+ "valid": true,
+ "tests": [
+  "Main.hs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.171,
+   "summary": {
+    "rendered": 953,
+    "chunks": 20,
+    "files": [
+     "Main.hs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 7.912,
+   "run_seconds": 0.036,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 953,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 7.59,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test: not implemented\nCallStack (from HasCallStack):\n  error, called at ./Solution.hs:15:17 in main:Solution\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:204:5 in ghc-internal:GHC.Internal.Exception\n  error, called at ./Solution.hs:15:17 in main:Solution\n\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 953,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 952,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.168,
+    "summary": {
+     "rendered": 953,
+     "chunks": 20,
+     "files": [
+      "Main.hs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 7.557,
+   "run_seconds": 0.034,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 952,
+   "failed_cases": [
+    952
+   ],
+   "failure_text": "case 952: got [-40.0,-4.0,-9.0,-16.0], expected [-40.0,-4.0,-9.0,-15.0]\n",
+   "failed_step": "run",
+   "output": "ok 0 d8329facf1765dd33f9df92f01efa37d\nok 1 d8329facf1765dd33f9df92f01efa37d\nok 2 d8329facf1765dd33f9df92f01efa37d\nok 3 d8329facf1765dd33f9df92f01efa37d\nok 4 d8329facf1765dd33f9df92f01efa37d\nok 5 d8329facf1765dd33f9df92f01efa37d\nok 6 d8329facf1765dd33f9df92f01efa37d\nok 7 d8329facf1765dd33f9df92f01efa37d\nok 8 d8329facf1765dd33f9df92f01efa37d\nok 9 d8329facf1765dd33f9df92f01efa37d\nok 10 d8329facf1765dd33f9df92f01efa37d\nok 11 d8329facf1765dd33f9df92f01efa37d\nok 12 d8329facf1765dd33f9df92f01efa37d\nok 13 d8329facf1765dd33f9df92f01efa37d\nok 14 d8329facf1765dd33f9df92f01efa37d\nok 15 d8329facf1765dd33f9df92f01efa37d\nok 16 d8329facf1765dd33f9df92f01efa37d\nok 17 d8329facf1765dd33f9df92f01efa37d\nok 18 d8329facf1765dd33f9df92f01efa37d\nok 19 d8329facf1765dd33f9df92f01efa37d\nok 20 d8329facf1765dd33f9df92f01efa37d\nok 21 d8329facf1765dd33f9df92f01efa37d\nok 22 d8329facf1765dd33f9df92f01efa37d\nok 23 d8329facf1765dd33f9df92f01efa37d\nok 24 d8329facf1765dd33f9df92f01efa37d\nok 25 d8329facf1765dd33f9df92f01efa37d\nok 26 d8329facf1765dd33f9df92f01efa37d\nok 27 d8329facf1765dd33f9df92f01efa37d\nok 28 d8329facf1765dd33f9df92f01efa37d\nok 29 d8329facf1765dd33f9df92f01efa37d\nok 30 d8329facf1765dd33f9df92f01efa37d\nok 31 d8329facf1765dd33f9df92f01efa37d\nok 32 d8329facf1765dd33f9df92f01efa37d\nok 33 d8329facf1765dd33f9df92f01efa37d\nok 34 d8329facf1765dd33f9df92f01efa37d\nok 35 d8329facf1765dd33f9df92f01efa37d\nok 36 d8329facf1765dd33f9df92f01efa37d\nok 37 d8329facf1765dd33f9df92f01efa37d\nok 38 d8329facf1765dd33f9df92f01efa37d\nok 39 d8329facf1765dd33f9df92f01efa37d\nok 40 d8329facf1765dd33f9df92f01efa37d\nok 41 d8329facf1765dd33f9df92f01efa37d\nok 42 d8329facf1765dd33f9df92f01efa37d\nok 43 d8329facf1765dd33f9df92f01efa37d\nok 44 d8329facf1765dd33f9df92f01efa37d\nok 45 d8329facf1765dd33f9df92f01efa37d\nok 46 d8329facf1765dd33f9df92f01efa37d\nok 47 d8329facf1765dd33f9df92f01efa37d\nok 48 d8329facf1765dd33f9df92f01efa37d\nok 49 d8329facf1765dd33f9df92f01efa37d\nok 50 d8329facf1765dd33f9df92f01efa37d\nok 51 d8329facf1765dd\n[...]\n1efa37d\nok 904 d8329facf1765dd33f9df92f01efa37d\nok 905 d8329facf1765dd33f9df92f01efa37d\nok 906 d8329facf1765dd33f9df92f01efa37d\nok 907 d8329facf1765dd33f9df92f01efa37d\nok 908 d8329facf1765dd33f9df92f01efa37d\nok 909 d8329facf1765dd33f9df92f01efa37d\nok 910 d8329facf1765dd33f9df92f01efa37d\nok 911 d8329facf1765dd33f9df92f01efa37d\nok 912 d8329facf1765dd33f9df92f01efa37d\nok 913 d8329facf1765dd33f9df92f01efa37d\nok 914 d8329facf1765dd33f9df92f01efa37d\nok 915 d8329facf1765dd33f9df92f01efa37d\nok 916 d8329facf1765dd33f9df92f01efa37d\nok 917 d8329facf1765dd33f9df92f01efa37d\nok 918 d8329facf1765dd33f9df92f01efa37d\nok 919 d8329facf1765dd33f9df92f01efa37d\nok 920 d8329facf1765dd33f9df92f01efa37d\nok 921 d8329facf1765dd33f9df92f01efa37d\nok 922 d8329facf1765dd33f9df92f01efa37d\nok 923 d8329facf1765dd33f9df92f01efa37d\nok 924 d8329facf1765dd33f9df92f01efa37d\nok 925 d8329facf1765dd33f9df92f01efa37d\nok 926 d8329facf1765dd33f9df92f01efa37d\nok 927 d8329facf1765dd33f9df92f01efa37d\nok 928 d8329facf1765dd33f9df92f01efa37d\nok 929 d8329facf1765dd33f9df92f01efa37d\nok 930 d8329facf1765dd33f9df92f01efa37d\nok 931 d8329facf1765dd33f9df92f01efa37d\nok 932 d8329facf1765dd33f9df92f01efa37d\nok 933 d8329facf1765dd33f9df92f01efa37d\nok 934 d8329facf1765dd33f9df92f01efa37d\nok 935 d8329facf1765dd33f9df92f01efa37d\nok 936 d8329facf1765dd33f9df92f01efa37d\nok 937 d8329facf1765dd33f9df92f01efa37d\nok 938 d8329facf1765dd33f9df92f01efa37d\nok 939 d8329facf1765dd33f9df92f01efa37d\nok 940 d8329facf1765dd33f9df92f01efa37d\nok 941 d8329facf1765dd33f9df92f01efa37d\nok 942 d8329facf1765dd33f9df92f01efa37d\nok 943 d8329facf1765dd33f9df92f01efa37d\nok 944 d8329facf1765dd33f9df92f01efa37d\nok 945 d8329facf1765dd33f9df92f01efa37d\nok 946 d8329facf1765dd33f9df92f01efa37d\nok 947 d8329facf1765dd33f9df92f01efa37d\nok 948 d8329facf1765dd33f9df92f01efa37d\nok 949 d8329facf1765dd33f9df92f01efa37d\nok 950 d8329facf1765dd33f9df92f01efa37d\nok 951 d8329facf1765dd33f9df92f01efa37d\ncase 952: got [-40.0,-4.0,-9.0,-16.0], expected [-40.0,-4.0,-9.0,-15.0]\n",
+   "ok": {
+    "printed": 952,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 953,
+   "kept": 953,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 953,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "c898792bffde7f19",
+  "test_sha256": {
+   "Main.hs": "2500ecfa789a1514f18f4bd130f7946c44f1fb5399ee59684f9db2baf498ca2b"
+  }
+ },
+ "cases": {
+  "total": 953,
+  "kept": 953,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "ghc",
+   "-O0",
+   "-outputdir",
+   "build",
+   "-o",
+   "test",
+   "-with-rtsopts=-M4g -K1g",
+   "Main.hs"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "0a02b09d820a5c4f",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 10.441,
+   "run_seconds": 0.055,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 953,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/124",
+ "language": "elixir",
+ "entry_point": "valid_date",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.211,
+   "summary": {
+    "rendered": 1000,
+    "chunks": 20,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.463,
+   "run_seconds": 2.622,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1000,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.094,
+   "run_seconds": 2.612,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"date\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 35 │   def valid_date?(date) do\n    │                   ~~~~\n    │\n    └─ solution.ex:35:19: Solution.valid_date?/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"03-11-2000\", true)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"192-31--1999\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"04-31-2020\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"2020-06-044\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"01-00-20002020-04-02-29-2-202006--02-30-06/04/2020\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:427: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:529\n     ** (RuntimeError) not implemented\n     code: check(250, \"20020\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:530: (test)\n\n\n\n  7) test cases 0006 (SolutionTest)\n     test.exs:632\n     ** (Runt\n[...]\n  test.exs:8: SolutionTest.check/3\n       test.exs:1354: (test)\n\n\n\n 15) test cases 0014 (SolutionTest)\n     test.exs:1456\n     ** (RuntimeError) not implemented\n     code: check(700, \"02-3013-01-2020-020\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1457: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1559\n     ** (RuntimeError) not implemented\n     code: check(750, \"01-3323-2000\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, \"100\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"01-000-2000-1-00-20001004-2002\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"01-00-2000-1-00-200002-29-201-3-2-2002-302113-0001-00-20002-29-202100004-31-01-001-20000-1-00-20002-29-21001-00-200021001-000-2000-1-00-2000000-20210-00-01-20002020001-3-2-2000-01-20000002100\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"044-03200-001-2000020\", false)\n     stacktrace:\n       solution.ex:36: Solution.valid_date?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1972: (test)\n\n\nFinished in 1.0 seconds (1.0s on load, 0.00s async, 0.01s sync)\n20 tests, 20 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1000,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 999,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.137,
+    "summary": {
+     "rendered": 1000,
+     "chunks": 20,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.147,
+   "run_seconds": 2.171,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 999,
+   "failed_cases": [
+    999
+   ],
+   "failure_text": "     case 999: got false, expected true\n     code: check(999, \"101-3-2-20001-3-2-20003-001-32-20-0002-29-20206/04/20202-29-20200-01-200000000-011061002-29-2021-202-3013-01-2020-02001-3-2-200004-31-202001--0\", true)\n     stacktrace:\n       test.exs:2070: (test)\n\n\nFinished in 1.0 seconds (0.9s on load, 0.00s async, 0.05s sync)\n20 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 010930fec4b463cbd06907782c694c8f\nok 1 010930fec4b463cbd06907782c694c8f\nok 2 010930fec4b463cbd06907782c694c8f\nok 3 010930fec4b463cbd06907782c694c8f\nok 4 010930fec4b463cbd06907782c694c8f\nok 5 010930fec4b463cbd06907782c694c8f\nok 6 010930fec4b463cbd06907782c694c8f\nok 7 010930fec4b463cbd06907782c694c8f\nok 8 010930fec4b463cbd06907782c694c8f\nok 9 010930fec4b463cbd06907782c694c8f\nok 10 010930fec4b463cbd06907782c694c8f\nok 11 010930fec4b463cbd06907782c694c8f\nok 12 010930fec4b463cbd06907782c694c8f\nok 13 010930fec4b463cbd06907782c694c8f\nok 14 010930fec4b463cbd06907782c694c8f\nok 15 010930fec4b463cbd06907782c694c8f\nok 16 010930fec4b463cbd06907782c694c8f\nok 17 010930fec4b463cbd06907782c694c8f\nok 18 010930fec4b463cbd06907782c694c8f\nok 19 010930fec4b463cbd06907782c694c8f\nok 20 010930fec4b463cbd06907782c694c8f\nok 21 010930fec4b463cbd06907782c694c8f\nok 22 010930fec4b463cbd06907782c694c8f\nok 23 010930fec4b463cbd06907782c694c8f\nok 24 010930fec4b463cbd06907782c694c8f\nok 25 010930fec4b463cbd06907782c694c8f\nok 26 010930fec4b463cbd06907782c694c8f\nok 27 010930fec4b463cbd06907782c694c8f\nok 28 010930fec4b463cbd06907782c694c8f\nok 29 010930fec4b463cbd06907782c694c8f\nok 30 010930fec4b463cbd06907782c694c8f\nok 31 010930fec4b463cbd06907782c694c8f\nok 32 010930fec4b463cbd06907782c694c8f\nok 33 010930fec4b463cbd06907782c694c8f\nok 34 010930fec4b463cbd06907782c694c8f\nok 35 010930fec4b463cbd06907782c694c8f\nok 36 010930fec4b463cbd06907782c694c8f\nok 37 010930fec4b463cbd06907782c694c8f\nok 38 010930fec4b463cbd06907782c694c8f\nok 39 010930fec4b463cbd06907782c694c8f\nok 40 010930fec4b463cbd06907782c694c8f\nok 41 010930fec4b463cbd06907782c694c8f\nok 42 010930fec4b463cbd06907782c694c8f\nok 43 010930fec4b463cbd06907782c694c8f\nok 44 010930fec4b463cbd06907782c694c8f\nok 45 010930fec4b463cbd06907782c694c8f\nok 46 010930fec4b463cbd06907782c694c8f\nok 47 010930fec4b463cbd06907782c694c8f\nok 48 010930fec4b463cbd06907782c694c8f\nok 49 010930fec4b463cbd06907782c694c8f\n.ok 50 010930fec\n[...]\n59 010930fec4b463cbd06907782c694c8f\nok 960 010930fec4b463cbd06907782c694c8f\nok 961 010930fec4b463cbd06907782c694c8f\nok 962 010930fec4b463cbd06907782c694c8f\nok 963 010930fec4b463cbd06907782c694c8f\nok 964 010930fec4b463cbd06907782c694c8f\nok 965 010930fec4b463cbd06907782c694c8f\nok 966 010930fec4b463cbd06907782c694c8f\nok 967 010930fec4b463cbd06907782c694c8f\nok 968 010930fec4b463cbd06907782c694c8f\nok 969 010930fec4b463cbd06907782c694c8f\nok 970 010930fec4b463cbd06907782c694c8f\nok 971 010930fec4b463cbd06907782c694c8f\nok 972 010930fec4b463cbd06907782c694c8f\nok 973 010930fec4b463cbd06907782c694c8f\nok 974 010930fec4b463cbd06907782c694c8f\nok 975 010930fec4b463cbd06907782c694c8f\nok 976 010930fec4b463cbd06907782c694c8f\nok 977 010930fec4b463cbd06907782c694c8f\nok 978 010930fec4b463cbd06907782c694c8f\nok 979 010930fec4b463cbd06907782c694c8f\nok 980 010930fec4b463cbd06907782c694c8f\nok 981 010930fec4b463cbd06907782c694c8f\nok 982 010930fec4b463cbd06907782c694c8f\nok 983 010930fec4b463cbd06907782c694c8f\nok 984 010930fec4b463cbd06907782c694c8f\nok 985 010930fec4b463cbd06907782c694c8f\nok 986 010930fec4b463cbd06907782c694c8f\nok 987 010930fec4b463cbd06907782c694c8f\nok 988 010930fec4b463cbd06907782c694c8f\nok 989 010930fec4b463cbd06907782c694c8f\nok 990 010930fec4b463cbd06907782c694c8f\nok 991 010930fec4b463cbd06907782c694c8f\nok 992 010930fec4b463cbd06907782c694c8f\nok 993 010930fec4b463cbd06907782c694c8f\nok 994 010930fec4b463cbd06907782c694c8f\nok 995 010930fec4b463cbd06907782c694c8f\nok 996 010930fec4b463cbd06907782c694c8f\nok 997 010930fec4b463cbd06907782c694c8f\nok 998 010930fec4b463cbd06907782c694c8f\n\n\n  1) test cases 0019 (SolutionTest)\n     test.exs:1971\n     case 999: got false, expected true\n     code: check(999, \"101-3-2-20001-3-2-20003-001-32-20-0002-29-20206/04/20202-29-20200-01-200000000-011061002-29-2021-202-3013-01-2020-02001-3-2-200004-31-202001--0\", true)\n     stacktrace:\n       test.exs:2070: (test)\n\n\nFinished in 1.0 seconds (0.9s on load, 0.00s async, 0.05s sync)\n20 tests, 1 failure\n",
+   "ok": {
+    "printed": 999,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1000,
+   "kept": 1000,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1000,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "4edd4b62d626cb6f",
+  "test_sha256": {
+   "test.exs": "ebddd096b50c3297551c033dea96ea711d680543375cb32be22262be2941dba0"
+  }
+ },
+ "cases": {
+  "total": 1000,
+  "kept": 1000,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "5a662daa3227bfe9",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.865,
+   "run_seconds": 3.473,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1000,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+def render(case, args, expected) -> str:
+    numbers = L.list([L.int64(int(x)) for x in args[0]])
+    result = "(" + ", ".join(L.int64(int(x)) for x in expected) + ")"
+    return f"check {L.int(case)} {numbers} {result}"

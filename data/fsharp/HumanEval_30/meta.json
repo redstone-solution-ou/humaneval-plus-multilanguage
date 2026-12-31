@@ -1,0 +1,196 @@
+{
+ "task_id": "HumanEval/30",
+ "language": "fsharp",
+ "entry_point": "get_positive",
+ "question": "question.fs",
+ "solution": "Solution.fs",
+ "first_solution": "adapter/first_solution.fs",
+ "valid": true,
+ "tests": [
+  "Test.fs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.171,
+   "summary": {
+    "rendered": 1002,
+    "chunks": 21,
+    "files": [
+     "Test.fs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 9.759,
+   "run_seconds": 0.309,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1002,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 9.128,
+   "run_seconds": 0.319,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: not implemented\n   at Test.check(Int32 c, FSharpList`1 numbers, FSharpList`1 expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1002,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1001,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.137,
+    "summary": {
+     "rendered": 1002,
+     "chunks": 21,
+     "files": [
+      "Test.fs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 9.82,
+   "run_seconds": 0.523,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1001,
+   "failed_cases": [
+    1001
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 1001: getPositive returned [0.5; 2.5; 5.0; 7.7; 9.9; 9.9], expected [0.5; 2.5; 5.0; 7.7; 9.9; 20.8]\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, FSharpList`1 numbers, FSharpList`1 expected)\n   at Test.chunk0020()\n   at Test.main(String[] _arg1)\n",
+   "failed_step": "run",
+   "output": "ok 0 43bb044bdb1f8221c687e1c228a40fb7\nok 1 43bb044bdb1f8221c687e1c228a40fb7\nok 2 43bb044bdb1f8221c687e1c228a40fb7\nok 3 43bb044bdb1f8221c687e1c228a40fb7\nok 4 43bb044bdb1f8221c687e1c228a40fb7\nok 5 43bb044bdb1f8221c687e1c228a40fb7\nok 6 43bb044bdb1f8221c687e1c228a40fb7\nok 7 43bb044bdb1f8221c687e1c228a40fb7\nok 8 43bb044bdb1f8221c687e1c228a40fb7\nok 9 43bb044bdb1f8221c687e1c228a40fb7\nok 10 43bb044bdb1f8221c687e1c228a40fb7\nok 11 43bb044bdb1f8221c687e1c228a40fb7\nok 12 43bb044bdb1f8221c687e1c228a40fb7\nok 13 43bb044bdb1f8221c687e1c228a40fb7\nok 14 43bb044bdb1f8221c687e1c228a40fb7\nok 15 43bb044bdb1f8221c687e1c228a40fb7\nok 16 43bb044bdb1f8221c687e1c228a40fb7\nok 17 43bb044bdb1f8221c687e1c228a40fb7\nok 18 43bb044bdb1f8221c687e1c228a40fb7\nok 19 43bb044bdb1f8221c687e1c228a40fb7\nok 20 43bb044bdb1f8221c687e1c228a40fb7\nok 21 43bb044bdb1f8221c687e1c228a40fb7\nok 22 43bb044bdb1f8221c687e1c228a40fb7\nok 23 43bb044bdb1f8221c687e1c228a40fb7\nok 24 43bb044bdb1f8221c687e1c228a40fb7\nok 25 43bb044bdb1f8221c687e1c228a40fb7\nok 26 43bb044bdb1f8221c687e1c228a40fb7\nok 27 43bb044bdb1f8221c687e1c228a40fb7\nok 28 43bb044bdb1f8221c687e1c228a40fb7\nok 29 43bb044bdb1f8221c687e1c228a40fb7\nok 30 43bb044bdb1f8221c687e1c228a40fb7\nok 31 43bb044bdb1f8221c687e1c228a40fb7\nok 32 43bb044bdb1f8221c687e1c228a40fb7\nok 33 43bb044bdb1f8221c687e1c228a40fb7\nok 34 43bb044bdb1f8221c687e1c228a40fb7\nok 35 43bb044bdb1f8221c687e1c228a40fb7\nok 36 43bb044bdb1f8221c687e1c228a40fb7\nok 37 43bb044bdb1f8221c687e1c228a40fb7\nok 38 43bb044bdb1f8221c687e1c228a40fb7\nok 39 43bb044bdb1f8221c687e1c228a40fb7\nok 40 43bb044bdb1f8221c687e1c228a40fb7\nok 41 43bb044bdb1f8221c687e1c228a40fb7\nok 42 43bb044bdb1f8221c687e1c228a40fb7\nok 43 43bb044bdb1f8221c687e1c228a40fb7\nok 44 43bb044bdb1f8221c687e1c228a40fb7\nok 45 43bb044bdb1f8221c687e1c228a40fb7\nok 46 43bb044bdb1f8221c687e1c228a40fb7\nok 47 43bb044bdb1f8221c687e1c228a40fb7\nok 48 43bb044bdb1f8221c687e1c228a40fb7\nok 49 43bb044bdb1f8221c687e1c228a40fb7\nok 50 43bb044bdb1f8221c687e1c228a40fb7\nok 51 43bb044bdb1f822\n[...]\n3bb044bdb1f8221c687e1c228a40fb7\nok 961 43bb044bdb1f8221c687e1c228a40fb7\nok 962 43bb044bdb1f8221c687e1c228a40fb7\nok 963 43bb044bdb1f8221c687e1c228a40fb7\nok 964 43bb044bdb1f8221c687e1c228a40fb7\nok 965 43bb044bdb1f8221c687e1c228a40fb7\nok 966 43bb044bdb1f8221c687e1c228a40fb7\nok 967 43bb044bdb1f8221c687e1c228a40fb7\nok 968 43bb044bdb1f8221c687e1c228a40fb7\nok 969 43bb044bdb1f8221c687e1c228a40fb7\nok 970 43bb044bdb1f8221c687e1c228a40fb7\nok 971 43bb044bdb1f8221c687e1c228a40fb7\nok 972 43bb044bdb1f8221c687e1c228a40fb7\nok 973 43bb044bdb1f8221c687e1c228a40fb7\nok 974 43bb044bdb1f8221c687e1c228a40fb7\nok 975 43bb044bdb1f8221c687e1c228a40fb7\nok 976 43bb044bdb1f8221c687e1c228a40fb7\nok 977 43bb044bdb1f8221c687e1c228a40fb7\nok 978 43bb044bdb1f8221c687e1c228a40fb7\nok 979 43bb044bdb1f8221c687e1c228a40fb7\nok 980 43bb044bdb1f8221c687e1c228a40fb7\nok 981 43bb044bdb1f8221c687e1c228a40fb7\nok 982 43bb044bdb1f8221c687e1c228a40fb7\nok 983 43bb044bdb1f8221c687e1c228a40fb7\nok 984 43bb044bdb1f8221c687e1c228a40fb7\nok 985 43bb044bdb1f8221c687e1c228a40fb7\nok 986 43bb044bdb1f8221c687e1c228a40fb7\nok 987 43bb044bdb1f8221c687e1c228a40fb7\nok 988 43bb044bdb1f8221c687e1c228a40fb7\nok 989 43bb044bdb1f8221c687e1c228a40fb7\nok 990 43bb044bdb1f8221c687e1c228a40fb7\nok 991 43bb044bdb1f8221c687e1c228a40fb7\nok 992 43bb044bdb1f8221c687e1c228a40fb7\nok 993 43bb044bdb1f8221c687e1c228a40fb7\nok 994 43bb044bdb1f8221c687e1c228a40fb7\nok 995 43bb044bdb1f8221c687e1c228a40fb7\nok 996 43bb044bdb1f8221c687e1c228a40fb7\nok 997 43bb044bdb1f8221c687e1c228a40fb7\nok 998 43bb044bdb1f8221c687e1c228a40fb7\nok 999 43bb044bdb1f8221c687e1c228a40fb7\nok 1000 43bb044bdb1f8221c687e1c228a40fb7\nUnhandled exception. System.Exception: case 1001: getPositive returned [0.5; 2.5; 5.0; 7.7; 9.9; 9.9], expected [0.5; 2.5; 5.0; 7.7; 9.9; 20.8]\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, FSharpList`1 numbers, FSharpList`1 expected)\n   at Test.chunk0020()\n   at Test.main(String[] _arg1)\n",
+   "ok": {
+    "printed": 1001,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1002,
+   "kept": 1002,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1002,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "04b263ae80e3194c",
+  "test_sha256": {
+   "Test.fs": "edcc21e66d4154f54672a5ef312529ce049dc238ed7b975644894185aa551497"
+  }
+ },
+ "cases": {
+  "total": 1002,
+  "kept": 1002,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-fsc",
+   "Solution.fs",
+   "Test.fs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "2da5a61306bbc8cf",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 15.874,
+   "run_seconds": 0.386,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1002,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

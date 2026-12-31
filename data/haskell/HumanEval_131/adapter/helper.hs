@@ -1,0 +1,6 @@
+check :: Int -> Integer -> Integer -> IO ()
+check c n expected = do
+  let result = digits n
+  unless (result == expected) $ do
+    hPutStrLn stderr ("case " ++ show c ++ ": got " ++ show result ++ ", expected " ++ show expected)
+    exitFailure

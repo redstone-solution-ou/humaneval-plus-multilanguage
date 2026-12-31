@@ -1,0 +1,555 @@
+#include "solution.c"
+#include <math.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static void test_print_list(const char *const *items, size_t count)
+{
+    fprintf(stderr, "[");
+    for (size_t i = 0; i < count; i++) {
+        if (i > 0) {
+            fprintf(stderr, ", ");
+        }
+        if (items[i] == NULL) {
+            fprintf(stderr, "NULL");
+        } else {
+            fprintf(stderr, "\"%s\"", items[i]);
+        }
+    }
+    fprintf(stderr, "]");
+}
+
+static void test_check(int c, const char *const *strings, size_t count,
+                       const char *prefix, const char *const *expected,
+                       size_t expected_count)
+{
+    size_t result_count = SIZE_MAX;
+    const char **result = filter_by_prefix(strings, count, prefix, &result_count);
+
+    bool ok = result_count == expected_count
+              && (result != NULL || expected_count == 0);
+    for (size_t i = 0; ok && i < expected_count; i++) {
+        ok = result[i] != NULL && strcmp(result[i], expected[i]) == 0;
+    }
+
+    if (!ok) {
+        fprintf(stderr, "case %d: got ", c);
+        if (result_count > count) {
+            fprintf(stderr, "an invalid result_count of %zu", result_count);
+        } else if (result == NULL && result_count > 0) {
+            fprintf(stderr, "NULL with a result_count of %zu", result_count);
+        } else {
+            test_print_list((const char *const *)result, result_count);
+        }
+        fprintf(stderr, ", expected ");
+        test_print_list(expected, expected_count);
+        fprintf(stderr, "\n");
+        exit(1);
+    }
+    free(result);
+}
+
+static void hep_chunk_0000(void) {
+    test_check(0, (const char *[]){0}, 0LL, "john", (const char *[]){0}, 0LL);
+    printf("ok 0 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(1, (const char *[]){"xxx", "asd", "xxy", "john doe", "xxxAAA", "xxx"}, 6LL, "xxx", (const char *[]){"xxx", "xxxAAA", "xxx"}, 3LL);
+    printf("ok 1 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(2, (const char *[]){0}, 0LL, "", (const char *[]){0}, 0LL);
+    printf("ok 2 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(3, (const char *[]){"abc", "abcd", "abcde"}, 3LL, "abc", (const char *[]){"abc", "abcd", "abcde"}, 3LL);
+    printf("ok 3 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(4, (const char *[]){"xyz", "efg", "hij"}, 3LL, "a", (const char *[]){0}, 0LL);
+    printf("ok 4 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(5, (const char *[]){"cat", "dog", "bat"}, 3LL, "elephant", (const char *[]){0}, 0LL);
+    printf("ok 5 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(6, (const char *[]){"apple", "banana", "orange", "apricot", "kiwi"}, 5LL, "ap", (const char *[]){"apple", "apricot"}, 2LL);
+    printf("ok 6 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(7, (const char *[]){"a", "ab", "abc", "ba", "bb", "bc"}, 6LL, "a", (const char *[]){"a", "ab", "abc"}, 3LL);
+    printf("ok 7 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(8, (const char *[]){"zzz", "zzz", "zzz"}, 3LL, "z", (const char *[]){"zzz", "zzz", "zzz"}, 3LL);
+    printf("ok 8 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(9, (const char *[]){"hello", "world", "house"}, 3LL, "h", (const char *[]){"hello", "house"}, 2LL);
+    printf("ok 9 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(10, (const char *[]){"apple", "orange", "banana"}, 3LL, "b", (const char *[]){"banana"}, 1LL);
+    printf("ok 10 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(11, (const char *[]){"python", "java", "javascript", "c++"}, 4LL, "java", (const char *[]){"java", "javascript"}, 2LL);
+    printf("ok 11 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(12, (const char *[]){"hello", "world", "heworldlo", "house"}, 4LL, "h", (const char *[]){"hello", "heworldlo", "house"}, 3LL);
+    printf("ok 12 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(13, (const char *[]){"cat", "dog"}, 2LL, "apricot", (const char *[]){0}, 0LL);
+    printf("ok 13 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(14, (const char *[]){"hello", "world", "heworldlo", "house"}, 4LL, "hh", (const char *[]){0}, 0LL);
+    printf("ok 14 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(16, (const char *[]){"world", "heworldlo", "house"}, 3LL, "h", (const char *[]){"heworldlo", "house"}, 2LL);
+    printf("ok 16 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(17, (const char *[]){"apple", "banana", "orange", "apricot", "kiwi"}, 5LL, "a", (const char *[]){"apple", "apricot"}, 2LL);
+    printf("ok 17 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(22, (const char *[]){"hello", "world", "house"}, 3LL, "", (const char *[]){"hello", "world", "house"}, 3LL);
+    printf("ok 22 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(24, (const char *[]){"hello", "world"}, 2LL, "", (const char *[]){"hello", "world"}, 2LL);
+    printf("ok 24 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(27, (const char *[]){"hello", "world", "house"}, 3LL, "hh", (const char *[]){0}, 0LL);
+    printf("ok 27 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(28, (const char *[]){"apple", "orange", "hello"}, 3LL, "bananab", (const char *[]){0}, 0LL);
+    printf("ok 28 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(32, (const char *[]){"xyz", "efg", "hij", "hij"}, 4LL, "aaaajavascript", (const char *[]){0}, 0LL);
+    printf("ok 32 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(33, (const char *[]){"apple", "orange", "banana"}, 3LL, "heworldlo", (const char *[]){0}, 0LL);
+    printf("ok 33 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(37, (const char *[]){"a", "ab", "abc", "ba", "bb", "bc"}, 6LL, "banana", (const char *[]){0}, 0LL);
+    printf("ok 37 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(43, (const char *[]){"apple", "orange", "baanana"}, 3LL, "z", (const char *[]){0}, 0LL);
+    printf("ok 43 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(47, (const char *[]){"world", "hello", "world", "house"}, 4LL, "", (const char *[]){"world", "hello", "world", "house"}, 4LL);
+    printf("ok 47 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(49, (const char *[]){"world", "hello", "world"}, 3LL, "", (const char *[]){"world", "hello", "world"}, 3LL);
+    printf("ok 49 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(50, (const char *[]){"a", "ab", "abc", "ba", "bb", "aa", "bc"}, 7LL, "banana", (const char *[]){0}, 0LL);
+    printf("ok 50 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(51, (const char *[]){"hello", "heworldlo", "house"}, 3LL, "h", (const char *[]){"hello", "heworldlo", "house"}, 3LL);
+    printf("ok 51 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(53, (const char *[]){"python", "java", "javascript", "c++"}, 4LL, "javakiwwi", (const char *[]){0}, 0LL);
+    printf("ok 53 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(54, (const char *[]){"world", "house"}, 2LL, "h", (const char *[]){"house"}, 1LL);
+    printf("ok 54 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(58, (const char *[]){"hello", "worlwd", "worldwd", "world"}, 4LL, "orange", (const char *[]){0}, 0LL);
+    printf("ok 58 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(63, (const char *[]){"boaprictotbb", "a", "ab", "abc", "ba", "bb", "aa", "bc"}, 8LL, "banana", (const char *[]){0}, 0LL);
+    printf("ok 63 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(65, (const char *[]){"hello", "world"}, 2LL, "apriccot", (const char *[]){0}, 0LL);
+    printf("ok 65 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(66, (const char *[]){"hello", "bc", "world"}, 3LL, "", (const char *[]){"hello", "bc", "world"}, 3LL);
+    printf("ok 66 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(68, (const char *[]){"hello", "aworlwdbcdworld"}, 2LL, "apriccot", (const char *[]){0}, 0LL);
+    printf("ok 68 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(70, (const char *[]){"apple", "orange", "aboapricot", "banana"}, 4LL, "", (const char *[]){"apple", "orange", "aboapricot", "banana"}, 4LL);
+    printf("ok 70 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(76, (const char *[]){"hello", "wdorld", "house"}, 3LL, "", (const char *[]){"hello", "wdorld", "house"}, 3LL);
+    printf("ok 76 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(92, (const char *[]){"hello", "world", "heworldlo"}, 3LL, "h", (const char *[]){"hello", "heworldlo"}, 2LL);
+    printf("ok 92 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(100, (const char *[]){"amy", "apple", "pams", "alligator", "maple", "mops"}, 6LL, "a", (const char *[]){"amy", "apple", "alligator"}, 3LL);
+    printf("ok 100 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(101, (const char *[]){"batman"}, 1LL, "superman", (const char *[]){0}, 0LL);
+    printf("ok 101 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(102, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\351\202\256\344\273\266"}, 4LL, "\347\224\265", (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235"}, 3LL);
+    printf("ok 102 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(103, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 8LL, "qwe", (const char *[]){"qwerty", "qwertyuiop"}, 2LL);
+    printf("ok 103 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(104, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 26LL, "bu", (const char *[]){"butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 13LL);
+    printf("ok 104 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(105, (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forward", "forgive", "foliage"}, 25LL, "fi", (const char *[]){"filter", "fiduciary", "fidelity", "film"}, 4LL);
+    printf("ok 105 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(106, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 8LL, "a", (const char *[]){"abc", "ab1c", "abc_", "abc1"}, 4LL);
+    printf("ok 106 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(107, (const char *[]){"", " ", "\n", "\t", "a", "ab", "abc", "abcde"}, 8LL, "", (const char *[]){"", " ", "\n", "\t", "a", "ab", "abc", "abcde"}, 8LL);
+    printf("ok 107 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(108, (const char *[]){"apple", "banana", "cherry", "durian", "elderberry", "fig", "grape", "honeydew", "jujube", "kiwi", "lemon"}, 11LL, "e", (const char *[]){"elderberry"}, 1LL);
+    printf("ok 108 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(109, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL, "c", (const char *[]){"coffee", "cocoa"}, 2LL);
+    printf("ok 109 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(112, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock", "bulldog"}, 27LL, "buu", (const char *[]){0}, 0LL);
+    printf("ok 112 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+static void hep_chunk_0001(void) {
+    test_check(113, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL, "", (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL);
+    printf("ok 113 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(114, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "alphabet", "abc1", "1abc"}, 8LL, "a", (const char *[]){"abc", "ab1c", "alphabet", "abc1"}, 4LL);
+    printf("ok 114 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(115, (const char *[]){"", " ", "\n", "\t", "ab", "abc", "abcde"}, 7LL, "", (const char *[]){"", " ", "\n", "\t", "ab", "abc", "abcde"}, 7LL);
+    printf("ok 115 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(117, (const char *[]){"apple", "banana", "cherry", "durian", "elderberry", "fig", "applpe", "honeydew", "jujube", "kiwi", "lemon"}, 11LL, "e", (const char *[]){"elderberry"}, 1LL);
+    printf("ok 117 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(118, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "\347\224\265"}, 8LL, "a", (const char *[]){"abc", "ab1c", "abc_", "abc1"}, 4LL);
+    printf("ok 118 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(119, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\351\202\256\344\273\266", "\347\224\265\345\275\261"}, 5LL, "\347\224\265", (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\347\224\265\345\275\261"}, 4LL);
+    printf("ok 119 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(121, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL, "cfidelity", (const char *[]){0}, 0LL);
+    printf("ok 121 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(122, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc", "abc_"}, 9LL, "a", (const char *[]){"abc", "ab1c", "abc_", "abc1", "abc_"}, 5LL);
+    printf("ok 122 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(124, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "burdock", "\347\224\265\345\275\261"}, 5LL, "", (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "burdock", "\347\224\265\345\275\261"}, 5LL);
+    printf("ok 124 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(125, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265"}, 9LL, "a", (const char *[]){"abc", "ab1c", "abc_", "abc1"}, 4LL);
+    printf("ok 125 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(126, (const char *[]){"apple", "banana", "durian", "elderberry", "fig", "applpe", "honeydew", "jujube", "kiwi", "lemon", "durian"}, 11LL, "e", (const char *[]){"elderberry"}, 1LL);
+    printf("ok 126 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(128, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock"}, 27LL, "bu", (const char *[]){"butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 13LL);
+    printf("ok 128 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(130, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 8LL, "ASDFGH", (const char *[]){"ASDFGH"}, 1LL);
+    printf("ok 130 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(131, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampABCersand", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock"}, 28LL, "bu", (const char *[]){"butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 13LL);
+    printf("ok 131 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(132, (const char *[]){"", "\n", "\t", "a", "ab", "abc", "abcde"}, 7LL, "ampABCersand", (const char *[]){0}, 0LL);
+    printf("ok 132 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(133, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "fiburgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock", "butter"}, 28LL, "bu", (const char *[]){"butter", "budget", "buds", "bureaucracy", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock", "butter"}, 13LL);
+    printf("ok 133 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(136, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL, "apple", (const char *[]){0}, 0LL);
+    printf("ok 136 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(137, (const char *[]){"A SD FGH", "qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH", "ASDFGH"}, 10LL, "faceless", (const char *[]){0}, 0LL);
+    printf("ok 137 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(140, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265"}, 9LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 140 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(141, (const char *[]){"", " ", "\nelderberry", "\t\t", "a", "ab", "abc", "abcde"}, 8LL, "", (const char *[]){"", " ", "\nelderberry", "\t\t", "a", "ab", "abc", "abcde"}, 8LL);
+    printf("ok 141 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(144, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock", "bulldog", "burdock"}, 28LL, "buu", (const char *[]){0}, 0LL);
+    printf("ok 144 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(145, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "as fgh", "ASD FGH"}, 7LL, "qwe", (const char *[]){"qwerty", "qwertyuiop"}, 2LL);
+    printf("ok 145 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(146, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 8LL, "ABC", (const char *[]){0}, 0LL);
+    printf("ok 146 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(150, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL, "cfacetious", (const char *[]){0}, 0LL);
+    printf("ok 150 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(153, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265", "abc_"}, 10LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 153 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(154, (const char *[]){"123", "abc", "ABC", "application123", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265"}, 10LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 154 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(155, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "fiburgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock", "butter"}, 28LL, "cfidelity", (const char *[]){0}, 0LL);
+    printf("ok 155 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(156, (const char *[]){"amy", "apple", "pams", "applQWERTYUIOPe", "alligator", "maple", "mops"}, 7LL, "a", (const char *[]){"amy", "apple", "applQWERTYUIOPe", "alligator"}, 4LL);
+    printf("ok 156 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(157, (const char *[]){"abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc", "abc_"}, 8LL, "a", (const char *[]){"abc", "ab1c", "abc_", "abc1", "abc_"}, 5LL);
+    printf("ok 157 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(158, (const char *[]){"", " ", "\n", "\t", "ab", "abc", "abcde", " "}, 8LL, "", (const char *[]){"", " ", "\n", "\t", "ab", "abc", "abcde", " "}, 8LL);
+    printf("ok 158 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(160, (const char *[]){"", " ", "\n", "\t", "ab", "abc", "abcde", " ", "\t"}, 9LL, "", (const char *[]){"", " ", "\n", "\t", "ab", "abc", "abcde", " ", "\t"}, 9LL);
+    printf("ok 160 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(168, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265", "budget", "abc_"}, 11LL, "facade", (const char *[]){0}, 0LL);
+    printf("ok 168 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(169, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 7LL, "AASDFGH", (const char *[]){0}, 0LL);
+    printf("ok 169 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(170, (const char *[]){"", "\n", "\t", "a", "ab", "abc", "abcde"}, 7LL, "buds", (const char *[]){0}, 0LL);
+    printf("ok 170 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(171, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc", "abc", "ab1c"}, 10LL, "QWERTYUIOP", (const char *[]){0}, 0LL);
+    printf("ok 171 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(173, (const char *[]){"123", "aabc1", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 9LL, "a", (const char *[]){"aabc1", "abc", "ab1c", "abc_", "abc1"}, 5LL);
+    printf("ok 173 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(175, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "teea", "\347\224\265"}, 9LL, "a", (const char *[]){"abc", "ab1c", "abc_", "abc1"}, 4LL);
+    printf("ok 175 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(179, (const char *[]){"abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc", "abc_"}, 8LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 179 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(180, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1cabc", "abc", "ab1c"}, 10LL, "QWERTYUIOflabbergastedP", (const char *[]){0}, 0LL);
+    printf("ok 180 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(182, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh"}, 7LL, "ASDFGH", (const char *[]){"ASDFGH"}, 1LL);
+    printf("ok 182 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(183, (const char *[]){"", "\n", "\t", "a", "abbatman", "ab", "abc", "abcde"}, 8LL, "a\347\224\265\347\224\265\350\257\235mpABCersand", (const char *[]){0}, 0LL);
+    printf("ok 183 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(185, (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forward", "forgive", "foliage"}, 25LL, "f", (const char *[]){"fgh", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forward", "forgive", "foliage"}, 19LL);
+    printf("ok 185 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(191, (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forgive", "foliage", "foothills"}, 25LL, "f", (const char *[]){"fgh", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forgive", "foliage", "foothills"}, 19LL);
+    printf("ok 191 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(192, (const char *[]){"amy", "apple", "pams", "applQWERTYUIOPe", "alligator", "maple", "mops"}, 7LL, "", (const char *[]){"amy", "apple", "pams", "applQWERTYUIOPe", "alligator", "maple", "mops"}, 7LL);
+    printf("ok 192 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(193, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 8LL, "amy", (const char *[]){0}, 0LL);
+    printf("ok 193 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(201, (const char *[]){"", "\n", "\t", "a", "abbatman", "ab", "abc", "abcde", "abbatman"}, 9LL, "a\347\224\265\347\224\265\350\257\235mpABCersand", (const char *[]){0}, 0LL);
+    printf("ok 201 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(203, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 8LL, "qwefacetious", (const char *[]){0}, 0LL);
+    printf("ok 203 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(204, (const char *[]){"123", "abc", "ABC", "application123", "amaze", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265"}, 11LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 204 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(208, (const char *[]){"water", "wine", "coffee", "tea", "beer", "wwine", "cocoa", "cocoa"}, 8LL, "film", (const char *[]){0}, 0LL);
+    printf("ok 208 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(211, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1cabc", "abc", "ab1c"}, 10LL, "QWERTYUIOflabberrgastedP", (const char *[]){0}, 0LL);
+    printf("ok 211 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+static void hep_chunk_0002(void) {
+    test_check(214, (const char *[]){"", " ", "\nelderberry", "a", "ab", "abc", "abcde"}, 7LL, "s fgh", (const char *[]){0}, 0LL);
+    printf("ok 214 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(221, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc", "ABC"}, 9LL, "amazoamputeen", (const char *[]){0}, 0LL);
+    printf("ok 221 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(225, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock"}, 27LL, "b", (const char *[]){"butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 13LL);
+    printf("ok 225 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(227, (const char *[]){"123", "abc", "ABC", "application123", "amaze", "ab1c", "_amaple_bc", "filmabc_", "abc1", "tea"}, 10LL, "aabuu", (const char *[]){0}, 0LL);
+    printf("ok 227 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(231, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "asdfgh", "ASDFGH", "as fgh", "ASD FGH", "qwerty"}, 8LL, "AASDFGH", (const char *[]){0}, 0LL);
+    printf("ok 231 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(236, (const char *[]){"", " ", "\n", "\t", "ab", "abc", "abcde"}, 7LL, "ampoule", (const char *[]){0}, 0LL);
+    printf("ok 236 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(239, (const char *[]){"abc", "ABC", "ab1c", "_abc", "1cabc", "abc_", "abc1", "1abc", "abc_"}, 9LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 239 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(242, (const char *[]){"Joyride", "batman"}, 2LL, "superman", (const char *[]){0}, 0LL);
+    printf("ok 242 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(246, (const char *[]){"water", "wine", "coffee", "tea", "beer", "wwine", "cocoa", "cocoa"}, 8LL, "fillm", (const char *[]){0}, 0LL);
+    printf("ok 246 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(247, (const char *[]){"qwerty", "QwertY", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 7LL, "qwe", (const char *[]){"qwerty"}, 1LL);
+    printf("ok 247 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(249, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc", "ABC", "ABC"}, 10LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 249 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(258, (const char *[]){"123", "abc", "ABC", "application123", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265"}, 10LL, "aaa", (const char *[]){0}, 0LL);
+    printf("ok 258 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(261, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "as fgh", "asdforwardfgh", "ASD FGH"}, 8LL, "qwe", (const char *[]){"qwerty", "qwertyuiop"}, 2LL);
+    printf("ok 261 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(262, (const char *[]){"123", "abc", "ab1c", "_a_bc", "abc_", "abc1", "\347\224\265"}, 7LL, "a", (const char *[]){"abc", "ab1c", "abc_", "abc1"}, 4LL);
+    printf("ok 262 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(263, (const char *[]){"amy", "apple", "pams", "alligator", "foot\t\thiills", "mops"}, 6LL, "a", (const char *[]){"amy", "apple", "alligator"}, 3LL);
+    printf("ok 263 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(264, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL, "jinx", (const char *[]){0}, 0LL);
+    printf("ok 264 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(265, (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forward", "forgive", "foliage", "faceless"}, 26LL, "", (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forward", "forgive", "foliage", "faceless"}, 26LL);
+    printf("ok 265 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(274, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL, "burgcherryher", (const char *[]){0}, 0LL);
+    printf("ok 274 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(278, (const char *[]){"water", "tea", "beer", "wwine", "cocoa", "cocoa", "wwine"}, 7LL, "fillm", (const char *[]){0}, 0LL);
+    printf("ok 278 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(280, (const char *[]){"", "\n", "\t", "a", "abbatman", "ab", "foolish", "abc", "abcde"}, 9LL, "a\347\224\265\347\224\265\350\257\235mprABCersand", (const char *[]){0}, 0LL);
+    printf("ok 280 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(281, (const char *[]){"water", "wine", "coffee", "tea", "ebeer", "wwine", "cocoa", "cocoa"}, 8LL, "fillm", (const char *[]){0}, 0LL);
+    printf("ok 281 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(282, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock", "build"}, 27LL, "bfootf\t\thiills", (const char *[]){0}, 0LL);
+    printf("ok 282 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(286, (const char *[]){"abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc", "abc_"}, 8LL, "foothills", (const char *[]){0}, 0LL);
+    printf("ok 286 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(292, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "\n", "ASD FGH", "ASD FGH"}, 9LL, "qwefacetious", (const char *[]){0}, 0LL);
+    printf("ok 292 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(294, (const char *[]){"batman", "batman"}, 2LL, "superman", (const char *[]){0}, 0LL);
+    printf("ok 294 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(297, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "fgh", "tea", "\347\224\265", "abc_"}, 10LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 297 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(298, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampABCersand", "ampersand", "amputee", "ambulance", "amiable", "buttter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock"}, 28LL, "buforgive", (const char *[]){0}, 0LL);
+    printf("ok 298 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(300, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "fgh", "tea", "\347\224\265", "1cabc"}, 10LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 300 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(302, (const char *[]){"qwerty", "QwertY", "QWERTYUIOP", "ASDFGH", "as fgh", "ASD FGH"}, 6LL, "qwwe", (const char *[]){0}, 0LL);
+    printf("ok 302 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(304, (const char *[]){"amy", "apple", "pams", "alligator", "1bcabc", "mops"}, 6LL, "", (const char *[]){"amy", "apple", "pams", "alligator", "1bcabc", "mops"}, 6LL);
+    printf("ok 304 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(306, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "businsess", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock"}, 28LL, "bu", (const char *[]){"butter", "budget", "businsess", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 14LL);
+    printf("ok 306 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(325, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa", "coffee"}, 7LL, "cfidelity", (const char *[]){0}, 0LL);
+    printf("ok 325 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(329, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "1cabc", "abc", "ab1c"}, 9LL, "QWERTYUIOflabbergastedP", (const char *[]){0}, 0LL);
+    printf("ok 329 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(330, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "asdfgh", "ASDFGH", "as fgh", "ASD FGH", "qwerty", "ASD FGH"}, 9LL, "b", (const char *[]){0}, 0LL);
+    printf("ok 330 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(334, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "as fgh", "asdforwardfgh", "ASD FGH"}, 8LL, "qwqe", (const char *[]){0}, 0LL);
+    printf("ok 334 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(340, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "businsess", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "ffaceless", "bulge", "bulb", "bulldog", "burdock"}, 28LL, "bu", (const char *[]){"butter", "budget", "businsess", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 14LL);
+    printf("ok 340 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(346, (const char *[]){"amy", "apple", "pams", "1bcabc", "mops"}, 5LL, "ccocoa", (const char *[]){0}, 0LL);
+    printf("ok 346 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(349, (const char *[]){"A SD FGH", "qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH", "ASDFGH"}, 10LL, "faceleamazess", (const char *[]){0}, 0LL);
+    printf("ok 349 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(352, (const char *[]){"", "\n", "\t", "a", "abbatman", "ab", "abc", "bur", "_a_bca", "abcde", "a"}, 11LL, "a\347\224\265\347\224\265\350\257\235mpABCersand", (const char *[]){0}, 0LL);
+    printf("ok 352 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(355, (const char *[]){"", " ", "\nelderberry", "a", "ab", "abc", "abcde", "a"}, 8LL, "s fgh", (const char *[]){0}, 0LL);
+    printf("ok 355 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(357, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock", "bulldog"}, 27LL, "amazoamputeen", (const char *[]){0}, 0LL);
+    printf("ok 357 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(364, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "burdock", "\347\224\265\345\275\261"}, 5LL, "fabric", (const char *[]){0}, 0LL);
+    printf("ok 364 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(365, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 8LL, "ASDFGebeerH", (const char *[]){0}, 0LL);
+    printf("ok 365 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(368, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "ASDFGH", "as fgh", "ASD FGH"}, 7LL, "qwe", (const char *[]){"qwerty", "qwertyuiop"}, 2LL);
+    printf("ok 368 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(369, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa"}, 6LL, "facadee", (const char *[]){0}, 0LL);
+    printf("ok 369 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(372, (const char *[]){"", "\n", "\t", "a", "ab", "abc", "abcde", "\t"}, 8LL, "ampABCersand", (const char *[]){0}, 0LL);
+    printf("ok 372 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(373, (const char *[]){"", "\n", "\t", "a", "abbatman", "ab", "abc", "abcde", ""}, 9LL, "a\347\224\265\347\224\265\350\257\235mpABCersand", (const char *[]){0}, 0LL);
+    printf("ok 373 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(380, (const char *[]){"", "\n", "\t", "a", "ab", "abc", "abcde", "\n"}, 8LL, "ampABCersafaand", (const char *[]){0}, 0LL);
+    printf("ok 380 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(392, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "asdfgh", "ASDFGH", "as fgh", "ASD FGH", "qwerty", "ASD FGH"}, 9LL, "bubu", (const char *[]){0}, 0LL);
+    printf("ok 392 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(398, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock", "build"}, 26LL, "bfootf\t\thiills", (const char *[]){0}, 0LL);
+    printf("ok 398 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+static void hep_chunk_0003(void) {
+    test_check(408, (const char *[]){"amy", "apple", "pams", "applQWERTYUIOPe", "alligator", "maple", "applQWERTUYUIOPe", "mops", "maple"}, 9LL, "a", (const char *[]){"amy", "apple", "applQWERTYUIOPe", "alligator", "applQWERTUYUIOPe"}, 5LL);
+    printf("ok 408 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(411, (const char *[]){"", " ", "\n", "\t", "a", "ab", "abc", "abcde"}, 8LL, "fgrKilofmkwieterh", (const char *[]){0}, 0LL);
+    printf("ok 411 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(415, (const char *[]){"abc", "ABC", "ab1c", "_abc", "1cabc", "abc_", "A", "abc1", "1abc", "abc_"}, 10LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 415 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(420, (const char *[]){"water", "wine", "coffee", "tea", "ebeer", "wwine", "cocoa", "cocoa"}, 8LL, "qwwqe", (const char *[]){0}, 0LL);
+    printf("ok 420 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(426, (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "cfacetiousfavicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forward", "forgive", "foliage", "faceless"}, 26LL, "", (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "cfacetiousfavicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forward", "forgive", "foliage", "faceless"}, 26LL);
+    printf("ok 426 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(442, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa", "cocoa"}, 7LL, "coffee", (const char *[]){"coffee"}, 1LL);
+    printf("ok 442 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(453, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265"}, 9LL, "", (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265"}, 9LL);
+    printf("ok 453 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(455, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "as fgh", "asdforwardfgh", "ASD FGH"}, 8LL, "fiduciary", (const char *[]){0}, 0LL);
+    printf("ok 455 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(457, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "tea", "abc"}, 9LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 457 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(458, (const char *[]){"123", "abc", "ABC", "application123", "ab1c", "_a_bc", "abcab", "abc1", "tea", "\347\224\265"}, 10LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 458 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(463, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "fgh", "m", "\347\224\265", "abc_"}, 10LL, "akiwi", (const char *[]){0}, 0LL);
+    printf("ok 463 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(468, (const char *[]){"water", "wine", "coffee", "tea", "beer", "cocoa", "coffee"}, 7LL, "abcfidelityc1", (const char *[]){0}, 0LL);
+    printf("ok 468 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(483, (const char *[]){"apple", "banana", "durian", "elderberry", "fig", "applpe", "honeydew", "jujube", "ABC", "kiwi", "lemon", "durian"}, 12LL, "fantajinxsy", (const char *[]){0}, 0LL);
+    printf("ok 483 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(484, (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forgive", "foliage", "foothills"}, 25LL, "ff", (const char *[]){0}, 0LL);
+    printf("ok 484 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(487, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc__", "1cabc", "abc", "ab1c", "abc", "ABC"}, 11LL, "QWERTYUIOflabbergastedP", (const char *[]){0}, 0LL);
+    printf("ok 487 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(491, (const char *[]){"qforwardwwe", "abc", "ABC", "ab1c", "_abc", "abc_", "bbullby", "1abc", "abc_", "abc_"}, 10LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 491 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(497, (const char *[]){"123", "abc", "ABC", "ab1c", "_a_bc", "abc_", "abc1", "tea", "\347\224\265"}, 9LL, "ampAaBCersand", (const char *[]){0}, 0LL);
+    printf("ok 497 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(508, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "asdfgh", "as fgh", "asdforwardfgh", "ASD FGH"}, 7LL, "qwe", (const char *[]){"qwerty", "qwertyuiop"}, 2LL);
+    printf("ok 508 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(509, (const char *[]){"amy", "pams", "applQWERTYUIOPe", "alligator", "maple", "applQWERTUYUIOPe", "mops", "maple"}, 8LL, "a", (const char *[]){"amy", "applQWERTYUIOPe", "alligator", "applQWERTUYUIOPe"}, 4LL);
+    printf("ok 509 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(523, (const char *[]){"123", "aabc1", "abc", "ab1c", "_abc", "abc_", "abc1", "1abc", "aabc1"}, 9LL, "qeaabcab", (const char *[]){0}, 0LL);
+    printf("ok 523 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(527, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock"}, 27LL, "ffacelessb", (const char *[]){0}, 0LL);
+    printf("ok 527 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(528, (const char *[]){"apple", "buforgivecherry", "banana", "cherry", "durian", "elderberry", "fig", "grape", "honeydew", "jujube", "kiwi", "lemon"}, 12LL, "e", (const char *[]){"elderberry"}, 1LL);
+    printf("ok 528 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(532, (const char *[]){"fgh", "Kilometer", "Gigabyte", "Kiwi", "jinx", "jujitsu", "Joyride", "foothills", "filter", "fiduciary", "fidelity", "film", "fault", "fantasy", "fanfare", "favicon", "fabric", "facetious", "facade", "faceless", "flabbergasted", "foolish", "forgive", "foliage", "foothills"}, 25LL, "ABC", (const char *[]){0}, 0LL);
+    printf("ok 532 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(536, (const char *[]){"", "\n", "\t", "a", "abbatman", "ab", "abc", "bur", "_a_bca", "abcde", "a"}, 11LL, "ebeer", (const char *[]){0}, 0LL);
+    printf("ok 536 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(547, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "businsess", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "faceless", "bulge", "bulb", "bulldog", "burdock"}, 28LL, "b\nelderberry", (const char *[]){0}, 0LL);
+    printf("ok 547 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(550, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc", "abc_"}, 9LL, "abuuu", (const char *[]){0}, 0LL);
+    printf("ok 550 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(552, (const char *[]){"water", "wine", "coffee", "tea", "beer"}, 5LL, "facadee", (const char *[]){0}, 0LL);
+    printf("ok 552 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(567, (const char *[]){"water", "wine", "ccoffee", "tea", "beer", "cocoa"}, 6LL, "cfidelity", (const char *[]){0}, 0LL);
+    printf("ok 567 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(586, (const char *[]){"water", "wine", "coffee", "tea", "beer", "tea"}, 6LL, "facadee", (const char *[]){0}, 0LL);
+    printf("ok 586 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(593, (const char *[]){"A SD FGH", "qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH", "ASDFGH", "ASDFGH"}, 11LL, "fmazes", (const char *[]){0}, 0LL);
+    printf("ok 593 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(599, (const char *[]){"", " ", "\nelderberry", "a", "ab", "abc", "abcde", ""}, 8LL, "s fgh", (const char *[]){0}, 0LL);
+    printf("ok 599 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(603, (const char *[]){""}, 1LL, "a", (const char *[]){0}, 0LL);
+    printf("ok 603 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(604, (const char *[]){0}, 0LL, "xyz", (const char *[]){0}, 0LL);
+    printf("ok 604 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(605, (const char *[]){"a", "ab", "abc"}, 3LL, "", (const char *[]){"a", "ab", "abc"}, 3LL);
+    printf("ok 605 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(606, (const char *[]){"", "", ""}, 3LL, "", (const char *[]){"", "", ""}, 3LL);
+    printf("ok 606 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(607, (const char *[]){"asdf", "b", "04", "as df", "as-df"}, 5LL, "-", (const char *[]){0}, 0LL);
+    printf("ok 607 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(608, (const char *[]){"", "21", "abc", "", "", "asdf"}, 6LL, " ", (const char *[]){0}, 0LL);
+    printf("ok 608 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(609, (const char *[]){0}, 0LL, "a", (const char *[]){0}, 0LL);
+    printf("ok 609 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(610, (const char *[]){"a", "aa", "ab", "abc", "aba"}, 5LL, "a", (const char *[]){"a", "aa", "ab", "abc", "aba"}, 5LL);
+    printf("ok 610 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(611, (const char *[]){"bcdef", "efgh", "hijk"}, 3LL, "a", (const char *[]){0}, 0LL);
+    printf("ok 611 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(613, (const char *[]){"apple", "banana", "cherry", "durian", "elderberry", "fig", "honeydew", "jujube", "kiwi", "lemon"}, 10LL, "e", (const char *[]){"elderberry"}, 1LL);
+    printf("ok 613 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(616, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\350\257\235", "\351\202\256\344\273\266"}, 3LL, "\347\224\265superman", (const char *[]){0}, 0LL);
+    printf("ok 616 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(617, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 8LL, "", (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 8LL);
+    printf("ok 617 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(621, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "ab1", "1abc"}, 8LL, "a", (const char *[]){"abc", "ab1c", "abc_", "ab1"}, 4LL);
+    printf("ok 621 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(634, (const char *[]){"apple", "banana", "cherry", "durian", "elderberry", "fig", "honeydew", "jujube", "kiwi", "lemon"}, 10LL, "", (const char *[]){"apple", "banana", "cherry", "durian", "elderberry", "fig", "honeydew", "jujube", "kiwi", "lemon"}, 10LL);
+    printf("ok 634 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(636, (const char *[]){"abc", "ABC", "ab1c", "_abc", "abc_", "ab1", "1abc"}, 7LL, "a", (const char *[]){"abc", "ab1c", "abc_", "ab1"}, 4LL);
+    printf("ok 636 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(641, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\351\202\256\344\273\266"}, 4LL, "forward", (const char *[]){0}, 0LL);
+    printf("ok 641 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(649, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 8LL, "fanfare", (const char *[]){0}, 0LL);
+    printf("ok 649 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(651, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\351\202\256kiwi\344\273\266", "\347\224\265\350\257\235", "\351\202\256\344\273\266"}, 5LL, "forward", (const char *[]){0}, 0LL);
+    printf("ok 651 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(654, (const char *[]){"fii", "123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 9LL, "", (const char *[]){"fii", "123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 9LL);
+    printf("ok 654 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+static void hep_chunk_0004(void) {
+    test_check(655, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "ab1", "1abc"}, 8LL, "aa", (const char *[]){0}, 0LL);
+    printf("ok 655 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(657, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\347\224\265\347\224\265\345\255\220", "\351\202\256\344\273\266"}, 5LL, "\347\224\265", (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\347\224\265\347\224\265\345\255\220"}, 4LL);
+    printf("ok 657 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(658, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 8LL, "\347\224\265\350\257\235a", (const char *[]){0}, 0LL);
+    printf("ok 658 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(666, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\350\257\235"}, 2LL, "\347\224\265superman", (const char *[]){0}, 0LL);
+    printf("ok 666 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(668, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH", "QwertY"}, 9LL, "qwwe", (const char *[]){0}, 0LL);
+    printf("ok 668 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(677, (const char *[]){"fii", "123", "abc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 9LL, "qwwe\347\224\265", (const char *[]){0}, 0LL);
+    printf("ok 677 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(678, (const char *[]){"123", "abc", "ab1c", "_abc", "abc_", "ab1", "1abc"}, 7LL, "aqwecherry", (const char *[]){0}, 0LL);
+    printf("ok 678 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(683, (const char *[]){"apple", "banana", "cherry", "durian", "honeydewburgher", "elderberry", "fig", "grape", "honeydew", "jujube", "kiwi", "lemon"}, 12LL, "e", (const char *[]){"elderberry"}, 1LL);
+    printf("ok 683 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(689, (const char *[]){"apple", "banana", "cherry", "durian", "elderberry", "fig", "honeydew", "jujube", "kiwi", "lemon"}, 10LL, "honeydewburgher", (const char *[]){0}, 0LL);
+    printf("ok 689 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(704, (const char *[]){"123", "abc", "ABC", "ab1c", "_abc", "durian", "abc_", "1abc"}, 8LL, "amorous", (const char *[]){0}, 0LL);
+    printf("ok 704 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(712, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\351\202\256\344\273\266", "\347\224\265\345\255\220"}, 5LL, "hqwertyuioponeydew", (const char *[]){0}, 0LL);
+    printf("ok 712 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(722, (const char *[]){"\n"}, 1LL, "superman", (const char *[]){0}, 0LL);
+    printf("ok 722 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(728, (const char *[]){"amy", "apple", "pams", "amputee", "maple", "mops", "apple"}, 7LL, "a", (const char *[]){"amy", "apple", "amputee", "apple"}, 4LL);
+    printf("ok 728 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(742, (const char *[]){"123", "abc", "ABC", "ab1c", "abc_", "abc1", "1abc"}, 7LL, "fanfare", (const char *[]){0}, 0LL);
+    printf("ok 742 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(758, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\350\257\235"}, 2LL, "\347\224\265supesrman", (const char *[]){0}, 0LL);
+    printf("ok 758 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(759, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\351\202\256kiwi\344\273\266", "\347\224\265\350\257\235"}, 4LL, "forward", (const char *[]){0}, 0LL);
+    printf("ok 759 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(763, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\350\257\235", "\351\202\256\344\273\266"}, 3LL, "\347\224\265", (const char *[]){"\347\224\265\345\275\261", "\347\224\265\350\257\235"}, 2LL);
+    printf("ok 763 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(773, (const char *[]){"qwerty", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH", "ASDFGH"}, 9LL, "qwe", (const char *[]){"qwerty", "qwertyuiop"}, 2LL);
+    printf("ok 773 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(780, (const char *[]){"bman"}, 1LL, "superman", (const char *[]){0}, 0LL);
+    printf("ok 780 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(782, (const char *[]){"apple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 26LL, "bbu", (const char *[]){0}, 0LL);
+    printf("ok 782 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(783, (const char *[]){"bman"}, 1LL, "suhowneydewpefhghrman", (const char *[]){0}, 0LL);
+    printf("ok 783 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(790, (const char *[]){"apple", "banana", "cherry", "durian", "honeydewburgher", "elderberry", "fig", "grape", "honeydew", "jujube", "kiwi", "lemon"}, 12LL, "ambulance", (const char *[]){0}, 0LL);
+    printf("ok 790 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(798, (const char *[]){"apple", "banana", "cherry", "durian", "elderberry", "fig", "kiapplicationwi", "honeydew", "jujube", "kiwi", "lemon"}, 11LL, "honeydewburgher", (const char *[]){0}, 0LL);
+    printf("ok 798 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(816, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\351\202\256\344\273\266", "\347\224\265\345\255\220"}, 5LL, "amperabeldberrberryand", (const char *[]){0}, 0LL);
+    printf("ok 816 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(824, (const char *[]){"qwerty", "asdfgh", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "as fgh", "ASD FGH"}, 9LL, "qwe", (const char *[]){"qwerty", "qwertyuiop"}, 2LL);
+    printf("ok 824 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(828, (const char *[]){"123", "ab", "abc", "ABC", "ab1c", "abc_", "abc1", "1abc", "abc_"}, 9LL, "lemon", (const char *[]){0}, 0LL);
+    printf("ok 828 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(833, (const char *[]){"qwerty", "asdfgh", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "favicon", "ASD FGH"}, 9LL, "qbatmanwne", (const char *[]){0}, 0LL);
+    printf("ok 833 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(842, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\347\224\265\350\257\235", "\351\202\256\344\273\266"}, 4LL, "\347\224\265\347\224\265", (const char *[]){0}, 0LL);
+    printf("ok 842 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(844, (const char *[]){"appple", "application", "airport", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 26LL, "bbu", (const char *[]){0}, 0LL);
+    printf("ok 844 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(846, (const char *[]){"fii", "123", "abc", "ABC", "ab1c", "bbulb", "abc_", "abc1", "1abc"}, 9LL, "qwwe\347\224\265", (const char *[]){0}, 0LL);
+    printf("ok 846 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(876, (const char *[]){"\347\224\265coffee\345\275\261", "\347\224\265\350\257\235"}, 2LL, "\347\224\265supesrman", (const char *[]){0}, 0LL);
+    printf("ok 876 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(913, (const char *[]){"fii", "123", "aabc", "ABC", "ab1c", "_abc", "abc_", "abc1", "1abc"}, 9LL, "qwwe\347\224\265", (const char *[]){0}, 0LL);
+    printf("ok 913 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(917, (const char *[]){"\347\224\265\345\275\261", "\347\224\265\345\255\220", "\351\202\256kiwi\344\273\266", "\347\224\265\350\257\235"}, 4LL, "forwardburGigabytedocodkfgh", (const char *[]){0}, 0LL);
+    printf("ok 917 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(921, (const char *[]){"appple", "application", "alligator", "alphabet", "ampoule", "amazon", "amorous", "amaze", "ampersand", "amputee", "ambulance", "amiable", "butter", "budget", "buds", "bureaucracy", "burgher", "business", "burrow", "build", "bully", "bulge", "bulb", "bulldog", "burdock"}, 25LL, "bbu", (const char *[]){0}, 0LL);
+    printf("ok 921 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(922, (const char *[]){"maplp"}, 1LL, "suhowneydewpefhghrman", (const char *[]){0}, 0LL);
+    printf("ok 922 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(977, (const char *[]){"apple", "banana", "cherry", "durian", "honeydewburgher", "elderberry", "fig", "grape", "honeydew", "jujube", "kiwi", "cocofghh", "lemon"}, 13LL, "ambulance", (const char *[]){0}, 0LL);
+    printf("ok 977 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(987, (const char *[]){"qwerty", "asdfgh", "\347\224\265a\350\257\235a", "QwertY", "qwertyuiop", "QWERTYUIOP", "asdfgh", "ASDFGH", "favicon", "ASD FGH"}, 10LL, "qbatmanwne", (const char *[]){0}, 0LL);
+    printf("ok 987 HEP_OK_TOKEN\n"); fflush(stdout);
+    test_check(997, (const char *[]){"123", "fabric", "ab1c", "_abc", "abc_", "ab1", "1abc"}, 7LL, "aqwecherry", (const char *[]){0}, 0LL);
+    printf("ok 997 HEP_OK_TOKEN\n"); fflush(stdout);
+}
+
+int main(void) {
+    hep_chunk_0000();
+    hep_chunk_0001();
+    hep_chunk_0002();
+    hep_chunk_0003();
+    hep_chunk_0004();
+    puts("OK");
+    return 0;
+}

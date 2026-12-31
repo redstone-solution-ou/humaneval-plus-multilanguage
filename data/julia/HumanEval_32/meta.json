@@ -1,0 +1,544 @@
+{
+ "task_id": "HumanEval/32",
+ "language": "julia",
+ "entry_point": "find_zero",
+ "question": "question.jl",
+ "solution": "solution.jl",
+ "first_solution": "adapter/first_solution.jl",
+ "valid": true,
+ "tests": [
+  "runtests.jl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.141,
+   "summary": {
+    "rendered": 824,
+    "chunks": 17,
+    "files": [
+     "runtests.jl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.301,
+   "run_seconds": 3.425,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 824,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.304,
+   "run_seconds": 2.424,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "ERROR: LoadError: not implemented\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] find_zero(xs::Vector{Int64})\n   @ Main ~/job/question/solution.jl:32\n [3] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/question/runtests.jl:26\n [4] chunk_0000()\n   @ Main ~/job/question/runtests.jl:34\n [5] top-level scope\n   @ ~/job/question/runtests.jl:1732\n [6] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [8] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/question/runtests.jl:1732\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 824,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 885,
+   "candidate": "wrong root",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.341,
+   "run_seconds": 2.552,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 885,
+   "failed_cases": [
+    885
+   ],
+   "failure_text": "ERROR: LoadError: case 885: find_zero([7, -28, -38, -27, -17, -37, 7, -10]) returned 1000.0, which is not a zero of xs; expected a zero such as 0.1919905686824449\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/changed/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/changed/runtests.jl:34\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:38\n",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 885: find_zero([7, -28, -38, -27, -17, -37, 7, -10]) returned 1000.0, which is not a zero of xs; expected a zero such as 0.1919905686824449\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/changed/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/changed/runtests.jl:34\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:38\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": {
+   "case": 886,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.109,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.382,
+   "run_seconds": 0.672,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "root": {
+   "case": 887,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.372,
+   "run_seconds": 0.577,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss": {
+   "case": 888,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.338,
+   "run_seconds": 2.423,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 888,
+   "failed_cases": [
+    888
+   ],
+   "failure_text": "ERROR: LoadError: case 888: find_zero([-800001, 400000]) returned 2.0, which is not a zero of xs; expected a zero such as 2.0000025\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/miss/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/miss/runtests.jl:34\n [4] top-level scope\n   @ ~/job/miss/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/miss/runtests.jl:38\n",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 888: find_zero([-800001, 400000]) returned 2.0, which is not a zero of xs; expected a zero such as 2.0000025\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/miss/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/miss/runtests.jl:34\n [4] top-level scope\n   @ ~/job/miss/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/miss/runtests.jl:38\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_small": {
+   "case": 889,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.113,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.304,
+   "run_seconds": 0.516,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_small": {
+   "case": 890,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.341,
+   "run_seconds": 2.437,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 890,
+   "failed_cases": [
+    890
+   ],
+   "failure_text": "ERROR: LoadError: case 890: find_zero([-400001, 800000]) returned 0.5, which is not a zero of xs; expected a zero such as 0.50000125\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/miss_small/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/miss_small/runtests.jl:34\n [4] top-level scope\n   @ ~/job/miss_small/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/miss_small/runtests.jl:38\n",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 890: find_zero([-400001, 800000]) returned 0.5, which is not a zero of xs; expected a zero such as 0.50000125\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/miss_small/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/miss_small/runtests.jl:34\n [4] top-level scope\n   @ ~/job/miss_small/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/miss_small/runtests.jl:38\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_large": {
+   "case": 891,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.137,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.443,
+   "run_seconds": 0.578,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_large": {
+   "case": 892,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.346,
+   "run_seconds": 2.741,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 892,
+   "failed_cases": [
+    892
+   ],
+   "failure_text": "ERROR: LoadError: case 892: find_zero([799999, 800]) returned -1000.0, which is not a zero of xs; expected a zero such as -999.99875\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/miss_large/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/miss_large/runtests.jl:34\n [4] top-level scope\n   @ ~/job/miss_large/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/miss_large/runtests.jl:38\n",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 892: find_zero([799999, 800]) returned -1000.0, which is not a zero of xs; expected a zero such as -999.99875\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/miss_large/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/miss_large/runtests.jl:34\n [4] top-level scope\n   @ ~/job/miss_large/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/miss_large/runtests.jl:38\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_huge": {
+   "case": 893,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.346,
+   "run_seconds": 0.618,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_huge": {
+   "case": 894,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.271,
+   "run_seconds": 2.627,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 894,
+   "failed_cases": [
+    894
+   ],
+   "failure_text": "ERROR: LoadError: case 894: find_zero([-4000005, 4]) returned 1.0e6, which is not a zero of xs; expected a zero such as 1.00000125e6\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/miss_huge/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/miss_huge/runtests.jl:34\n [4] top-level scope\n   @ ~/job/miss_huge/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/miss_huge/runtests.jl:38\n",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 894: find_zero([-4000005, 4]) returned 1.0e6, which is not a zero of xs; expected a zero such as 1.00000125e6\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/miss_huge/runtests.jl:28\n [3] chunk_0000()\n   @ Main ~/job/miss_huge/runtests.jl:34\n [4] top-level scope\n   @ ~/job/miss_huge/runtests.jl:38\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/miss_huge/runtests.jl:38\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 886,
+   "kept": 824,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 824,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "042c442631aabe72",
+  "test_sha256": {
+   "runtests.jl": "de010150507f1c6440f7c93145a166250ef292bdcbb3b681db6bf222420fbbd1"
+  }
+ },
+ "cases": {
+  "total": 886,
+  "kept": 824,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "julia",
+   "--startup-file=no",
+   "--history-file=no",
+   "-e",
+   "include(\"solution.jl\")"
+  ]
+ ],
+ "run": [
+  "julia",
+  "--startup-file=no",
+  "--history-file=no",
+  "runtests.jl"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": false,
+  "final_inputs": "19c081c56b1d8c1b",
+  "final_result": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.313,
+   "run_seconds": 4.286,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 476,
+   "failed_cases": [
+    476
+   ],
+   "failure_text": "ERROR: LoadError: case 476: find_zero([2, 5, -300, 10, 17, 25, 37, -300, -4, 2, 20999, 37]) returned 0.0, which is not a zero of xs; expected a zero such as -0.07366852433574356\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/candidate/runtests.jl:28\n [3] chunk_0008()\n   @ Main ~/job/candidate/runtests.jl:928\n [4] top-level scope\n   @ ~/job/candidate/runtests.jl:1740\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/candidate/runtests.jl:1740\nok 0 451a4593e1701d5f0d74d95e00216e9e\nok 1 451a4593e1701d5f0d74d95e00216e9e\nok 2 451a4593e1701d5f0d74d95e00216e9e\nok 3 451a4593e1701d5f0d74d95e00216e9e\nok 4 451a4593e1701d5f0d74d95e00216e9e\nok 5 451a4593e1701d5f0d74d95e00216e9e\nok 6 451a4593e1701d5f0d74d95e00216e9e\nok 7 451a4593e1701d5f0d74d95e00216e9e\nok 8 451a4593e1701d5f0d74d95e00216e9e\nok 9 451a4593e1701d5f0d74d95e00216e9e\nok 10 451a4593e1701d5f0d74d95e00216e9e\nok 11 451a4593e1701d5f0d74d95e00216e9e\nok 12 451a4593e1701d5f0d74d95e00216e9e\nok 13 451a4593e1701d5f0d74d95e00216e9e\nok 14 451a4593e1701d5f0d74d95e00216e9e\nok 15 451a4593e1701d5f0d74d95e00216e9e\nok 16 451a4593e1701d5f0d74d95e00216e9e\nok 17 451a4593e1701d5f0d74d95e00216e9e\nok 18 451a4593e1701d5f0d74d95e00216e9e\nok 19 451a4593e1701d5f0d74d95e00216e9e\nok 20 451a4593e1701d5f0d74d95e00216e9e\nok 21 451a4593e1701d5f0d74d95e00216e9e\nok 22 451a4593e1701d5f0d74d95e00216e9e\nok 23 451a4593e1701d5f0d74d95e00216e9e\nok 24 451a4593e1701d5f0d74d95e00216e9e\nok 25 451a4593e1701d5f0d74d95e00216e9e\nok 26 451a4593e1701d5f0d74d95e00216e9e\nok 27 451a4593e1701d5f0d74d95e00216e9e\nok 28 451a4593e1701d5f0d74d95e00216e9e\nok 29 451a4593e1701d5f0d74d95e00216e9e\nok 30 451a4593e1701d5f0d74d95e00216e9e\nok 31 451a4593e1701d5f0d74d95e00216e9e\nok 32 451a4593e1701d5f0d74d95e00216e9e\nok 33 451a4593e1701d5f0d74d95e00216e9e\nok 34 451a4593e1701d5f0d74d95e00216e9e\nok 35 451a4593e1701d5f0d74d95e00216e9e\nok 36 451a4593e1701d5f0d74d95e00216e9e\nok 37 451a4593e1701d5f0d74d95e00216e9e\nok 38 451a4593e1701d5f0d74d95e00216e9e\nok 39 451a4593e1701d5f0d74d95e00216e9e\nok 40 451a4593e1701d5f0d74d95e00216e9e\nok 41 451a4593e1701d5f0d74d95e00216e9e\nok 42 451a4593e1701d5f0d74d95e00216e9e\nok 43 451a4593e1701d5f0d74d95e00216e9e\nok 44 451a4593e1701d5f0d74d95e00216e9e\nok 45 451a4593e1701d5f0d74d95e00216e9e\nok 46 451a4593e1701d5f0d74d95e00216e9e\nok 47 451a4593e1701d5f0d74d95e00216e9e\nok 48 451a4593e1701d5f0d74d95e00216e9e\nok 49 451a4593e1701d5f0d74d95e00216e9e\nok 50 451a4593e1701d5f0d74d95e00216e9e\nok 51 451a4593e1701d5f0d74d95e00216e9e\nok 52 451a4593e1701d5f0d74d95e00216e9e\nok 53 451a4593e1701d5f0d74d95e00216e9e\nok 54 451a4593e1701d5f0d74d95e00216e9e\nok 55 451a4593e1701d5f0d74d95e00216e9e\nok 56 451a4593e1701d5f0d74d95e00216e9e\nok 57 451a4593e1701d5f0d74d95e00216e9e\nok 58 451a4593e1701d5f0d74d95e00216e9e\nok 59 451a4593e1701d5",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 476: find_zero([2, 5, -300, 10, 17, 25, 37, -300, -4, 2, 20999, 37]) returned 0.0, which is not a zero of xs; expected a zero such as -0.07366852433574356\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, xs::Vector{Int64}, expected::Float64)\n   @ Main ~/job/candidate/runtests.jl:28\n [3] chunk_0008()\n   @ Main ~/job/candidate/runtests.jl:928\n [4] top-level scope\n   @ ~/job/candidate/runtests.jl:1740\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/candidate/runtests.jl:1740\nok 0 451a4593e1701d5f0d74d95e00216e9e\nok 1 451a4593e1701d5f0d74d95e00216e9e\nok 2 451a4593e1701d5f0d74d95e00216e9e\nok 3 451a4593e1701d5f0d74d95e00216e9e\nok 4 451a4593e1701d5f0d74d95e00216e9e\nok 5 451a4593e1701d5f0d74d95e00216e9e\nok 6 451a4593e1701d5f0d74d95e00216e9e\nok 7 451a4593e1701d5f0d74d95e00216e9e\nok 8 451a4593e1701d5f0d74d95e00216e9e\nok 9 451a4593e1701d5f0d74d95e00216e9e\nok 10 451a4593e1701d5f0d74d95e00216e9e\nok 11 451a4593e1701d5f0d74d95e00216e9e\nok 12 451a4593e1701d5f0d74d95e00216e9e\nok 13 451a4593e1701d5f0d74d95e00216e9e\nok 14 451a4593e1701d5f0d74d95e00216e9e\nok 15 451a4593e1701d5f0d74d95e00216e9e\nok 16 451a4593e1701d5f0d74d95e00216e9e\nok 17 451a4593e1701d5f0d74d95e00216e9e\nok 18 451a4593e1701d5f0d74d95e00216e9e\nok 19 451a4593e1701d5f0d74d95e00216e9e\nok 20 451a4593e1701d5f0d74d95e00216e9e\nok 21 451a4593e1701d5f0d74d95e00216e9e\nok 22 451a4593e1701d5f0d74d95e00216e9e\nok 23 451a4593e1701d5f0d74d95e00216e9e\nok 24 451a4593e1701d5f0d74d95e00216e9e\nok 25 451a4593e1701d5f0d74d95e00216e9e\nok 26 451a4593e1701d5f0d74d95e00216e9e\nok 27 451a4593e1701d5f0d74d95e00216e9e\nok 28 451a4593e1701d5f0d74d95e00216e9e\nok 29 451a4593e1701d5f0d74d95e00216e9e\nok 30 451a4593e1701d5f0d74d95e00216e9e\nok 31 451a4593e1701d5f0d74d95e00216e9e\nok 32 451a4593e1701d5f0d74d95e00216e9e\nok 33 451a4593e1701d5f0d74d95e00216\n[...]\nok 421 451a4593e1701d5f0d74d95e00216e9e\nok 424 451a4593e1701d5f0d74d95e00216e9e\nok 425 451a4593e1701d5f0d74d95e00216e9e\nok 426 451a4593e1701d5f0d74d95e00216e9e\nok 427 451a4593e1701d5f0d74d95e00216e9e\nok 428 451a4593e1701d5f0d74d95e00216e9e\nok 429 451a4593e1701d5f0d74d95e00216e9e\nok 430 451a4593e1701d5f0d74d95e00216e9e\nok 431 451a4593e1701d5f0d74d95e00216e9e\nok 433 451a4593e1701d5f0d74d95e00216e9e\nok 434 451a4593e1701d5f0d74d95e00216e9e\nok 435 451a4593e1701d5f0d74d95e00216e9e\nok 436 451a4593e1701d5f0d74d95e00216e9e\nok 438 451a4593e1701d5f0d74d95e00216e9e\nok 439 451a4593e1701d5f0d74d95e00216e9e\nok 440 451a4593e1701d5f0d74d95e00216e9e\nok 441 451a4593e1701d5f0d74d95e00216e9e\nok 442 451a4593e1701d5f0d74d95e00216e9e\nok 443 451a4593e1701d5f0d74d95e00216e9e\nok 444 451a4593e1701d5f0d74d95e00216e9e\nok 445 451a4593e1701d5f0d74d95e00216e9e\nok 446 451a4593e1701d5f0d74d95e00216e9e\nok 447 451a4593e1701d5f0d74d95e00216e9e\nok 448 451a4593e1701d5f0d74d95e00216e9e\nok 449 451a4593e1701d5f0d74d95e00216e9e\nok 450 451a4593e1701d5f0d74d95e00216e9e\nok 451 451a4593e1701d5f0d74d95e00216e9e\nok 452 451a4593e1701d5f0d74d95e00216e9e\nok 453 451a4593e1701d5f0d74d95e00216e9e\nok 454 451a4593e1701d5f0d74d95e00216e9e\nok 456 451a4593e1701d5f0d74d95e00216e9e\nok 457 451a4593e1701d5f0d74d95e00216e9e\nok 458 451a4593e1701d5f0d74d95e00216e9e\nok 459 451a4593e1701d5f0d74d95e00216e9e\nok 460 451a4593e1701d5f0d74d95e00216e9e\nok 461 451a4593e1701d5f0d74d95e00216e9e\nok 462 451a4593e1701d5f0d74d95e00216e9e\nok 463 451a4593e1701d5f0d74d95e00216e9e\nok 464 451a4593e1701d5f0d74d95e00216e9e\nok 465 451a4593e1701d5f0d74d95e00216e9e\nok 466 451a4593e1701d5f0d74d95e00216e9e\nok 467 451a4593e1701d5f0d74d95e00216e9e\nok 468 451a4593e1701d5f0d74d95e00216e9e\nok 469 451a4593e1701d5f0d74d95e00216e9e\nok 470 451a4593e1701d5f0d74d95e00216e9e\nok 471 451a4593e1701d5f0d74d95e00216e9e\nok 472 451a4593e1701d5f0d74d95e00216e9e\nok 473 451a4593e1701d5f0d74d95e00216e9e\nok 474 451a4593e1701d5f0d74d95e00216e9e\nok 475 451a4593e1701d5f0d74d95e00216e9e\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 435,
+    "missing": [
+     476,
+     477,
+     478,
+     479,
+     480,
+     482,
+     483,
+     484,
+     485,
+     486
+    ],
+    "missing_count": 389,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "helper",
+   "reason": "The helper required |sum| <= 1e-4 exactly, which no double near the zero of case 217 can reach (the rounding error of the sum is 0.0078), so it now adds a rounding-error bound of the sum to the tolerance; the solution was also fixed to return the bisection bracket endpoint instead of the smallest residual seen, which returned 0.0 (not a zero) on case 476.",
+   "changed": [
+    "helper",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "helper",
+   "reason": "The helper accepted a result only by its residual (1e-4 plus a rounding bound) and had no sign-change rule, so it rejected an x with a root within d = 1e-6 * max(1, |x|); it now passes when |p(x)| <= 1e-4 or when the left-to-right double sum changes sign (or is 0) between x - d and x + d.",
+   "changed": [
+    "helper"
+   ],
+   "at": "2026-12-30T00:19:40+00:00"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the tolerance statement \"(up to an absolute error of 1e-4)\", which the docstring of prompt.py does not give.",
+   "changed": [
+    "question"
+   ],
+   "review": true,
+   "at": "2026-12-30T00:24:59+00:00"
+  }
+ ]
+}

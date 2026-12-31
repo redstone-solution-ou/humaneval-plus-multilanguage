@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/6",
+ "language": "elixir",
+ "entry_point": "parse_nested_parens",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.11,
+   "summary": {
+    "rendered": 69,
+    "chunks": 2,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.393,
+   "run_seconds": 1.352,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 69,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.984,
+   "run_seconds": 1.735,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"paren_string\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 16 │   def parse_nested_parens(paren_string) do\n    │                           ~~~~~~~~~~~~\n    │\n    └─ solution.ex:16:27: Solution.parse_nested_parens/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:15\n     ** (RuntimeError) not implemented\n     code: check(0, \"(()()) ((())) () ((())()())\", [2, 3, 1, 3])\n     stacktrace:\n       solution.ex:17: Solution.parse_nested_parens/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:16: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:118\n     ** (RuntimeError) not implemented\n     code: check(50, \"((((((((((((((()))))))((()))())((((((((()(()))))))(((()))())))))))))))\", [17])\n     stacktrace:\n       solution.ex:17: Solution.parse_nested_parens/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:119: (test)\n\n\nFinished in 0.2 seconds (0.2s on load, 0.00s async, 0.02s sync)\n2 tests, 2 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 69,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 68,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.109,
+    "summary": {
+     "rendered": 69,
+     "chunks": 2,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.018,
+   "run_seconds": 1.309,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 68,
+   "failed_cases": [
+    68
+   ],
+   "failure_text": "     case 68: got [20], expected [21]\n     code: check(68, \"(((((((((())((((())(())))(((()()((())((()))(()((((()))()())))))())((((())))((()((((((())))))))))())))))()((((()))))))((((())())))(())(())((((((((()))))))((())))())))((())()()))\", [21])\n     stacktrace:\n       test.exs:155: (test)\n\n\nFinished in 0.08 seconds (0.07s on load, 0.00s async, 0.01s sync)\n2 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 16abfc52c22c28224289ba175cd53909\nok 1 16abfc52c22c28224289ba175cd53909\nok 2 16abfc52c22c28224289ba175cd53909\nok 3 16abfc52c22c28224289ba175cd53909\nok 4 16abfc52c22c28224289ba175cd53909\nok 5 16abfc52c22c28224289ba175cd53909\nok 6 16abfc52c22c28224289ba175cd53909\nok 7 16abfc52c22c28224289ba175cd53909\nok 8 16abfc52c22c28224289ba175cd53909\nok 9 16abfc52c22c28224289ba175cd53909\nok 10 16abfc52c22c28224289ba175cd53909\nok 11 16abfc52c22c28224289ba175cd53909\nok 12 16abfc52c22c28224289ba175cd53909\nok 13 16abfc52c22c28224289ba175cd53909\nok 14 16abfc52c22c28224289ba175cd53909\nok 15 16abfc52c22c28224289ba175cd53909\nok 16 16abfc52c22c28224289ba175cd53909\nok 17 16abfc52c22c28224289ba175cd53909\nok 18 16abfc52c22c28224289ba175cd53909\nok 19 16abfc52c22c28224289ba175cd53909\nok 20 16abfc52c22c28224289ba175cd53909\nok 21 16abfc52c22c28224289ba175cd53909\nok 22 16abfc52c22c28224289ba175cd53909\nok 23 16abfc52c22c28224289ba175cd53909\nok 24 16abfc52c22c28224289ba175cd53909\nok 25 16abfc52c22c28224289ba175cd53909\nok 26 16abfc52c22c28224289ba175cd53909\nok 27 16abfc52c22c28224289ba175cd53909\nok 28 16abfc52c22c28224289ba175cd53909\nok 29 16abfc52c22c28224289ba175cd53909\nok 30 16abfc52c22c28224289ba175cd53909\nok 31 16abfc52c22c28224289ba175cd53909\nok 32 16abfc52c22c28224289ba175cd53909\nok 33 16abfc52c22c28224289ba175cd53909\nok 34 16abfc52c22c28224289ba175cd53909\nok 35 16abfc52c22c28224289ba175cd53909\nok 36 16abfc52c22c28224289ba175cd53909\nok 37 16abfc52c22c28224289ba175cd53909\nok 38 16abfc52c22c28224289ba175cd53909\nok 39 16abfc52c22c28224289ba175cd53909\nok 40 16abfc52c22c28224289ba175cd53909\nok 41 16abfc52c22c28224289ba175cd53909\nok 42 16abfc52c22c28224289ba175cd53909\nok 43 16abfc52c22c28224289ba175cd53909\nok 44 16abfc52c22c28224289ba175cd53909\nok 45 16abfc52c22c28224289ba175cd53909\nok 46 16abfc52c22c28224289ba175cd53909\nok 47 16abfc52c22c28224289ba175cd53909\nok 48 16abfc52c22c28224289ba175cd53909\nok 49 16abfc52c22c28224289ba175cd53909\nok 50 16abfc52c22c28224289ba175cd53909\n.ok 51 16abfc52c22c28224289ba175cd53909\nok 52 16abfc52c22c28224289ba175cd53909\nok 53 16abfc52c22c28224289ba175cd53909\nok 54 16abfc52c22c28224289ba175cd53909\nok 55 16abfc52c22c28224289ba175cd53909\nok 56 16abfc52c22c28224289ba175cd53909\nok 57 16abfc52c22c28224289ba175cd53909\nok 58 16abfc52c22c28224289ba175cd53909\nok 59 16abfc52c22c28224289ba175cd53909\nok 60 16abfc52c22c28224289ba175cd53909\nok 61 16abfc52c22c28224289ba175cd53909\nok 62 16abfc52c22c28224289ba175cd53909\nok 63 16abfc52c22c28224289ba175cd53909\nok 64 16abfc52c22c28224289ba175cd53909\nok 65 16abfc52c22c28224289ba175cd53909\nok 66 16abfc52c22c28224289ba175cd53909\nok 67 16abfc52c22c28224289ba175cd53909\n\n\n  1) test cases 0001 (SolutionTest)\n     test.exs:118\n     case 68: got [20], expected [21]\n     code: check(68, \"(((((((((())((((())(())))(((()()((())((()))(()((((()))()())))))())((((())))((()((((((())))))))))())))))()((((()))))))((((())())))(())(())((((((((()))))))((())))())))((())()()))\", [21])\n     stacktrace:\n       test.exs:155: (test)\n\n\nFinished in 0.08 seconds (0.07s on load, 0.00s async, 0.01s sync)\n2 tests, 1 failure\n",
+   "ok": {
+    "printed": 68,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 69,
+   "kept": 69,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 69,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "7e163995e097efc6",
+  "test_sha256": {
+   "test.exs": "c3a0c0c4998665ffaffb9876388167fb89db81d5343eb0f1c9832743ee7a4bbe"
+  }
+ },
+ "cases": {
+  "total": 69,
+  "kept": 69,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "dcead8941e2db64a",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.525,
+   "run_seconds": 2.282,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 69,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

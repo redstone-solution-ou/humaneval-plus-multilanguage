@@ -1,0 +1,196 @@
+{
+ "task_id": "HumanEval/39",
+ "language": "fsharp",
+ "entry_point": "prime_fib",
+ "question": "question.fs",
+ "solution": "Solution.fs",
+ "first_solution": "adapter/first_solution.fs",
+ "valid": true,
+ "tests": [
+  "Test.fs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 12,
+    "chunks": 1,
+    "files": [
+     "Test.fs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.839,
+   "run_seconds": 0.107,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 2.355,
+   "run_seconds": 0.305,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: not implemented\n   at Test.check(Int32 c, Int64 n, Int64 expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 12,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 11,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.109,
+    "summary": {
+     "rendered": 12,
+     "chunks": 1,
+     "files": [
+      "Test.fs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 2.692,
+   "run_seconds": 0.271,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 11,
+   "failed_cases": [
+    11
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 11: got 99194853094755497, expected 198389706189510995\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, Int64 n, Int64 expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "failed_step": "run",
+   "output": "ok 0 af255404b0b9eaec7344a40c35233c35\nok 1 af255404b0b9eaec7344a40c35233c35\nok 2 af255404b0b9eaec7344a40c35233c35\nok 3 af255404b0b9eaec7344a40c35233c35\nok 4 af255404b0b9eaec7344a40c35233c35\nok 5 af255404b0b9eaec7344a40c35233c35\nok 6 af255404b0b9eaec7344a40c35233c35\nok 7 af255404b0b9eaec7344a40c35233c35\nok 8 af255404b0b9eaec7344a40c35233c35\nok 9 af255404b0b9eaec7344a40c35233c35\nok 10 af255404b0b9eaec7344a40c35233c35\nUnhandled exception. System.Exception: case 11: got 99194853094755497, expected 198389706189510995\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, Int64 n, Int64 expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "ok": {
+    "printed": 11,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 12,
+   "kept": 12,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 12,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "f78ab071a3def796",
+  "test_sha256": {
+   "Test.fs": "949689da1922fbeb17c459c273c6e13f003f37ab6f10e5c2c15a500c9eea3706"
+  }
+ },
+ "cases": {
+  "total": 12,
+  "kept": 12,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-fsc",
+   "Solution.fs",
+   "Test.fs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "97ccd08d96d96c3c",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 4.812,
+   "run_seconds": 0.19,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "task_id": "HumanEval/125",
+ "language": "go",
+ "entry_point": "split_words",
+ "question": "question.go",
+ "solution": "solution.go",
+ "first_solution": "adapter/first_solution.go",
+ "valid": true,
+ "tests": [
+  "solution_test.go"
+ ],
+ "fixed_files": [
+  "go.mod"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.209,
+   "summary": {
+    "rendered": 811,
+    "chunks": 17,
+    "files": [
+     "solution_test.go"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.122,
+   "run_seconds": 0.011,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.032,
+   "run_seconds": 0.018,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\npanic: not implemented [recovered, repanicked]\n\ngoroutine 7 [running]:\ntesting.tRunner.func1.2({0x576220, 0x5cf130})\n\t/usr/lib/go-1.26/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/usr/lib/go-1.26/src/testing/testing.go:1977 +0x349\npanic({0x576220?, 0x5cf130?})\n\t/usr/lib/go-1.26/src/runtime/panic.go:860 +0x13a\nsolution.SplitWords(...)\n\t/tmp/job/question/solution.go:21\nsolution.check(0x226a405381a0?, 0x2?, {0x2?, 0x226a405d6f60?}, {0x4eb173?, 0x4a4413?})\n\t/tmp/job/question/solution_test.go:13 +0x29\nsolution.TestChunk0000(0x226a406ba248)\n\t/tmp/job/question/solution_test.go:29 +0x79\ntesting.tRunner(0x226a406ba248, 0x5cd8a0)\n\t/usr/lib/go-1.26/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/lib/go-1.26/src/testing/testing.go:2101 +0x4c5\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 811,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 810,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.168,
+    "summary": {
+     "rendered": 811,
+     "chunks": 17,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.015,
+   "run_seconds": 0.021,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 810,
+   "failed_cases": [
+    810
+   ],
+   "failure_text": "    solution_test.go:1697: case 810: SplitWords(\"dThis text contains no whitespaces but has  commas,a period, and  odd-oretters such as Testing error handling when None is passed asameterbd, fhhjrtvxz\") = []string{\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"}, expected []string{\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"}\nFAIL\n",
+   "failed_step": "run",
+   "output": "ok 0 4a213519a94537d3c8ef5a9075593492\nok 1 4a213519a94537d3c8ef5a9075593492\nok 2 4a213519a94537d3c8ef5a9075593492\nok 3 4a213519a94537d3c8ef5a9075593492\nok 4 4a213519a94537d3c8ef5a9075593492\nok 5 4a213519a94537d3c8ef5a9075593492\nok 6 4a213519a94537d3c8ef5a9075593492\nok 7 4a213519a94537d3c8ef5a9075593492\nok 8 4a213519a94537d3c8ef5a9075593492\nok 9 4a213519a94537d3c8ef5a9075593492\nok 10 4a213519a94537d3c8ef5a9075593492\nok 11 4a213519a94537d3c8ef5a9075593492\nok 12 4a213519a94537d3c8ef5a9075593492\nok 13 4a213519a94537d3c8ef5a9075593492\nok 14 4a213519a94537d3c8ef5a9075593492\nok 15 4a213519a94537d3c8ef5a9075593492\nok 16 4a213519a94537d3c8ef5a9075593492\nok 17 4a213519a94537d3c8ef5a9075593492\nok 18 4a213519a94537d3c8ef5a9075593492\nok 19 4a213519a94537d3c8ef5a9075593492\nok 20 4a213519a94537d3c8ef5a9075593492\nok 21 4a213519a94537d3c8ef5a9075593492\nok 22 4a213519a94537d3c8ef5a9075593492\nok 23 4a213519a94537d3c8ef5a9075593492\nok 24 4a213519a94537d3c8ef5a9075593492\nok 25 4a213519a94537d3c8ef5a9075593492\nok 26 4a213519a94537d3c8ef5a9075593492\nok 27 4a213519a94537d3c8ef5a9075593492\nok 28 4a213519a94537d3c8ef5a9075593492\nok 29 4a213519a94537d3c8ef5a9075593492\nok 30 4a213519a94537d3c8ef5a9075593492\nok 31 4a213519a94537d3c8ef5a9075593492\nok 32 4a213519a94537d3c8ef5a9075593492\nok 33 4a213519a94537d3c8ef5a9075593492\nok 34 4a213519a94537d3c8ef5a9075593492\nok 35 4a213519a94537d3c8ef5a9075593492\nok 36 4a213519a94537d3c8ef5a9075593492\nok 37 4a213519a94537d3c8ef5a9075593492\nok 38 4a213519a94537d3c8ef5a9075593492\nok 39 4a213519a94537d3c8ef5a9075593492\nok 40 4a213519a94537d3c8ef5a9075593492\nok 41 4a213519a94537d3c8ef5a9075593492\nok 42 4a213519a94537d3c8ef5a9075593492\nok 43 4a213519a94537d3c8ef5a9075593492\nok 44 4a213519a94537d3c8ef5a9075593492\nok 45 4a213519a94537d3c8ef5a9075593492\nok 46 4a213519a94537d3c8ef5a9075593492\nok 47 4a213519a94537d3c8ef5a9075593492\nok 48 4a213519a94537d3c8ef5a9075593492\nok 49 4a213519a94537d3c8ef5a9075593492\nok 50 4a213519a94537d3c8ef5a9075593492\nok 51 4a213519a94537d\n[...]\nc8ef5a9075593492\nok 778 4a213519a94537d3c8ef5a9075593492\nok 779 4a213519a94537d3c8ef5a9075593492\nok 780 4a213519a94537d3c8ef5a9075593492\nok 781 4a213519a94537d3c8ef5a9075593492\nok 782 4a213519a94537d3c8ef5a9075593492\nok 783 4a213519a94537d3c8ef5a9075593492\nok 784 4a213519a94537d3c8ef5a9075593492\nok 785 4a213519a94537d3c8ef5a9075593492\nok 786 4a213519a94537d3c8ef5a9075593492\nok 787 4a213519a94537d3c8ef5a9075593492\nok 788 4a213519a94537d3c8ef5a9075593492\nok 789 4a213519a94537d3c8ef5a9075593492\nok 790 4a213519a94537d3c8ef5a9075593492\nok 791 4a213519a94537d3c8ef5a9075593492\nok 792 4a213519a94537d3c8ef5a9075593492\nok 793 4a213519a94537d3c8ef5a9075593492\nok 794 4a213519a94537d3c8ef5a9075593492\nok 795 4a213519a94537d3c8ef5a9075593492\nok 796 4a213519a94537d3c8ef5a9075593492\nok 797 4a213519a94537d3c8ef5a9075593492\nok 798 4a213519a94537d3c8ef5a9075593492\nok 799 4a213519a94537d3c8ef5a9075593492\nok 800 4a213519a94537d3c8ef5a9075593492\nok 801 4a213519a94537d3c8ef5a9075593492\nok 802 4a213519a94537d3c8ef5a9075593492\nok 803 4a213519a94537d3c8ef5a9075593492\nok 804 4a213519a94537d3c8ef5a9075593492\nok 805 4a213519a94537d3c8ef5a9075593492\nok 806 4a213519a94537d3c8ef5a9075593492\nok 807 4a213519a94537d3c8ef5a9075593492\nok 808 4a213519a94537d3c8ef5a9075593492\nok 809 4a213519a94537d3c8ef5a9075593492\n--- FAIL: TestChunk0016 (0.00s)\n    solution_test.go:1697: case 810: SplitWords(\"dThis text contains no whitespaces but has  commas,a period, and  odd-oretters such as Testing error handling when None is passed asameterbd, fhhjrtvxz\") = []string{\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"}, expected []string{\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"}\nFAIL\n",
+   "ok": {
+    "printed": 810,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 811,
+   "kept": 811,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 811,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "71ff042344740646",
+  "test_sha256": {
+   "go.mod": "2cfd56280714a3f67d5efe66409b180ff6dfc2600530eb0bee721660a7de2632",
+   "solution_test.go": "e75680186e901841fd98c442a28f0206582a62d6a61e3af8d122718239cd09a0"
+  }
+ },
+ "cases": {
+  "total": 811,
+  "kept": 811,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-go-build"
+  ]
+ ],
+ "run": [
+  "./test.bin",
+  "-test.count=1"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "0a0149bbba1e0afc",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.924,
+   "run_seconds": 0.017,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "The question (and the solution after it) said that empty words are omitted when splitting on commas, but the Python problem splits on each comma and keeps the empty words, and it tests only space, tab, newline and carriage return as whitespace.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the whitespace definition, the strings.Fields/strings.Split empty-word behaviour and the \"a,,b\" example, which prompt.py does not give.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution kept the empty words between adjacent commas, while the reference splits on commas like on whitespace and gives no empty word; it now drops them, and its doc comment no longer adds a rule and an example that prompt.py does not give.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:27:26+00:00"
+  }
+ ]
+}

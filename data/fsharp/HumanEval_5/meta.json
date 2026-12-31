@@ -1,0 +1,196 @@
+{
+ "task_id": "HumanEval/5",
+ "language": "fsharp",
+ "entry_point": "intersperse",
+ "question": "question.fs",
+ "solution": "Solution.fs",
+ "first_solution": "adapter/first_solution.fs",
+ "valid": true,
+ "tests": [
+  "Test.fs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.103,
+   "summary": {
+    "rendered": 156,
+    "chunks": 4,
+    "files": [
+     "Test.fs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 4.119,
+   "run_seconds": 0.121,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 156,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 4.266,
+   "run_seconds": 0.237,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: not implemented\n   at Test.check(Int32 c, FSharpList`1 numbers, Int64 delimiter, FSharpList`1 expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 156,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 155,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.138,
+    "summary": {
+     "rendered": 156,
+     "chunks": 4,
+     "files": [
+      "Test.fs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 3.541,
+   "run_seconds": 0.338,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 155,
+   "failed_cases": [
+    155
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 155: got [1L; 0L; 1L; 0L; 1L; 0L; 2L; 0L; 1L], expected [1L; 0L; 1L; 0L; 1L; 0L; 2L; 0L; 2L]\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, FSharpList`1 numbers, Int64 delimiter, FSharpList`1 expected)\n   at Test.chunk0003()\n   at Test.main(String[] _arg1)\n",
+   "failed_step": "run",
+   "output": "ok 0 bc151b790ce08937c0b95cc1b304da15\nok 1 bc151b790ce08937c0b95cc1b304da15\nok 2 bc151b790ce08937c0b95cc1b304da15\nok 3 bc151b790ce08937c0b95cc1b304da15\nok 4 bc151b790ce08937c0b95cc1b304da15\nok 5 bc151b790ce08937c0b95cc1b304da15\nok 6 bc151b790ce08937c0b95cc1b304da15\nok 7 bc151b790ce08937c0b95cc1b304da15\nok 8 bc151b790ce08937c0b95cc1b304da15\nok 9 bc151b790ce08937c0b95cc1b304da15\nok 10 bc151b790ce08937c0b95cc1b304da15\nok 11 bc151b790ce08937c0b95cc1b304da15\nok 12 bc151b790ce08937c0b95cc1b304da15\nok 13 bc151b790ce08937c0b95cc1b304da15\nok 14 bc151b790ce08937c0b95cc1b304da15\nok 15 bc151b790ce08937c0b95cc1b304da15\nok 16 bc151b790ce08937c0b95cc1b304da15\nok 17 bc151b790ce08937c0b95cc1b304da15\nok 18 bc151b790ce08937c0b95cc1b304da15\nok 19 bc151b790ce08937c0b95cc1b304da15\nok 20 bc151b790ce08937c0b95cc1b304da15\nok 21 bc151b790ce08937c0b95cc1b304da15\nok 22 bc151b790ce08937c0b95cc1b304da15\nok 23 bc151b790ce08937c0b95cc1b304da15\nok 24 bc151b790ce08937c0b95cc1b304da15\nok 25 bc151b790ce08937c0b95cc1b304da15\nok 26 bc151b790ce08937c0b95cc1b304da15\nok 27 bc151b790ce08937c0b95cc1b304da15\nok 28 bc151b790ce08937c0b95cc1b304da15\nok 29 bc151b790ce08937c0b95cc1b304da15\nok 30 bc151b790ce08937c0b95cc1b304da15\nok 31 bc151b790ce08937c0b95cc1b304da15\nok 32 bc151b790ce08937c0b95cc1b304da15\nok 33 bc151b790ce08937c0b95cc1b304da15\nok 34 bc151b790ce08937c0b95cc1b304da15\nok 35 bc151b790ce08937c0b95cc1b304da15\nok 36 bc151b790ce08937c0b95cc1b304da15\nok 37 bc151b790ce08937c0b95cc1b304da15\nok 38 bc151b790ce08937c0b95cc1b304da15\nok 39 bc151b790ce08937c0b95cc1b304da15\nok 40 bc151b790ce08937c0b95cc1b304da15\nok 41 bc151b790ce08937c0b95cc1b304da15\nok 42 bc151b790ce08937c0b95cc1b304da15\nok 43 bc151b790ce08937c0b95cc1b304da15\nok 44 bc151b790ce08937c0b95cc1b304da15\nok 45 bc151b790ce08937c0b95cc1b304da15\nok 46 bc151b790ce08937c0b95cc1b304da15\nok 47 bc151b790ce08937c0b95cc1b304da15\nok 48 bc151b790ce08937c0b95cc1b304da15\nok 49 bc151b790ce08937c0b95cc1b304da15\nok 50 bc151b790ce08937c0b95cc1b304da15\nok 51 bc151b790ce0893\n[...]\ne08937c0b95cc1b304da15\nok 115 bc151b790ce08937c0b95cc1b304da15\nok 116 bc151b790ce08937c0b95cc1b304da15\nok 117 bc151b790ce08937c0b95cc1b304da15\nok 118 bc151b790ce08937c0b95cc1b304da15\nok 119 bc151b790ce08937c0b95cc1b304da15\nok 120 bc151b790ce08937c0b95cc1b304da15\nok 121 bc151b790ce08937c0b95cc1b304da15\nok 122 bc151b790ce08937c0b95cc1b304da15\nok 123 bc151b790ce08937c0b95cc1b304da15\nok 124 bc151b790ce08937c0b95cc1b304da15\nok 125 bc151b790ce08937c0b95cc1b304da15\nok 126 bc151b790ce08937c0b95cc1b304da15\nok 127 bc151b790ce08937c0b95cc1b304da15\nok 128 bc151b790ce08937c0b95cc1b304da15\nok 129 bc151b790ce08937c0b95cc1b304da15\nok 130 bc151b790ce08937c0b95cc1b304da15\nok 131 bc151b790ce08937c0b95cc1b304da15\nok 132 bc151b790ce08937c0b95cc1b304da15\nok 133 bc151b790ce08937c0b95cc1b304da15\nok 134 bc151b790ce08937c0b95cc1b304da15\nok 135 bc151b790ce08937c0b95cc1b304da15\nok 136 bc151b790ce08937c0b95cc1b304da15\nok 137 bc151b790ce08937c0b95cc1b304da15\nok 138 bc151b790ce08937c0b95cc1b304da15\nok 139 bc151b790ce08937c0b95cc1b304da15\nok 140 bc151b790ce08937c0b95cc1b304da15\nok 141 bc151b790ce08937c0b95cc1b304da15\nok 142 bc151b790ce08937c0b95cc1b304da15\nok 143 bc151b790ce08937c0b95cc1b304da15\nok 144 bc151b790ce08937c0b95cc1b304da15\nok 145 bc151b790ce08937c0b95cc1b304da15\nok 146 bc151b790ce08937c0b95cc1b304da15\nok 147 bc151b790ce08937c0b95cc1b304da15\nok 148 bc151b790ce08937c0b95cc1b304da15\nok 149 bc151b790ce08937c0b95cc1b304da15\nok 150 bc151b790ce08937c0b95cc1b304da15\nok 151 bc151b790ce08937c0b95cc1b304da15\nok 152 bc151b790ce08937c0b95cc1b304da15\nok 153 bc151b790ce08937c0b95cc1b304da15\nok 154 bc151b790ce08937c0b95cc1b304da15\nUnhandled exception. System.Exception: case 155: got [1L; 0L; 1L; 0L; 1L; 0L; 2L; 0L; 1L], expected [1L; 0L; 1L; 0L; 1L; 0L; 2L; 0L; 2L]\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, FSharpList`1 numbers, Int64 delimiter, FSharpList`1 expected)\n   at Test.chunk0003()\n   at Test.main(String[] _arg1)\n",
+   "ok": {
+    "printed": 155,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 156,
+   "kept": 156,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 156,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "69563860be4f58f5",
+  "test_sha256": {
+   "Test.fs": "62ad7833d4b1c09078efb337bf5df74bcb3abe78bc93742c1acb38919cf76431"
+  }
+ },
+ "cases": {
+  "total": 156,
+  "kept": 156,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-fsc",
+   "Solution.fs",
+   "Test.fs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "c71a9a50c2c3bb0b",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 5.74,
+   "run_seconds": 0.107,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 156,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

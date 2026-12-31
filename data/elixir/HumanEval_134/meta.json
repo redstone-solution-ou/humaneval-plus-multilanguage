@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/134",
+ "language": "elixir",
+ "entry_point": "check_if_last_char_is_a_letter",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.14,
+   "summary": {
+    "rendered": 999,
+    "chunks": 20,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.028,
+   "run_seconds": 2.252,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 999,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.082,
+   "run_seconds": 2.088,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"txt\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 24 │   def last_char_is_a_letter?(txt) do\n    │                              ~~~\n    │\n    └─ solution.ex:24:30: Solution.last_char_is_a_letter?/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"apple\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"caaaaaaaa aaaaa 1Ake?\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"21Peumpkine pie!cake?\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"My favorite food is fish, even tho,ugh it swims\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"quick\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:427: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:529\n     ** (RuntimeError) not implemented\n     code: check(250, \"n\", true)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n\n[...]\ns:8: SolutionTest.check/3\n       test.exs:1354: (test)\n\n\n\n 15) test cases 0014 (SolutionTest)\n     test.exs:1456\n     ** (RuntimeError) not implemented\n     code: check(700, \"Apple $%e^pie\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1457: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1559\n     ** (RuntimeError) not implemented\n     code: check(750, \"foodwd!\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, \"pitie!dogso.\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"My favorite food is fish,jThe evHHello,applAp^pipeefavoritequickappleen though it swims.\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"My favori$%apppletse food isle ppitie!^pieefavoritequickapple pifoox\\neitie!^pe though it swims.\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"rbo\", false)\n     stacktrace:\n       solution.ex:25: Solution.last_char_is_a_letter?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1972: (test)\n\n\nFinished in 0.7 seconds (0.7s on load, 0.00s async, 0.00s sync)\n20 tests, 20 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 999,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 998,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.119,
+    "summary": {
+     "rendered": 999,
+     "chunks": 20,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.094,
+   "run_seconds": 1.912,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 998,
+   "failed_cases": [
+    998
+   ],
+   "failure_text": "     case 998: got false, expected true\n     code: check(998, \"ppitie!sitie!dogs.pitie!dogs!.\", true)\n     stacktrace:\n       test.exs:2068: (test)\n\n\nFinished in 0.9 seconds (0.8s on load, 0.00s async, 0.05s sync)\n20 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 162ae34b94c211b4edacd4f84b7f3471\nok 1 162ae34b94c211b4edacd4f84b7f3471\nok 2 162ae34b94c211b4edacd4f84b7f3471\nok 3 162ae34b94c211b4edacd4f84b7f3471\nok 4 162ae34b94c211b4edacd4f84b7f3471\nok 5 162ae34b94c211b4edacd4f84b7f3471\nok 6 162ae34b94c211b4edacd4f84b7f3471\nok 7 162ae34b94c211b4edacd4f84b7f3471\nok 8 162ae34b94c211b4edacd4f84b7f3471\nok 9 162ae34b94c211b4edacd4f84b7f3471\nok 10 162ae34b94c211b4edacd4f84b7f3471\nok 11 162ae34b94c211b4edacd4f84b7f3471\nok 12 162ae34b94c211b4edacd4f84b7f3471\nok 13 162ae34b94c211b4edacd4f84b7f3471\nok 14 162ae34b94c211b4edacd4f84b7f3471\nok 15 162ae34b94c211b4edacd4f84b7f3471\nok 16 162ae34b94c211b4edacd4f84b7f3471\nok 17 162ae34b94c211b4edacd4f84b7f3471\nok 18 162ae34b94c211b4edacd4f84b7f3471\nok 19 162ae34b94c211b4edacd4f84b7f3471\nok 20 162ae34b94c211b4edacd4f84b7f3471\nok 21 162ae34b94c211b4edacd4f84b7f3471\nok 22 162ae34b94c211b4edacd4f84b7f3471\nok 23 162ae34b94c211b4edacd4f84b7f3471\nok 24 162ae34b94c211b4edacd4f84b7f3471\nok 25 162ae34b94c211b4edacd4f84b7f3471\nok 26 162ae34b94c211b4edacd4f84b7f3471\nok 27 162ae34b94c211b4edacd4f84b7f3471\nok 28 162ae34b94c211b4edacd4f84b7f3471\nok 29 162ae34b94c211b4edacd4f84b7f3471\nok 30 162ae34b94c211b4edacd4f84b7f3471\nok 31 162ae34b94c211b4edacd4f84b7f3471\nok 32 162ae34b94c211b4edacd4f84b7f3471\nok 33 162ae34b94c211b4edacd4f84b7f3471\nok 34 162ae34b94c211b4edacd4f84b7f3471\nok 35 162ae34b94c211b4edacd4f84b7f3471\nok 36 162ae34b94c211b4edacd4f84b7f3471\nok 37 162ae34b94c211b4edacd4f84b7f3471\nok 38 162ae34b94c211b4edacd4f84b7f3471\nok 39 162ae34b94c211b4edacd4f84b7f3471\nok 40 162ae34b94c211b4edacd4f84b7f3471\nok 41 162ae34b94c211b4edacd4f84b7f3471\nok 42 162ae34b94c211b4edacd4f84b7f3471\nok 43 162ae34b94c211b4edacd4f84b7f3471\nok 44 162ae34b94c211b4edacd4f84b7f3471\nok 45 162ae34b94c211b4edacd4f84b7f3471\nok 46 162ae34b94c211b4edacd4f84b7f3471\nok 47 162ae34b94c211b4edacd4f84b7f3471\nok 48 162ae34b94c211b4edacd4f84b7f3471\nok 49 162ae34b94c211b4edacd4f84b7f3471\n.ok 50 162ae34b9\n[...]\ne34b94c211b4edacd4f84b7f3471\nok 956 162ae34b94c211b4edacd4f84b7f3471\nok 957 162ae34b94c211b4edacd4f84b7f3471\nok 958 162ae34b94c211b4edacd4f84b7f3471\nok 959 162ae34b94c211b4edacd4f84b7f3471\nok 960 162ae34b94c211b4edacd4f84b7f3471\nok 961 162ae34b94c211b4edacd4f84b7f3471\nok 962 162ae34b94c211b4edacd4f84b7f3471\nok 963 162ae34b94c211b4edacd4f84b7f3471\nok 964 162ae34b94c211b4edacd4f84b7f3471\nok 965 162ae34b94c211b4edacd4f84b7f3471\nok 966 162ae34b94c211b4edacd4f84b7f3471\nok 967 162ae34b94c211b4edacd4f84b7f3471\nok 968 162ae34b94c211b4edacd4f84b7f3471\nok 969 162ae34b94c211b4edacd4f84b7f3471\nok 970 162ae34b94c211b4edacd4f84b7f3471\nok 971 162ae34b94c211b4edacd4f84b7f3471\nok 972 162ae34b94c211b4edacd4f84b7f3471\nok 973 162ae34b94c211b4edacd4f84b7f3471\nok 974 162ae34b94c211b4edacd4f84b7f3471\nok 975 162ae34b94c211b4edacd4f84b7f3471\nok 976 162ae34b94c211b4edacd4f84b7f3471\nok 977 162ae34b94c211b4edacd4f84b7f3471\nok 978 162ae34b94c211b4edacd4f84b7f3471\nok 979 162ae34b94c211b4edacd4f84b7f3471\nok 980 162ae34b94c211b4edacd4f84b7f3471\nok 981 162ae34b94c211b4edacd4f84b7f3471\nok 982 162ae34b94c211b4edacd4f84b7f3471\nok 983 162ae34b94c211b4edacd4f84b7f3471\nok 984 162ae34b94c211b4edacd4f84b7f3471\nok 985 162ae34b94c211b4edacd4f84b7f3471\nok 986 162ae34b94c211b4edacd4f84b7f3471\nok 987 162ae34b94c211b4edacd4f84b7f3471\nok 988 162ae34b94c211b4edacd4f84b7f3471\nok 989 162ae34b94c211b4edacd4f84b7f3471\nok 990 162ae34b94c211b4edacd4f84b7f3471\nok 991 162ae34b94c211b4edacd4f84b7f3471\nok 992 162ae34b94c211b4edacd4f84b7f3471\nok 993 162ae34b94c211b4edacd4f84b7f3471\nok 994 162ae34b94c211b4edacd4f84b7f3471\nok 995 162ae34b94c211b4edacd4f84b7f3471\nok 996 162ae34b94c211b4edacd4f84b7f3471\nok 997 162ae34b94c211b4edacd4f84b7f3471\n\n\n  1) test cases 0019 (SolutionTest)\n     test.exs:1971\n     case 998: got false, expected true\n     code: check(998, \"ppitie!sitie!dogs.pitie!dogs!.\", true)\n     stacktrace:\n       test.exs:2068: (test)\n\n\nFinished in 0.9 seconds (0.8s on load, 0.00s async, 0.05s sync)\n20 tests, 1 failure\n",
+   "ok": {
+    "printed": 998,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 999,
+   "kept": 999,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 999,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "57e3e9e4ed254684",
+  "test_sha256": {
+   "test.exs": "9a0934c3c50a9b9868510418ce8f9d4264a0de688acbbb9b0f8e2edd0a2e9b3d"
+  }
+ },
+ "cases": {
+  "total": 999,
+  "kept": 999,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "5cf783016043112f",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.934,
+   "run_seconds": 2.988,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 999,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

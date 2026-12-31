@@ -1,0 +1,302 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . "/solution.php";
+
+function test_check(int $c, string $numbers, string $expected): void
+{
+    try {
+        $result = sort_numbers($numbers);
+    } catch (\Throwable $e) {
+        fwrite(
+            STDERR,
+            "case $c: threw " . get_class($e) . ": " . $e->getMessage()
+                . ", expected " . var_export($expected, true) . "\n",
+        );
+        exit(1);
+    }
+    if ($result !== $expected) {
+        fwrite(
+            STDERR,
+            "case $c: got " . var_export($result, true)
+                . ", expected " . var_export($expected, true) . "\n",
+        );
+        exit(1);
+    }
+}
+
+function hep_chunk_0000(): void {
+    test_check(0, "", "");
+    echo "ok 0 HEP_OK_TOKEN\n";
+    test_check(1, "three", "three");
+    echo "ok 1 HEP_OK_TOKEN\n";
+    test_check(2, "three five nine", "three five nine");
+    echo "ok 2 HEP_OK_TOKEN\n";
+    test_check(3, "five zero four seven nine eight", "zero four five seven eight nine");
+    echo "ok 3 HEP_OK_TOKEN\n";
+    test_check(4, "six five four three two one zero", "zero one two three four five six");
+    echo "ok 4 HEP_OK_TOKEN\n";
+    test_check(5, "four eight two", "two four eight");
+    echo "ok 5 HEP_OK_TOKEN\n";
+    test_check(6, "nine", "nine");
+    echo "ok 6 HEP_OK_TOKEN\n";
+    test_check(7, "one six two four nine", "one two four six nine");
+    echo "ok 7 HEP_OK_TOKEN\n";
+    test_check(8, "two seven eight zero five", "zero two five seven eight");
+    echo "ok 8 HEP_OK_TOKEN\n";
+    test_check(9, "nine zero", "zero nine");
+    echo "ok 9 HEP_OK_TOKEN\n";
+    test_check(10, "seven three one", "one three seven");
+    echo "ok 10 HEP_OK_TOKEN\n";
+    test_check(11, "two two three three four five six", "two two three three four five six");
+    echo "ok 11 HEP_OK_TOKEN\n";
+    test_check(12, "zero five four one seven eight two six", "zero one two four five six seven eight");
+    echo "ok 12 HEP_OK_TOKEN\n";
+    test_check(13, "nine eight seven six five four three two one zero", "zero one two three four five six seven eight nine");
+    echo "ok 13 HEP_OK_TOKEN\n";
+    test_check(14, "two zero nine four five six", "zero two four five six nine");
+    echo "ok 14 HEP_OK_TOKEN\n";
+    test_check(15, "nine eight seven six five four one zero", "zero one four five six seven eight nine");
+    echo "ok 15 HEP_OK_TOKEN\n";
+    test_check(16, "two zero nine", "zero two nine");
+    echo "ok 16 HEP_OK_TOKEN\n";
+    test_check(17, "four eight", "four eight");
+    echo "ok 17 HEP_OK_TOKEN\n";
+    test_check(18, "zero five four one seven", "zero one four five seven");
+    echo "ok 18 HEP_OK_TOKEN\n";
+    test_check(19, "six", "six");
+    echo "ok 19 HEP_OK_TOKEN\n";
+    test_check(20, "two two four five six", "two two four five six");
+    echo "ok 20 HEP_OK_TOKEN\n";
+    test_check(21, "zero five four one", "zero one four five");
+    echo "ok 21 HEP_OK_TOKEN\n";
+    test_check(22, "zero five seven", "zero five seven");
+    echo "ok 22 HEP_OK_TOKEN\n";
+    test_check(23, "four two", "two four");
+    echo "ok 23 HEP_OK_TOKEN\n";
+    test_check(24, "four", "four");
+    echo "ok 24 HEP_OK_TOKEN\n";
+    test_check(25, "two six", "two six");
+    echo "ok 25 HEP_OK_TOKEN\n";
+    test_check(26, "two two five six", "two two five six");
+    echo "ok 26 HEP_OK_TOKEN\n";
+    test_check(27, "seven", "seven");
+    echo "ok 27 HEP_OK_TOKEN\n";
+    test_check(28, "zero five four zero five four one seven eight two six", "zero zero one two four four five five six seven eight");
+    echo "ok 28 HEP_OK_TOKEN\n";
+    test_check(29, "zero five one seven eight two six", "zero one two five six seven eight");
+    echo "ok 29 HEP_OK_TOKEN\n";
+    test_check(30, "four four eight two", "two four four eight");
+    echo "ok 30 HEP_OK_TOKEN\n";
+    test_check(31, "seven three", "three seven");
+    echo "ok 31 HEP_OK_TOKEN\n";
+    test_check(32, "nine eight seven five four three two one zero", "zero one two three four five seven eight nine");
+    echo "ok 32 HEP_OK_TOKEN\n";
+    test_check(33, "two four five six", "two four five six");
+    echo "ok 33 HEP_OK_TOKEN\n";
+    test_check(34, "zero four one", "zero one four");
+    echo "ok 34 HEP_OK_TOKEN\n";
+    test_check(35, "zero seven eight two six", "zero two six seven eight");
+    echo "ok 35 HEP_OK_TOKEN\n";
+    test_check(36, "zero five eight two six", "zero two five six eight");
+    echo "ok 36 HEP_OK_TOKEN\n";
+    test_check(37, "zero", "zero");
+    echo "ok 37 HEP_OK_TOKEN\n";
+    test_check(38, "one six", "one six");
+    echo "ok 38 HEP_OK_TOKEN\n";
+    test_check(39, "nine six", "six nine");
+    echo "ok 39 HEP_OK_TOKEN\n";
+    test_check(40, "two seven eight five", "two five seven eight");
+    echo "ok 40 HEP_OK_TOKEN\n";
+    test_check(41, "two", "two");
+    echo "ok 41 HEP_OK_TOKEN\n";
+    test_check(42, "two three three four five six", "two three three four five six");
+    echo "ok 42 HEP_OK_TOKEN\n";
+    test_check(43, "zero five four seven", "zero four five seven");
+    echo "ok 43 HEP_OK_TOKEN\n";
+    test_check(44, "nine eight seven one zero", "zero one seven eight nine");
+    echo "ok 44 HEP_OK_TOKEN\n";
+    test_check(45, "four five six", "four five six");
+    echo "ok 45 HEP_OK_TOKEN\n";
+    test_check(46, "two nine", "two nine");
+    echo "ok 46 HEP_OK_TOKEN\n";
+    test_check(47, "two two three", "two two three");
+    echo "ok 47 HEP_OK_TOKEN\n";
+    test_check(48, "nine eight seven six five two one zero", "zero one two five six seven eight nine");
+    echo "ok 48 HEP_OK_TOKEN\n";
+    test_check(49, "zero five six", "zero five six");
+    echo "ok 49 HEP_OK_TOKEN\n";
+}
+
+function hep_chunk_0001(): void {
+    test_check(50, "zero five", "zero five");
+    echo "ok 50 HEP_OK_TOKEN\n";
+    test_check(51, "zero five two six", "zero two five six");
+    echo "ok 51 HEP_OK_TOKEN\n";
+    test_check(52, "zero five four zero four one seven eight two six", "zero zero one two four four five six seven eight");
+    echo "ok 52 HEP_OK_TOKEN\n";
+    test_check(53, "four eight two two three", "two two three four eight");
+    echo "ok 53 HEP_OK_TOKEN\n";
+    test_check(54, "five four one seven eight two six", "one two four five six seven eight");
+    echo "ok 54 HEP_OK_TOKEN\n";
+    test_check(55, "nine seven six five two one zero", "zero one two five six seven nine");
+    echo "ok 55 HEP_OK_TOKEN\n";
+    test_check(56, "nine eight seven six zero", "zero six seven eight nine");
+    echo "ok 56 HEP_OK_TOKEN\n";
+    test_check(57, "two nine seven six five two one zero", "zero one two two five six seven nine");
+    echo "ok 57 HEP_OK_TOKEN\n";
+    test_check(58, "two four six", "two four six");
+    echo "ok 58 HEP_OK_TOKEN\n";
+    test_check(59, "nine one zero", "zero one nine");
+    echo "ok 59 HEP_OK_TOKEN\n";
+    test_check(60, "four six", "four six");
+    echo "ok 60 HEP_OK_TOKEN\n";
+    test_check(61, "zero five four", "zero four five");
+    echo "ok 61 HEP_OK_TOKEN\n";
+    test_check(62, "zero two six", "zero two six");
+    echo "ok 62 HEP_OK_TOKEN\n";
+    test_check(63, "zero five one", "zero one five");
+    echo "ok 63 HEP_OK_TOKEN\n";
+    test_check(64, "nine six five two one zero", "zero one two five six nine");
+    echo "ok 64 HEP_OK_TOKEN\n";
+    test_check(65, "two nine eight seven six five four one zero", "zero one two four five six seven eight nine");
+    echo "ok 65 HEP_OK_TOKEN\n";
+    test_check(66, "zero four one seven", "zero one four seven");
+    echo "ok 66 HEP_OK_TOKEN\n";
+    test_check(67, "two zero nine four zero four one", "zero zero one two four four nine");
+    echo "ok 67 HEP_OK_TOKEN\n";
+    test_check(68, "one zero five six", "zero one five six");
+    echo "ok 68 HEP_OK_TOKEN\n";
+    test_check(69, "nine seven six five two zero", "zero two five six seven nine");
+    echo "ok 69 HEP_OK_TOKEN\n";
+    test_check(70, "two nine eight seven six five four one zero one zero", "zero zero one one two four five six seven eight nine");
+    echo "ok 70 HEP_OK_TOKEN\n";
+    test_check(71, "two nine seven six five two one zero five two six", "zero one two two two five five six six seven nine");
+    echo "ok 71 HEP_OK_TOKEN\n";
+    test_check(72, "one", "one");
+    echo "ok 72 HEP_OK_TOKEN\n";
+    test_check(73, "nine eight seven five four three two one", "one two three four five seven eight nine");
+    echo "ok 73 HEP_OK_TOKEN\n";
+    test_check(74, "two seven", "two seven");
+    echo "ok 74 HEP_OK_TOKEN\n";
+    test_check(75, "nine eight seven six", "six seven eight nine");
+    echo "ok 75 HEP_OK_TOKEN\n";
+    test_check(76, "zero five one seven six", "zero one five six seven");
+    echo "ok 76 HEP_OK_TOKEN\n";
+    test_check(77, "nine one zero five four one seven eight two six", "zero one one two four five six seven eight nine");
+    echo "ok 77 HEP_OK_TOKEN\n";
+    test_check(78, "zero two", "zero two");
+    echo "ok 78 HEP_OK_TOKEN\n";
+    test_check(79, "two four zero four one", "zero one two four four");
+    echo "ok 79 HEP_OK_TOKEN\n";
+    test_check(80, "zero five four zero five four one seven", "zero zero one four four five five seven");
+    echo "ok 80 HEP_OK_TOKEN\n";
+    test_check(81, "two two four five", "two two four five");
+    echo "ok 81 HEP_OK_TOKEN\n";
+    test_check(82, "zero one seven eight two six", "zero one two six seven eight");
+    echo "ok 82 HEP_OK_TOKEN\n";
+    test_check(83, "nine two six", "two six nine");
+    echo "ok 83 HEP_OK_TOKEN\n";
+    test_check(84, "nine one zero five four one six", "zero one one four five six nine");
+    echo "ok 84 HEP_OK_TOKEN\n";
+    test_check(85, "two two seven eight zero five four five six", "zero two two four five five six seven eight");
+    echo "ok 85 HEP_OK_TOKEN\n";
+    test_check(86, "two four zero four", "zero two four four");
+    echo "ok 86 HEP_OK_TOKEN\n";
+    test_check(87, "two zero six", "zero two six");
+    echo "ok 87 HEP_OK_TOKEN\n";
+    test_check(88, "two three", "two three");
+    echo "ok 88 HEP_OK_TOKEN\n";
+    test_check(89, "two nine seven six five two one zero four five six", "zero one two two four five five six six seven nine");
+    echo "ok 89 HEP_OK_TOKEN\n";
+    test_check(90, "nine six five two three three four five six one zero", "zero one two three three four five five six six nine");
+    echo "ok 90 HEP_OK_TOKEN\n";
+    test_check(91, "nine eight one zero", "zero one eight nine");
+    echo "ok 91 HEP_OK_TOKEN\n";
+    test_check(92, "two four", "two four");
+    echo "ok 92 HEP_OK_TOKEN\n";
+    test_check(93, "four two nine eight seven six five four one zero", "zero one two four four five six seven eight nine");
+    echo "ok 93 HEP_OK_TOKEN\n";
+    test_check(94, "two two", "two two");
+    echo "ok 94 HEP_OK_TOKEN\n";
+    test_check(95, "nine seven six five two one", "one two five six seven nine");
+    echo "ok 95 HEP_OK_TOKEN\n";
+    test_check(96, "one six two nine", "one two six nine");
+    echo "ok 96 HEP_OK_TOKEN\n";
+    test_check(97, "zero five four one seven eight six", "zero one four five six seven eight");
+    echo "ok 97 HEP_OK_TOKEN\n";
+    test_check(98, "nine seven four six", "four six seven nine");
+    echo "ok 98 HEP_OK_TOKEN\n";
+    test_check(99, "five six", "five six");
+    echo "ok 99 HEP_OK_TOKEN\n";
+}
+
+function hep_chunk_0002(): void {
+    test_check(100, "two zero nine four one", "zero one two four nine");
+    echo "ok 100 HEP_OK_TOKEN\n";
+    test_check(101, "zero five four one eight two six", "zero one two four five six eight");
+    echo "ok 101 HEP_OK_TOKEN\n";
+    test_check(102, "nine one zero five four one", "zero one one four five nine");
+    echo "ok 102 HEP_OK_TOKEN\n";
+    test_check(103, "one two three four five six seven eight nine", "one two three four five six seven eight nine");
+    echo "ok 103 HEP_OK_TOKEN\n";
+    test_check(104, "nine eight seven six five four three two one", "one two three four five six seven eight nine");
+    echo "ok 104 HEP_OK_TOKEN\n";
+    test_check(105, "five seven eight six nine four zero two one three", "zero one two three four five six seven eight nine");
+    echo "ok 105 HEP_OK_TOKEN\n";
+    test_check(106, "four six nine eight seven one five zero two three", "zero one two three four five six seven eight nine");
+    echo "ok 106 HEP_OK_TOKEN\n";
+    test_check(107, "seven one zero five two four eight six nine three", "zero one two three four five six seven eight nine");
+    echo "ok 107 HEP_OK_TOKEN\n";
+    test_check(108, "zero one two three four five six seven eight nine", "zero one two three four five six seven eight nine");
+    echo "ok 108 HEP_OK_TOKEN\n";
+    test_check(109, "two four six eight zero one three five seven nine", "zero one two three four five six seven eight nine");
+    echo "ok 109 HEP_OK_TOKEN\n";
+    test_check(110, "nine seven five three one eight six four two zero", "zero one two three four five six seven eight nine");
+    echo "ok 110 HEP_OK_TOKEN\n";
+    test_check(111, "one zero three four two six five seven eight nine", "zero one two three four five six seven eight nine");
+    echo "ok 111 HEP_OK_TOKEN\n";
+    test_check(112, "seven five zero four nine eight two six one three", "zero one two three four five six seven eight nine");
+    echo "ok 112 HEP_OK_TOKEN\n";
+    test_check(113, "five", "five");
+    echo "ok 113 HEP_OK_TOKEN\n";
+    test_check(114, "eight", "eight");
+    echo "ok 114 HEP_OK_TOKEN\n";
+    test_check(115, "four six nine eight five zero two three", "zero two three four five six eight nine");
+    echo "ok 115 HEP_OK_TOKEN\n";
+    test_check(116, "one two three three", "one two three three");
+    echo "ok 116 HEP_OK_TOKEN\n";
+    test_check(117, "two nine eight seven six five four three two one seven nine", "one two two three four five six seven seven eight nine nine");
+    echo "ok 117 HEP_OK_TOKEN\n";
+    test_check(118, "zero one two five six seven eight nine", "zero one two five six seven eight nine");
+    echo "ok 118 HEP_OK_TOKEN\n";
+    test_check(119, "five four six nine eight seven one five zero two three two one three", "zero one one two two three three four five five six seven eight nine");
+    echo "ok 119 HEP_OK_TOKEN\n";
+    test_check(120, "nine eight seven six five four two one", "one two four five six seven eight nine");
+    echo "ok 120 HEP_OK_TOKEN\n";
+    test_check(121, "one two one four", "one one two four");
+    echo "ok 121 HEP_OK_TOKEN\n";
+    test_check(122, "one one one one one", "one one one one one");
+    echo "ok 122 HEP_OK_TOKEN\n";
+    test_check(123, "one two", "one two");
+    echo "ok 123 HEP_OK_TOKEN\n";
+    test_check(124, "four four two six nine two zero", "zero two two four four six nine");
+    echo "ok 124 HEP_OK_TOKEN\n";
+    test_check(125, "nine eight seven six five two three two one", "one two two three five six seven eight nine");
+    echo "ok 125 HEP_OK_TOKEN\n";
+    test_check(126, "nine eight seven two one", "one two seven eight nine");
+    echo "ok 126 HEP_OK_TOKEN\n";
+    test_check(127, "one zero three nine", "zero one three nine");
+    echo "ok 127 HEP_OK_TOKEN\n";
+    test_check(128, "nine eight", "eight nine");
+    echo "ok 128 HEP_OK_TOKEN\n";
+    test_check(129, "seven one zero five three", "zero one three five seven");
+    echo "ok 129 HEP_OK_TOKEN\n";
+    test_check(130, "zero two three", "zero two three");
+    echo "ok 130 HEP_OK_TOKEN\n";
+}
+
+hep_chunk_0000();
+hep_chunk_0001();
+hep_chunk_0002();
+echo "OK\n";

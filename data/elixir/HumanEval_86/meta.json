@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/86",
+ "language": "elixir",
+ "entry_point": "anti_shuffle",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.14,
+   "summary": {
+    "rendered": 1006,
+    "chunks": 21,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.419,
+   "run_seconds": 2.217,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1006,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.114,
+   "run_seconds": 2.497,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"s\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 25 │   def anti_shuffle(s) do\n    │                    ~\n    │\n    └─ solution.ex:25:20: Solution.anti_shuffle/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"Hi\", \"Hi\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"!!1,1, 2, 3, testing! 2,1 The quick brown fox jumps over theRacThe quicmk brown fox jumps over the lazy dog.eca lag.3, testing!!\", \"!!,,11 ,2 ,3 !eginstt ,12 Teh cikqu bnorw fox jmpsu eorv RTaceehht cikmqu bnorw fox jmpsu eorv eht alyz .acdego ,.3agl !!eginstt\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"The quick brown fox jlag.\", \"Teh cikqu bnorw fox .agjl\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"noonntt\", \"nnnoott\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"CjjD\", \"CDjj\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:427: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:529\n     ** (RuntimeError) not implemented\n     code: chec\n[...]\nv -aeeeglnopprrsu aggimmnoprr .aaegglnu\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"Thabcdefghijklmnopqrstuvwxyz ZYXWVUTSRabcdefghijklmnopqrstuvwIxyzQPONMLKJIabcdefghijklmanopqrstuvwxyzHGFEDCBAe lazy Ndog\", \"Tabcdefghhijklmnopqrstuvwxyz ABCDEFGHIIJKLMNOPQRSTUVWXYZaaabbccddeeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz alyz Ndgo\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"I love pscquickent.e.ython programming. It is so cool!\", \"I elov ..cceehiknnopqsttuy .aggimmnoprr It is os !cloo\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"qui \\t\\n \\t\\n\\f\\r \\vA B C   D E F     G H I      \\f\\r\\vA B C   D E F     G H I      k\", \"iqu \\t\\n \\t\\n\\f\\r \\vA B C   D E F     G H I      \\v\\f\\rA B C   D E F     G H I      k\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1972: (test)\n\n\n\n 21) test cases 0020 (SolutionTest)\n     test.exs:2074\n     ** (RuntimeError) not implemented\n     code: check(1000, \"abctdopythonIIAbCdEnfGhIjinterpreted,KlMofnOjpQrStUvWxYzZYXWVUTSRQPONMLKJIHGFEDCnfFEDCBAA\", \",AAABCCCDDEEEFFGGHIIIIJKKLMMNOOPQQRSSTUUVWWXYYZabbcdddeeefffhhijjlnnnnnoooppprrrtttttvxyz\")\n     stacktrace:\n       solution.ex:26: Solution.anti_shuffle/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:2075: (test)\n\n\nFinished in 0.9 seconds (0.9s on load, 0.00s async, 0.00s sync)\n21 tests, 21 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1006,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1005,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 1006,
+     "chunks": 21,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.047,
+   "run_seconds": 2.542,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1005,
+   "failed_cases": [
+    1005
+   ],
+   "failure_text": "     case 1005: got \"ppy\", expected \"ppyx\"\n     code: check(1005, \"ppy\", \"ppyx\")\n     stacktrace:\n       test.exs:2085: (test)\n\n\nFinished in 1.2 seconds (1.0s on load, 0.00s async, 0.1s sync)\n21 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 d30451d8410de1a42d086a9eafdc5ea3\nok 1 d30451d8410de1a42d086a9eafdc5ea3\nok 2 d30451d8410de1a42d086a9eafdc5ea3\nok 3 d30451d8410de1a42d086a9eafdc5ea3\nok 4 d30451d8410de1a42d086a9eafdc5ea3\nok 5 d30451d8410de1a42d086a9eafdc5ea3\nok 6 d30451d8410de1a42d086a9eafdc5ea3\nok 7 d30451d8410de1a42d086a9eafdc5ea3\nok 8 d30451d8410de1a42d086a9eafdc5ea3\nok 9 d30451d8410de1a42d086a9eafdc5ea3\nok 10 d30451d8410de1a42d086a9eafdc5ea3\nok 11 d30451d8410de1a42d086a9eafdc5ea3\nok 12 d30451d8410de1a42d086a9eafdc5ea3\nok 13 d30451d8410de1a42d086a9eafdc5ea3\nok 14 d30451d8410de1a42d086a9eafdc5ea3\nok 15 d30451d8410de1a42d086a9eafdc5ea3\nok 16 d30451d8410de1a42d086a9eafdc5ea3\nok 17 d30451d8410de1a42d086a9eafdc5ea3\nok 18 d30451d8410de1a42d086a9eafdc5ea3\nok 19 d30451d8410de1a42d086a9eafdc5ea3\nok 20 d30451d8410de1a42d086a9eafdc5ea3\nok 21 d30451d8410de1a42d086a9eafdc5ea3\nok 22 d30451d8410de1a42d086a9eafdc5ea3\nok 23 d30451d8410de1a42d086a9eafdc5ea3\nok 24 d30451d8410de1a42d086a9eafdc5ea3\nok 25 d30451d8410de1a42d086a9eafdc5ea3\nok 26 d30451d8410de1a42d086a9eafdc5ea3\nok 27 d30451d8410de1a42d086a9eafdc5ea3\nok 28 d30451d8410de1a42d086a9eafdc5ea3\nok 29 d30451d8410de1a42d086a9eafdc5ea3\nok 30 d30451d8410de1a42d086a9eafdc5ea3\nok 31 d30451d8410de1a42d086a9eafdc5ea3\nok 32 d30451d8410de1a42d086a9eafdc5ea3\nok 33 d30451d8410de1a42d086a9eafdc5ea3\nok 34 d30451d8410de1a42d086a9eafdc5ea3\nok 35 d30451d8410de1a42d086a9eafdc5ea3\nok 36 d30451d8410de1a42d086a9eafdc5ea3\nok 37 d30451d8410de1a42d086a9eafdc5ea3\nok 38 d30451d8410de1a42d086a9eafdc5ea3\nok 39 d30451d8410de1a42d086a9eafdc5ea3\nok 40 d30451d8410de1a42d086a9eafdc5ea3\nok 41 d30451d8410de1a42d086a9eafdc5ea3\nok 42 d30451d8410de1a42d086a9eafdc5ea3\nok 43 d30451d8410de1a42d086a9eafdc5ea3\nok 44 d30451d8410de1a42d086a9eafdc5ea3\nok 45 d30451d8410de1a42d086a9eafdc5ea3\nok 46 d30451d8410de1a42d086a9eafdc5ea3\nok 47 d30451d8410de1a42d086a9eafdc5ea3\nok 48 d30451d8410de1a42d086a9eafdc5ea3\nok 49 d30451d8410de1a42d086a9eafdc5ea3\n.ok 50 d30451d84\n[...]\n5ea3\nok 962 d30451d8410de1a42d086a9eafdc5ea3\nok 963 d30451d8410de1a42d086a9eafdc5ea3\nok 964 d30451d8410de1a42d086a9eafdc5ea3\nok 965 d30451d8410de1a42d086a9eafdc5ea3\nok 966 d30451d8410de1a42d086a9eafdc5ea3\nok 967 d30451d8410de1a42d086a9eafdc5ea3\nok 968 d30451d8410de1a42d086a9eafdc5ea3\nok 969 d30451d8410de1a42d086a9eafdc5ea3\nok 970 d30451d8410de1a42d086a9eafdc5ea3\nok 971 d30451d8410de1a42d086a9eafdc5ea3\nok 972 d30451d8410de1a42d086a9eafdc5ea3\nok 973 d30451d8410de1a42d086a9eafdc5ea3\nok 974 d30451d8410de1a42d086a9eafdc5ea3\nok 975 d30451d8410de1a42d086a9eafdc5ea3\nok 976 d30451d8410de1a42d086a9eafdc5ea3\nok 977 d30451d8410de1a42d086a9eafdc5ea3\nok 978 d30451d8410de1a42d086a9eafdc5ea3\nok 979 d30451d8410de1a42d086a9eafdc5ea3\nok 980 d30451d8410de1a42d086a9eafdc5ea3\nok 981 d30451d8410de1a42d086a9eafdc5ea3\nok 982 d30451d8410de1a42d086a9eafdc5ea3\nok 983 d30451d8410de1a42d086a9eafdc5ea3\nok 984 d30451d8410de1a42d086a9eafdc5ea3\nok 985 d30451d8410de1a42d086a9eafdc5ea3\nok 986 d30451d8410de1a42d086a9eafdc5ea3\nok 987 d30451d8410de1a42d086a9eafdc5ea3\nok 988 d30451d8410de1a42d086a9eafdc5ea3\nok 989 d30451d8410de1a42d086a9eafdc5ea3\nok 990 d30451d8410de1a42d086a9eafdc5ea3\nok 991 d30451d8410de1a42d086a9eafdc5ea3\nok 992 d30451d8410de1a42d086a9eafdc5ea3\nok 993 d30451d8410de1a42d086a9eafdc5ea3\nok 994 d30451d8410de1a42d086a9eafdc5ea3\nok 995 d30451d8410de1a42d086a9eafdc5ea3\nok 996 d30451d8410de1a42d086a9eafdc5ea3\nok 997 d30451d8410de1a42d086a9eafdc5ea3\nok 998 d30451d8410de1a42d086a9eafdc5ea3\nok 999 d30451d8410de1a42d086a9eafdc5ea3\n.ok 1000 d30451d8410de1a42d086a9eafdc5ea3\nok 1001 d30451d8410de1a42d086a9eafdc5ea3\nok 1002 d30451d8410de1a42d086a9eafdc5ea3\nok 1003 d30451d8410de1a42d086a9eafdc5ea3\nok 1004 d30451d8410de1a42d086a9eafdc5ea3\n\n\n  1) test cases 0020 (SolutionTest)\n     test.exs:2074\n     case 1005: got \"ppy\", expected \"ppyx\"\n     code: check(1005, \"ppy\", \"ppyx\")\n     stacktrace:\n       test.exs:2085: (test)\n\n\nFinished in 1.2 seconds (1.0s on load, 0.00s async, 0.1s sync)\n21 tests, 1 failure\n",
+   "ok": {
+    "printed": 1005,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1006,
+   "kept": 1006,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1006,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "6e945e9ac8b5256a",
+  "test_sha256": {
+   "test.exs": "bac18e7b810f3474bcf31d1a0b6bd0ee00c8aab661668a0655c58cd0fa4bcb84"
+  }
+ },
+ "cases": {
+  "total": 1006,
+  "kept": 1006,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "e541f53b7fbd788a",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.918,
+   "run_seconds": 3.586,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1006,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

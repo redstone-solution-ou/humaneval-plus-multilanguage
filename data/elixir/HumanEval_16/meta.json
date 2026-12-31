@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/16",
+ "language": "elixir",
+ "entry_point": "count_distinct_characters",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.138,
+   "summary": {
+    "rendered": 1004,
+    "chunks": 21,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.018,
+   "run_seconds": 2.067,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1004,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.402,
+   "run_seconds": 2.277,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"string\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 22 │   def count_distinct_characters(string) do\n    │                                 ~~~~~~\n    │\n    └─ solution.ex:22:33: Solution.count_distinct_characters/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"\", 0)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"The quick brrown fox jumps over tehe lazy dog\", 27)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"1,2,3.hellohello wo1,2,3 go g!rldld.. gog!\", 15)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"This sentence has repeating chasentenceracters such as \\\"t\\\", \\\"h\\\", and \\\"s\\\". The quick brown foxasg.\", 24)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"dogegx\", 5)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:427: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:529\n     ** (RuntimeError) not implemented\n     code: check(250, \"and\", 3)\n  \n[...]\ns/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, \"This sentence has repeating c\\\"Iasharacters suchlots as \\\"t\\\", \\\"h\\\", and \\\"s\\\". Th1This sentence has repeating characte is@e quick brown fox j rlazy dog.\", 30)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"This is twoanother sentence with repeating characteers, such as \\\"t\\\", \\\"h\\\", and \\\"i\\\". The twoThe quick brown fox jumps over the lasttetnce,zy dog sentences bined should return 26 distinct characters.\", 32)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"retetnliasesaid\", 9)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"1This sentenc\\\", and \\\"s\\\". The quick \\\"I!@\", 19)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1972: (test)\n\n\n\n 21) test cases 0020 (SolutionTest)\n     test.exs:2074\n     ** (RuntimeError) not implemented\n     code: check(1000, \"st1234$%%?!$!;\\\"\\u{a3}$%^&*()_+-={}[]|\\\\:;\\\"<>,.?/~`@netnce,\", 40)\n     stacktrace:\n       solution.ex:23: Solution.count_distinct_characters/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:2075: (test)\n\n\nFinished in 0.8 seconds (0.8s on load, 0.00s async, 0.01s sync)\n21 tests, 21 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1004,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1003,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.121,
+    "summary": {
+     "rendered": 1004,
+     "chunks": 21,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.038,
+   "run_seconds": 2.015,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1003,
+   "failed_cases": [
+    1003
+   ],
+   "failure_text": "     case 1003: got 57, expected 58\n     code: check(1003, \"p\\\"u!!\\\"haracters.chlaochara1234$%%?!!;\\\"\\u{a3}$%^&*()_+-={}[]|\\\\:;\\\"<>,.?/This is another sentence with repeating characteers, such as \\\"t\\\", \\\"h\\\", and \\\"i\\\". The two t\\\"hnces combined sharacters.chhould return 26 distinct characters.~`@zy\", 58)\n     stacktrace:\n       test.exs:2081: (test)\n\n\nFinished in 0.8 seconds (0.7s on load, 0.00s async, 0.1s sync)\n21 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 1 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 2 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 3 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 4 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 5 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 6 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 7 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 8 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 9 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 10 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 11 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 12 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 13 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 14 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 15 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 16 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 17 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 18 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 19 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 20 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 21 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 22 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 23 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 24 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 25 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 26 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 27 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 28 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 29 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 30 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 31 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 32 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 33 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 34 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 35 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 36 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 37 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 38 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 39 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 40 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 41 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 42 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 43 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 44 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 45 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 46 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 47 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 48 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 49 6dbe42eb0bbd00e2f6c36a4ef5cd3146\n.ok 50 6dbe42eb0\n[...]\n0e2f6c36a4ef5cd3146\nok 966 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 967 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 968 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 969 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 970 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 971 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 972 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 973 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 974 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 975 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 976 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 977 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 978 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 979 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 980 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 981 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 982 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 983 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 984 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 985 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 986 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 987 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 988 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 989 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 990 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 991 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 992 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 993 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 994 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 995 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 996 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 997 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 998 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 999 6dbe42eb0bbd00e2f6c36a4ef5cd3146\n.ok 1000 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 1001 6dbe42eb0bbd00e2f6c36a4ef5cd3146\nok 1002 6dbe42eb0bbd00e2f6c36a4ef5cd3146\n\n\n  1) test cases 0020 (SolutionTest)\n     test.exs:2074\n     case 1003: got 57, expected 58\n     code: check(1003, \"p\\\"u!!\\\"haracters.chlaochara1234$%%?!!;\\\"\\u{a3}$%^&*()_+-={}[]|\\\\:;\\\"<>,.?/This is another sentence with repeating characteers, such as \\\"t\\\", \\\"h\\\", and \\\"i\\\". The two t\\\"hnces combined sharacters.chhould return 26 distinct characters.~`@zy\", 58)\n     stacktrace:\n       test.exs:2081: (test)\n\n\nFinished in 0.8 seconds (0.7s on load, 0.00s async, 0.1s sync)\n21 tests, 1 failure\n",
+   "ok": {
+    "printed": 1003,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1004,
+   "kept": 1004,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1004,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "03ee9a43c5d0d962",
+  "test_sha256": {
+   "test.exs": "b7f14015820614636dca6aa68eb63c13df58b9f02e957bf47517703ddce306a0"
+  }
+ },
+ "cases": {
+  "total": 1004,
+  "kept": 1004,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "9b1be6dfdbb253d7",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.978,
+   "run_seconds": 2.664,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1004,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

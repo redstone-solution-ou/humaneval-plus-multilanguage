@@ -1,0 +1,16 @@
+(ns solution)
+
+(defn add-elements
+  "Given a non-empty vector of integers `arr` and an integer `k`, returns
+  the sum of the elements with at most two digits from the first `k`
+  elements of `arr`. The sign of a negative number is not a digit.
+
+  Example:
+
+    (add-elements [111 21 3 4000 5 6 7 8 9] 4) ;=> 24 ; sum of 21 and 3
+
+  Constraints:
+    1. (<= 1 (count arr) 100)
+    2. (<= 1 k (count arr))"
+  [arr k]
+  (throw (UnsupportedOperationException. "not implemented")))

@@ -1,0 +1,21 @@
+module Solution (longest) where
+
+-- | Return the longest string of a list.
+--
+-- If several strings share the greatest length, return the first of them.
+-- Return 'Nothing' if the list is empty.
+--
+-- The length of a string is its number of characters, where a character is a
+-- Unicode code point (a 'Char'), not a byte or a UTF-16 unit. The strings may
+-- contain non-ASCII text.
+--
+-- >>> longest []
+-- Nothing
+--
+-- >>> longest ["a", "b", "c"]
+-- Just "a"
+--
+-- >>> longest ["a", "bb", "ccc"]
+-- Just "ccc"
+longest :: [String] -> Maybe String
+longest = error "not implemented"

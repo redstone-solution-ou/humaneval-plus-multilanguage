@@ -1,0 +1,253 @@
+{
+ "task_id": "HumanEval/34",
+ "language": "go",
+ "entry_point": "unique",
+ "question": "question.go",
+ "solution": "solution.go",
+ "first_solution": "adapter/first_solution.go",
+ "valid": true,
+ "tests": [
+  "solution_test.go"
+ ],
+ "fixed_files": [
+  "go.mod"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.137,
+   "summary": {
+    "rendered": 558,
+    "chunks": 12,
+    "files": [
+     "solution_test.go"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.557,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 558,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.078,
+   "run_seconds": 0.011,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\npanic: not implemented [recovered, repanicked]\n\ngoroutine 19 [running]:\ntesting.tRunner.func1.2({0x584200, 0x5cdde0})\n\t/usr/lib/go-1.26/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/usr/lib/go-1.26/src/testing/testing.go:1977 +0x349\npanic({0x584200?, 0x5cdde0?})\n\t/usr/lib/go-1.26/src/runtime/panic.go:860 +0x13a\nsolution.Unique[...](...)\n\t/tmp/job/question/solution.go:12\nsolution.check[...](0x0?, 0x0?, {0x0?, 0x0?, 0x0?}, {0x0?, 0x0?, 0x0?})\n\t/tmp/job/question/solution_test.go:28 +0x2c\nsolution.TestChunk0000(0x3f63de854248)\n\t/tmp/job/question/solution_test.go:40 +0xf7\ntesting.tRunner(0x3f63de854248, 0x5cc5f0)\n\t/usr/lib/go-1.26/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/lib/go-1.26/src/testing/testing.go:2101 +0x4c5\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 558,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 898,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.179,
+    "summary": {
+     "rendered": 558,
+     "chunks": 12,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.22,
+   "run_seconds": 0.012,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 898,
+   "failed_cases": [
+    898
+   ],
+   "failure_text": "    solution_test.go:1187: case 898: got []int{-1, 1, 2, 3, 4, 5, 6, 7}, want []int{-1, 1, 2, 3, 4, 5, 6, 8}\nFAIL\n",
+   "failed_step": "run",
+   "output": "ok 0 671e7d29e4601b5a85eb96f71d32da1b\nok 1 671e7d29e4601b5a85eb96f71d32da1b\nok 2 671e7d29e4601b5a85eb96f71d32da1b\nok 3 671e7d29e4601b5a85eb96f71d32da1b\nok 4 671e7d29e4601b5a85eb96f71d32da1b\nok 5 671e7d29e4601b5a85eb96f71d32da1b\nok 6 671e7d29e4601b5a85eb96f71d32da1b\nok 7 671e7d29e4601b5a85eb96f71d32da1b\nok 8 671e7d29e4601b5a85eb96f71d32da1b\nok 9 671e7d29e4601b5a85eb96f71d32da1b\nok 10 671e7d29e4601b5a85eb96f71d32da1b\nok 11 671e7d29e4601b5a85eb96f71d32da1b\nok 12 671e7d29e4601b5a85eb96f71d32da1b\nok 13 671e7d29e4601b5a85eb96f71d32da1b\nok 14 671e7d29e4601b5a85eb96f71d32da1b\nok 15 671e7d29e4601b5a85eb96f71d32da1b\nok 16 671e7d29e4601b5a85eb96f71d32da1b\nok 17 671e7d29e4601b5a85eb96f71d32da1b\nok 18 671e7d29e4601b5a85eb96f71d32da1b\nok 19 671e7d29e4601b5a85eb96f71d32da1b\nok 20 671e7d29e4601b5a85eb96f71d32da1b\nok 21 671e7d29e4601b5a85eb96f71d32da1b\nok 22 671e7d29e4601b5a85eb96f71d32da1b\nok 23 671e7d29e4601b5a85eb96f71d32da1b\nok 24 671e7d29e4601b5a85eb96f71d32da1b\nok 25 671e7d29e4601b5a85eb96f71d32da1b\nok 26 671e7d29e4601b5a85eb96f71d32da1b\nok 27 671e7d29e4601b5a85eb96f71d32da1b\nok 28 671e7d29e4601b5a85eb96f71d32da1b\nok 29 671e7d29e4601b5a85eb96f71d32da1b\nok 30 671e7d29e4601b5a85eb96f71d32da1b\nok 31 671e7d29e4601b5a85eb96f71d32da1b\nok 32 671e7d29e4601b5a85eb96f71d32da1b\nok 33 671e7d29e4601b5a85eb96f71d32da1b\nok 34 671e7d29e4601b5a85eb96f71d32da1b\nok 35 671e7d29e4601b5a85eb96f71d32da1b\nok 36 671e7d29e4601b5a85eb96f71d32da1b\nok 37 671e7d29e4601b5a85eb96f71d32da1b\nok 38 671e7d29e4601b5a85eb96f71d32da1b\nok 39 671e7d29e4601b5a85eb96f71d32da1b\nok 40 671e7d29e4601b5a85eb96f71d32da1b\nok 41 671e7d29e4601b5a85eb96f71d32da1b\nok 42 671e7d29e4601b5a85eb96f71d32da1b\nok 43 671e7d29e4601b5a85eb96f71d32da1b\nok 44 671e7d29e4601b5a85eb96f71d32da1b\nok 45 671e7d29e4601b5a85eb96f71d32da1b\nok 46 671e7d29e4601b5a85eb96f71d32da1b\nok 47 671e7d29e4601b5a85eb96f71d32da1b\nok 48 671e7d29e4601b5a85eb96f71d32da1b\nok 49 671e7d29e4601b5a85eb96f71d32da1b\nok 50 671e7d29e4601b5a85eb96f71d32da1b\nok 51 671e7d29e4601b5\n[...]\nb96f71d32da1b\nok 798 671e7d29e4601b5a85eb96f71d32da1b\nok 799 671e7d29e4601b5a85eb96f71d32da1b\nok 801 671e7d29e4601b5a85eb96f71d32da1b\nok 803 671e7d29e4601b5a85eb96f71d32da1b\nok 805 671e7d29e4601b5a85eb96f71d32da1b\nok 806 671e7d29e4601b5a85eb96f71d32da1b\nok 808 671e7d29e4601b5a85eb96f71d32da1b\nok 811 671e7d29e4601b5a85eb96f71d32da1b\nok 813 671e7d29e4601b5a85eb96f71d32da1b\nok 814 671e7d29e4601b5a85eb96f71d32da1b\nok 818 671e7d29e4601b5a85eb96f71d32da1b\nok 819 671e7d29e4601b5a85eb96f71d32da1b\nok 820 671e7d29e4601b5a85eb96f71d32da1b\nok 821 671e7d29e4601b5a85eb96f71d32da1b\nok 822 671e7d29e4601b5a85eb96f71d32da1b\nok 823 671e7d29e4601b5a85eb96f71d32da1b\nok 824 671e7d29e4601b5a85eb96f71d32da1b\nok 825 671e7d29e4601b5a85eb96f71d32da1b\nok 827 671e7d29e4601b5a85eb96f71d32da1b\nok 828 671e7d29e4601b5a85eb96f71d32da1b\nok 829 671e7d29e4601b5a85eb96f71d32da1b\nok 835 671e7d29e4601b5a85eb96f71d32da1b\nok 837 671e7d29e4601b5a85eb96f71d32da1b\nok 838 671e7d29e4601b5a85eb96f71d32da1b\nok 839 671e7d29e4601b5a85eb96f71d32da1b\nok 840 671e7d29e4601b5a85eb96f71d32da1b\nok 842 671e7d29e4601b5a85eb96f71d32da1b\nok 843 671e7d29e4601b5a85eb96f71d32da1b\nok 847 671e7d29e4601b5a85eb96f71d32da1b\nok 848 671e7d29e4601b5a85eb96f71d32da1b\nok 853 671e7d29e4601b5a85eb96f71d32da1b\nok 854 671e7d29e4601b5a85eb96f71d32da1b\nok 855 671e7d29e4601b5a85eb96f71d32da1b\nok 857 671e7d29e4601b5a85eb96f71d32da1b\nok 862 671e7d29e4601b5a85eb96f71d32da1b\nok 864 671e7d29e4601b5a85eb96f71d32da1b\nok 873 671e7d29e4601b5a85eb96f71d32da1b\nok 881 671e7d29e4601b5a85eb96f71d32da1b\nok 882 671e7d29e4601b5a85eb96f71d32da1b\nok 885 671e7d29e4601b5a85eb96f71d32da1b\nok 888 671e7d29e4601b5a85eb96f71d32da1b\nok 889 671e7d29e4601b5a85eb96f71d32da1b\nok 893 671e7d29e4601b5a85eb96f71d32da1b\nok 894 671e7d29e4601b5a85eb96f71d32da1b\nok 895 671e7d29e4601b5a85eb96f71d32da1b\nok 897 671e7d29e4601b5a85eb96f71d32da1b\n--- FAIL: TestChunk0011 (0.00s)\n    solution_test.go:1187: case 898: got []int{-1, 1, 2, 3, 4, 5, 6, 7}, want []int{-1, 1, 2, 3, 4, 5, 6, 8}\nFAIL\n",
+   "ok": {
+    "printed": 557,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": {
+   "cases": 345,
+   "render": {
+    "passed": true,
+    "seconds": 2.026,
+    "timed_out": false
+   },
+   "summary": {
+    "rendered": 0,
+    "refused": 345,
+    "refused_cases": [
+     100,
+     105,
+     110,
+     116,
+     117,
+     119,
+     122,
+     123,
+     125,
+     126
+    ],
+    "error": "render failed on the case number 100: ValueError: 999999999999999999999999999999999 is not an int",
+    "failed": 0,
+    "failed_cases": [],
+    "failure": null,
+    "changed": []
+   },
+   "built": false,
+   "passed": false,
+   "build_seconds": 0,
+   "run_seconds": null,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 904,
+   "kept": 558,
+   "skipped": {
+    "size": 0,
+    "integer range": 345,
+    "value type": 1
+   }
+  },
+  "test_ok": {
+   "printed": 558,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "97b03e4210d3e6a4",
+  "test_sha256": {
+   "go.mod": "2cfd56280714a3f67d5efe66409b180ff6dfc2600530eb0bee721660a7de2632",
+   "solution_test.go": "6b04a32c8add9ae6c49a4d83bbbf5c78ef447c1a11c7a578a07092410b6626cf"
+  }
+ },
+ "cases": {
+  "total": 904,
+  "kept": 558,
+  "skipped": {
+   "size": 0,
+   "integer range": 345,
+   "value type": 1
+  }
+ },
+ "build": [
+  [
+   "hep-go-build"
+  ]
+ ],
+ "run": [
+  "./test.bin",
+  "-test.count=1"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "e7707368721ddb84",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.79,
+   "run_seconds": 0.039,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 558,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "renderer",
+   "reason": "The renderer converted each value with float(v) or int(v) before encoding, so an integer beyond the exact range of a double in a mixed list was silently rounded and the skipped case passed; it now passes the values to L.float and L.int unchanged, which refuse such an integer.",
+   "changed": [
+    "renderer"
+   ]
+  }
+ ]
+}

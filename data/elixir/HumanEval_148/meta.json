@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/148",
+ "language": "elixir",
+ "entry_point": "bf",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.139,
+   "summary": {
+    "rendered": 975,
+    "chunks": 20,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.158,
+   "run_seconds": 2.334,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 975,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.115,
+   "run_seconds": 2.948,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"planet1\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 26 │   def bf(planet1, planet2) do\n    │          ~~~~~~~\n    │\n    └─ solution.ex:26:10: Solution.bf/2\n\n    warning: variable \"planet2\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 26 │   def bf(planet1, planet2) do\n    │                   ~~~~~~~\n    │\n    └─ solution.ex:26:19: Solution.bf/2\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"Jupiter\", \"Neptune\", [\"Saturn\", \"Uranus\"])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"sMaNepntuMarsnrs\", \"s\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"Mars\", \"Neptune\", [\"Jupiter\", \"Saturn\", \"Uranus\"])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"PUranuslMeurcurryuto\", \"PUranuJiterury\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"PlMeuyrcPUranucuryu\", \"MeVenusrcurNeptuneyMercury\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:427: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:529\n     ** (Runtime\n[...]\n, \"uVnyMSaturnercury\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1354: (test)\n\n\n\n 15) test cases 0014 (SolutionTest)\n     test.exs:1456\n     ** (RuntimeError) not implemented\n     code: check(700, \"VenuscMercry\", \"VenuscMercry\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1457: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1559\n     ** (RuntimeError) not implemented\n     code: check(750, \"VeuNeptunMarsMSaturneMercuryrcurypitereVnusnus\", \"MSatuy\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, \"JuMerJuMercurypitercurypiter\", \"VsSatuMercuryrEarthhtn\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"SaturEa\", \"MercurMSaturnercuryy\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"NVVuMSaturnerScuryenuseptu\", \"NVVMSaturnerScuryenuseptu\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"MuSatursy\", \"MarsMSaturneuMercuryrcury\", [])\n     stacktrace:\n       solution.ex:27: Solution.bf/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1972: (test)\n\n\nFinished in 0.9 seconds (0.9s on load, 0.00s async, 0.00s sync)\n20 tests, 20 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 975,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 580,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.123,
+    "summary": {
+     "rendered": 975,
+     "chunks": 20,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.082,
+   "run_seconds": 2.283,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 580,
+   "failed_cases": [
+    580
+   ],
+   "failure_text": "     case 580: got [\"Earth\", \"Mars\", \"Jupiter\", \"Saturn\"], expected [\"Earth\", \"Mars\", \"Jupiter\", \"Saturnx\"]\n     code: check(580, \"Venus\", \"Uranus\", [\"Earth\", \"Mars\", \"Jupiter\", \"Saturnx\"])\n     stacktrace:\n       test.exs:2020: (test)\n\n\nFinished in 0.9 seconds (0.8s on load, 0.00s async, 0.05s sync)\n20 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 011dcc6b559d8e99270b0d0ed512a112\nok 1 011dcc6b559d8e99270b0d0ed512a112\nok 2 011dcc6b559d8e99270b0d0ed512a112\nok 3 011dcc6b559d8e99270b0d0ed512a112\nok 4 011dcc6b559d8e99270b0d0ed512a112\nok 5 011dcc6b559d8e99270b0d0ed512a112\nok 6 011dcc6b559d8e99270b0d0ed512a112\nok 7 011dcc6b559d8e99270b0d0ed512a112\nok 8 011dcc6b559d8e99270b0d0ed512a112\nok 9 011dcc6b559d8e99270b0d0ed512a112\nok 10 011dcc6b559d8e99270b0d0ed512a112\nok 11 011dcc6b559d8e99270b0d0ed512a112\nok 12 011dcc6b559d8e99270b0d0ed512a112\nok 13 011dcc6b559d8e99270b0d0ed512a112\nok 14 011dcc6b559d8e99270b0d0ed512a112\nok 15 011dcc6b559d8e99270b0d0ed512a112\nok 16 011dcc6b559d8e99270b0d0ed512a112\nok 17 011dcc6b559d8e99270b0d0ed512a112\nok 18 011dcc6b559d8e99270b0d0ed512a112\nok 19 011dcc6b559d8e99270b0d0ed512a112\nok 20 011dcc6b559d8e99270b0d0ed512a112\nok 21 011dcc6b559d8e99270b0d0ed512a112\nok 22 011dcc6b559d8e99270b0d0ed512a112\nok 23 011dcc6b559d8e99270b0d0ed512a112\nok 24 011dcc6b559d8e99270b0d0ed512a112\nok 25 011dcc6b559d8e99270b0d0ed512a112\nok 26 011dcc6b559d8e99270b0d0ed512a112\nok 27 011dcc6b559d8e99270b0d0ed512a112\nok 28 011dcc6b559d8e99270b0d0ed512a112\nok 29 011dcc6b559d8e99270b0d0ed512a112\nok 30 011dcc6b559d8e99270b0d0ed512a112\nok 31 011dcc6b559d8e99270b0d0ed512a112\nok 32 011dcc6b559d8e99270b0d0ed512a112\nok 33 011dcc6b559d8e99270b0d0ed512a112\nok 34 011dcc6b559d8e99270b0d0ed512a112\nok 35 011dcc6b559d8e99270b0d0ed512a112\nok 36 011dcc6b559d8e99270b0d0ed512a112\nok 37 011dcc6b559d8e99270b0d0ed512a112\nok 38 011dcc6b559d8e99270b0d0ed512a112\nok 39 011dcc6b559d8e99270b0d0ed512a112\nok 40 011dcc6b559d8e99270b0d0ed512a112\nok 41 011dcc6b559d8e99270b0d0ed512a112\nok 42 011dcc6b559d8e99270b0d0ed512a112\nok 43 011dcc6b559d8e99270b0d0ed512a112\nok 44 011dcc6b559d8e99270b0d0ed512a112\nok 45 011dcc6b559d8e99270b0d0ed512a112\nok 46 011dcc6b559d8e99270b0d0ed512a112\nok 47 011dcc6b559d8e99270b0d0ed512a112\nok 48 011dcc6b559d8e99270b0d0ed512a112\nok 49 011dcc6b559d8e99270b0d0ed512a112\n.ok 50 011dcc6b5\n[...]\ne99270b0d0ed512a112\nok 935 011dcc6b559d8e99270b0d0ed512a112\nok 936 011dcc6b559d8e99270b0d0ed512a112\nok 937 011dcc6b559d8e99270b0d0ed512a112\nok 938 011dcc6b559d8e99270b0d0ed512a112\nok 939 011dcc6b559d8e99270b0d0ed512a112\nok 940 011dcc6b559d8e99270b0d0ed512a112\nok 941 011dcc6b559d8e99270b0d0ed512a112\nok 942 011dcc6b559d8e99270b0d0ed512a112\nok 943 011dcc6b559d8e99270b0d0ed512a112\nok 944 011dcc6b559d8e99270b0d0ed512a112\nok 945 011dcc6b559d8e99270b0d0ed512a112\nok 946 011dcc6b559d8e99270b0d0ed512a112\nok 947 011dcc6b559d8e99270b0d0ed512a112\nok 948 011dcc6b559d8e99270b0d0ed512a112\nok 949 011dcc6b559d8e99270b0d0ed512a112\nok 950 011dcc6b559d8e99270b0d0ed512a112\n.ok 951 011dcc6b559d8e99270b0d0ed512a112\nok 952 011dcc6b559d8e99270b0d0ed512a112\nok 953 011dcc6b559d8e99270b0d0ed512a112\nok 954 011dcc6b559d8e99270b0d0ed512a112\nok 955 011dcc6b559d8e99270b0d0ed512a112\nok 956 011dcc6b559d8e99270b0d0ed512a112\nok 957 011dcc6b559d8e99270b0d0ed512a112\nok 958 011dcc6b559d8e99270b0d0ed512a112\nok 959 011dcc6b559d8e99270b0d0ed512a112\nok 960 011dcc6b559d8e99270b0d0ed512a112\nok 961 011dcc6b559d8e99270b0d0ed512a112\nok 962 011dcc6b559d8e99270b0d0ed512a112\nok 963 011dcc6b559d8e99270b0d0ed512a112\nok 964 011dcc6b559d8e99270b0d0ed512a112\nok 965 011dcc6b559d8e99270b0d0ed512a112\nok 966 011dcc6b559d8e99270b0d0ed512a112\nok 967 011dcc6b559d8e99270b0d0ed512a112\nok 968 011dcc6b559d8e99270b0d0ed512a112\nok 969 011dcc6b559d8e99270b0d0ed512a112\nok 970 011dcc6b559d8e99270b0d0ed512a112\nok 971 011dcc6b559d8e99270b0d0ed512a112\nok 972 011dcc6b559d8e99270b0d0ed512a112\nok 973 011dcc6b559d8e99270b0d0ed512a112\nok 974 011dcc6b559d8e99270b0d0ed512a112\n\n\n  1) test cases 0019 (SolutionTest)\n     test.exs:1971\n     case 580: got [\"Earth\", \"Mars\", \"Jupiter\", \"Saturn\"], expected [\"Earth\", \"Mars\", \"Jupiter\", \"Saturnx\"]\n     code: check(580, \"Venus\", \"Uranus\", [\"Earth\", \"Mars\", \"Jupiter\", \"Saturnx\"])\n     stacktrace:\n       test.exs:2020: (test)\n\n\nFinished in 0.9 seconds (0.8s on load, 0.00s async, 0.05s sync)\n20 tests, 1 failure\n",
+   "ok": {
+    "printed": 974,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 975,
+   "kept": 975,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 975,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "dc9d0a1ac396fc31",
+  "test_sha256": {
+   "test.exs": "631d0ef28c7ff62552ffaca65f2bad28b1a42f3f4e30ede051ab4dfd58158c43"
+  }
+ },
+ "cases": {
+  "total": 975,
+  "kept": 975,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "cccfd113ec738432",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.152,
+   "run_seconds": 2.013,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 975,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,3 @@
+def render(case, args, expected) -> str:
+    words = L.vector("String", [L.str(w) for w in args[0]])
+    return f"check({case}, {words}, {L.str(expected)})"

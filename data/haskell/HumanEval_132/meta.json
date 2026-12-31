@@ -1,0 +1,232 @@
+{
+ "task_id": "HumanEval/132",
+ "language": "haskell",
+ "entry_point": "is_nested",
+ "question": "question.hs",
+ "solution": "Solution.hs",
+ "first_solution": "adapter/first_solution.hs",
+ "valid": true,
+ "tests": [
+  "Main.hs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.171,
+   "summary": {
+    "rendered": 1010,
+    "chunks": 21,
+    "files": [
+     "Main.hs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 3.642,
+   "run_seconds": 0.025,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1010,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 3.656,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test: not implemented\nCallStack (from HasCallStack):\n  error, called at ./Solution.hs:20:21 in main:Solution\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:204:5 in ghc-internal:GHC.Internal.Exception\n  error, called at ./Solution.hs:20:21 in main:Solution\n\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1010,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1009,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.111,
+    "summary": {
+     "rendered": 1010,
+     "chunks": 21,
+     "files": [
+      "Main.hs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 3.542,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1009,
+   "failed_cases": [
+    1009
+   ],
+   "failure_text": "case 1009: isNested \"[[[[]]][[[[[[[]]]][[[[]][[][]][[[[[[[[][]][][[][[[]][[[]]]][[[]]][]]][[[]]][[]]]\" returned True, expected False\n",
+   "failed_step": "run",
+   "output": "ok 0 92d46cebaaf218acc9e0f98f84363c45\nok 1 92d46cebaaf218acc9e0f98f84363c45\nok 2 92d46cebaaf218acc9e0f98f84363c45\nok 3 92d46cebaaf218acc9e0f98f84363c45\nok 4 92d46cebaaf218acc9e0f98f84363c45\nok 5 92d46cebaaf218acc9e0f98f84363c45\nok 6 92d46cebaaf218acc9e0f98f84363c45\nok 7 92d46cebaaf218acc9e0f98f84363c45\nok 8 92d46cebaaf218acc9e0f98f84363c45\nok 9 92d46cebaaf218acc9e0f98f84363c45\nok 10 92d46cebaaf218acc9e0f98f84363c45\nok 11 92d46cebaaf218acc9e0f98f84363c45\nok 12 92d46cebaaf218acc9e0f98f84363c45\nok 13 92d46cebaaf218acc9e0f98f84363c45\nok 14 92d46cebaaf218acc9e0f98f84363c45\nok 15 92d46cebaaf218acc9e0f98f84363c45\nok 16 92d46cebaaf218acc9e0f98f84363c45\nok 17 92d46cebaaf218acc9e0f98f84363c45\nok 18 92d46cebaaf218acc9e0f98f84363c45\nok 19 92d46cebaaf218acc9e0f98f84363c45\nok 20 92d46cebaaf218acc9e0f98f84363c45\nok 21 92d46cebaaf218acc9e0f98f84363c45\nok 22 92d46cebaaf218acc9e0f98f84363c45\nok 23 92d46cebaaf218acc9e0f98f84363c45\nok 24 92d46cebaaf218acc9e0f98f84363c45\nok 25 92d46cebaaf218acc9e0f98f84363c45\nok 26 92d46cebaaf218acc9e0f98f84363c45\nok 27 92d46cebaaf218acc9e0f98f84363c45\nok 28 92d46cebaaf218acc9e0f98f84363c45\nok 29 92d46cebaaf218acc9e0f98f84363c45\nok 30 92d46cebaaf218acc9e0f98f84363c45\nok 31 92d46cebaaf218acc9e0f98f84363c45\nok 32 92d46cebaaf218acc9e0f98f84363c45\nok 33 92d46cebaaf218acc9e0f98f84363c45\nok 34 92d46cebaaf218acc9e0f98f84363c45\nok 35 92d46cebaaf218acc9e0f98f84363c45\nok 36 92d46cebaaf218acc9e0f98f84363c45\nok 37 92d46cebaaf218acc9e0f98f84363c45\nok 38 92d46cebaaf218acc9e0f98f84363c45\nok 39 92d46cebaaf218acc9e0f98f84363c45\nok 40 92d46cebaaf218acc9e0f98f84363c45\nok 41 92d46cebaaf218acc9e0f98f84363c45\nok 42 92d46cebaaf218acc9e0f98f84363c45\nok 43 92d46cebaaf218acc9e0f98f84363c45\nok 44 92d46cebaaf218acc9e0f98f84363c45\nok 45 92d46cebaaf218acc9e0f98f84363c45\nok 46 92d46cebaaf218acc9e0f98f84363c45\nok 47 92d46cebaaf218acc9e0f98f84363c45\nok 48 92d46cebaaf218acc9e0f98f84363c45\nok 49 92d46cebaaf218acc9e0f98f84363c45\nok 50 92d46cebaaf218acc9e0f98f84363c45\nok 51 92d46cebaaf218a\n[...]\ncc9e0f98f84363c45\nok 963 92d46cebaaf218acc9e0f98f84363c45\nok 964 92d46cebaaf218acc9e0f98f84363c45\nok 965 92d46cebaaf218acc9e0f98f84363c45\nok 966 92d46cebaaf218acc9e0f98f84363c45\nok 967 92d46cebaaf218acc9e0f98f84363c45\nok 968 92d46cebaaf218acc9e0f98f84363c45\nok 969 92d46cebaaf218acc9e0f98f84363c45\nok 970 92d46cebaaf218acc9e0f98f84363c45\nok 971 92d46cebaaf218acc9e0f98f84363c45\nok 972 92d46cebaaf218acc9e0f98f84363c45\nok 973 92d46cebaaf218acc9e0f98f84363c45\nok 974 92d46cebaaf218acc9e0f98f84363c45\nok 975 92d46cebaaf218acc9e0f98f84363c45\nok 976 92d46cebaaf218acc9e0f98f84363c45\nok 977 92d46cebaaf218acc9e0f98f84363c45\nok 978 92d46cebaaf218acc9e0f98f84363c45\nok 979 92d46cebaaf218acc9e0f98f84363c45\nok 980 92d46cebaaf218acc9e0f98f84363c45\nok 981 92d46cebaaf218acc9e0f98f84363c45\nok 982 92d46cebaaf218acc9e0f98f84363c45\nok 983 92d46cebaaf218acc9e0f98f84363c45\nok 984 92d46cebaaf218acc9e0f98f84363c45\nok 985 92d46cebaaf218acc9e0f98f84363c45\nok 986 92d46cebaaf218acc9e0f98f84363c45\nok 987 92d46cebaaf218acc9e0f98f84363c45\nok 988 92d46cebaaf218acc9e0f98f84363c45\nok 989 92d46cebaaf218acc9e0f98f84363c45\nok 990 92d46cebaaf218acc9e0f98f84363c45\nok 991 92d46cebaaf218acc9e0f98f84363c45\nok 992 92d46cebaaf218acc9e0f98f84363c45\nok 993 92d46cebaaf218acc9e0f98f84363c45\nok 994 92d46cebaaf218acc9e0f98f84363c45\nok 995 92d46cebaaf218acc9e0f98f84363c45\nok 996 92d46cebaaf218acc9e0f98f84363c45\nok 997 92d46cebaaf218acc9e0f98f84363c45\nok 998 92d46cebaaf218acc9e0f98f84363c45\nok 999 92d46cebaaf218acc9e0f98f84363c45\nok 1000 92d46cebaaf218acc9e0f98f84363c45\nok 1001 92d46cebaaf218acc9e0f98f84363c45\nok 1002 92d46cebaaf218acc9e0f98f84363c45\nok 1003 92d46cebaaf218acc9e0f98f84363c45\nok 1004 92d46cebaaf218acc9e0f98f84363c45\nok 1005 92d46cebaaf218acc9e0f98f84363c45\nok 1006 92d46cebaaf218acc9e0f98f84363c45\nok 1007 92d46cebaaf218acc9e0f98f84363c45\nok 1008 92d46cebaaf218acc9e0f98f84363c45\ncase 1009: isNested \"[[[[]]][[[[[[[]]]][[[[]][[][]][[[[[[[[][]][][[][[[]][[[]]]][[[]]][]]][[[]]][[]]]\" returned True, expected False\n",
+   "ok": {
+    "printed": 1009,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1010,
+   "kept": 1010,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1010,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "0171d0df2afe4316",
+  "test_sha256": {
+   "Main.hs": "a0b2bec6ef642b4ffbc7a827393b12b47611681c3fac4a216932d28bf3a7eeec"
+  }
+ },
+ "cases": {
+  "total": 1010,
+  "kept": 1010,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "ghc",
+   "-O0",
+   "-outputdir",
+   "build",
+   "-o",
+   "test",
+   "-with-rtsopts=-M4g -K1g",
+   "Main.hs"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "b0e650cecc1d8327",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 4.97,
+   "run_seconds": 0.056,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1010,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution searched \"[[]]\" as a subsequence, which accepts \"[][][]\"; it now looks for a group that opens at a bracket and reaches depth 2 before it closes, as HumanEval+ does.",
+   "changed": [
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the gloss \"(balanced)\" on the valid subsequence, which prompt.py does not give.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution looked only at contiguous balanced groups, while a subsequence need not be contiguous, so it now checks for two opening brackets followed by two closing brackets.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:25:41+00:00"
+  }
+ ]
+}

@@ -1,0 +1,534 @@
+{
+ "task_id": "HumanEval/32",
+ "language": "go",
+ "entry_point": "find_zero",
+ "question": "question.go",
+ "solution": "solution.go",
+ "first_solution": "adapter/first_solution.go",
+ "valid": true,
+ "tests": [
+  "solution_test.go"
+ ],
+ "fixed_files": [
+  "go.mod"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.137,
+   "summary": {
+    "rendered": 824,
+    "chunks": 17,
+    "files": [
+     "solution_test.go"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.176,
+   "run_seconds": 0.035,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 824,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.082,
+   "run_seconds": 0.011,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\npanic: not implemented [recovered, repanicked]\n\ngoroutine 5 [running]:\ntesting.tRunner.func1.2({0x579080, 0x5c6110})\n\t/usr/lib/go-1.26/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/usr/lib/go-1.26/src/testing/testing.go:1977 +0x349\npanic({0x579080?, 0x5c6110?})\n\t/usr/lib/go-1.26/src/runtime/panic.go:860 +0x13a\nsolution.FindZero(...)\n\t/tmp/job/question/solution.go:27\nsolution.check(0x0?, 0x0?, {0x35144a5d6150, 0x2, 0x4ea7d3?}, 0x4a3a73?)\n\t/tmp/job/question/solution_test.go:39 +0x59\nsolution.TestChunk0000(0x35144a73a248)\n\t/tmp/job/question/solution_test.go:48 +0x5f\ntesting.tRunner(0x35144a73a248, 0x5c33d0)\n\t/usr/lib/go-1.26/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/lib/go-1.26/src/testing/testing.go:2101 +0x4c5\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 824,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 885,
+   "candidate": "wrong root",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.104,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.711,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 885,
+   "failed_cases": [
+    885
+   ],
+   "failure_text": "    solution_test.go:48: case 885: FindZero([7 -28 -38 -27 -17 -37 7 -10]) = 1000, where the sum of the terms is -9.993037017027038e+21; expected a zero, such as 0.1919905686824449\nFAIL\n",
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\n    solution_test.go:48: case 885: FindZero([7 -28 -38 -27 -17 -37 7 -10]) = 1000, where the sum of the terms is -9.993037017027038e+21; expected a zero, such as 0.1919905686824449\nFAIL\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": {
+   "case": 886,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.779,
+   "run_seconds": 0.016,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "root": {
+   "case": 887,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.609,
+   "run_seconds": 0.007,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss": {
+   "case": 888,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.681,
+   "run_seconds": 0.012,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 888,
+   "failed_cases": [
+    888
+   ],
+   "failure_text": "    solution_test.go:48: case 888: FindZero([-800001 400000]) = 2, where the sum of the terms is -1; expected a zero, such as 2.0000025\nFAIL\n",
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\n    solution_test.go:48: case 888: FindZero([-800001 400000]) = 2, where the sum of the terms is -1; expected a zero, such as 2.0000025\nFAIL\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_small": {
+   "case": 889,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.128,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.677,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_small": {
+   "case": 890,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.111,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.626,
+   "run_seconds": 0.017,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 890,
+   "failed_cases": [
+    890
+   ],
+   "failure_text": "    solution_test.go:48: case 890: FindZero([-400001 800000]) = 0.5, where the sum of the terms is -1; expected a zero, such as 0.50000125\nFAIL\n",
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\n    solution_test.go:48: case 890: FindZero([-400001 800000]) = 0.5, where the sum of the terms is -1; expected a zero, such as 0.50000125\nFAIL\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_large": {
+   "case": 891,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.649,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_large": {
+   "case": 892,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.11,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.613,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 892,
+   "failed_cases": [
+    892
+   ],
+   "failure_text": "    solution_test.go:48: case 892: FindZero([799999 800]) = -1000, where the sum of the terms is -1; expected a zero, such as -999.99875\nFAIL\n",
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\n    solution_test.go:48: case 892: FindZero([799999 800]) = -1000, where the sum of the terms is -1; expected a zero, such as -999.99875\nFAIL\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_huge": {
+   "case": 893,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.107,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.611,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_huge": {
+   "case": 894,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.114,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.709,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 894,
+   "failed_cases": [
+    894
+   ],
+   "failure_text": "    solution_test.go:48: case 894: FindZero([-4.000005e+06 4]) = 1e+06, where the sum of the terms is -5; expected a zero, such as 1.00000125e+06\nFAIL\n",
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\n    solution_test.go:48: case 894: FindZero([-4.000005e+06 4]) = 1e+06, where the sum of the terms is -5; expected a zero, such as 1.00000125e+06\nFAIL\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 886,
+   "kept": 824,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 824,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "5e63de735c26fb65",
+  "test_sha256": {
+   "go.mod": "2cfd56280714a3f67d5efe66409b180ff6dfc2600530eb0bee721660a7de2632",
+   "solution_test.go": "9a1be57776eab5e02dd95258491bdb932eb1b8a1127ba9a53f4c32e513762dc6"
+  }
+ },
+ "cases": {
+  "total": 886,
+  "kept": 824,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-go-build"
+  ]
+ ],
+ "run": [
+  "./test.bin",
+  "-test.count=1"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": false,
+  "final_inputs": "41350b1c34e8901b",
+  "final_result": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 2.135,
+   "run_seconds": 0.021,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 375,
+   "failed_cases": [
+    375,
+    476
+   ],
+   "failure_text": "    solution_test.go:752: case 375: FindZero([2 5 -300 10 17 26 37 2 20999 37]) = 0, where the sum of the terms is 2; expected a zero, such as -0.49367193482909716\nok 382 282b1a2af9ef496a729e45f6ef67b6f2\nok 384 282b1a2af9ef496a729e45f6ef67b6f2\nok 385 282b1a2af9ef496a729e45f6ef67b6f2\nok 386 282b1a2af9ef496a729e45f6ef67b6f2\nok 387 282b1a2af9ef496a729e45f6ef67b6f2\nok 389 282b1a2af9ef496a729e45f6ef67b6f2\nok 390 282b1a2af9ef496a729e45f6ef67b6f2\nok 391 282b1a2af9ef496a729e45f6ef67b6f2\nok 392 282b1a2af9ef496a729e45f6ef67b6f2\nok 393 282b1a2af9ef496a729e45f6ef67b6f2\nok 394 282b1a2af9ef496a729e45f6ef67b6f2\nok 395 282b1a2af9ef496a729e45f6ef67b6f2\nok 396 282b1a2af9ef496a729e45f6ef67b6f2\nok 397 282b1a2af9ef496a729e45f6ef67b6f2\nok 399 282b1a2af9ef496a729e45f6ef67b6f2\nok 400 282b1a2af9ef496a729e45f6ef67b6f2\nok 401 282b1a2af9ef496a729e45f6ef67b6f2\nok 402 282b1a2af9ef496a729e45f6ef67b6f2\nok 403 282b1a2af9ef496a729e45f6ef67b6f2\nok 404 282b1a2af9ef496a729e45f6ef67b6f2\nok 406 282b1a2af9ef496a729e45f6ef67b6f2\nok 407 282b1a2af9ef496a729e45f6ef67b6f2\nok 408 282b1a2af9ef496a729e45f6ef67b6f2\nok 409 282b1a2af9ef496a729e45f6ef67b6f2\nok 410 282b1a2af9ef496a729e45f6ef67b6f2\nok 411 282b1a2af9ef496a729e45f6ef67b6f2\nok 412 282b1a2af9ef496a729e45f6ef67b6f2\nok 413 282b1a2af9ef496a729e45f6ef67b6f2\nok 414 282b1a2af9ef496a729e45f6ef67b6f2\nok 415 282b1a2af9ef496a729e45f6ef67b6f2\nok 416 282b1a2af9ef496a729e45f6ef67b6f2\nok 417 282b1a2af9ef496a729e45f6ef67b6f2\nok 418 282b1a2af9ef496a729e45f6ef67b6f2\nok 419 282b1a2af9ef496a729e45f6ef67b6f2\nok 420 282b1a2af9ef496a729e45f6ef67b6f2\nok 421 282b1a2af9ef496a729e45f6ef67b6f2\nok 424 282b1a2af9ef496a729e45f6ef67b6f2\nok 425 282b1a2af9ef496a729e45f6ef67b6f2\nok 426 282b1a2af9ef496a729e45f6ef67b6f2\nok 427 282b1a2af9ef496a729e45f6ef67b6f2\nok 428 282b1a2af9ef496a729e45f6ef67b6f2\nok 429 282b1a2af9ef496a729e45f6ef67b6f2\nok 430 282b1a2af9ef496a729e45f6ef67b6f2\nok 431 282b1a2af9ef496a729e45f6ef67b6f2\nok 433 282b1a2af9ef496a729e45f6ef67b6f2\nok 434 282b1a2af9ef496a729e45f6ef67b6f2\nok 435 282b1a2af9ef496a729e45f6ef67b6f2\nok 436 282b1a2af9ef496a729e45f6ef67b6f2\nok 438 282b1a2af9ef496a729e45f6ef67b6f2\nok 439 282b1a2af9ef496a729e45f6ef67b6f2\nok 440 282b1a2af9ef496a729e45f6ef67b6f2\nok 441 282b1a2af9ef496a729e45f6ef67b6f2\nok 442 282b1a2af9ef496a729e45f6ef67b6f2\nok 443 282b1a2af9ef496a729e45f6ef67b6f2\nok 444 282b1a2af9ef496a729e45f6ef67b6f2\nok 445 282b1a2af9ef496a729e45f6ef67b6f2\nok 446 282b1a2af9ef496a729e45f6ef67b6f2\nok 447 282b1a2af9ef496a729e45f6ef67b6f2\nok 448 282b1a2af9ef496a729e45f6ef67b6f2\nok 449 282b1a2af9ef496a729e45f6ef67b6f2\nok 450 282b1a2af9ef496a729e45f6ef67b6f2\nok 451 282b1a2af9ef496a729e45f6ef67b6f2\nok 452 282b1a2af9ef496a729e45f6ef67b6f2\nok 453 282b1a2af9ef496a729e45f6ef67b6f2\nok 454 282b1a2af9ef496a729e45f6ef67b6f2\nok 456 282b1a2af9ef496a729e45f6ef67b6f2\nok 457 282b1a2af9ef496a729e45f6ef67b6f2\nok 458 282b1a2af9ef496a729e45f6ef67b6f2\nok 459 282b1a2af9ef496a729e45f6ef67b6f2\nok 460 282b1a2af9ef496a729e45f6ef67b6f2\nok 461 282b1a2af9ef496a729e45f6ef67b",
+   "failed_step": "run",
+   "output": "ok 0 282b1a2af9ef496a729e45f6ef67b6f2\nok 1 282b1a2af9ef496a729e45f6ef67b6f2\nok 2 282b1a2af9ef496a729e45f6ef67b6f2\nok 3 282b1a2af9ef496a729e45f6ef67b6f2\nok 4 282b1a2af9ef496a729e45f6ef67b6f2\nok 5 282b1a2af9ef496a729e45f6ef67b6f2\nok 6 282b1a2af9ef496a729e45f6ef67b6f2\nok 7 282b1a2af9ef496a729e45f6ef67b6f2\nok 8 282b1a2af9ef496a729e45f6ef67b6f2\nok 9 282b1a2af9ef496a729e45f6ef67b6f2\nok 10 282b1a2af9ef496a729e45f6ef67b6f2\nok 11 282b1a2af9ef496a729e45f6ef67b6f2\nok 12 282b1a2af9ef496a729e45f6ef67b6f2\nok 13 282b1a2af9ef496a729e45f6ef67b6f2\nok 14 282b1a2af9ef496a729e45f6ef67b6f2\nok 15 282b1a2af9ef496a729e45f6ef67b6f2\nok 16 282b1a2af9ef496a729e45f6ef67b6f2\nok 17 282b1a2af9ef496a729e45f6ef67b6f2\nok 18 282b1a2af9ef496a729e45f6ef67b6f2\nok 19 282b1a2af9ef496a729e45f6ef67b6f2\nok 20 282b1a2af9ef496a729e45f6ef67b6f2\nok 21 282b1a2af9ef496a729e45f6ef67b6f2\nok 22 282b1a2af9ef496a729e45f6ef67b6f2\nok 23 282b1a2af9ef496a729e45f6ef67b6f2\nok 24 282b1a2af9ef496a729e45f6ef67b6f2\nok 25 282b1a2af9ef496a729e45f6ef67b6f2\nok 26 282b1a2af9ef496a729e45f6ef67b6f2\nok 27 282b1a2af9ef496a729e45f6ef67b6f2\nok 28 282b1a2af9ef496a729e45f6ef67b6f2\nok 29 282b1a2af9ef496a729e45f6ef67b6f2\nok 30 282b1a2af9ef496a729e45f6ef67b6f2\nok 31 282b1a2af9ef496a729e45f6ef67b6f2\nok 32 282b1a2af9ef496a729e45f6ef67b6f2\nok 33 282b1a2af9ef496a729e45f6ef67b6f2\nok 34 282b1a2af9ef496a729e45f6ef67b6f2\nok 35 282b1a2af9ef496a729e45f6ef67b6f2\nok 36 282b1a2af9ef496a729e45f6ef67b6f2\nok 37 282b1a2af9ef496a729e45f6ef67b6f2\nok 38 282b1a2af9ef496a729e45f6ef67b6f2\nok 39 282b1a2af9ef496a729e45f6ef67b6f2\nok 40 282b1a2af9ef496a729e45f6ef67b6f2\nok 41 282b1a2af9ef496a729e45f6ef67b6f2\nok 42 282b1a2af9ef496a729e45f6ef67b6f2\nok 43 282b1a2af9ef496a729e45f6ef67b6f2\nok 44 282b1a2af9ef496a729e45f6ef67b6f2\nok 45 282b1a2af9ef496a729e45f6ef67b6f2\nok 46 282b1a2af9ef496a729e45f6ef67b6f2\nok 47 282b1a2af9ef496a729e45f6ef67b6f2\nok 48 282b1a2af9ef496a729e45f6ef67b6f2\nok 49 282b1a2af9ef496a729e45f6ef67b6f2\nok 50 282b1a2af9ef496a729e45f6ef67b6f2\nok 51 282b1a2af9ef496\n[...]\n3 282b1a2af9ef496a729e45f6ef67b6f2\nok 834 282b1a2af9ef496a729e45f6ef67b6f2\nok 835 282b1a2af9ef496a729e45f6ef67b6f2\nok 836 282b1a2af9ef496a729e45f6ef67b6f2\nok 837 282b1a2af9ef496a729e45f6ef67b6f2\nok 838 282b1a2af9ef496a729e45f6ef67b6f2\nok 839 282b1a2af9ef496a729e45f6ef67b6f2\nok 840 282b1a2af9ef496a729e45f6ef67b6f2\nok 841 282b1a2af9ef496a729e45f6ef67b6f2\nok 842 282b1a2af9ef496a729e45f6ef67b6f2\nok 843 282b1a2af9ef496a729e45f6ef67b6f2\nok 844 282b1a2af9ef496a729e45f6ef67b6f2\nok 845 282b1a2af9ef496a729e45f6ef67b6f2\nok 846 282b1a2af9ef496a729e45f6ef67b6f2\nok 847 282b1a2af9ef496a729e45f6ef67b6f2\nok 848 282b1a2af9ef496a729e45f6ef67b6f2\nok 849 282b1a2af9ef496a729e45f6ef67b6f2\nok 850 282b1a2af9ef496a729e45f6ef67b6f2\nok 851 282b1a2af9ef496a729e45f6ef67b6f2\nok 852 282b1a2af9ef496a729e45f6ef67b6f2\nok 853 282b1a2af9ef496a729e45f6ef67b6f2\nok 854 282b1a2af9ef496a729e45f6ef67b6f2\nok 855 282b1a2af9ef496a729e45f6ef67b6f2\nok 856 282b1a2af9ef496a729e45f6ef67b6f2\nok 857 282b1a2af9ef496a729e45f6ef67b6f2\nok 858 282b1a2af9ef496a729e45f6ef67b6f2\nok 859 282b1a2af9ef496a729e45f6ef67b6f2\nok 860 282b1a2af9ef496a729e45f6ef67b6f2\nok 861 282b1a2af9ef496a729e45f6ef67b6f2\nok 862 282b1a2af9ef496a729e45f6ef67b6f2\nok 864 282b1a2af9ef496a729e45f6ef67b6f2\nok 865 282b1a2af9ef496a729e45f6ef67b6f2\nok 866 282b1a2af9ef496a729e45f6ef67b6f2\nok 868 282b1a2af9ef496a729e45f6ef67b6f2\nok 869 282b1a2af9ef496a729e45f6ef67b6f2\nok 870 282b1a2af9ef496a729e45f6ef67b6f2\nok 871 282b1a2af9ef496a729e45f6ef67b6f2\nok 872 282b1a2af9ef496a729e45f6ef67b6f2\nok 873 282b1a2af9ef496a729e45f6ef67b6f2\nok 874 282b1a2af9ef496a729e45f6ef67b6f2\nok 875 282b1a2af9ef496a729e45f6ef67b6f2\nok 876 282b1a2af9ef496a729e45f6ef67b6f2\nok 878 282b1a2af9ef496a729e45f6ef67b6f2\nok 879 282b1a2af9ef496a729e45f6ef67b6f2\nok 880 282b1a2af9ef496a729e45f6ef67b6f2\nok 881 282b1a2af9ef496a729e45f6ef67b6f2\nok 882 282b1a2af9ef496a729e45f6ef67b6f2\nok 883 282b1a2af9ef496a729e45f6ef67b6f2\nok 884 282b1a2af9ef496a729e45f6ef67b6f2\nok 885 282b1a2af9ef496a729e45f6ef67b6f2\nFAIL\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 802,
+    "missing": [
+     375,
+     376,
+     377,
+     378,
+     379,
+     380,
+     381,
+     476,
+     477,
+     478
+    ],
+    "missing_count": 22,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The bisection converged to a large root where the rounding errors of the sum exceed the tolerance, so the solution now uses Newton's method from 0 as the reference with a bisection fallback; the helper also accepts a sign change within a few doubles of the result (the reference root itself misses 1e-4 on two cases) and no longer holds the word poly, and the renderer no longer converts values with float().",
+   "changed": [
+    "helper",
+    "renderer",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "helper",
+   "reason": "The helper looked for a sign change only within 4 doubles of the result instead of at x - d and x + d with d = 1e-6 * max(1, |x|), so it rejected results with a root within d; the question also stated the tested 1e-4 tolerance, which prompt.py does not give, and that sentence was removed.",
+   "changed": [
+    "helper",
+    "question",
+    "solution"
+   ],
+   "at": "2026-12-30T00:18:23+00:00"
+  }
+ ]
+}

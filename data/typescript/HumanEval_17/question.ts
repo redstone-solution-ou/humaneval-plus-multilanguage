@@ -1,0 +1,23 @@
+/**
+ * Parses a string of musical notes in a special ASCII format and returns an
+ * array with the number of beats that each note lasts.
+ *
+ * Here is the legend:
+ * - `"o"`: whole note, lasts four beats
+ * - `"o|"`: half note, lasts two beats
+ * - `".|"`: quarter note, lasts one beat
+ *
+ * The notes are separated by spaces. An empty string has no notes.
+ *
+ * @param musicString - The notes, separated by spaces.
+ * @returns The number of beats of each note, in order.
+ *
+ * @example
+ * ```ts
+ * parseMusic("o o| .| o| o| .| .| .| .| o o");
+ * // => [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]
+ * ```
+ */
+export function parseMusic(musicString: string): number[] {
+  throw new Error("not implemented");
+}

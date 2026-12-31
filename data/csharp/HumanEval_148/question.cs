@@ -1,0 +1,26 @@
+public static class Solution
+{
+    /// <summary>
+    /// There are eight planets in our solar system: the closest to the Sun
+    /// is Mercury, the next one is Venus, then Earth, Mars, Jupiter, Saturn,
+    /// Uranus, Neptune.
+    /// Write a method that takes two planet names as strings, <paramref name="planet1"/>
+    /// and <paramref name="planet2"/>.
+    /// The method should return an array containing all planets whose orbits are
+    /// located between the orbit of <paramref name="planet1"/> and the orbit of
+    /// <paramref name="planet2"/>, sorted by the proximity to the Sun.
+    /// The method should return an empty array if <paramref name="planet1"/> or
+    /// <paramref name="planet2"/> is not a correct planet name.
+    /// </summary>
+    /// <example>
+    /// <code>
+    /// Bf("Jupiter", "Neptune") // returns ["Saturn", "Uranus"]
+    /// Bf("Earth", "Mercury")   // returns ["Venus"]
+    /// Bf("Mercury", "Uranus")  // returns ["Venus", "Earth", "Mars", "Jupiter", "Saturn"]
+    /// </code>
+    /// </example>
+    public static string[] Bf(string planet1, string planet2)
+    {
+        throw new NotImplementedException();
+    }
+}

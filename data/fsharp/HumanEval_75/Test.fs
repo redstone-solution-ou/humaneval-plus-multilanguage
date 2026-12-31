@@ -1,0 +1,212 @@
+module Test
+
+open System
+open Solution
+
+let check (c: int) (a: int64) (expected: bool) : unit =
+    let result = isMultiplyPrime a
+    if result <> expected then
+        failwithf "case %d: isMultiplyPrime %d returned %b, expected %b" c a result expected
+
+let chunk0000 () =
+    check 0 (5L) false
+    printfn "ok 0 HEP_OK_TOKEN"
+    check 1 (30L) true
+    printfn "ok 1 HEP_OK_TOKEN"
+    check 2 (8L) true
+    printfn "ok 2 HEP_OK_TOKEN"
+    check 3 (10L) false
+    printfn "ok 3 HEP_OK_TOKEN"
+    check 4 (33L) false
+    printfn "ok 4 HEP_OK_TOKEN"
+    check 5 (49L) false
+    printfn "ok 5 HEP_OK_TOKEN"
+    check 6 (77L) false
+    printfn "ok 6 HEP_OK_TOKEN"
+    check 7 (91L) false
+    printfn "ok 7 HEP_OK_TOKEN"
+    check 8 (99L) true
+    printfn "ok 8 HEP_OK_TOKEN"
+    check 9 (6L) false
+    printfn "ok 9 HEP_OK_TOKEN"
+    check 10 (90L) false
+    printfn "ok 10 HEP_OK_TOKEN"
+    check 11 (98L) true
+    printfn "ok 11 HEP_OK_TOKEN"
+    check 12 (25L) false
+    printfn "ok 12 HEP_OK_TOKEN"
+    check 13 (21L) false
+    printfn "ok 13 HEP_OK_TOKEN"
+    check 14 (48L) false
+    printfn "ok 14 HEP_OK_TOKEN"
+    check 15 (20L) true
+    printfn "ok 15 HEP_OK_TOKEN"
+    check 16 (22L) false
+    printfn "ok 16 HEP_OK_TOKEN"
+    check 17 (32L) false
+    printfn "ok 17 HEP_OK_TOKEN"
+    check 18 (26L) false
+    printfn "ok 18 HEP_OK_TOKEN"
+    check 19 (78L) true
+    printfn "ok 19 HEP_OK_TOKEN"
+    check 20 (19L) false
+    printfn "ok 20 HEP_OK_TOKEN"
+    check 21 (47L) false
+    printfn "ok 21 HEP_OK_TOKEN"
+    check 22 (31L) false
+    printfn "ok 22 HEP_OK_TOKEN"
+    check 23 (29L) false
+    printfn "ok 23 HEP_OK_TOKEN"
+    check 24 ((-98L)) false
+    printfn "ok 24 HEP_OK_TOKEN"
+    check 25 ((-37L)) false
+    printfn "ok 25 HEP_OK_TOKEN"
+    check 26 ((-38L)) false
+    printfn "ok 26 HEP_OK_TOKEN"
+    check 27 (28L) true
+    printfn "ok 27 HEP_OK_TOKEN"
+    check 28 (18L) true
+    printfn "ok 28 HEP_OK_TOKEN"
+    check 29 (23L) false
+    printfn "ok 29 HEP_OK_TOKEN"
+    check 30 ((-92L)) false
+    printfn "ok 30 HEP_OK_TOKEN"
+    check 31 ((-2L)) false
+    printfn "ok 31 HEP_OK_TOKEN"
+    check 32 (57L) false
+    printfn "ok 32 HEP_OK_TOKEN"
+    check 33 ((-99L)) false
+    printfn "ok 33 HEP_OK_TOKEN"
+    check 34 (58L) false
+    printfn "ok 34 HEP_OK_TOKEN"
+    check 35 (56L) false
+    printfn "ok 35 HEP_OK_TOKEN"
+    check 36 ((-1L)) false
+    printfn "ok 36 HEP_OK_TOKEN"
+    check 37 (92L) true
+    printfn "ok 37 HEP_OK_TOKEN"
+    check 38 (1L) false
+    printfn "ok 38 HEP_OK_TOKEN"
+    check 39 ((-80L)) false
+    printfn "ok 39 HEP_OK_TOKEN"
+    check 40 (34L) false
+    printfn "ok 40 HEP_OK_TOKEN"
+    check 41 ((-75L)) false
+    printfn "ok 41 HEP_OK_TOKEN"
+    check 42 ((-100L)) false
+    printfn "ok 42 HEP_OK_TOKEN"
+    check 43 ((-95L)) false
+    printfn "ok 43 HEP_OK_TOKEN"
+    check 44 (16L) false
+    printfn "ok 44 HEP_OK_TOKEN"
+    check 45 ((-94L)) false
+    printfn "ok 45 HEP_OK_TOKEN"
+    check 46 (17L) false
+    printfn "ok 46 HEP_OK_TOKEN"
+    check 47 (59L) false
+    printfn "ok 47 HEP_OK_TOKEN"
+    check 48 ((-7L)) false
+    printfn "ok 48 HEP_OK_TOKEN"
+    check 49 (93L) false
+    printfn "ok 49 HEP_OK_TOKEN"
+    ()
+
+let chunk0001 () =
+    check 50 ((-82L)) false
+    printfn "ok 50 HEP_OK_TOKEN"
+    check 51 ((-15L)) false
+    printfn "ok 51 HEP_OK_TOKEN"
+    check 52 ((-81L)) false
+    printfn "ok 52 HEP_OK_TOKEN"
+    check 53 ((-96L)) false
+    printfn "ok 53 HEP_OK_TOKEN"
+    check 54 ((-74L)) false
+    printfn "ok 54 HEP_OK_TOKEN"
+    check 55 (2L) false
+    printfn "ok 55 HEP_OK_TOKEN"
+    check 56 (3L) false
+    printfn "ok 56 HEP_OK_TOKEN"
+    check 57 (7L) false
+    printfn "ok 57 HEP_OK_TOKEN"
+    check 58 (97L) false
+    printfn "ok 58 HEP_OK_TOKEN"
+    check 59 (42L) true
+    printfn "ok 59 HEP_OK_TOKEN"
+    check 60 ((-101L)) false
+    printfn "ok 60 HEP_OK_TOKEN"
+    check 61 (43L) false
+    printfn "ok 61 HEP_OK_TOKEN"
+    check 62 (44L) true
+    printfn "ok 62 HEP_OK_TOKEN"
+    check 63 (45L) true
+    printfn "ok 63 HEP_OK_TOKEN"
+    check 64 ((-56L)) false
+    printfn "ok 64 HEP_OK_TOKEN"
+    check 65 (60L) false
+    printfn "ok 65 HEP_OK_TOKEN"
+    check 66 ((-55L)) false
+    printfn "ok 66 HEP_OK_TOKEN"
+    check 67 (46L) false
+    printfn "ok 67 HEP_OK_TOKEN"
+    check 68 (62L) false
+    printfn "ok 68 HEP_OK_TOKEN"
+    check 69 (55L) false
+    printfn "ok 69 HEP_OK_TOKEN"
+    check 70 (61L) false
+    printfn "ok 70 HEP_OK_TOKEN"
+    check 71 (41L) false
+    printfn "ok 71 HEP_OK_TOKEN"
+    check 72 (40L) false
+    printfn "ok 72 HEP_OK_TOKEN"
+    check 73 ((-57L)) false
+    printfn "ok 73 HEP_OK_TOKEN"
+    check 74 (63L) true
+    printfn "ok 74 HEP_OK_TOKEN"
+    check 75 ((-102L)) false
+    printfn "ok 75 HEP_OK_TOKEN"
+    check 76 (52L) true
+    printfn "ok 76 HEP_OK_TOKEN"
+    check 77 ((-72L)) false
+    printfn "ok 77 HEP_OK_TOKEN"
+    check 78 ((-97L)) false
+    printfn "ok 78 HEP_OK_TOKEN"
+    check 79 (94L) false
+    printfn "ok 79 HEP_OK_TOKEN"
+    check 80 (12L) true
+    printfn "ok 80 HEP_OK_TOKEN"
+    check 81 (89L) false
+    printfn "ok 81 HEP_OK_TOKEN"
+    check 82 (53L) false
+    printfn "ok 82 HEP_OK_TOKEN"
+    check 83 (0L) false
+    printfn "ok 83 HEP_OK_TOKEN"
+    check 84 (64L) false
+    printfn "ok 84 HEP_OK_TOKEN"
+    check 85 ((-58L)) false
+    printfn "ok 85 HEP_OK_TOKEN"
+    check 86 (65L) false
+    printfn "ok 86 HEP_OK_TOKEN"
+    check 87 ((-71L)) false
+    printfn "ok 87 HEP_OK_TOKEN"
+    check 88 (95L) false
+    printfn "ok 88 HEP_OK_TOKEN"
+    check 89 (35L) false
+    printfn "ok 89 HEP_OK_TOKEN"
+    check 90 ((-70L)) false
+    printfn "ok 90 HEP_OK_TOKEN"
+    check 91 (96L) false
+    printfn "ok 91 HEP_OK_TOKEN"
+    check 92 ((-59L)) false
+    printfn "ok 92 HEP_OK_TOKEN"
+    check 93 (15L) false
+    printfn "ok 93 HEP_OK_TOKEN"
+    check 94 ((-33L)) false
+    printfn "ok 94 HEP_OK_TOKEN"
+    ()
+
+[<EntryPoint>]
+let main _ =
+    chunk0000 ()
+    chunk0001 ()
+    printfn "OK"
+    0

@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/41",
+ "language": "elixir",
+ "entry_point": "car_race_collision",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 79,
+    "chunks": 2,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.241,
+   "run_seconds": 1.343,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 79,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.21,
+   "run_seconds": 1.189,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"n\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 16 │   def car_race_collision(n) do\n    │                          ~\n    │\n    └─ solution.ex:16:26: Solution.car_race_collision/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, 2, 4)\n     stacktrace:\n       solution.ex:17: Solution.car_race_collision/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, 16, 256)\n     stacktrace:\n       solution.ex:17: Solution.car_race_collision/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\nFinished in 0.07 seconds (0.07s on load, 0.00s async, 0.00s sync)\n2 tests, 2 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 79,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 78,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 79,
+     "chunks": 2,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.018,
+   "run_seconds": 1.102,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 78,
+   "failed_cases": [
+    78
+   ],
+   "failure_text": "     case 78: car_race_collision(87) returned 7569, expected 7570\n     code: check(78, 87, 7570)\n     stacktrace:\n       test.exs:174: (test)\n\n\nFinished in 0.09 seconds (0.08s on load, 0.00s async, 0.01s sync)\n2 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 957f791dfa33847a83460f23fc7163ae\nok 1 957f791dfa33847a83460f23fc7163ae\nok 2 957f791dfa33847a83460f23fc7163ae\nok 3 957f791dfa33847a83460f23fc7163ae\nok 4 957f791dfa33847a83460f23fc7163ae\nok 5 957f791dfa33847a83460f23fc7163ae\nok 6 957f791dfa33847a83460f23fc7163ae\nok 7 957f791dfa33847a83460f23fc7163ae\nok 8 957f791dfa33847a83460f23fc7163ae\nok 9 957f791dfa33847a83460f23fc7163ae\nok 10 957f791dfa33847a83460f23fc7163ae\nok 11 957f791dfa33847a83460f23fc7163ae\nok 12 957f791dfa33847a83460f23fc7163ae\nok 13 957f791dfa33847a83460f23fc7163ae\nok 14 957f791dfa33847a83460f23fc7163ae\nok 15 957f791dfa33847a83460f23fc7163ae\nok 16 957f791dfa33847a83460f23fc7163ae\nok 17 957f791dfa33847a83460f23fc7163ae\nok 18 957f791dfa33847a83460f23fc7163ae\nok 19 957f791dfa33847a83460f23fc7163ae\nok 20 957f791dfa33847a83460f23fc7163ae\nok 21 957f791dfa33847a83460f23fc7163ae\nok 22 957f791dfa33847a83460f23fc7163ae\nok 23 957f791dfa33847a83460f23fc7163ae\nok 24 957f791dfa33847a83460f23fc7163ae\nok 25 957f791dfa33847a83460f23fc7163ae\nok 26 957f791dfa33847a83460f23fc7163ae\nok 27 957f791dfa33847a83460f23fc7163ae\nok 28 957f791dfa33847a83460f23fc7163ae\nok 29 957f791dfa33847a83460f23fc7163ae\nok 30 957f791dfa33847a83460f23fc7163ae\nok 31 957f791dfa33847a83460f23fc7163ae\nok 32 957f791dfa33847a83460f23fc7163ae\nok 33 957f791dfa33847a83460f23fc7163ae\nok 34 957f791dfa33847a83460f23fc7163ae\nok 35 957f791dfa33847a83460f23fc7163ae\nok 36 957f791dfa33847a83460f23fc7163ae\nok 37 957f791dfa33847a83460f23fc7163ae\nok 38 957f791dfa33847a83460f23fc7163ae\nok 39 957f791dfa33847a83460f23fc7163ae\nok 40 957f791dfa33847a83460f23fc7163ae\nok 41 957f791dfa33847a83460f23fc7163ae\nok 42 957f791dfa33847a83460f23fc7163ae\nok 43 957f791dfa33847a83460f23fc7163ae\nok 44 957f791dfa33847a83460f23fc7163ae\nok 45 957f791dfa33847a83460f23fc7163ae\nok 46 957f791dfa33847a83460f23fc7163ae\nok 47 957f791dfa33847a83460f23fc7163ae\nok 48 957f791dfa33847a83460f23fc7163ae\nok 49 957f791dfa33847a83460f23fc7163ae\n.ok 50 957f791dfa33847a83460f23fc7163ae\nok 51 957f791dfa33847a83460f23fc7163ae\nok 52 957f791dfa33847a83460f23fc7163ae\nok 53 957f791dfa33847a83460f23fc7163ae\nok 54 957f791dfa33847a83460f23fc7163ae\nok 55 957f791dfa33847a83460f23fc7163ae\nok 56 957f791dfa33847a83460f23fc7163ae\nok 57 957f791dfa33847a83460f23fc7163ae\nok 58 957f791dfa33847a83460f23fc7163ae\nok 59 957f791dfa33847a83460f23fc7163ae\nok 60 957f791dfa33847a83460f23fc7163ae\nok 61 957f791dfa33847a83460f23fc7163ae\nok 62 957f791dfa33847a83460f23fc7163ae\nok 63 957f791dfa33847a83460f23fc7163ae\nok 64 957f791dfa33847a83460f23fc7163ae\nok 65 957f791dfa33847a83460f23fc7163ae\nok 66 957f791dfa33847a83460f23fc7163ae\nok 67 957f791dfa33847a83460f23fc7163ae\nok 68 957f791dfa33847a83460f23fc7163ae\nok 69 957f791dfa33847a83460f23fc7163ae\nok 70 957f791dfa33847a83460f23fc7163ae\nok 71 957f791dfa33847a83460f23fc7163ae\nok 72 957f791dfa33847a83460f23fc7163ae\nok 73 957f791dfa33847a83460f23fc7163ae\nok 74 957f791dfa33847a83460f23fc7163ae\nok 75 957f791dfa33847a83460f23fc7163ae\nok 76 957f791dfa33847a83460f23fc7163ae\nok 77 957f791dfa33847a83460f23fc7163ae\n\n\n  1) test cases 0001 (SolutionTest)\n     test.exs:117\n     case 78: car_race_collision(87) returned 7569, expected 7570\n     code: check(78, 87, 7570)\n     stacktrace:\n       test.exs:174: (test)\n\n\nFinished in 0.09 seconds (0.08s on load, 0.00s async, 0.01s sync)\n2 tests, 1 failure\n",
+   "ok": {
+    "printed": 78,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 79,
+   "kept": 79,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 79,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "3c21b1876b1d5765",
+  "test_sha256": {
+   "test.exs": "d3c11fcbff604220080c9c1c3ba82b22022903c2d53d5703572680bb7995c0a6"
+  }
+ },
+ "cases": {
+  "total": 79,
+  "kept": 79,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "d517a8b1482d396a",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.25,
+   "run_seconds": 2.043,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 79,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

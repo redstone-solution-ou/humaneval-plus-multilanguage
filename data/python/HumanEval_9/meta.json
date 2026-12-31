@@ -1,0 +1,198 @@
+{
+ "task_id": "HumanEval/9",
+ "language": "python",
+ "entry_point": "rolling_max",
+ "question": "question.py",
+ "solution": "solution.py",
+ "first_solution": "adapter/first_solution.py",
+ "valid": true,
+ "tests": [
+  "test_solution.py"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.246,
+   "summary": {
+    "rendered": 962,
+    "chunks": 20,
+    "files": [
+     "test_solution.py"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.07,
+   "run_seconds": 0.169,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 962,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.07,
+   "run_seconds": 0.17,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "EEEEEEEEEEEEEEEEEEEE\n======================================================================\nERROR: test_0000 (__main__.TestSolution.test_0000)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 53, in test_0000\n    check(0, [[]], [])\n    ~~~~~^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 10, in rolling_max\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0001 (__main__.TestSolution.test_0001)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 155, in test_0001\n    check(50, [[7, 2, 4, 1, 8, 6, 9, 1]], [7, 7, 7, 7, 8, 8, 9, 9])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 10, in rolling_max\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0002 (__main__.TestSolution.test_0002)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 257, in test_0002\n    check(100, [[100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90]], [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 10, in rolling_max\n    raise NotImplementedError\nNotImplementedError\n\n=====================================================\n[...]\n check(850, [[5, 4, 8, 6, 4, 7, 9, 8, 2, 4, 3]], [5, 5, 8, 8, 8, 8, 9, 9, 9, 9, 9])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 10, in rolling_max\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0018 (__main__.TestSolution.test_0018)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 1889, in test_0018\n    check(900, [[-12, -2, 4, 6, 4, 7, 10, 3, 2, 4, 8, 3, -12]], [-12, -2, 4, 6, 6, 7, 10, 10, 10, 10, 10, 10, 10])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 10, in rolling_max\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0019 (__main__.TestSolution.test_0019)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 1991, in test_0019\n    check(950, [[3, 10, 35, 20, 30, 25, 9, 11, 35, 50, 60, 21, 55, 70, 20]], [3, 10, 35, 35, 35, 35, 35, 35, 35, 50, 60, 60, 60, 70, 70])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 10, in rolling_max\n    raise NotImplementedError\nNotImplementedError\n\n----------------------------------------------------------------------\nRan 20 tests in 0.009s\n\nFAILED (errors=20)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 962,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 961,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.215,
+    "summary": {
+     "rendered": 962,
+     "chunks": 20,
+     "files": [
+      "test_solution.py"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.109,
+   "run_seconds": 0.167,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 961,
+   "failed_cases": [
+    961
+   ],
+   "failure_text": "AssertionError: case 961: got [5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 91], expected [5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92]\n\n----------------------------------------------------------------------\nRan 20 tests in 0.005s\n\nFAILED (failures=1)\nok 0 7a2d614d25d30fe7d041c01791088971\nok 1 7a2d614d25d30fe7d041c01791088971\nok 2 7a2d614d25d30fe7d041c01791088971\nok 3 7a2d614d25d30fe7d041c01791088971\nok 4 7a2d614d25d30fe7d041c01791088971\nok 5 7a2d614d25d30fe7d041c01791088971\nok 6 7a2d614d25d30fe7d041c01791088971\nok 7 7a2d614d25d30fe7d041c01791088971\nok 8 7a2d614d25d30fe7d041c01791088971\nok 9 7a2d614d25d30fe7d041c01791088971\nok 10 7a2d614d25d30fe7d041c01791088971\nok 11 7a2d614d25d30fe7d041c01791088971\nok 12 7a2d614d25d30fe7d041c01791088971\nok 13 7a2d614d25d30fe7d041c01791088971\nok 14 7a2d614d25d30fe7d041c01791088971\nok 15 7a2d614d25d30fe7d041c01791088971\nok 16 7a2d614d25d30fe7d041c01791088971\nok 17 7a2d614d25d30fe7d041c01791088971\nok 18 7a2d614d25d30fe7d041c01791088971\nok 19 7a2d614d25d30fe7d041c01791088971\nok 20 7a2d614d25d30fe7d041c01791088971\nok 21 7a2d614d25d30fe7d041c01791088971\nok 22 7a2d614d25d30fe7d041c01791088971\nok 23 7a2d614d25d30fe7d041c01791088971\nok 24 7a2d614d25d30fe7d041c01791088971\nok 25 7a2d614d25d30fe7d041c01791088971\nok 26 7a2d614d25d30fe7d041c01791088971\nok 27 7a2d614d25d30fe7d041c01791088971\nok 28 7a2d614d25d30fe7d041c01791088971\nok 29 7a2d614d25d30fe7d041c01791088971\nok 30 7a2d614d25d30fe7d041c01791088971\nok 31 7a2d614d25d30fe7d041c01791088971\nok 32 7a2d614d25d30fe7d041c01791088971\nok 33 7a2d614d25d30fe7d041c01791088971\nok 34 7a2d614d25d30fe7d041c01791088971\nok 35 7a2d614d25d30fe7d041c01791088971\nok 36 7a2d614d25d30fe7d041c01791088971\nok 37 7a2d614d25d30fe7d041c01791088971\nok 38 7a2d614d25d30fe7d041c01791088971\nok 39 7a2d614d25d30fe7d041c01791088971\nok 40 7a2d614d25d30fe7d041c01791088971\nok 41 7a2d614d25d30fe7d041c01791088971\nok 42 7a2d614d25d30fe7d041c01791088971\nok 43 7a2d614d25d30fe7d041c01791088971\nok 44 7a2d614d25d30fe7d041c01791088971\nok 45 7a2d614d25d30fe7d041c01791088971\nok 46 7a2d614d25d30fe7d041c01791088971\nok 47 7a2d614d25d30fe7d041c01791088971\nok 48 7a2d614d25d30fe7d041c01791088971\nok 49 7a2d614d25d30fe7d041c01791088971\nok 50 7a2d614d25d30fe7d041c01791088971\nok 51 7a2d614d25d30fe7d041c01791088971\nok 52 7a2d614d25d30fe7d041c01791088971\nok 53 7a2d614d25d30fe7d041c01791088971\nok 54 7a2d614d25d30fe7d041c01791088971\nok 55 7a2d614d25d30fe7d041c01791088971\nok 56 7a2d614d25d30fe7d041c01791088971\nok 57 7a2d614d25d30fe7d041c01791088971\nok 58 7a2d614d25d30fe7d041c01791088971\nok 59 7a2d614d25d30fe7d041c01791088971\nok 60 7a2d614d25d30fe7d041c01791088971\nok 61 7a2d614d25d30fe7d041c01791088971\nok 62 7a2d614d25d30fe7d041c01791088971\nok 63 7a2d614d25d30fe7d041c01791088971\nok 64 7a2d614d25d30fe7d041c01791088971\nok 65 7a2d614d25d30fe7d041c01791088971\nok 66 7a2d614d25d30fe7d041c01791088971\nok 67 7a2d614d25d30fe7d041c01791088971\nok 68 7a2d614d25d30fe7d041c01791088971\nok 69 7a2d614d25d30fe7d041c01791088971\nok 70 7a2d614d25d30f",
+   "failed_step": "run",
+   "output": "...................F\n======================================================================\nFAIL: test_0019 (__main__.TestSolution.test_0019)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/changed/test_solution.py\", line 2013, in test_0019\n    check(961, [[5, 7, 4, 7, -11, 91, 2, 4, 4, 8, 3, 9, 8, -11]], [5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/changed/test_solution.py\", line 48, in check\n    raise AssertionError(f\"case {case}: got {out!r}, expected {expected!r}\")\nAssertionError: case 961: got [5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 91], expected [5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92]\n\n----------------------------------------------------------------------\nRan 20 tests in 0.005s\n\nFAILED (failures=1)\nok 0 7a2d614d25d30fe7d041c01791088971\nok 1 7a2d614d25d30fe7d041c01791088971\nok 2 7a2d614d25d30fe7d041c01791088971\nok 3 7a2d614d25d30fe7d041c01791088971\nok 4 7a2d614d25d30fe7d041c01791088971\nok 5 7a2d614d25d30fe7d041c01791088971\nok 6 7a2d614d25d30fe7d041c01791088971\nok 7 7a2d614d25d30fe7d041c01791088971\nok 8 7a2d614d25d30fe7d041c01791088971\nok 9 7a2d614d25d30fe7d041c01791088971\nok 10 7a2d614d25d30fe7d041c01791088971\nok 11 7a2d614d25d30fe7d041c01791088971\nok 12 7a2d614d25d30fe7d041c01791088971\nok 13 7a2d614d25d30fe7d041c01791088971\nok 14 7a2d614d25d30fe7d041c01791088971\nok 15 7a2d614d25d30fe7d041c01791088971\nok 16 7a2d614d25d30fe7d041c01791088971\nok 17 7a2d614d25d30fe7d041c01791088971\nok 18 7a2d614d25d30fe7d041c01791088971\nok 19 7a2d614d25d30fe7d041c01791088971\nok 20 7a2d614d25d30fe7d041c01791088971\nok 21 7a2d614d25d30fe7d041c01791088971\nok 22 7a2d614d25d30fe7d041c01791088971\nok 23 7a2d614d25d30fe7d041c01791088971\nok 24 7a2d614d25d30fe7d041c01791088971\nok 25 7a2d614d25d30fe7d041c01791088971\nok 26 7a2d614d25d30fe7d041c01791088971\nok 2\n[...]\nok 911 7a2d614d25d30fe7d041c01791088971\nok 912 7a2d614d25d30fe7d041c01791088971\nok 913 7a2d614d25d30fe7d041c01791088971\nok 914 7a2d614d25d30fe7d041c01791088971\nok 915 7a2d614d25d30fe7d041c01791088971\nok 916 7a2d614d25d30fe7d041c01791088971\nok 917 7a2d614d25d30fe7d041c01791088971\nok 918 7a2d614d25d30fe7d041c01791088971\nok 919 7a2d614d25d30fe7d041c01791088971\nok 920 7a2d614d25d30fe7d041c01791088971\nok 921 7a2d614d25d30fe7d041c01791088971\nok 922 7a2d614d25d30fe7d041c01791088971\nok 923 7a2d614d25d30fe7d041c01791088971\nok 924 7a2d614d25d30fe7d041c01791088971\nok 925 7a2d614d25d30fe7d041c01791088971\nok 926 7a2d614d25d30fe7d041c01791088971\nok 927 7a2d614d25d30fe7d041c01791088971\nok 928 7a2d614d25d30fe7d041c01791088971\nok 929 7a2d614d25d30fe7d041c01791088971\nok 930 7a2d614d25d30fe7d041c01791088971\nok 931 7a2d614d25d30fe7d041c01791088971\nok 932 7a2d614d25d30fe7d041c01791088971\nok 933 7a2d614d25d30fe7d041c01791088971\nok 934 7a2d614d25d30fe7d041c01791088971\nok 935 7a2d614d25d30fe7d041c01791088971\nok 936 7a2d614d25d30fe7d041c01791088971\nok 937 7a2d614d25d30fe7d041c01791088971\nok 938 7a2d614d25d30fe7d041c01791088971\nok 939 7a2d614d25d30fe7d041c01791088971\nok 940 7a2d614d25d30fe7d041c01791088971\nok 941 7a2d614d25d30fe7d041c01791088971\nok 942 7a2d614d25d30fe7d041c01791088971\nok 943 7a2d614d25d30fe7d041c01791088971\nok 944 7a2d614d25d30fe7d041c01791088971\nok 945 7a2d614d25d30fe7d041c01791088971\nok 946 7a2d614d25d30fe7d041c01791088971\nok 947 7a2d614d25d30fe7d041c01791088971\nok 948 7a2d614d25d30fe7d041c01791088971\nok 949 7a2d614d25d30fe7d041c01791088971\nok 950 7a2d614d25d30fe7d041c01791088971\nok 951 7a2d614d25d30fe7d041c01791088971\nok 952 7a2d614d25d30fe7d041c01791088971\nok 953 7a2d614d25d30fe7d041c01791088971\nok 954 7a2d614d25d30fe7d041c01791088971\nok 955 7a2d614d25d30fe7d041c01791088971\nok 956 7a2d614d25d30fe7d041c01791088971\nok 957 7a2d614d25d30fe7d041c01791088971\nok 958 7a2d614d25d30fe7d041c01791088971\nok 959 7a2d614d25d30fe7d041c01791088971\nok 960 7a2d614d25d30fe7d041c01791088971\n",
+   "ok": {
+    "printed": 961,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": null,
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 962,
+   "kept": 962,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 962,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "610341805ce1683f",
+  "test_sha256": {
+   "test_solution.py": "19097e5565eeba721322ce7bd2feb396f2d98060e5ab7d4c9245441e98cdcd8a"
+  }
+ },
+ "cases": {
+  "total": 962,
+  "kept": 962,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "python3",
+   "-m",
+   "py_compile",
+   "solution.py"
+  ]
+ ],
+ "run": [
+  "python3",
+  "-E",
+  "-s",
+  "-B",
+  "test_solution.py"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "7a6beb5916c0a235",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.107,
+   "run_seconds": 0.27,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 962,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

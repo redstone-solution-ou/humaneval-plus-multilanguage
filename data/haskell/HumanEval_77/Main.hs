@@ -1,0 +1,363 @@
+module Main (main) where
+
+import Solution
+import Control.Monad (unless, when)
+import System.Exit (exitFailure)
+import System.IO (hPutStrLn, stderr)
+import System.IO (BufferMode (LineBuffering), hSetBuffering, stdout)
+
+check :: Int -> Integer -> Bool -> IO ()
+check c a expected = do
+  let result = isCube a
+  unless (result == expected) $ do
+    hPutStrLn stderr ("case " ++ show c ++ ": got " ++ show result ++ ", expected " ++ show expected)
+    exitFailure
+
+chunk0000 :: IO ()
+chunk0000 = do
+  check 0 (1) True
+  putStrLn "ok 0 HEP_OK_TOKEN"
+  check 1 (2) False
+  putStrLn "ok 1 HEP_OK_TOKEN"
+  check 2 ((-1)) True
+  putStrLn "ok 2 HEP_OK_TOKEN"
+  check 3 (64) True
+  putStrLn "ok 3 HEP_OK_TOKEN"
+  check 4 (180) False
+  putStrLn "ok 4 HEP_OK_TOKEN"
+  check 5 (1000) True
+  putStrLn "ok 5 HEP_OK_TOKEN"
+  check 6 (0) True
+  putStrLn "ok 6 HEP_OK_TOKEN"
+  check 7 (1729) False
+  putStrLn "ok 7 HEP_OK_TOKEN"
+  check 8 (1728) True
+  putStrLn "ok 8 HEP_OK_TOKEN"
+  check 9 ((-8)) True
+  putStrLn "ok 9 HEP_OK_TOKEN"
+  check 10 (27) True
+  putStrLn "ok 10 HEP_OK_TOKEN"
+  check 11 (125) True
+  putStrLn "ok 11 HEP_OK_TOKEN"
+  check 12 (729) True
+  putStrLn "ok 12 HEP_OK_TOKEN"
+  check 13 (512) True
+  putStrLn "ok 13 HEP_OK_TOKEN"
+  check 14 ((-27)) True
+  putStrLn "ok 14 HEP_OK_TOKEN"
+  check 15 ((-64)) True
+  putStrLn "ok 15 HEP_OK_TOKEN"
+  check 16 (1000000) True
+  putStrLn "ok 16 HEP_OK_TOKEN"
+  check 17 ((-1000000)) True
+  putStrLn "ok 17 HEP_OK_TOKEN"
+  check 18 (120) False
+  putStrLn "ok 18 HEP_OK_TOKEN"
+  check 19 (57) False
+  putStrLn "ok 19 HEP_OK_TOKEN"
+  check 20 ((-63)) False
+  putStrLn "ok 20 HEP_OK_TOKEN"
+  check 21 (510) False
+  putStrLn "ok 21 HEP_OK_TOKEN"
+  check 22 (728) False
+  putStrLn "ok 22 HEP_OK_TOKEN"
+  check 23 (999999) False
+  putStrLn "ok 23 HEP_OK_TOKEN"
+  check 24 ((-999999)) False
+  putStrLn "ok 24 HEP_OK_TOKEN"
+  check 25 (55) False
+  putStrLn "ok 25 HEP_OK_TOKEN"
+  check 26 (123) False
+  putStrLn "ok 26 HEP_OK_TOKEN"
+  check 27 (56) False
+  putStrLn "ok 27 HEP_OK_TOKEN"
+  check 28 (26) False
+  putStrLn "ok 28 HEP_OK_TOKEN"
+  check 29 ((-1000001)) False
+  putStrLn "ok 29 HEP_OK_TOKEN"
+  check 30 (730) False
+  putStrLn "ok 30 HEP_OK_TOKEN"
+  check 31 ((-7)) False
+  putStrLn "ok 31 HEP_OK_TOKEN"
+  check 32 (119) False
+  putStrLn "ok 32 HEP_OK_TOKEN"
+  check 33 ((-28)) False
+  putStrLn "ok 33 HEP_OK_TOKEN"
+  check 34 (126) False
+  putStrLn "ok 34 HEP_OK_TOKEN"
+  check 35 ((-6)) False
+  putStrLn "ok 35 HEP_OK_TOKEN"
+  check 36 ((-62)) False
+  putStrLn "ok 36 HEP_OK_TOKEN"
+  check 37 (58) False
+  putStrLn "ok 37 HEP_OK_TOKEN"
+  check 38 ((-5)) False
+  putStrLn "ok 38 HEP_OK_TOKEN"
+  check 39 (727) False
+  putStrLn "ok 39 HEP_OK_TOKEN"
+  check 40 ((-26)) False
+  putStrLn "ok 40 HEP_OK_TOKEN"
+  check 41 ((-39)) False
+  putStrLn "ok 41 HEP_OK_TOKEN"
+  check 42 ((-1000002)) False
+  putStrLn "ok 42 HEP_OK_TOKEN"
+  check 43 ((-46)) False
+  putStrLn "ok 43 HEP_OK_TOKEN"
+  check 44 (999998) False
+  putStrLn "ok 44 HEP_OK_TOKEN"
+  check 45 (726) False
+  putStrLn "ok 45 HEP_OK_TOKEN"
+  check 46 (731) False
+  putStrLn "ok 46 HEP_OK_TOKEN"
+  check 47 (54) False
+  putStrLn "ok 47 HEP_OK_TOKEN"
+  check 48 (725) False
+  putStrLn "ok 48 HEP_OK_TOKEN"
+  check 49 ((-29)) False
+  putStrLn "ok 49 HEP_OK_TOKEN"
+
+chunk0001 :: IO ()
+chunk0001 = do
+  check 50 (59) False
+  putStrLn "ok 50 HEP_OK_TOKEN"
+  check 51 ((-47)) False
+  putStrLn "ok 51 HEP_OK_TOKEN"
+  check 52 (31) False
+  putStrLn "ok 52 HEP_OK_TOKEN"
+  check 53 (25) False
+  putStrLn "ok 53 HEP_OK_TOKEN"
+  check 54 (509) False
+  putStrLn "ok 54 HEP_OK_TOKEN"
+  check 55 (124) False
+  putStrLn "ok 55 HEP_OK_TOKEN"
+  check 56 ((-40)) False
+  putStrLn "ok 56 HEP_OK_TOKEN"
+  check 57 (511) False
+  putStrLn "ok 57 HEP_OK_TOKEN"
+  check 58 (99) False
+  putStrLn "ok 58 HEP_OK_TOKEN"
+  check 59 (45) False
+  putStrLn "ok 59 HEP_OK_TOKEN"
+  check 60 ((-45)) False
+  putStrLn "ok 60 HEP_OK_TOKEN"
+  check 61 ((-999997)) False
+  putStrLn "ok 61 HEP_OK_TOKEN"
+  check 62 (121) False
+  putStrLn "ok 62 HEP_OK_TOKEN"
+  check 63 ((-48)) False
+  putStrLn "ok 63 HEP_OK_TOKEN"
+  check 64 (4) False
+  putStrLn "ok 64 HEP_OK_TOKEN"
+  check 65 (732) False
+  putStrLn "ok 65 HEP_OK_TOKEN"
+  check 66 ((-726)) False
+  putStrLn "ok 66 HEP_OK_TOKEN"
+  check 67 (1111) False
+  putStrLn "ok 67 HEP_OK_TOKEN"
+  check 68 (1331) True
+  putStrLn "ok 68 HEP_OK_TOKEN"
+  check 69 ((-13824)) True
+  putStrLn "ok 69 HEP_OK_TOKEN"
+  check 70 (1000000000) True
+  putStrLn "ok 70 HEP_OK_TOKEN"
+  check 71 ((-1000000000)) True
+  putStrLn "ok 71 HEP_OK_TOKEN"
+  check 72 (987654321) False
+  putStrLn "ok 72 HEP_OK_TOKEN"
+  check 73 ((-987654321)) False
+  putStrLn "ok 73 HEP_OK_TOKEN"
+  check 74 ((-13825)) False
+  putStrLn "ok 74 HEP_OK_TOKEN"
+  check 75 ((-987654320)) False
+  putStrLn "ok 75 HEP_OK_TOKEN"
+  check 76 ((-987654319)) False
+  putStrLn "ok 76 HEP_OK_TOKEN"
+  check 77 ((-13823)) False
+  putStrLn "ok 77 HEP_OK_TOKEN"
+  check 78 ((-727)) False
+  putStrLn "ok 78 HEP_OK_TOKEN"
+  check 79 ((-729)) True
+  putStrLn "ok 79 HEP_OK_TOKEN"
+  check 80 ((-1000000001)) False
+  putStrLn "ok 80 HEP_OK_TOKEN"
+  check 81 (1332) False
+  putStrLn "ok 81 HEP_OK_TOKEN"
+  check 82 (3) False
+  putStrLn "ok 82 HEP_OK_TOKEN"
+  check 83 ((-25)) False
+  putStrLn "ok 83 HEP_OK_TOKEN"
+  check 84 (987654322) False
+  putStrLn "ok 84 HEP_OK_TOKEN"
+  check 85 ((-725)) False
+  putStrLn "ok 85 HEP_OK_TOKEN"
+  check 86 (5) False
+  putStrLn "ok 86 HEP_OK_TOKEN"
+  check 87 (1112) False
+  putStrLn "ok 87 HEP_OK_TOKEN"
+  check 88 (6) False
+  putStrLn "ok 88 HEP_OK_TOKEN"
+  check 89 ((-1000000002)) False
+  putStrLn "ok 89 HEP_OK_TOKEN"
+  check 90 (7) False
+  putStrLn "ok 90 HEP_OK_TOKEN"
+  check 91 ((-68)) False
+  putStrLn "ok 91 HEP_OK_TOKEN"
+  check 92 (999999999) False
+  putStrLn "ok 92 HEP_OK_TOKEN"
+  check 93 ((-728)) False
+  putStrLn "ok 93 HEP_OK_TOKEN"
+  check 94 ((-24)) False
+  putStrLn "ok 94 HEP_OK_TOKEN"
+  check 95 ((-724)) False
+  putStrLn "ok 95 HEP_OK_TOKEN"
+  check 96 ((-13822)) False
+  putStrLn "ok 96 HEP_OK_TOKEN"
+  check 97 ((-987654322)) False
+  putStrLn "ok 97 HEP_OK_TOKEN"
+  check 98 (1110) False
+  putStrLn "ok 98 HEP_OK_TOKEN"
+  check 99 (8) True
+  putStrLn "ok 99 HEP_OK_TOKEN"
+
+chunk0002 :: IO ()
+chunk0002 = do
+  check 100 ((-69)) False
+  putStrLn "ok 100 HEP_OK_TOKEN"
+  check 101 ((-70)) False
+  putStrLn "ok 101 HEP_OK_TOKEN"
+  check 102 ((-723)) False
+  putStrLn "ok 102 HEP_OK_TOKEN"
+  check 103 ((-730)) False
+  putStrLn "ok 103 HEP_OK_TOKEN"
+  check 104 (999999998) False
+  putStrLn "ok 104 HEP_OK_TOKEN"
+  check 105 ((-23)) False
+  putStrLn "ok 105 HEP_OK_TOKEN"
+  check 106 (10) False
+  putStrLn "ok 106 HEP_OK_TOKEN"
+  check 107 ((-13821)) False
+  putStrLn "ok 107 HEP_OK_TOKEN"
+  check 108 (1113) False
+  putStrLn "ok 108 HEP_OK_TOKEN"
+  check 109 (122) False
+  putStrLn "ok 109 HEP_OK_TOKEN"
+  check 110 ((-987654318)) False
+  putStrLn "ok 110 HEP_OK_TOKEN"
+  check 111 (1330) False
+  putStrLn "ok 111 HEP_OK_TOKEN"
+  check 112 ((-1000000003)) False
+  putStrLn "ok 112 HEP_OK_TOKEN"
+  check 113 ((-1000000004)) False
+  putStrLn "ok 113 HEP_OK_TOKEN"
+  check 114 ((-71)) False
+  putStrLn "ok 114 HEP_OK_TOKEN"
+  check 115 (9) False
+  putStrLn "ok 115 HEP_OK_TOKEN"
+  check 116 (81) False
+  putStrLn "ok 116 HEP_OK_TOKEN"
+  check 117 ((-22)) False
+  putStrLn "ok 117 HEP_OK_TOKEN"
+  check 118 (999999997) False
+  putStrLn "ok 118 HEP_OK_TOKEN"
+  check 119 ((-21)) False
+  putStrLn "ok 119 HEP_OK_TOKEN"
+  check 120 ((-987654317)) False
+  putStrLn "ok 120 HEP_OK_TOKEN"
+  check 121 ((-75)) False
+  putStrLn "ok 121 HEP_OK_TOKEN"
+  check 122 (999999996) False
+  putStrLn "ok 122 HEP_OK_TOKEN"
+  check 123 ((-73)) False
+  putStrLn "ok 123 HEP_OK_TOKEN"
+  check 124 ((-13826)) False
+  putStrLn "ok 124 HEP_OK_TOKEN"
+  check 125 ((-2)) False
+  putStrLn "ok 125 HEP_OK_TOKEN"
+  check 126 ((-13820)) False
+  putStrLn "ok 126 HEP_OK_TOKEN"
+  check 127 (82) False
+  putStrLn "ok 127 HEP_OK_TOKEN"
+  check 128 (987654320) False
+  putStrLn "ok 128 HEP_OK_TOKEN"
+  check 129 (1109) False
+  putStrLn "ok 129 HEP_OK_TOKEN"
+  check 130 (28) False
+  putStrLn "ok 130 HEP_OK_TOKEN"
+  check 131 ((-41)) False
+  putStrLn "ok 131 HEP_OK_TOKEN"
+  check 132 (46) False
+  putStrLn "ok 132 HEP_OK_TOKEN"
+  check 133 ((-1000)) True
+  putStrLn "ok 133 HEP_OK_TOKEN"
+  check 134 (99999999999999999999999999) False
+  putStrLn "ok 134 HEP_OK_TOKEN"
+  check 135 ((-99999999999999999999999999)) False
+  putStrLn "ok 135 HEP_OK_TOKEN"
+  check 136 ((-1729)) False
+  putStrLn "ok 136 HEP_OK_TOKEN"
+  check 137 ((-2147483648)) False
+  putStrLn "ok 137 HEP_OK_TOKEN"
+  check 138 (2147483647) False
+  putStrLn "ok 138 HEP_OK_TOKEN"
+  check 139 (9223372036854775807) False
+  putStrLn "ok 139 HEP_OK_TOKEN"
+  check 140 ((-9223372036854775808)) True
+  putStrLn "ok 140 HEP_OK_TOKEN"
+  check 141 (1000000001) False
+  putStrLn "ok 141 HEP_OK_TOKEN"
+  check 142 (127) False
+  putStrLn "ok 142 HEP_OK_TOKEN"
+  check 143 (1108) False
+  putStrLn "ok 143 HEP_OK_TOKEN"
+  check 144 (1333) False
+  putStrLn "ok 144 HEP_OK_TOKEN"
+  check 145 (130) False
+  putStrLn "ok 145 HEP_OK_TOKEN"
+  check 146 (128) False
+  putStrLn "ok 146 HEP_OK_TOKEN"
+  check 147 (129) False
+  putStrLn "ok 147 HEP_OK_TOKEN"
+  check 148 (1107) False
+  putStrLn "ok 148 HEP_OK_TOKEN"
+  check 149 (1334) False
+  putStrLn "ok 149 HEP_OK_TOKEN"
+
+chunk0003 :: IO ()
+chunk0003 = do
+  check 150 (32) False
+  putStrLn "ok 150 HEP_OK_TOKEN"
+  check 151 (1336) False
+  putStrLn "ok 151 HEP_OK_TOKEN"
+  check 152 (1000000002) False
+  putStrLn "ok 152 HEP_OK_TOKEN"
+  check 153 ((-18)) False
+  putStrLn "ok 153 HEP_OK_TOKEN"
+  check 154 (1000000003) False
+  putStrLn "ok 154 HEP_OK_TOKEN"
+  check 155 (30) False
+  putStrLn "ok 155 HEP_OK_TOKEN"
+  check 156 ((-19)) False
+  putStrLn "ok 156 HEP_OK_TOKEN"
+  check 157 (117) False
+  putStrLn "ok 157 HEP_OK_TOKEN"
+  check 158 (69) False
+  putStrLn "ok 158 HEP_OK_TOKEN"
+  check 159 (118) False
+  putStrLn "ok 159 HEP_OK_TOKEN"
+  check 160 (1000000004) False
+  putStrLn "ok 160 HEP_OK_TOKEN"
+  check 161 ((-999999998)) False
+  putStrLn "ok 161 HEP_OK_TOKEN"
+  check 162 ((-94)) False
+  putStrLn "ok 162 HEP_OK_TOKEN"
+  check 163 (29) False
+  putStrLn "ok 163 HEP_OK_TOKEN"
+
+main :: IO ()
+main = do
+  hSetBuffering stdout LineBuffering
+  chunk0000
+  chunk0001
+  chunk0002
+  chunk0003
+  putStrLn "OK"

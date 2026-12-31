@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/100",
+ "language": "elixir",
+ "entry_point": "make_a_pile",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.111,
+   "summary": {
+    "rendered": 111,
+    "chunks": 3,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.255,
+   "run_seconds": 1.396,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 111,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.917,
+   "run_seconds": 1.208,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"n\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 21 │   def make_a_pile(n) do\n    │                   ~\n    │\n    └─ solution.ex:21:19: Solution.make_a_pile/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:15\n     ** (RuntimeError) not implemented\n     code: check(0, 3, [3, 5, 7])\n     stacktrace:\n       solution.ex:22: Solution.make_a_pile/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:16: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:118\n     ** (RuntimeError) not implemented\n     code: check(50, 18, [18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52])\n     stacktrace:\n       solution.ex:22: Solution.make_a_pile/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:119: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:221\n     ** (RuntimeError) not implemented\n     code: check(100, 32, [32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94])\n     stacktrace:\n       solution.ex:22: Solution.make_a_pile/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:222: (test)\n\n\nFinished in 0.1 seconds (0.1s on load, 0.00s async, 0.01s sync)\n3 tests, 3 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 111,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 111,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 111,
+     "chunks": 3,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.025,
+   "run_seconds": 1.325,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 111,
+   "failed_cases": [
+    111
+   ],
+   "failure_text": "     case 111: got [61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 181], expected [61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 182]\n     code: check(111, 61, [61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 182])\n     stacktrace:\n       test.exs:242: (test)\n\n\nFinished in 0.2 seconds (0.1s on load, 0.00s async, 0.05s sync)\n3 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 cd241820d8468331687e9b8ee04810c1\nok 1 cd241820d8468331687e9b8ee04810c1\nok 2 cd241820d8468331687e9b8ee04810c1\nok 3 cd241820d8468331687e9b8ee04810c1\nok 4 cd241820d8468331687e9b8ee04810c1\nok 5 cd241820d8468331687e9b8ee04810c1\nok 6 cd241820d8468331687e9b8ee04810c1\nok 7 cd241820d8468331687e9b8ee04810c1\nok 8 cd241820d8468331687e9b8ee04810c1\nok 9 cd241820d8468331687e9b8ee04810c1\nok 10 cd241820d8468331687e9b8ee04810c1\nok 11 cd241820d8468331687e9b8ee04810c1\nok 12 cd241820d8468331687e9b8ee04810c1\nok 13 cd241820d8468331687e9b8ee04810c1\nok 14 cd241820d8468331687e9b8ee04810c1\nok 15 cd241820d8468331687e9b8ee04810c1\nok 16 cd241820d8468331687e9b8ee04810c1\nok 17 cd241820d8468331687e9b8ee04810c1\nok 18 cd241820d8468331687e9b8ee04810c1\nok 19 cd241820d8468331687e9b8ee04810c1\nok 20 cd241820d8468331687e9b8ee04810c1\nok 21 cd241820d8468331687e9b8ee04810c1\nok 22 cd241820d8468331687e9b8ee04810c1\nok 23 cd241820d8468331687e9b8ee04810c1\nok 24 cd241820d8468331687e9b8ee04810c1\nok 25 cd241820d8468331687e9b8ee04810c1\nok 26 cd241820d8468331687e9b8ee04810c1\nok 27 cd241820d8468331687e9b8ee04810c1\nok 28 cd241820d8468331687e9b8ee04810c1\nok 29 cd241820d8468331687e9b8ee04810c1\nok 30 cd241820d8468331687e9b8ee04810c1\nok 31 cd241820d8468331687e9b8ee04810c1\nok 32 cd241820d8468331687e9b8ee04810c1\nok 33 cd241820d8468331687e9b8ee04810c1\nok 34 cd241820d8468331687e9b8ee04810c1\nok 35 cd241820d8468331687e9b8ee04810c1\nok 36 cd241820d8468331687e9b8ee04810c1\nok 37 cd241820d8468331687e9b8ee04810c1\nok 38 cd241820d8468331687e9b8ee04810c1\nok 39 cd241820d8468331687e9b8ee04810c1\nok 40 cd241820d8468331687e9b8ee04810c1\nok 41 cd241820d8468331687e9b8ee04810c1\nok 42 cd241820d8468331687e9b8ee04810c1\nok 43 cd241820d8468331687e9b8ee04810c1\nok 44 cd241820d8468331687e9b8ee04810c1\nok 45 cd241820d8468331687e9b8ee04810c1\nok 46 cd241820d8468331687e9b8ee04810c1\nok 47 cd241820d8468331687e9b8ee04810c1\nok 48 cd241820d8468331687e9b8ee04810c1\nok 49 cd241820d8468331687e9b8ee04810c1\n.ok 50 cd241820d\n[...]\n241820d8468331687e9b8ee04810c1\nok 88 cd241820d8468331687e9b8ee04810c1\nok 89 cd241820d8468331687e9b8ee04810c1\nok 90 cd241820d8468331687e9b8ee04810c1\nok 91 cd241820d8468331687e9b8ee04810c1\nok 92 cd241820d8468331687e9b8ee04810c1\nok 93 cd241820d8468331687e9b8ee04810c1\nok 94 cd241820d8468331687e9b8ee04810c1\nok 95 cd241820d8468331687e9b8ee04810c1\nok 96 cd241820d8468331687e9b8ee04810c1\nok 97 cd241820d8468331687e9b8ee04810c1\nok 98 cd241820d8468331687e9b8ee04810c1\nok 99 cd241820d8468331687e9b8ee04810c1\n.ok 100 cd241820d8468331687e9b8ee04810c1\nok 101 cd241820d8468331687e9b8ee04810c1\nok 102 cd241820d8468331687e9b8ee04810c1\nok 103 cd241820d8468331687e9b8ee04810c1\nok 104 cd241820d8468331687e9b8ee04810c1\nok 105 cd241820d8468331687e9b8ee04810c1\nok 106 cd241820d8468331687e9b8ee04810c1\nok 107 cd241820d8468331687e9b8ee04810c1\nok 108 cd241820d8468331687e9b8ee04810c1\nok 110 cd241820d8468331687e9b8ee04810c1\n\n\n  1) test cases 0002 (SolutionTest)\n     test.exs:221\n     case 111: got [61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 181], expected [61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 182]\n     code: check(111, 61, [61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 182])\n     stacktrace:\n       test.exs:242: (test)\n\n\nFinished in 0.2 seconds (0.1s on load, 0.00s async, 0.05s sync)\n3 tests, 1 failure\n",
+   "ok": {
+    "printed": 110,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 112,
+   "kept": 111,
+   "skipped": {
+    "size": 1,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 111,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "8c7c7e3f0482bf7f",
+  "test_sha256": {
+   "test.exs": "f9988dbbb18482d1c2a8fc660ceac41d1319a8ae931fb80ea12187ea9bed0d40"
+  }
+ },
+ "cases": {
+  "total": 112,
+  "kept": 111,
+  "skipped": {
+   "size": 1,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "3eddc81006fdbf13",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.79,
+   "run_seconds": 2.65,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 111,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

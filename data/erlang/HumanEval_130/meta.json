@@ -1,0 +1,199 @@
+{
+ "task_id": "HumanEval/130",
+ "language": "erlang",
+ "entry_point": "tri",
+ "question": "question.erl",
+ "solution": "solution.erl",
+ "first_solution": "adapter/first_solution.erl",
+ "valid": true,
+ "tests": [
+  "solution_tests.erl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.121,
+   "summary": {
+    "rendered": 105,
+    "chunks": 3,
+    "files": [
+     "solution_tests.erl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.61,
+   "run_seconds": 0.476,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 105,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.644,
+   "run_seconds": 0.636,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "solution_tests: -chunk_0000_test_/0-fun-0-...*failed*\nin function solution:tri/1 (solution.erl, line 32)\nin call from solution_tests:check/3 (solution_tests.erl, line 5)\nin call from solution_tests:'-chunk_0000_test_/0-fun-0-'/0 (solution_tests.erl, line 24)\nin call from eunit_test:run_testfun/1 (eunit_test.erl, line 72)\nin call from eunit_proc:run_test/1 (eunit_proc.erl, line 544)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 369)\nin call from eunit_proc:handle_test/2 (eunit_proc.erl, line 527)\nin call from eunit_proc:tests_inorder/3 (eunit_proc.erl, line 469)\n**error:not_implemented\n  output:<<\"\">>\n\nsolution_tests: -chunk_0001_test_/0-fun-0-...*failed*\nin function solution:tri/1 (solution.erl, line 32)\nin call from solution_tests:check/3 (solution_tests.erl, line 5)\nin call from solution_tests:'-chunk_0001_test_/0-fun-0-'/0 (solution_tests.erl, line 129)\nin call from eunit_test:run_testfun/1 (eunit_test.erl, line 72)\nin call from eunit_proc:run_test/1 (eunit_proc.erl, line 544)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 369)\nin call from eunit_proc:handle_test/2 (eunit_proc.erl, line 527)\nin call from eunit_proc:tests_inorder/3 (eunit_proc.erl, line 469)\n**error:not_implemented\n  output:<<\"\">>\n\nsolution_tests: -chunk_0002_test_/0-fun-0-...*failed*\nin function solution:tri/1 (solution.erl, line 32)\nin call from solution_tests:check/3 (solution_tests.erl, line 5)\nin call from solution_tests:'-chunk_0002_test_/0-fun-0-'/0 (solution_tests.erl, line 234)\nin call from eunit_test:run_testfun/1 (eunit_test.erl, line 72)\nin call from eunit_proc:run_test/1 (eunit_proc.erl, line 544)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 369)\nin call from eunit_proc:handle_test/2 (eunit_proc.erl, line 527)\nin call from eunit_proc:tests_inorder/3 (eunit_proc.erl, line 469)\n**error:not_implemented\n  output:<<\"\">>\n\n=======================================================\n  Failed: 3.  Skipped: 0.  Passed: 0.\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 105,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 111,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 105,
+     "chunks": 3,
+     "files": [
+      "solution_tests.erl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.676,
+   "run_seconds": 0.621,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 111,
+   "failed_cases": [
+    111
+   ],
+   "failure_text": "**error:{failed,\"case 111: tri(72) returned [1.0,3.0,2.0,8.0,3.0,15.0,4.0,24.0,5.0,35.0,6.0,48.0,7.0,63.0,8.0,80.0,9.0,99.0,10.0,120.0,11.0,143.0,12.0,168.0,13.0,195.0,14.0,224.0,15.0,255.0,16.0,288.0,17.0,323.0,18.0,360.0,19.0,399.0,20.0,440.0,21.0,483.0,22.0,528.0,23.0,575.0,24.0,624.0,25.0,675.0,26.0,728.0,27.0,783.0,28.0,840.0,29.0,899.0,30.0,960.0,31.0,1023.0,32.0,1088.0,33.0,1155.0,34.0,1224.0,35.0,1295.0,36.0,1368.0,37.0], expected [1.0,3.0,2.0,8.0,3.0,15.0,4.0,24.0,5.0,35.0,6.0,48.0,7.0,63.0,8.0,80.0,9.0,99.0,10.0,120.0,11.0,143.0,12.0,168.0,13.0,195.0,14.0,224.0,15.0,255.0,16.0,288.0,17.0,323.0,18.0,360.0,19.0,399.0,20.0,440.0,21.0,483.0,22.0,528.0,23.0,575.0,24.0,624.0,25.0,675.0,26.0,728.0,27.0,783.0,28.0,840.0,29.0,899.0,30.0,960.0,31.0,1023.0,32.0,1088.0,33.0,1155.0,34.0,1224.0,35.0,1295.0,36.0,1368.0,75.0]\"}\n  output:<<\"\">>\n\n=======================================================\n  Failed: 1.  Skipped: 0.  Passed: 2.\n",
+   "failed_step": "run",
+   "output": "ok 0 8904d0a9e42e483ab2a41502e07cb5fc\nok 1 8904d0a9e42e483ab2a41502e07cb5fc\nok 2 8904d0a9e42e483ab2a41502e07cb5fc\nok 3 8904d0a9e42e483ab2a41502e07cb5fc\nok 4 8904d0a9e42e483ab2a41502e07cb5fc\nok 5 8904d0a9e42e483ab2a41502e07cb5fc\nok 6 8904d0a9e42e483ab2a41502e07cb5fc\nok 7 8904d0a9e42e483ab2a41502e07cb5fc\nok 8 8904d0a9e42e483ab2a41502e07cb5fc\nok 9 8904d0a9e42e483ab2a41502e07cb5fc\nok 10 8904d0a9e42e483ab2a41502e07cb5fc\nok 11 8904d0a9e42e483ab2a41502e07cb5fc\nok 12 8904d0a9e42e483ab2a41502e07cb5fc\nok 13 8904d0a9e42e483ab2a41502e07cb5fc\nok 14 8904d0a9e42e483ab2a41502e07cb5fc\nok 15 8904d0a9e42e483ab2a41502e07cb5fc\nok 16 8904d0a9e42e483ab2a41502e07cb5fc\nok 17 8904d0a9e42e483ab2a41502e07cb5fc\nok 18 8904d0a9e42e483ab2a41502e07cb5fc\nok 19 8904d0a9e42e483ab2a41502e07cb5fc\nok 20 8904d0a9e42e483ab2a41502e07cb5fc\nok 21 8904d0a9e42e483ab2a41502e07cb5fc\nok 22 8904d0a9e42e483ab2a41502e07cb5fc\nok 23 8904d0a9e42e483ab2a41502e07cb5fc\nok 24 8904d0a9e42e483ab2a41502e07cb5fc\nok 25 8904d0a9e42e483ab2a41502e07cb5fc\nok 26 8904d0a9e42e483ab2a41502e07cb5fc\nok 27 8904d0a9e42e483ab2a41502e07cb5fc\nok 28 8904d0a9e42e483ab2a41502e07cb5fc\nok 29 8904d0a9e42e483ab2a41502e07cb5fc\nok 30 8904d0a9e42e483ab2a41502e07cb5fc\nok 31 8904d0a9e42e483ab2a41502e07cb5fc\nok 32 8904d0a9e42e483ab2a41502e07cb5fc\nok 33 8904d0a9e42e483ab2a41502e07cb5fc\nok 34 8904d0a9e42e483ab2a41502e07cb5fc\nok 35 8904d0a9e42e483ab2a41502e07cb5fc\nok 36 8904d0a9e42e483ab2a41502e07cb5fc\nok 37 8904d0a9e42e483ab2a41502e07cb5fc\nok 38 8904d0a9e42e483ab2a41502e07cb5fc\nok 39 8904d0a9e42e483ab2a41502e07cb5fc\nok 40 8904d0a9e42e483ab2a41502e07cb5fc\nok 41 8904d0a9e42e483ab2a41502e07cb5fc\nok 42 8904d0a9e42e483ab2a41502e07cb5fc\nok 43 8904d0a9e42e483ab2a41502e07cb5fc\nok 44 8904d0a9e42e483ab2a41502e07cb5fc\nok 45 8904d0a9e42e483ab2a41502e07cb5fc\nok 46 8904d0a9e42e483ab2a41502e07cb5fc\nok 47 8904d0a9e42e483ab2a41502e07cb5fc\nok 48 8904d0a9e42e483ab2a41502e07cb5fc\nok 49 8904d0a9e42e483ab2a41502e07cb5fc\nok 50 8904d0a9e42e483ab2a41502e07cb5fc\nok 51 8904d0a9e42e483\n[...]\ne483ab2a41502e07cb5fc\nok 93 8904d0a9e42e483ab2a41502e07cb5fc\nok 94 8904d0a9e42e483ab2a41502e07cb5fc\nok 95 8904d0a9e42e483ab2a41502e07cb5fc\nok 96 8904d0a9e42e483ab2a41502e07cb5fc\nok 97 8904d0a9e42e483ab2a41502e07cb5fc\nok 99 8904d0a9e42e483ab2a41502e07cb5fc\nok 100 8904d0a9e42e483ab2a41502e07cb5fc\nok 107 8904d0a9e42e483ab2a41502e07cb5fc\nok 108 8904d0a9e42e483ab2a41502e07cb5fc\nok 109 8904d0a9e42e483ab2a41502e07cb5fc\nok 110 8904d0a9e42e483ab2a41502e07cb5fc\nsolution_tests: -chunk_0002_test_/0-fun-0-...*failed*\nin function solution_tests:check/3 (solution_tests.erl, line 10)\nin call from solution_tests:'-chunk_0002_test_/0-fun-0-'/0 (solution_tests.erl, line 242)\nin call from eunit_test:run_testfun/1 (eunit_test.erl, line 72)\nin call from eunit_proc:run_test/1 (eunit_proc.erl, line 544)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 369)\nin call from eunit_proc:handle_test/2 (eunit_proc.erl, line 527)\nin call from eunit_proc:tests_inorder/3 (eunit_proc.erl, line 469)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 359)\n**error:{failed,\"case 111: tri(72) returned [1.0,3.0,2.0,8.0,3.0,15.0,4.0,24.0,5.0,35.0,6.0,48.0,7.0,63.0,8.0,80.0,9.0,99.0,10.0,120.0,11.0,143.0,12.0,168.0,13.0,195.0,14.0,224.0,15.0,255.0,16.0,288.0,17.0,323.0,18.0,360.0,19.0,399.0,20.0,440.0,21.0,483.0,22.0,528.0,23.0,575.0,24.0,624.0,25.0,675.0,26.0,728.0,27.0,783.0,28.0,840.0,29.0,899.0,30.0,960.0,31.0,1023.0,32.0,1088.0,33.0,1155.0,34.0,1224.0,35.0,1295.0,36.0,1368.0,37.0], expected [1.0,3.0,2.0,8.0,3.0,15.0,4.0,24.0,5.0,35.0,6.0,48.0,7.0,63.0,8.0,80.0,9.0,99.0,10.0,120.0,11.0,143.0,12.0,168.0,13.0,195.0,14.0,224.0,15.0,255.0,16.0,288.0,17.0,323.0,18.0,360.0,19.0,399.0,20.0,440.0,21.0,483.0,22.0,528.0,23.0,575.0,24.0,624.0,25.0,675.0,26.0,728.0,27.0,783.0,28.0,840.0,29.0,899.0,30.0,960.0,31.0,1023.0,32.0,1088.0,33.0,1155.0,34.0,1224.0,35.0,1295.0,36.0,1368.0,75.0]\"}\n  output:<<\"\">>\n\n=======================================================\n  Failed: 1.  Skipped: 0.  Passed: 2.\n",
+   "ok": {
+    "printed": 104,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 115,
+   "kept": 105,
+   "skipped": {
+    "size": 10,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 105,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "750b930140c06330",
+  "test_sha256": {
+   "solution_tests.erl": "70664001896350965eed1089e76f669105ea0102085eb3e644b1adbd1fb9640d"
+  }
+ },
+ "cases": {
+  "total": 115,
+  "kept": 105,
+  "skipped": {
+   "size": 10,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "erlc",
+   "solution.erl",
+   "solution_tests.erl"
+  ]
+ ],
+ "run": [
+  "erl",
+  "-noshell",
+  "-eval",
+  "case eunit:test(solution_tests, []) of ok -> halt(0); _ -> halt(1) end."
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "73f6a4ffc0e04d35",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.722,
+   "run_seconds": 1.077,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 105,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

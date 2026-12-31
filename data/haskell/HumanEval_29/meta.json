@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/29",
+ "language": "haskell",
+ "entry_point": "filter_by_prefix",
+ "question": "question.hs",
+ "solution": "Solution.hs",
+ "first_solution": "adapter/first_solution.hs",
+ "valid": true,
+ "tests": [
+  "Main.hs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.116,
+   "summary": {
+    "rendered": 238,
+    "chunks": 5,
+    "files": [
+     "Main.hs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.645,
+   "run_seconds": 0.012,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 238,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 2.737,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test: not implemented\nCallStack (from HasCallStack):\n  error, called at ./Solution.hs:16:33 in main:Solution\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:204:5 in ghc-internal:GHC.Internal.Exception\n  error, called at ./Solution.hs:16:33 in main:Solution\n\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 238,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 824,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 238,
+     "chunks": 5,
+     "files": [
+      "Main.hs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 2.538,
+   "run_seconds": 0.012,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 824,
+   "failed_cases": [
+    824
+   ],
+   "failure_text": "case 824: got [\"qwerty\",\"qwertyuiop\"], expected [\"qwerty\",\"qwertyuiopx\"]\n",
+   "failed_step": "run",
+   "output": "ok 0 ce32671e4ff979d0787f92662beecad8\nok 1 ce32671e4ff979d0787f92662beecad8\nok 2 ce32671e4ff979d0787f92662beecad8\nok 3 ce32671e4ff979d0787f92662beecad8\nok 4 ce32671e4ff979d0787f92662beecad8\nok 5 ce32671e4ff979d0787f92662beecad8\nok 6 ce32671e4ff979d0787f92662beecad8\nok 7 ce32671e4ff979d0787f92662beecad8\nok 8 ce32671e4ff979d0787f92662beecad8\nok 9 ce32671e4ff979d0787f92662beecad8\nok 10 ce32671e4ff979d0787f92662beecad8\nok 11 ce32671e4ff979d0787f92662beecad8\nok 12 ce32671e4ff979d0787f92662beecad8\nok 13 ce32671e4ff979d0787f92662beecad8\nok 14 ce32671e4ff979d0787f92662beecad8\nok 16 ce32671e4ff979d0787f92662beecad8\nok 17 ce32671e4ff979d0787f92662beecad8\nok 22 ce32671e4ff979d0787f92662beecad8\nok 24 ce32671e4ff979d0787f92662beecad8\nok 27 ce32671e4ff979d0787f92662beecad8\nok 28 ce32671e4ff979d0787f92662beecad8\nok 32 ce32671e4ff979d0787f92662beecad8\nok 33 ce32671e4ff979d0787f92662beecad8\nok 37 ce32671e4ff979d0787f92662beecad8\nok 43 ce32671e4ff979d0787f92662beecad8\nok 47 ce32671e4ff979d0787f92662beecad8\nok 49 ce32671e4ff979d0787f92662beecad8\nok 50 ce32671e4ff979d0787f92662beecad8\nok 51 ce32671e4ff979d0787f92662beecad8\nok 53 ce32671e4ff979d0787f92662beecad8\nok 54 ce32671e4ff979d0787f92662beecad8\nok 58 ce32671e4ff979d0787f92662beecad8\nok 63 ce32671e4ff979d0787f92662beecad8\nok 65 ce32671e4ff979d0787f92662beecad8\nok 66 ce32671e4ff979d0787f92662beecad8\nok 68 ce32671e4ff979d0787f92662beecad8\nok 70 ce32671e4ff979d0787f92662beecad8\nok 76 ce32671e4ff979d0787f92662beecad8\nok 92 ce32671e4ff979d0787f92662beecad8\nok 100 ce32671e4ff979d0787f92662beecad8\nok 101 ce32671e4ff979d0787f92662beecad8\nok 102 ce32671e4ff979d0787f92662beecad8\nok 103 ce32671e4ff979d0787f92662beecad8\nok 104 ce32671e4ff979d0787f92662beecad8\nok 105 ce32671e4ff979d0787f92662beecad8\nok 106 ce32671e4ff979d0787f92662beecad8\nok 107 ce32671e4ff979d0787f92662beecad8\nok 108 ce32671e4ff979d0787f92662beecad8\nok 109 ce32671e4ff979d0787f92662beecad8\nok 112 ce32671e4ff979d0787f92662beecad8\nok 113 ce32671e4ff979d0787f92662beecad8\nok 114 ce\n[...]\neecad8\nok 611 ce32671e4ff979d0787f92662beecad8\nok 613 ce32671e4ff979d0787f92662beecad8\nok 616 ce32671e4ff979d0787f92662beecad8\nok 617 ce32671e4ff979d0787f92662beecad8\nok 621 ce32671e4ff979d0787f92662beecad8\nok 634 ce32671e4ff979d0787f92662beecad8\nok 636 ce32671e4ff979d0787f92662beecad8\nok 641 ce32671e4ff979d0787f92662beecad8\nok 649 ce32671e4ff979d0787f92662beecad8\nok 651 ce32671e4ff979d0787f92662beecad8\nok 654 ce32671e4ff979d0787f92662beecad8\nok 655 ce32671e4ff979d0787f92662beecad8\nok 657 ce32671e4ff979d0787f92662beecad8\nok 658 ce32671e4ff979d0787f92662beecad8\nok 666 ce32671e4ff979d0787f92662beecad8\nok 668 ce32671e4ff979d0787f92662beecad8\nok 677 ce32671e4ff979d0787f92662beecad8\nok 678 ce32671e4ff979d0787f92662beecad8\nok 683 ce32671e4ff979d0787f92662beecad8\nok 689 ce32671e4ff979d0787f92662beecad8\nok 704 ce32671e4ff979d0787f92662beecad8\nok 712 ce32671e4ff979d0787f92662beecad8\nok 722 ce32671e4ff979d0787f92662beecad8\nok 728 ce32671e4ff979d0787f92662beecad8\nok 742 ce32671e4ff979d0787f92662beecad8\nok 758 ce32671e4ff979d0787f92662beecad8\nok 759 ce32671e4ff979d0787f92662beecad8\nok 763 ce32671e4ff979d0787f92662beecad8\nok 773 ce32671e4ff979d0787f92662beecad8\nok 780 ce32671e4ff979d0787f92662beecad8\nok 782 ce32671e4ff979d0787f92662beecad8\nok 783 ce32671e4ff979d0787f92662beecad8\nok 790 ce32671e4ff979d0787f92662beecad8\nok 798 ce32671e4ff979d0787f92662beecad8\nok 816 ce32671e4ff979d0787f92662beecad8\nok 828 ce32671e4ff979d0787f92662beecad8\nok 833 ce32671e4ff979d0787f92662beecad8\nok 842 ce32671e4ff979d0787f92662beecad8\nok 844 ce32671e4ff979d0787f92662beecad8\nok 846 ce32671e4ff979d0787f92662beecad8\nok 876 ce32671e4ff979d0787f92662beecad8\nok 913 ce32671e4ff979d0787f92662beecad8\nok 917 ce32671e4ff979d0787f92662beecad8\nok 921 ce32671e4ff979d0787f92662beecad8\nok 922 ce32671e4ff979d0787f92662beecad8\nok 977 ce32671e4ff979d0787f92662beecad8\nok 987 ce32671e4ff979d0787f92662beecad8\nok 997 ce32671e4ff979d0787f92662beecad8\ncase 824: got [\"qwerty\",\"qwertyuiop\"], expected [\"qwerty\",\"qwertyuiopx\"]\n",
+   "ok": {
+    "printed": 237,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 998,
+   "kept": 238,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 760
+   }
+  },
+  "test_ok": {
+   "printed": 238,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "c25f49c2366d1935",
+  "test_sha256": {
+   "Main.hs": "45f862966ea6df60d9ee5189ec9d5fdce699a3c4d3f9bd9a482c7566a640b1b6"
+  }
+ },
+ "cases": {
+  "total": 998,
+  "kept": 238,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 760
+  }
+ },
+ "build": [
+  [
+   "ghc",
+   "-O0",
+   "-outputdir",
+   "build",
+   "-o",
+   "test",
+   "-with-rtsopts=-M4g -K1g",
+   "Main.hs"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "9e6ace121ee72476",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 3.006,
+   "run_seconds": 0.012,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 238,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+def render(case, args, expected) -> str:
+    def number(value):
+        if isinstance(value, float):
+            return L.float(value)
+        return L.int(value)
+
+    parts = [str(case)]
+    parts.extend(number(value) for value in args)
+    parts.append(L.bool(expected))
+    return "test_check(" + ", ".join(parts) + ")"

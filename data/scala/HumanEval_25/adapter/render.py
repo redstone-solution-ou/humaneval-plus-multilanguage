@@ -1,0 +1,4 @@
+def render(case, args, expected):
+    n = L.long(args[0])
+    items = ", ".join(L.long(x) for x in expected)
+    return f"check({L.int(case)}, {n}, List[Long]({items}))"

@@ -1,0 +1,219 @@
+{
+ "task_id": "HumanEval/125",
+ "language": "lua",
+ "entry_point": "split_words",
+ "question": "question.lua",
+ "solution": "solution.lua",
+ "first_solution": "adapter/first_solution.lua",
+ "valid": true,
+ "tests": [
+  "test.lua"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.173,
+   "summary": {
+    "rendered": 811,
+    "chunks": 17,
+    "files": [
+     "test.lua"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.005,
+   "run_seconds": 0.04,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.007,
+   "run_seconds": 0.01,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "lua5.4: ./solution.lua:16: not implemented\nstack traceback:\n\t[C]: in function 'error'\n\t./solution.lua:16: in function 'solution.split_words'\n\ttest.lua:34: in upvalue 'check'\n\ttest.lua:41: in local 'chunk_0000'\n\ttest.lua:1713: in main chunk\n\t[C]: in ?\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 811,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 810,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.116,
+    "summary": {
+     "rendered": 811,
+     "chunks": 17,
+     "files": [
+      "test.lua"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.005,
+   "run_seconds": 0.038,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 810,
+   "failed_cases": [
+    810
+   ],
+   "failure_text": "lua5.4: test.lua:36: case 810: got {\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"}, expected {\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"}\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:36: in upvalue 'check'\n\ttest.lua:1709: in local 'chunk_0016'\n\ttest.lua:1729: in main chunk\n\t[C]: in ?\n",
+   "failed_step": "run",
+   "output": "ok 0 6d4086e3dbbf24197eaf15b70078d80f\nok 1 6d4086e3dbbf24197eaf15b70078d80f\nok 2 6d4086e3dbbf24197eaf15b70078d80f\nok 3 6d4086e3dbbf24197eaf15b70078d80f\nok 4 6d4086e3dbbf24197eaf15b70078d80f\nok 5 6d4086e3dbbf24197eaf15b70078d80f\nok 6 6d4086e3dbbf24197eaf15b70078d80f\nok 7 6d4086e3dbbf24197eaf15b70078d80f\nok 8 6d4086e3dbbf24197eaf15b70078d80f\nok 9 6d4086e3dbbf24197eaf15b70078d80f\nok 10 6d4086e3dbbf24197eaf15b70078d80f\nok 11 6d4086e3dbbf24197eaf15b70078d80f\nok 12 6d4086e3dbbf24197eaf15b70078d80f\nok 13 6d4086e3dbbf24197eaf15b70078d80f\nok 14 6d4086e3dbbf24197eaf15b70078d80f\nok 15 6d4086e3dbbf24197eaf15b70078d80f\nok 16 6d4086e3dbbf24197eaf15b70078d80f\nok 17 6d4086e3dbbf24197eaf15b70078d80f\nok 18 6d4086e3dbbf24197eaf15b70078d80f\nok 19 6d4086e3dbbf24197eaf15b70078d80f\nok 20 6d4086e3dbbf24197eaf15b70078d80f\nok 21 6d4086e3dbbf24197eaf15b70078d80f\nok 22 6d4086e3dbbf24197eaf15b70078d80f\nok 23 6d4086e3dbbf24197eaf15b70078d80f\nok 24 6d4086e3dbbf24197eaf15b70078d80f\nok 25 6d4086e3dbbf24197eaf15b70078d80f\nok 26 6d4086e3dbbf24197eaf15b70078d80f\nok 27 6d4086e3dbbf24197eaf15b70078d80f\nok 28 6d4086e3dbbf24197eaf15b70078d80f\nok 29 6d4086e3dbbf24197eaf15b70078d80f\nok 30 6d4086e3dbbf24197eaf15b70078d80f\nok 31 6d4086e3dbbf24197eaf15b70078d80f\nok 32 6d4086e3dbbf24197eaf15b70078d80f\nok 33 6d4086e3dbbf24197eaf15b70078d80f\nok 34 6d4086e3dbbf24197eaf15b70078d80f\nok 35 6d4086e3dbbf24197eaf15b70078d80f\nok 36 6d4086e3dbbf24197eaf15b70078d80f\nok 37 6d4086e3dbbf24197eaf15b70078d80f\nok 38 6d4086e3dbbf24197eaf15b70078d80f\nok 39 6d4086e3dbbf24197eaf15b70078d80f\nok 40 6d4086e3dbbf24197eaf15b70078d80f\nok 41 6d4086e3dbbf24197eaf15b70078d80f\nok 42 6d4086e3dbbf24197eaf15b70078d80f\nok 43 6d4086e3dbbf24197eaf15b70078d80f\nok 44 6d4086e3dbbf24197eaf15b70078d80f\nok 45 6d4086e3dbbf24197eaf15b70078d80f\nok 46 6d4086e3dbbf24197eaf15b70078d80f\nok 47 6d4086e3dbbf24197eaf15b70078d80f\nok 48 6d4086e3dbbf24197eaf15b70078d80f\nok 49 6d4086e3dbbf24197eaf15b70078d80f\nok 50 6d4086e3dbbf24197eaf15b70078d80f\nok 51 6d4086e3dbbf241\n[...]\nd80f\nok 776 6d4086e3dbbf24197eaf15b70078d80f\nok 777 6d4086e3dbbf24197eaf15b70078d80f\nok 778 6d4086e3dbbf24197eaf15b70078d80f\nok 779 6d4086e3dbbf24197eaf15b70078d80f\nok 780 6d4086e3dbbf24197eaf15b70078d80f\nok 781 6d4086e3dbbf24197eaf15b70078d80f\nok 782 6d4086e3dbbf24197eaf15b70078d80f\nok 783 6d4086e3dbbf24197eaf15b70078d80f\nok 784 6d4086e3dbbf24197eaf15b70078d80f\nok 785 6d4086e3dbbf24197eaf15b70078d80f\nok 786 6d4086e3dbbf24197eaf15b70078d80f\nok 787 6d4086e3dbbf24197eaf15b70078d80f\nok 788 6d4086e3dbbf24197eaf15b70078d80f\nok 789 6d4086e3dbbf24197eaf15b70078d80f\nok 790 6d4086e3dbbf24197eaf15b70078d80f\nok 791 6d4086e3dbbf24197eaf15b70078d80f\nok 792 6d4086e3dbbf24197eaf15b70078d80f\nok 793 6d4086e3dbbf24197eaf15b70078d80f\nok 794 6d4086e3dbbf24197eaf15b70078d80f\nok 795 6d4086e3dbbf24197eaf15b70078d80f\nok 796 6d4086e3dbbf24197eaf15b70078d80f\nok 797 6d4086e3dbbf24197eaf15b70078d80f\nok 798 6d4086e3dbbf24197eaf15b70078d80f\nok 799 6d4086e3dbbf24197eaf15b70078d80f\nok 800 6d4086e3dbbf24197eaf15b70078d80f\nok 801 6d4086e3dbbf24197eaf15b70078d80f\nok 802 6d4086e3dbbf24197eaf15b70078d80f\nok 803 6d4086e3dbbf24197eaf15b70078d80f\nok 804 6d4086e3dbbf24197eaf15b70078d80f\nok 805 6d4086e3dbbf24197eaf15b70078d80f\nok 806 6d4086e3dbbf24197eaf15b70078d80f\nok 807 6d4086e3dbbf24197eaf15b70078d80f\nok 808 6d4086e3dbbf24197eaf15b70078d80f\nok 809 6d4086e3dbbf24197eaf15b70078d80f\nlua5.4: test.lua:36: case 810: got {\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"}, expected {\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"}\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:36: in upvalue 'check'\n\ttest.lua:1709: in local 'chunk_0016'\n\ttest.lua:1729: in main chunk\n\t[C]: in ?\n",
+   "ok": {
+    "printed": 810,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 811,
+   "kept": 811,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 811,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "0b3aadaf5dc5ad1e",
+  "test_sha256": {
+   "test.lua": "07a9e5a47471dad68eca89e7292f26c2ba080e494b4dd0825f9caa23fb0cb5a8"
+  }
+ },
+ "cases": {
+  "total": 811,
+  "kept": 811,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "luac5.4",
+   "-p",
+   "solution.lua"
+  ]
+ ],
+ "run": [
+  "lua5.4",
+  "test.lua"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "dbab0e3590356e26",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.005,
+   "run_seconds": 0.021,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "The question added statements that prompt.py does not give (consecutive separators count as one, no empty strings, whitespace also splits in the comma branch) and the solution followed them; the question now translates the docstring only and the solution keeps the empty parts of a split on commas.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The split on commas kept the empty parts between consecutive commas, while the expected lists hold no empty word, so it now drops them.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:30:00+00:00"
+  }
+ ]
+}

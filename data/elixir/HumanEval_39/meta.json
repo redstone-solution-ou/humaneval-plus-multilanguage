@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/39",
+ "language": "elixir",
+ "entry_point": "prime_fib",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 12,
+    "chunks": 1,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.302,
+   "run_seconds": 1.432,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.647,
+   "run_seconds": 1.09,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"n\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 20 │   def prime_fib(n) do\n    │                 ~\n    │\n    └─ solution.ex:20:17: Solution.prime_fib/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, 1, 2)\n     stacktrace:\n       solution.ex:21: Solution.prime_fib/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\nFinished in 0.05 seconds (0.05s on load, 0.00s async, 0.00s sync)\n1 test, 1 failure\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 12,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 11,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 12,
+     "chunks": 1,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.329,
+   "run_seconds": 1.459,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 11,
+   "failed_cases": [
+    11
+   ],
+   "failure_text": "     case 11: got 99194853094755497, expected 198389706189510995\n     code: check(11, 12, 198389706189510995)\n     stacktrace:\n       test.exs:37: (test)\n\n\nFinished in 0.09 seconds (0.03s on load, 0.00s async, 0.06s sync)\n1 test, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 4abc2749cb4e7aa0e571deed8bd2568f\nok 1 4abc2749cb4e7aa0e571deed8bd2568f\nok 2 4abc2749cb4e7aa0e571deed8bd2568f\nok 3 4abc2749cb4e7aa0e571deed8bd2568f\nok 4 4abc2749cb4e7aa0e571deed8bd2568f\nok 5 4abc2749cb4e7aa0e571deed8bd2568f\nok 6 4abc2749cb4e7aa0e571deed8bd2568f\nok 7 4abc2749cb4e7aa0e571deed8bd2568f\nok 8 4abc2749cb4e7aa0e571deed8bd2568f\nok 9 4abc2749cb4e7aa0e571deed8bd2568f\nok 10 4abc2749cb4e7aa0e571deed8bd2568f\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     case 11: got 99194853094755497, expected 198389706189510995\n     code: check(11, 12, 198389706189510995)\n     stacktrace:\n       test.exs:37: (test)\n\n\nFinished in 0.09 seconds (0.03s on load, 0.00s async, 0.06s sync)\n1 test, 1 failure\n",
+   "ok": {
+    "printed": 11,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 12,
+   "kept": 12,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 12,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "be5a569c1c64cf8e",
+  "test_sha256": {
+   "test.exs": "789b3699d414a9d22b68faad24db9ace78f54af1ba142e63f5b42a3c9f58860a"
+  }
+ },
+ "cases": {
+  "total": 12,
+  "kept": 12,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "aff6ef537670cc4a",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.112,
+   "run_seconds": 2.54,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

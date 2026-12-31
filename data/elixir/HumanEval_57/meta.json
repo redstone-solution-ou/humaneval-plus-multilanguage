@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/57",
+ "language": "elixir",
+ "entry_point": "monotonic",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.122,
+   "summary": {
+    "rendered": 979,
+    "chunks": 20,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.126,
+   "run_seconds": 1.889,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 979,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.181,
+   "run_seconds": 2.31,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"list\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 18 │   def monotonic?(list) do\n    │                  ~~~~\n    │\n    └─ solution.ex:18:18: Solution.monotonic?/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, [1, 2, 4, 10], true)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, [5, 4, 3, 3, 3, 2, 4], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, [1, 1, 1, 1, 1, 1], true)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, [5, 4, 10, 2, 1, 2, 3, 4, 1, 2, 3, 4, 5, 2], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, [5, 3, 2, 1, 1, 10, 1, 2, 3, -1, 5, 5], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:427: (test)\n\n\n\n  6) test cases 0005 (SolutionTest)\n     test.exs:529\n     ** (RuntimeError) not implemented\n     code: check(250, [5, 4, 3, 2, 1, 1, 2, 3, 4, 5, 1], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:530: (test)\n\n\n\n  7) test cases 0006 \n[...]\n 1, 1, 1, 2], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1354: (test)\n\n\n\n 15) test cases 0014 (SolutionTest)\n     test.exs:1456\n     ** (RuntimeError) not implemented\n     code: check(700, [-2, -1, 1, 2, 1, 1, 0, -1, 2, -2], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1457: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1559\n     ** (RuntimeError) not implemented\n     code: check(750, [2, 1, 1, 1, 1, 10, 1, 4, 4, 4, 4], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, [2, 2, 0, 1, 1, 4, 5, 5, 2], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, [10, 9, 2, 3, 4, 4, -3, 4, 1, 3, 6, 2, 1, 4], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, [0, 1, 2, 3, 4, 5, 3, 4, 2, 6, 1], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, [2, 0, 2, 2, 1, 1, 1, 4, -2, 4, 4], false)\n     stacktrace:\n       solution.ex:19: Solution.monotonic?/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1972: (test)\n\n\nFinished in 0.9 seconds (0.9s on load, 0.00s async, 0.00s sync)\n20 tests, 20 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 979,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 978,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.12,
+    "summary": {
+     "rendered": 979,
+     "chunks": 20,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.221,
+   "run_seconds": 2.475,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 978,
+   "failed_cases": [
+    978
+   ],
+   "failure_text": "     case 978: got false, expected true\n     code: check(978, [1, 1, 3, 4, 5, 3, 4, 2, 1, 3, 1], true)\n     stacktrace:\n       test.exs:2028: (test)\n\n\nFinished in 1.3 seconds (1.2s on load, 0.00s async, 0.1s sync)\n20 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 7669e93810937ffe4c9caa6d79d62cf4\nok 1 7669e93810937ffe4c9caa6d79d62cf4\nok 2 7669e93810937ffe4c9caa6d79d62cf4\nok 3 7669e93810937ffe4c9caa6d79d62cf4\nok 4 7669e93810937ffe4c9caa6d79d62cf4\nok 5 7669e93810937ffe4c9caa6d79d62cf4\nok 6 7669e93810937ffe4c9caa6d79d62cf4\nok 7 7669e93810937ffe4c9caa6d79d62cf4\nok 8 7669e93810937ffe4c9caa6d79d62cf4\nok 9 7669e93810937ffe4c9caa6d79d62cf4\nok 10 7669e93810937ffe4c9caa6d79d62cf4\nok 11 7669e93810937ffe4c9caa6d79d62cf4\nok 12 7669e93810937ffe4c9caa6d79d62cf4\nok 13 7669e93810937ffe4c9caa6d79d62cf4\nok 14 7669e93810937ffe4c9caa6d79d62cf4\nok 15 7669e93810937ffe4c9caa6d79d62cf4\nok 16 7669e93810937ffe4c9caa6d79d62cf4\nok 17 7669e93810937ffe4c9caa6d79d62cf4\nok 18 7669e93810937ffe4c9caa6d79d62cf4\nok 19 7669e93810937ffe4c9caa6d79d62cf4\nok 20 7669e93810937ffe4c9caa6d79d62cf4\nok 21 7669e93810937ffe4c9caa6d79d62cf4\nok 22 7669e93810937ffe4c9caa6d79d62cf4\nok 23 7669e93810937ffe4c9caa6d79d62cf4\nok 24 7669e93810937ffe4c9caa6d79d62cf4\nok 25 7669e93810937ffe4c9caa6d79d62cf4\nok 26 7669e93810937ffe4c9caa6d79d62cf4\nok 27 7669e93810937ffe4c9caa6d79d62cf4\nok 28 7669e93810937ffe4c9caa6d79d62cf4\nok 29 7669e93810937ffe4c9caa6d79d62cf4\nok 30 7669e93810937ffe4c9caa6d79d62cf4\nok 31 7669e93810937ffe4c9caa6d79d62cf4\nok 32 7669e93810937ffe4c9caa6d79d62cf4\nok 33 7669e93810937ffe4c9caa6d79d62cf4\nok 34 7669e93810937ffe4c9caa6d79d62cf4\nok 35 7669e93810937ffe4c9caa6d79d62cf4\nok 36 7669e93810937ffe4c9caa6d79d62cf4\nok 37 7669e93810937ffe4c9caa6d79d62cf4\nok 38 7669e93810937ffe4c9caa6d79d62cf4\nok 39 7669e93810937ffe4c9caa6d79d62cf4\nok 40 7669e93810937ffe4c9caa6d79d62cf4\nok 41 7669e93810937ffe4c9caa6d79d62cf4\nok 42 7669e93810937ffe4c9caa6d79d62cf4\nok 43 7669e93810937ffe4c9caa6d79d62cf4\nok 44 7669e93810937ffe4c9caa6d79d62cf4\nok 45 7669e93810937ffe4c9caa6d79d62cf4\nok 46 7669e93810937ffe4c9caa6d79d62cf4\nok 47 7669e93810937ffe4c9caa6d79d62cf4\nok 48 7669e93810937ffe4c9caa6d79d62cf4\nok 49 7669e93810937ffe4c9caa6d79d62cf4\n.ok 50 7669e9381\n[...]\n93810937ffe4c9caa6d79d62cf4\nok 936 7669e93810937ffe4c9caa6d79d62cf4\nok 937 7669e93810937ffe4c9caa6d79d62cf4\nok 938 7669e93810937ffe4c9caa6d79d62cf4\nok 939 7669e93810937ffe4c9caa6d79d62cf4\nok 940 7669e93810937ffe4c9caa6d79d62cf4\nok 941 7669e93810937ffe4c9caa6d79d62cf4\nok 942 7669e93810937ffe4c9caa6d79d62cf4\nok 943 7669e93810937ffe4c9caa6d79d62cf4\nok 944 7669e93810937ffe4c9caa6d79d62cf4\nok 945 7669e93810937ffe4c9caa6d79d62cf4\nok 946 7669e93810937ffe4c9caa6d79d62cf4\nok 947 7669e93810937ffe4c9caa6d79d62cf4\nok 948 7669e93810937ffe4c9caa6d79d62cf4\nok 949 7669e93810937ffe4c9caa6d79d62cf4\n.ok 950 7669e93810937ffe4c9caa6d79d62cf4\nok 951 7669e93810937ffe4c9caa6d79d62cf4\nok 952 7669e93810937ffe4c9caa6d79d62cf4\nok 953 7669e93810937ffe4c9caa6d79d62cf4\nok 954 7669e93810937ffe4c9caa6d79d62cf4\nok 955 7669e93810937ffe4c9caa6d79d62cf4\nok 956 7669e93810937ffe4c9caa6d79d62cf4\nok 957 7669e93810937ffe4c9caa6d79d62cf4\nok 958 7669e93810937ffe4c9caa6d79d62cf4\nok 959 7669e93810937ffe4c9caa6d79d62cf4\nok 960 7669e93810937ffe4c9caa6d79d62cf4\nok 961 7669e93810937ffe4c9caa6d79d62cf4\nok 962 7669e93810937ffe4c9caa6d79d62cf4\nok 963 7669e93810937ffe4c9caa6d79d62cf4\nok 964 7669e93810937ffe4c9caa6d79d62cf4\nok 965 7669e93810937ffe4c9caa6d79d62cf4\nok 966 7669e93810937ffe4c9caa6d79d62cf4\nok 967 7669e93810937ffe4c9caa6d79d62cf4\nok 968 7669e93810937ffe4c9caa6d79d62cf4\nok 969 7669e93810937ffe4c9caa6d79d62cf4\nok 970 7669e93810937ffe4c9caa6d79d62cf4\nok 971 7669e93810937ffe4c9caa6d79d62cf4\nok 972 7669e93810937ffe4c9caa6d79d62cf4\nok 973 7669e93810937ffe4c9caa6d79d62cf4\nok 974 7669e93810937ffe4c9caa6d79d62cf4\nok 975 7669e93810937ffe4c9caa6d79d62cf4\nok 976 7669e93810937ffe4c9caa6d79d62cf4\nok 977 7669e93810937ffe4c9caa6d79d62cf4\n\n\n  1) test cases 0019 (SolutionTest)\n     test.exs:1971\n     case 978: got false, expected true\n     code: check(978, [1, 1, 3, 4, 5, 3, 4, 2, 1, 3, 1], true)\n     stacktrace:\n       test.exs:2028: (test)\n\n\nFinished in 1.3 seconds (1.2s on load, 0.00s async, 0.1s sync)\n20 tests, 1 failure\n",
+   "ok": {
+    "printed": 978,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 979,
+   "kept": 979,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 979,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "539e71c24aea8b2d",
+  "test_sha256": {
+   "test.exs": "bf14daedf6641feb51e7731af4fe540cdd2afd6f759dfc72da0591f1a577a966"
+  }
+ },
+ "cases": {
+  "total": 979,
+  "kept": 979,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "72967852309f8f79",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.569,
+   "run_seconds": 2.686,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 979,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,493 @@
+public static class Test
+{
+    static void Check(int c, string musicString, long[] expected)
+    {
+        List<long> result = Solution.ParseMusic(musicString);
+        if (result is null || !result.SequenceEqual(expected))
+        {
+            string shown = result is null ? "null" : "[" + string.Join(", ", result) + "]";
+            throw new Exception($"case {c}: got {shown}, expected [{string.Join(", ", expected)}]");
+        }
+    }
+
+    static class Chunk0000
+    {
+        public static void Run()
+        {
+            Check(0, "", new long[] { });
+            System.Console.WriteLine("ok 0 HEP_OK_TOKEN");
+            Check(1, "o o o o", new long[] { 4L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 1 HEP_OK_TOKEN");
+            Check(2, ".| .| .| .|", new long[] { 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 2 HEP_OK_TOKEN");
+            Check(3, "o| o| .| .| o o o o", new long[] { 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 3 HEP_OK_TOKEN");
+            Check(4, "o| .| o| .| o o| o o|", new long[] { 2L, 1L, 2L, 1L, 4L, 2L, 4L, 2L });
+            System.Console.WriteLine("ok 4 HEP_OK_TOKEN");
+            Check(5, "o o| o| o|", new long[] { 4L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 5 HEP_OK_TOKEN");
+            Check(6, ".| .| o| o| .|", new long[] { 1L, 1L, 2L, 2L, 1L });
+            System.Console.WriteLine("ok 6 HEP_OK_TOKEN");
+            Check(7, "o| o| o| .| o| .|", new long[] { 2L, 2L, 2L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 7 HEP_OK_TOKEN");
+            Check(8, ".| .| o| o| o| o| .| .| o| o| o| o| o| o| o o o o", new long[] { 1L, 1L, 2L, 2L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 8 HEP_OK_TOKEN");
+            Check(9, ".| .| o| o| .| .| o| o|", new long[] { 1L, 1L, 2L, 2L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 9 HEP_OK_TOKEN");
+            Check(10, "o| .| .| .| o| o|", new long[] { 2L, 1L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 10 HEP_OK_TOKEN");
+            Check(11, "o| o| o| o| .| .| .| .|", new long[] { 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 11 HEP_OK_TOKEN");
+            Check(12, ".| o| .| o| o| .| o| .|", new long[] { 1L, 2L, 1L, 2L, 2L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 12 HEP_OK_TOKEN");
+            Check(13, "o o| o| o| o| o| o| o|", new long[] { 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 13 HEP_OK_TOKEN");
+            Check(14, ".| .| o| o| o| o| o| .| o| o| o| o| o| o o o o o o o| o|", new long[] { 1L, 1L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 14 HEP_OK_TOKEN");
+            Check(15, ".| .| o| o|", new long[] { 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 15 HEP_OK_TOKEN");
+            Check(16, "o| o| o| o| o| o| o|", new long[] { 2L, 2L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 16 HEP_OK_TOKEN");
+            Check(17, "o| o| o| o| .| .| .|", new long[] { 2L, 2L, 2L, 2L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 17 HEP_OK_TOKEN");
+            Check(18, "o o| o| o| o| o", new long[] { 4L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 18 HEP_OK_TOKEN");
+            Check(19, "o| o|", new long[] { 2L, 2L });
+            System.Console.WriteLine("ok 19 HEP_OK_TOKEN");
+            Check(20, ".| .| o|", new long[] { 1L, 1L, 2L });
+            System.Console.WriteLine("ok 20 HEP_OK_TOKEN");
+            Check(21, "o| .| .| .| o| o| .| .| o| o|", new long[] { 2L, 1L, 1L, 1L, 2L, 2L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 21 HEP_OK_TOKEN");
+            Check(22, "o| o| o| o| o| .| .| .| .| o| .| o| .|", new long[] { 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 2L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 22 HEP_OK_TOKEN");
+            Check(23, "o o| o| o| o|", new long[] { 4L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 23 HEP_OK_TOKEN");
+            Check(24, "o| o| o| o| o| o", new long[] { 2L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 24 HEP_OK_TOKEN");
+            Check(25, "o| o| o| .|", new long[] { 2L, 2L, 2L, 1L });
+            System.Console.WriteLine("ok 25 HEP_OK_TOKEN");
+            Check(26, "o| o| o|", new long[] { 2L, 2L, 2L });
+            System.Console.WriteLine("ok 26 HEP_OK_TOKEN");
+            Check(27, "o o| o| o| o", new long[] { 4L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 27 HEP_OK_TOKEN");
+            Check(28, "o| o| o| o|", new long[] { 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 28 HEP_OK_TOKEN");
+            Check(29, "o| .| .| o| o|", new long[] { 2L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 29 HEP_OK_TOKEN");
+            Check(30, "o| o| o| o| o| o|", new long[] { 2L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 30 HEP_OK_TOKEN");
+            Check(31, "o|", new long[] { 2L });
+            System.Console.WriteLine("ok 31 HEP_OK_TOKEN");
+            Check(32, "o o| o| .| .| o| o| o| o| o| .| o| o| o| o| o| o o o o o o o| o| o| o| o", new long[] { 4L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 32 HEP_OK_TOKEN");
+            Check(33, "o| o", new long[] { 2L, 4L });
+            System.Console.WriteLine("ok 33 HEP_OK_TOKEN");
+            Check(34, "o| .| .| o| o| .| .| o| o|", new long[] { 2L, 1L, 1L, 2L, 2L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 34 HEP_OK_TOKEN");
+            Check(35, ".| .| o| o| o| o o o", new long[] { 1L, 1L, 2L, 2L, 2L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 35 HEP_OK_TOKEN");
+            Check(36, "o| o| o| o", new long[] { 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 36 HEP_OK_TOKEN");
+            Check(37, "o o| o", new long[] { 4L, 2L, 4L });
+            System.Console.WriteLine("ok 37 HEP_OK_TOKEN");
+            Check(38, "o| .| .| .| o|", new long[] { 2L, 1L, 1L, 1L, 2L });
+            System.Console.WriteLine("ok 38 HEP_OK_TOKEN");
+            Check(39, "o o| o| .| .| o| o| o| o| o| .| o o o o o o o o| o| o| o| o", new long[] { 4L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 39 HEP_OK_TOKEN");
+            Check(40, "o", new long[] { 4L });
+            System.Console.WriteLine("ok 40 HEP_OK_TOKEN");
+            Check(41, "o o", new long[] { 4L, 4L });
+            System.Console.WriteLine("ok 41 HEP_OK_TOKEN");
+            Check(42, "o o| o| .| o| o| o| o| o| o o o o o o o| o| o| o| o", new long[] { 4L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 42 HEP_OK_TOKEN");
+            Check(43, ".| .| o| o| o", new long[] { 1L, 1L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 43 HEP_OK_TOKEN");
+            Check(44, "o o| o| o", new long[] { 4L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 44 HEP_OK_TOKEN");
+            Check(45, "o| .| .| o| o| .| .| o|", new long[] { 2L, 1L, 1L, 2L, 2L, 1L, 1L, 2L });
+            System.Console.WriteLine("ok 45 HEP_OK_TOKEN");
+            Check(46, "o| .|", new long[] { 2L, 1L });
+            System.Console.WriteLine("ok 46 HEP_OK_TOKEN");
+            Check(47, "o| .| .| o| o| .| o|", new long[] { 2L, 1L, 1L, 2L, 2L, 1L, 2L });
+            System.Console.WriteLine("ok 47 HEP_OK_TOKEN");
+            Check(48, ".| .| o| o| o| o| .| .| o| o| o| o| o| o| o o o| .| .| .| o| o| o", new long[] { 1L, 1L, 2L, 2L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 2L, 1L, 1L, 1L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 48 HEP_OK_TOKEN");
+            Check(49, ".| .| o| o| o o o", new long[] { 1L, 1L, 2L, 2L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 49 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0001
+    {
+        public static void Run()
+        {
+            Check(50, "o o| o| .| o| o| o| o| o| o| o| o| o| o", new long[] { 4L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 50 HEP_OK_TOKEN");
+            Check(51, "o| o o| o| o| o| o|", new long[] { 2L, 4L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 51 HEP_OK_TOKEN");
+            Check(52, ".| .| o| o| o| o| o| .| o| o| o| o| o| o o o| o|", new long[] { 1L, 1L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 52 HEP_OK_TOKEN");
+            Check(53, "o o| o| o o| o", new long[] { 4L, 2L, 2L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 53 HEP_OK_TOKEN");
+            Check(54, "o| .| o| .|", new long[] { 2L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 54 HEP_OK_TOKEN");
+            Check(55, "o| o o| o|", new long[] { 2L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 55 HEP_OK_TOKEN");
+            Check(56, "o| .| .| o|", new long[] { 2L, 1L, 1L, 2L });
+            System.Console.WriteLine("ok 56 HEP_OK_TOKEN");
+            Check(57, "o| o| o| o| .| o| .|", new long[] { 2L, 2L, 2L, 2L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 57 HEP_OK_TOKEN");
+            Check(58, ".| .| o", new long[] { 1L, 1L, 4L });
+            System.Console.WriteLine("ok 58 HEP_OK_TOKEN");
+            Check(59, "o| o| o| o| o| o| o| .| .| .| .|", new long[] { 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 59 HEP_OK_TOKEN");
+            Check(60, "o| o o| o| .| .| o| o| o| o| o| .| o| o| o| o| o| o o o o o o o| o| o| o| o|", new long[] { 2L, 4L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 60 HEP_OK_TOKEN");
+            Check(61, "o| o| o", new long[] { 2L, 2L, 4L });
+            System.Console.WriteLine("ok 61 HEP_OK_TOKEN");
+            Check(62, "o| .| o| o| o| o|", new long[] { 2L, 1L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 62 HEP_OK_TOKEN");
+            Check(63, "o| o| o| o o| o| o| o| o| o| o| .| o| .| o| o|", new long[] { 2L, 2L, 2L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 63 HEP_OK_TOKEN");
+            Check(64, ".| .| o| o| o| o", new long[] { 1L, 1L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 64 HEP_OK_TOKEN");
+            Check(65, "o| o| .|", new long[] { 2L, 2L, 1L });
+            System.Console.WriteLine("ok 65 HEP_OK_TOKEN");
+            Check(66, "o o| o| .| .| o| o| o| o| o| .| o| o| o| o| o| o| o| o", new long[] { 4L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 66 HEP_OK_TOKEN");
+            Check(67, "o o| o| o o", new long[] { 4L, 2L, 2L, 4L, 4L });
+            System.Console.WriteLine("ok 67 HEP_OK_TOKEN");
+            Check(68, "o| o| o| o| o| o| o| .| .| .| .| o| o|", new long[] { 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 68 HEP_OK_TOKEN");
+            Check(69, "o| .| .| .| o| o| o o| o", new long[] { 2L, 1L, 1L, 1L, 2L, 2L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 69 HEP_OK_TOKEN");
+            Check(70, "o| .| .| .| .| o| o|", new long[] { 2L, 1L, 1L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 70 HEP_OK_TOKEN");
+            Check(71, ".| .| o| o| .| .| o| o o| o| .| .| o| o| o| o| o| .| o| o| o| o| o| o o o o o o o| o| o| o| o| .| o| o|", new long[] { 1L, 1L, 2L, 2L, 1L, 1L, 2L, 4L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 71 HEP_OK_TOKEN");
+            Check(72, "o o| o| .| .| o| o| o| o| o| o| o| o| o| o", new long[] { 4L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 72 HEP_OK_TOKEN");
+            Check(73, "o o| .|", new long[] { 4L, 2L, 1L });
+            System.Console.WriteLine("ok 73 HEP_OK_TOKEN");
+            Check(74, "o o o", new long[] { 4L, 4L, 4L });
+            System.Console.WriteLine("ok 74 HEP_OK_TOKEN");
+            Check(75, "o o|", new long[] { 4L, 2L });
+            System.Console.WriteLine("ok 75 HEP_OK_TOKEN");
+            Check(76, ".| .| o| o| o| o| .| .| o| o| o| o| o| o| o o o| .| .| .| o| o|", new long[] { 1L, 1L, 2L, 2L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 2L, 4L, 4L, 2L, 1L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 76 HEP_OK_TOKEN");
+            Check(77, "o o| o| .| o o| o| o", new long[] { 4L, 2L, 2L, 1L, 4L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 77 HEP_OK_TOKEN");
+            Check(78, "o| o o|", new long[] { 2L, 4L, 2L });
+            System.Console.WriteLine("ok 78 HEP_OK_TOKEN");
+            Check(79, ".| .| o| o", new long[] { 1L, 1L, 2L, 4L });
+            System.Console.WriteLine("ok 79 HEP_OK_TOKEN");
+            Check(80, "o| o| o| o| .| o|", new long[] { 2L, 2L, 2L, 2L, 1L, 2L });
+            System.Console.WriteLine("ok 80 HEP_OK_TOKEN");
+            Check(81, "o o| o| o o o", new long[] { 4L, 2L, 2L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 81 HEP_OK_TOKEN");
+            Check(82, "o| .| .| o| o| .| o", new long[] { 2L, 1L, 1L, 2L, 2L, 1L, 4L });
+            System.Console.WriteLine("ok 82 HEP_OK_TOKEN");
+            Check(83, ".| .| o| o| o| o| .| .| o| o| o| o o o", new long[] { 1L, 1L, 2L, 2L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 83 HEP_OK_TOKEN");
+            Check(84, "o| o| o| o| o| o| o| o| o| .| .| .|", new long[] { 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 84 HEP_OK_TOKEN");
+            Check(85, "o o| o| .| o| o| o| o| o| o| o| o", new long[] { 4L, 2L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 85 HEP_OK_TOKEN");
+            Check(86, "o| o .| o| .|", new long[] { 2L, 4L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 86 HEP_OK_TOKEN");
+            Check(87, "o| o| o| o| .| .| .| .| o| .| o| .|", new long[] { 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 2L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 87 HEP_OK_TOKEN");
+            Check(88, "o .|", new long[] { 4L, 1L });
+            System.Console.WriteLine("ok 88 HEP_OK_TOKEN");
+            Check(89, ".| .| o o", new long[] { 1L, 1L, 4L, 4L });
+            System.Console.WriteLine("ok 89 HEP_OK_TOKEN");
+            Check(90, "o| o| o| .| o| .| o| .|", new long[] { 2L, 2L, 2L, 1L, 2L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 90 HEP_OK_TOKEN");
+            Check(91, "o| o .|", new long[] { 2L, 4L, 1L });
+            System.Console.WriteLine("ok 91 HEP_OK_TOKEN");
+            Check(92, ".| .| o| o| o| o| .| .| o| o| o| o| o| o| o o| .| .| .| o| o|", new long[] { 1L, 1L, 2L, 2L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 2L, 4L, 2L, 1L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 92 HEP_OK_TOKEN");
+            Check(93, "o| .| .| o| o| o|", new long[] { 2L, 1L, 1L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 93 HEP_OK_TOKEN");
+            Check(94, ".| .| o| o| o| o| .| .| o| o| o| o| o o| o o o| .| .| .| o| o|", new long[] { 1L, 1L, 2L, 2L, 2L, 2L, 1L, 1L, 2L, 2L, 2L, 2L, 4L, 2L, 4L, 4L, 2L, 1L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 94 HEP_OK_TOKEN");
+            Check(95, ".| o", new long[] { 1L, 4L });
+            System.Console.WriteLine("ok 95 HEP_OK_TOKEN");
+            Check(96, ".| .| o .|", new long[] { 1L, 1L, 4L, 1L });
+            System.Console.WriteLine("ok 96 HEP_OK_TOKEN");
+            Check(97, ".| .| o| o| o|", new long[] { 1L, 1L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 97 HEP_OK_TOKEN");
+            Check(98, "o| .| .| .| .| o| .| o| .|", new long[] { 2L, 1L, 1L, 1L, 1L, 2L, 1L, 2L, 1L });
+            System.Console.WriteLine("ok 98 HEP_OK_TOKEN");
+            Check(99, "o| o| .| o|", new long[] { 2L, 2L, 1L, 2L });
+            System.Console.WriteLine("ok 99 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0002
+    {
+        public static void Run()
+        {
+            Check(100, "o| .| .| o| o| o| o| o| .|", new long[] { 2L, 1L, 1L, 2L, 2L, 2L, 2L, 2L, 1L });
+            System.Console.WriteLine("ok 100 HEP_OK_TOKEN");
+            Check(101, "o| o| o| o| o| .| .| .| .| o| o|", new long[] { 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 2L, 2L });
+            System.Console.WriteLine("ok 101 HEP_OK_TOKEN");
+            Check(102, "o| o| o| o| o o| o| o| o| o| o| o| .| o| .| o| o| o| o| o| o|", new long[] { 2L, 2L, 2L, 2L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 2L, 1L, 2L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 102 HEP_OK_TOKEN");
+            Check(103, "o o o o| o o| o| o| .| .|", new long[] { 4L, 4L, 4L, 2L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 103 HEP_OK_TOKEN");
+            Check(104, "o| .| o| .| .| o| .| .| o| .| o| .| o| .| o| .| .| o|", new long[] { 2L, 1L, 2L, 1L, 1L, 2L, 1L, 1L, 2L, 1L, 2L, 1L, 2L, 1L, 2L, 1L, 1L, 2L });
+            System.Console.WriteLine("ok 104 HEP_OK_TOKEN");
+            Check(105, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 105 HEP_OK_TOKEN");
+            Check(106, ".| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .|", new long[] { 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 106 HEP_OK_TOKEN");
+            Check(107, "o o o| o o| o| o|", new long[] { 4L, 4L, 2L, 4L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 107 HEP_OK_TOKEN");
+            Check(108, "o| o| o| o| o| o| o| o|", new long[] { 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 108 HEP_OK_TOKEN");
+            Check(109, ".| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 109 HEP_OK_TOKEN");
+            Check(110, ".| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 110 HEP_OK_TOKEN");
+            Check(111, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .|", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 111 HEP_OK_TOKEN");
+            Check(112, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 112 HEP_OK_TOKEN");
+            Check(113, "o o| o| o| o| o|", new long[] { 4L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 113 HEP_OK_TOKEN");
+            Check(114, "o| o| o| o| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o|", new long[] { 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 2L });
+            System.Console.WriteLine("ok 114 HEP_OK_TOKEN");
+            Check(115, ".|", new long[] { 1L });
+            System.Console.WriteLine("ok 115 HEP_OK_TOKEN");
+            Check(116, "o o| o o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 116 HEP_OK_TOKEN");
+            Check(117, ".| .| .| .| o o o o o o o| o| o o o o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 117 HEP_OK_TOKEN");
+            Check(118, "o| .| o| .| .| o| .| .| o .| o| .| o| .| .| o|", new long[] { 2L, 1L, 2L, 1L, 1L, 2L, 1L, 1L, 4L, 1L, 2L, 1L, 2L, 1L, 1L, 2L });
+            System.Console.WriteLine("ok 118 HEP_OK_TOKEN");
+            Check(119, "o| o| o| o| o| o| o| o", new long[] { 2L, 2L, 2L, 2L, 2L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 119 HEP_OK_TOKEN");
+            Check(120, "o| o| o o| o| o", new long[] { 2L, 2L, 4L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 120 HEP_OK_TOKEN");
+            Check(121, "o| o| o| o| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| o|", new long[] { 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 2L });
+            System.Console.WriteLine("ok 121 HEP_OK_TOKEN");
+            Check(122, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L });
+            System.Console.WriteLine("ok 122 HEP_OK_TOKEN");
+            Check(123, "o o o o o o| o| o| .| .|", new long[] { 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 123 HEP_OK_TOKEN");
+            Check(124, "o o o| o| .| .|", new long[] { 4L, 4L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 124 HEP_OK_TOKEN");
+            Check(125, "o o| o| o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", new long[] { 4L, 2L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 125 HEP_OK_TOKEN");
+            Check(126, ".| .|", new long[] { 1L, 1L });
+            System.Console.WriteLine("ok 126 HEP_OK_TOKEN");
+            Check(127, "o o| o o| o o| o o| o o| o o| o o| o| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 1L });
+            System.Console.WriteLine("ok 127 HEP_OK_TOKEN");
+            Check(128, "o| o o| o o| o| o|", new long[] { 2L, 4L, 2L, 4L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 128 HEP_OK_TOKEN");
+            Check(129, "o o o| o| o|", new long[] { 4L, 4L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 129 HEP_OK_TOKEN");
+            Check(130, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o o| o o| o| o| .| .| o| o", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 2L, 4L, 2L, 2L, 2L, 1L, 1L, 2L, 4L });
+            System.Console.WriteLine("ok 130 HEP_OK_TOKEN");
+            Check(131, "o| o| o o| o| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .|", new long[] { 2L, 2L, 4L, 2L, 2L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 131 HEP_OK_TOKEN");
+            Check(132, "o o| o o| o o| o| o| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 132 HEP_OK_TOKEN");
+            Check(133, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L });
+            System.Console.WriteLine("ok 133 HEP_OK_TOKEN");
+            Check(134, "o| o| o o o o o o o o o| o o o o o o o| o| o| .| .|", new long[] { 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 134 HEP_OK_TOKEN");
+            Check(135, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| o", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L });
+            System.Console.WriteLine("ok 135 HEP_OK_TOKEN");
+            Check(136, "o| .| o| .| .| o| .| .| o| .| o| .| o| .| o| .| .| o", new long[] { 2L, 1L, 2L, 1L, 1L, 2L, 1L, 1L, 2L, 1L, 2L, 1L, 2L, 1L, 2L, 1L, 1L, 4L });
+            System.Console.WriteLine("ok 136 HEP_OK_TOKEN");
+            Check(137, ".| .| .| .| o o o o o o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 137 HEP_OK_TOKEN");
+            Check(138, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .|", new long[] { 4L, 2L, 4L, 2L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 138 HEP_OK_TOKEN");
+            Check(139, ".| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 139 HEP_OK_TOKEN");
+            Check(140, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .|", new long[] { 4L, 2L, 4L, 2L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 140 HEP_OK_TOKEN");
+            Check(141, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o| .| o", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 2L, 1L, 4L });
+            System.Console.WriteLine("ok 141 HEP_OK_TOKEN");
+            Check(142, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o o| o| o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .| o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L });
+            System.Console.WriteLine("ok 142 HEP_OK_TOKEN");
+            Check(143, "o| o| o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o o| o| o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .| o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o| o o o o o o o| o| o| .| .| o|", new long[] { 2L, 2L, 2L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 2L });
+            System.Console.WriteLine("ok 143 HEP_OK_TOKEN");
+            Check(144, "o o o| o o| o|", new long[] { 4L, 4L, 2L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 144 HEP_OK_TOKEN");
+            Check(145, "o o| o| o o| o| o| .| .|", new long[] { 4L, 2L, 2L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 145 HEP_OK_TOKEN");
+            Check(146, "o| o o| o o| o|", new long[] { 2L, 4L, 2L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 146 HEP_OK_TOKEN");
+            Check(147, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .| o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .|", new long[] { 4L, 2L, 4L, 2L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 2L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 147 HEP_OK_TOKEN");
+            Check(148, ".| .| .| .| o o o o| o o o o| o o o o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 148 HEP_OK_TOKEN");
+            Check(149, "o o o| o o| o", new long[] { 4L, 4L, 2L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 149 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0003
+    {
+        public static void Run()
+        {
+            Check(150, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o| o| o| o| .| .| o", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 1L, 1L, 4L });
+            System.Console.WriteLine("ok 150 HEP_OK_TOKEN");
+            Check(151, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o| o| o| .| .|", new long[] { 4L, 2L, 4L, 2L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 151 HEP_OK_TOKEN");
+            Check(152, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| o", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L });
+            System.Console.WriteLine("ok 152 HEP_OK_TOKEN");
+            Check(153, "o o o| o|", new long[] { 4L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 153 HEP_OK_TOKEN");
+            Check(154, "o o| .| .|", new long[] { 4L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 154 HEP_OK_TOKEN");
+            Check(155, "o o| o| o| o o| o o| o o| o o| o o| o o| .| .| .| .|", new long[] { 4L, 2L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 155 HEP_OK_TOKEN");
+            Check(156, "o o| o| o| o o| o o| o o| o o| o o| o o| o o| .| .|", new long[] { 4L, 2L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 156 HEP_OK_TOKEN");
+            Check(157, "o| o| o o o o o o o o o| o o o o o o| o| o|", new long[] { 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 157 HEP_OK_TOKEN");
+            Check(158, "o o| o o| o o| o o| o| o o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 158 HEP_OK_TOKEN");
+            Check(159, "o| o o| .| .| o|", new long[] { 2L, 4L, 2L, 1L, 1L, 2L });
+            System.Console.WriteLine("ok 159 HEP_OK_TOKEN");
+            Check(160, "o o| o o| o| o o o o o| o o o o o| o o o o o| o o o o o| o o o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| o o| o| o| o| o o| o| o| .| .|", new long[] { 4L, 2L, 4L, 2L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 4L, 2L, 2L, 2L, 2L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 160 HEP_OK_TOKEN");
+            Check(161, "o| o| o o o o o o o o o| o o o| o o| o| o| o| o|", new long[] { 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 161 HEP_OK_TOKEN");
+            Check(162, "o| o| o| o| o o| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| o|", new long[] { 2L, 2L, 2L, 2L, 4L, 2L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 2L });
+            System.Console.WriteLine("ok 162 HEP_OK_TOKEN");
+            Check(163, "o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o| o o o o o o o| o| o| .| .|", new long[] { 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 163 HEP_OK_TOKEN");
+            Check(164, "o o o o o|", new long[] { 4L, 4L, 4L, 4L, 2L });
+            System.Console.WriteLine("ok 164 HEP_OK_TOKEN");
+            Check(165, "o o o o o o o o", new long[] { 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 165 HEP_OK_TOKEN");
+            Check(166, "o o o| o| o .| .| .| .| o o| o .| o| o| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o| o| o| o| o o o o o o o o o o o o o o o o o o o o o o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o| o|", new long[] { 4L, 4L, 2L, 2L, 4L, 1L, 1L, 1L, 1L, 4L, 2L, 4L, 1L, 2L, 2L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 166 HEP_OK_TOKEN");
+            Check(167, "o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o", new long[] { 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L });
+            System.Console.WriteLine("ok 167 HEP_OK_TOKEN");
+            Check(168, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o| o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 168 HEP_OK_TOKEN");
+            Check(169, "o o o| o o|", new long[] { 4L, 4L, 2L, 4L, 2L });
+            System.Console.WriteLine("ok 169 HEP_OK_TOKEN");
+            Check(170, ".| o o| o o o| .| o o| o o o| o o o| o", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 170 HEP_OK_TOKEN");
+            Check(171, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o| o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 171 HEP_OK_TOKEN");
+            Check(172, "o o o| o", new long[] { 4L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 172 HEP_OK_TOKEN");
+            Check(173, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o| o o| o| o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 2L, 4L, 2L, 2L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 173 HEP_OK_TOKEN");
+            Check(174, ".| .| .| .| o o o o o o o o| o o o o o o o| o| o .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 174 HEP_OK_TOKEN");
+            Check(175, "o o o| o o", new long[] { 4L, 4L, 2L, 4L, 4L });
+            System.Console.WriteLine("ok 175 HEP_OK_TOKEN");
+            Check(176, "o o| o o| o| o|", new long[] { 4L, 2L, 4L, 2L, 2L, 2L });
+            System.Console.WriteLine("ok 176 HEP_OK_TOKEN");
+            Check(177, ".| o| o| o| .| .|", new long[] { 1L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 177 HEP_OK_TOKEN");
+            Check(178, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o o| o o o o o o o| o| o .|", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 178 HEP_OK_TOKEN");
+            Check(179, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o| o| o .|", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 179 HEP_OK_TOKEN");
+            Check(180, "o o| o o| o| o", new long[] { 4L, 2L, 4L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 180 HEP_OK_TOKEN");
+            Check(181, "o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o| o| o .|", new long[] { 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 181 HEP_OK_TOKEN");
+            Check(182, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 4L });
+            System.Console.WriteLine("ok 182 HEP_OK_TOKEN");
+            Check(183, ".| .| .| .| o o o o o o o o| o o o o o| o o| o| o .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 183 HEP_OK_TOKEN");
+            Check(184, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o| o o| o o o| o o o o o o o o| o o o o o o o| o| o .|", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 2L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 184 HEP_OK_TOKEN");
+            Check(185, "o o| o o| o o| o o| o o| o o| o o| o| o o| o o| o o| o o| o o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 185 HEP_OK_TOKEN");
+            Check(186, ".| .| .| .| o o o o o o o o| o o o o o| o o| .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 2L, 1L });
+            System.Console.WriteLine("ok 186 HEP_OK_TOKEN");
+            Check(187, "o o| o o| o|", new long[] { 4L, 2L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 187 HEP_OK_TOKEN");
+            Check(188, "o o| o o| o o| o o| o o| o o| o| o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o| o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 188 HEP_OK_TOKEN");
+            Check(189, "o o o| o .| .| .| .| o o o o o o o o| o o o o o o o| o| o", new long[] { 4L, 4L, 2L, 4L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L });
+            System.Console.WriteLine("ok 189 HEP_OK_TOKEN");
+            Check(190, ".| o o| o o o| .| o o| o o o| .| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o| o| o .|", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 190 HEP_OK_TOKEN");
+            Check(191, "o o| o o| o", new long[] { 4L, 2L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 191 HEP_OK_TOKEN");
+            Check(192, ".| .| .| .| o o o o o o o| .| .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 192 HEP_OK_TOKEN");
+            Check(193, ".| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o| o o o o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 193 HEP_OK_TOKEN");
+            Check(194, ".| o| o| o .|", new long[] { 1L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 194 HEP_OK_TOKEN");
+            Check(195, ".| .| .| .| o o o o o o o o| o o o| o .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 195 HEP_OK_TOKEN");
+            Check(196, "o o o o| o|", new long[] { 4L, 4L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 196 HEP_OK_TOKEN");
+            Check(197, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o o| o .|", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 197 HEP_OK_TOKEN");
+            Check(198, "o o| o o| o o| o o| o o| o o| o| o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 198 HEP_OK_TOKEN");
+            Check(199, ".| .| .| .| .| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o| o o o o o o o| o| o .| .| .|", new long[] { 1L, 1L, 1L, 1L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 199 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0004
+    {
+        public static void Run()
+        {
+            Check(200, "o o| o o| o o| o o| o o| o o| o| o| o o o| o .| .| .| .| o o o o o o o o| o o o o o o o| o| o o| o| .| .| .| .|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 2L, 4L, 4L, 2L, 4L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 2L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 200 HEP_OK_TOKEN");
+            Check(201, ".| o o| o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o| o o o| o o o o o o o o| o o o o o o| o| o .|", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 201 HEP_OK_TOKEN");
+            Check(202, "o o| o|", new long[] { 4L, 2L, 2L });
+            System.Console.WriteLine("ok 202 HEP_OK_TOKEN");
+            Check(203, ".| o o| o o o| .| o o| o o o| .| o o o o o o| o| o .|", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 203 HEP_OK_TOKEN");
+            Check(204, "o o| o o| o o| o o| o o| o o| o| o| o o| o o| o o| o o| o o| o|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 204 HEP_OK_TOKEN");
+            Check(205, "o o o| .| o o| o o o| .| o o| o o o| .| o o| o o o|", new long[] { 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 2L });
+            System.Console.WriteLine("ok 205 HEP_OK_TOKEN");
+            Check(206, ".| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .|", new long[] { 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 206 HEP_OK_TOKEN");
+            Check(207, ".| .| .| .| o o| o o o o o o| o o o o o| o o| .|", new long[] { 1L, 1L, 1L, 1L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 2L, 4L, 2L, 1L });
+            System.Console.WriteLine("ok 207 HEP_OK_TOKEN");
+            Check(208, ".| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o| o o o o o o o| o| o| .| o o o| o", new long[] { 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 4L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 208 HEP_OK_TOKEN");
+            Check(209, ".| .| .| .| o o o o o o o o| o o o o o .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 1L });
+            System.Console.WriteLine("ok 209 HEP_OK_TOKEN");
+            Check(210, "o o| o o| o o| o o| o o| o o o| o o| o o| o o| o o| o o| o|", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 2L });
+            System.Console.WriteLine("ok 210 HEP_OK_TOKEN");
+            Check(211, "o| o o", new long[] { 2L, 4L, 4L });
+            System.Console.WriteLine("ok 211 HEP_OK_TOKEN");
+            Check(212, ".| .| .| .| o o o o o o o| o o o o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 212 HEP_OK_TOKEN");
+            Check(213, "o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o .| .| .| .| .| .| .| .| o o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o o o| o o o o o o o| o", new long[] { 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L });
+            System.Console.WriteLine("ok 213 HEP_OK_TOKEN");
+            Check(214, ".| .| .| .| .| .| .| .| o| o o o o o o o| o o o o o o o| o| o| .| .| o o o o o o| o o o o o o o| o| o| .| .|", new long[] { 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L, 4L, 4L, 4L, 4L, 4L, 2L, 4L, 4L, 4L, 4L, 4L, 4L, 2L, 2L, 2L, 1L, 1L });
+            System.Console.WriteLine("ok 214 HEP_OK_TOKEN");
+            Check(215, "o o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| o o| .| .| .| .|", new long[] { 4L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 4L, 2L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 215 HEP_OK_TOKEN");
+            Check(216, ".| o o| o o o| .| o o| o o o o| o .|", new long[] { 1L, 4L, 2L, 4L, 4L, 2L, 1L, 4L, 2L, 4L, 4L, 4L, 2L, 4L, 1L });
+            System.Console.WriteLine("ok 216 HEP_OK_TOKEN");
+            Check(217, ".| .| .| .| .| .| .| .| .| .| .| .| .| .| .| .|", new long[] { 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L });
+            System.Console.WriteLine("ok 217 HEP_OK_TOKEN");
+        }
+    }
+
+    public static void Main()
+    {
+        Chunk0000.Run();
+        Chunk0001.Run();
+        Chunk0002.Run();
+        Chunk0003.Run();
+        Chunk0004.Run();
+        Console.WriteLine("OK");
+    }
+}

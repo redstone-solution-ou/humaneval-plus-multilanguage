@@ -1,0 +1,196 @@
+{
+ "task_id": "HumanEval/65",
+ "language": "fsharp",
+ "entry_point": "circular_shift",
+ "question": "question.fs",
+ "solution": "Solution.fs",
+ "first_solution": "adapter/first_solution.fs",
+ "valid": true,
+ "tests": [
+  "Test.fs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 987,
+    "chunks": 20,
+    "files": [
+     "Test.fs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 8.449,
+   "run_seconds": 0.211,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 987,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 9.522,
+   "run_seconds": 0.239,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: not implemented\n   at Test.check(Int32 c, BigInteger x, BigInteger shift, String expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 987,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 986,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 987,
+     "chunks": 20,
+     "files": [
+      "Test.fs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 10.385,
+   "run_seconds": 0.34,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 986,
+   "failed_cases": [
+    986
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 986: got \"297654321\", expected \"297654321x\"\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, BigInteger x, BigInteger shift, String expected)\n   at Test.chunk0019()\n   at Test.main(String[] _arg1)\n",
+   "failed_step": "run",
+   "output": "ok 0 203cfd6a2e9f3bef3a36b5905212b71e\nok 1 203cfd6a2e9f3bef3a36b5905212b71e\nok 2 203cfd6a2e9f3bef3a36b5905212b71e\nok 3 203cfd6a2e9f3bef3a36b5905212b71e\nok 4 203cfd6a2e9f3bef3a36b5905212b71e\nok 5 203cfd6a2e9f3bef3a36b5905212b71e\nok 6 203cfd6a2e9f3bef3a36b5905212b71e\nok 7 203cfd6a2e9f3bef3a36b5905212b71e\nok 8 203cfd6a2e9f3bef3a36b5905212b71e\nok 9 203cfd6a2e9f3bef3a36b5905212b71e\nok 10 203cfd6a2e9f3bef3a36b5905212b71e\nok 11 203cfd6a2e9f3bef3a36b5905212b71e\nok 12 203cfd6a2e9f3bef3a36b5905212b71e\nok 13 203cfd6a2e9f3bef3a36b5905212b71e\nok 14 203cfd6a2e9f3bef3a36b5905212b71e\nok 15 203cfd6a2e9f3bef3a36b5905212b71e\nok 16 203cfd6a2e9f3bef3a36b5905212b71e\nok 17 203cfd6a2e9f3bef3a36b5905212b71e\nok 18 203cfd6a2e9f3bef3a36b5905212b71e\nok 19 203cfd6a2e9f3bef3a36b5905212b71e\nok 20 203cfd6a2e9f3bef3a36b5905212b71e\nok 21 203cfd6a2e9f3bef3a36b5905212b71e\nok 22 203cfd6a2e9f3bef3a36b5905212b71e\nok 23 203cfd6a2e9f3bef3a36b5905212b71e\nok 24 203cfd6a2e9f3bef3a36b5905212b71e\nok 25 203cfd6a2e9f3bef3a36b5905212b71e\nok 26 203cfd6a2e9f3bef3a36b5905212b71e\nok 27 203cfd6a2e9f3bef3a36b5905212b71e\nok 28 203cfd6a2e9f3bef3a36b5905212b71e\nok 29 203cfd6a2e9f3bef3a36b5905212b71e\nok 30 203cfd6a2e9f3bef3a36b5905212b71e\nok 31 203cfd6a2e9f3bef3a36b5905212b71e\nok 32 203cfd6a2e9f3bef3a36b5905212b71e\nok 33 203cfd6a2e9f3bef3a36b5905212b71e\nok 34 203cfd6a2e9f3bef3a36b5905212b71e\nok 35 203cfd6a2e9f3bef3a36b5905212b71e\nok 36 203cfd6a2e9f3bef3a36b5905212b71e\nok 37 203cfd6a2e9f3bef3a36b5905212b71e\nok 38 203cfd6a2e9f3bef3a36b5905212b71e\nok 39 203cfd6a2e9f3bef3a36b5905212b71e\nok 40 203cfd6a2e9f3bef3a36b5905212b71e\nok 41 203cfd6a2e9f3bef3a36b5905212b71e\nok 42 203cfd6a2e9f3bef3a36b5905212b71e\nok 43 203cfd6a2e9f3bef3a36b5905212b71e\nok 44 203cfd6a2e9f3bef3a36b5905212b71e\nok 45 203cfd6a2e9f3bef3a36b5905212b71e\nok 46 203cfd6a2e9f3bef3a36b5905212b71e\nok 47 203cfd6a2e9f3bef3a36b5905212b71e\nok 48 203cfd6a2e9f3bef3a36b5905212b71e\nok 49 203cfd6a2e9f3bef3a36b5905212b71e\nok 50 203cfd6a2e9f3bef3a36b5905212b71e\nok 51 203cfd6a2e9f3be\n[...]\nb71e\nok 944 203cfd6a2e9f3bef3a36b5905212b71e\nok 945 203cfd6a2e9f3bef3a36b5905212b71e\nok 946 203cfd6a2e9f3bef3a36b5905212b71e\nok 947 203cfd6a2e9f3bef3a36b5905212b71e\nok 948 203cfd6a2e9f3bef3a36b5905212b71e\nok 949 203cfd6a2e9f3bef3a36b5905212b71e\nok 950 203cfd6a2e9f3bef3a36b5905212b71e\nok 951 203cfd6a2e9f3bef3a36b5905212b71e\nok 952 203cfd6a2e9f3bef3a36b5905212b71e\nok 953 203cfd6a2e9f3bef3a36b5905212b71e\nok 954 203cfd6a2e9f3bef3a36b5905212b71e\nok 955 203cfd6a2e9f3bef3a36b5905212b71e\nok 956 203cfd6a2e9f3bef3a36b5905212b71e\nok 957 203cfd6a2e9f3bef3a36b5905212b71e\nok 958 203cfd6a2e9f3bef3a36b5905212b71e\nok 959 203cfd6a2e9f3bef3a36b5905212b71e\nok 960 203cfd6a2e9f3bef3a36b5905212b71e\nok 961 203cfd6a2e9f3bef3a36b5905212b71e\nok 962 203cfd6a2e9f3bef3a36b5905212b71e\nok 963 203cfd6a2e9f3bef3a36b5905212b71e\nok 964 203cfd6a2e9f3bef3a36b5905212b71e\nok 965 203cfd6a2e9f3bef3a36b5905212b71e\nok 966 203cfd6a2e9f3bef3a36b5905212b71e\nok 967 203cfd6a2e9f3bef3a36b5905212b71e\nok 968 203cfd6a2e9f3bef3a36b5905212b71e\nok 969 203cfd6a2e9f3bef3a36b5905212b71e\nok 970 203cfd6a2e9f3bef3a36b5905212b71e\nok 971 203cfd6a2e9f3bef3a36b5905212b71e\nok 972 203cfd6a2e9f3bef3a36b5905212b71e\nok 973 203cfd6a2e9f3bef3a36b5905212b71e\nok 974 203cfd6a2e9f3bef3a36b5905212b71e\nok 975 203cfd6a2e9f3bef3a36b5905212b71e\nok 976 203cfd6a2e9f3bef3a36b5905212b71e\nok 977 203cfd6a2e9f3bef3a36b5905212b71e\nok 978 203cfd6a2e9f3bef3a36b5905212b71e\nok 979 203cfd6a2e9f3bef3a36b5905212b71e\nok 980 203cfd6a2e9f3bef3a36b5905212b71e\nok 981 203cfd6a2e9f3bef3a36b5905212b71e\nok 982 203cfd6a2e9f3bef3a36b5905212b71e\nok 983 203cfd6a2e9f3bef3a36b5905212b71e\nok 984 203cfd6a2e9f3bef3a36b5905212b71e\nok 985 203cfd6a2e9f3bef3a36b5905212b71e\nUnhandled exception. System.Exception: case 986: got \"297654321\", expected \"297654321x\"\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, BigInteger x, BigInteger shift, String expected)\n   at Test.chunk0019()\n   at Test.main(String[] _arg1)\n",
+   "ok": {
+    "printed": 986,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 987,
+   "kept": 987,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 987,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "daec1ebbd075036a",
+  "test_sha256": {
+   "Test.fs": "fc4b16730263fbb9df18d4c4fb5758b5f799d5b748490bfb1c30f1dcbd6dc2b8"
+  }
+ },
+ "cases": {
+  "total": 987,
+  "kept": 987,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-fsc",
+   "Solution.fs",
+   "Test.fs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "1b660aa96a9efbd4",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 12.798,
+   "run_seconds": 0.216,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 987,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

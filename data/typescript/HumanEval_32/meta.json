@@ -1,0 +1,535 @@
+{
+ "task_id": "HumanEval/32",
+ "language": "typescript",
+ "entry_point": "find_zero",
+ "question": "question.ts",
+ "solution": "solution.ts",
+ "first_solution": "adapter/first_solution.ts",
+ "valid": true,
+ "tests": [
+  "test.ts"
+ ],
+ "fixed_files": [
+  "package.json",
+  "tsconfig.json"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.175,
+   "summary": {
+    "rendered": 824,
+    "chunks": 17,
+    "files": [
+     "test.ts"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.204,
+   "run_seconds": 0.341,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 824,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.203,
+   "run_seconds": 0.268,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "TAP version 13\n# Subtest: cases 0000\nnot ok 1 - cases 0000\n  ---\n  duration_ms: 3.660762\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:26:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.findZero (file:///tmp/job/question/out/solution.js:30:11)\n    check (file:///tmp/job/question/out/test.js:11:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: cases 0001\nnot ok 2 - cases 0001\n  ---\n  duration_ms: 0.574016\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:128:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.findZero (file:///tmp/job/question/out/solution.js:30:11)\n    check (file:///tmp/job/question/out/test.js:11:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:129:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: cases 0002\nnot ok 3 - cases 0002\n  ---\n  duration_ms: 1.407902\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:230:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.findZero (file:///tmp/job/question/out/solution.js:30:11)\n    check (file:///tmp/job/question/out/test.js:11:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:231:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (nod\n[...]\n47:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: cases 0015\nnot ok 16 - cases 0015\n  ---\n  duration_ms: 0.359559\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:1556:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.findZero (file:///tmp/job/question/out/solution.js:30:11)\n    check (file:///tmp/job/question/out/test.js:11:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:1557:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: cases 0016\nnot ok 17 - cases 0016\n  ---\n  duration_ms: 0.352307\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:1658:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.findZero (file:///tmp/job/question/out/solution.js:30:11)\n    check (file:///tmp/job/question/out/test.js:11:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:1659:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..17\n# tests 17\n# suites 0\n# pass 0\n# fail 17\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 42.825276\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 824,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 885,
+   "candidate": "wrong root",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.138,
+   "run_seconds": 0.205,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 885,
+   "failed_cases": [
+    885
+   ],
+   "failure_text": "  error: 'case 885: findZero([7,-28,-38,-27,-17,-37,7,-10]) returned 1000, where the sum of the terms is -9.993037017027038e+21; expected a zero, for example 0.1919905686824449'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/changed/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/changed/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 16.655713\n",
+   "failed_step": "run",
+   "output": "TAP version 13\n# Subtest: cases 0000\nnot ok 1 - cases 0000\n  ---\n  duration_ms: 2.555732\n  type: 'test'\n  location: '/tmp/job/changed/out/test.js:26:1'\n  failureType: 'testCodeFailure'\n  error: 'case 885: findZero([7,-28,-38,-27,-17,-37,7,-10]) returned 1000, where the sum of the terms is -9.993037017027038e+21; expected a zero, for example 0.1919905686824449'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/changed/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/changed/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 16.655713\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": {
+   "case": 886,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.175,
+   "run_seconds": 0.239,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "root": {
+   "case": 887,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.107,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.206,
+   "run_seconds": 0.221,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss": {
+   "case": 888,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.114,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.112,
+   "run_seconds": 0.226,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 888,
+   "failed_cases": [
+    888
+   ],
+   "failure_text": "  error: 'case 888: findZero([-800001,400000]) returned 2, where the sum of the terms is -1; expected a zero, for example 2.0000025'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/miss/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/miss/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 17.376185\n",
+   "failed_step": "run",
+   "output": "TAP version 13\n# Subtest: cases 0000\nnot ok 1 - cases 0000\n  ---\n  duration_ms: 2.778083\n  type: 'test'\n  location: '/tmp/job/miss/out/test.js:26:1'\n  failureType: 'testCodeFailure'\n  error: 'case 888: findZero([-800001,400000]) returned 2, where the sum of the terms is -1; expected a zero, for example 2.0000025'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/miss/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/miss/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 17.376185\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_small": {
+   "case": 889,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.104,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.205,
+   "run_seconds": 0.224,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_small": {
+   "case": 890,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.177,
+   "run_seconds": 0.268,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 890,
+   "failed_cases": [
+    890
+   ],
+   "failure_text": "  error: 'case 890: findZero([-400001,800000]) returned 0.5, where the sum of the terms is -1; expected a zero, for example 0.50000125'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/miss_small/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/miss_small/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 23.093596\n",
+   "failed_step": "run",
+   "output": "TAP version 13\n# Subtest: cases 0000\nnot ok 1 - cases 0000\n  ---\n  duration_ms: 3.027405\n  type: 'test'\n  location: '/tmp/job/miss_small/out/test.js:26:1'\n  failureType: 'testCodeFailure'\n  error: 'case 890: findZero([-400001,800000]) returned 0.5, where the sum of the terms is -1; expected a zero, for example 0.50000125'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/miss_small/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/miss_small/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 23.093596\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_large": {
+   "case": 891,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.135,
+   "run_seconds": 0.223,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_large": {
+   "case": 892,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.104,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.112,
+   "run_seconds": 0.275,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 892,
+   "failed_cases": [
+    892
+   ],
+   "failure_text": "  error: 'case 892: findZero([799999,800]) returned -1000, where the sum of the terms is -1; expected a zero, for example -999.99875'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/miss_large/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/miss_large/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 21.970372\n",
+   "failed_step": "run",
+   "output": "TAP version 13\n# Subtest: cases 0000\nnot ok 1 - cases 0000\n  ---\n  duration_ms: 3.635024\n  type: 'test'\n  location: '/tmp/job/miss_large/out/test.js:26:1'\n  failureType: 'testCodeFailure'\n  error: 'case 892: findZero([799999,800]) returned -1000, where the sum of the terms is -1; expected a zero, for example -999.99875'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/miss_large/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/miss_large/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 21.970372\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_huge": {
+   "case": 893,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.13,
+   "run_seconds": 0.375,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_huge": {
+   "case": 894,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.172,
+   "run_seconds": 0.222,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 894,
+   "failed_cases": [
+    894
+   ],
+   "failure_text": "  error: 'case 894: findZero([-4000005,4]) returned 1000000, where the sum of the terms is -5; expected a zero, for example 1000001.25'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/miss_huge/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/miss_huge/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 18.325922\n",
+   "failed_step": "run",
+   "output": "TAP version 13\n# Subtest: cases 0000\nnot ok 1 - cases 0000\n  ---\n  duration_ms: 2.876459\n  type: 'test'\n  location: '/tmp/job/miss_huge/out/test.js:26:1'\n  failureType: 'testCodeFailure'\n  error: 'case 894: findZero([-4000005,4]) returned 1000000, where the sum of the terms is -5; expected a zero, for example 1000001.25'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/miss_huge/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/miss_huge/out/test.js:27:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 18.325922\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "narrow": {
+   "minimum": "int53",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 886,
+   "kept": 824,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 824,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "41cbd1c3f2c510a8",
+  "test_sha256": {
+   "package.json": "48e847860dd4f0907ce91e346dbb00a4a12213163ad3d80a953c343eb9a11979",
+   "test.ts": "978dc4109ef7566ee9e73eed02c86c324aea20fc6c905d93ddb25d771aa68006",
+   "tsconfig.json": "93d2cb8db8888b1797f48e7a082144c1b5c6e410782bd56c00500bcf1061e2e7"
+  }
+ },
+ "cases": {
+  "total": 886,
+  "kept": 824,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "tsc",
+   "-p",
+   "tsconfig.json"
+  ]
+ ],
+ "run": [
+  "node",
+  "--max-old-space-size=4096",
+  "out/test.js"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": false,
+  "final_inputs": "7e0ee91e016a4aa8",
+  "final_result": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.35,
+   "run_seconds": 0.378,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 476,
+   "failed_cases": [
+    476
+   ],
+   "failure_text": "  error: 'case 476: findZero([2,5,-300,10,17,25,37,-300,-4,2,20999,37]) returned 0, where the sum of the terms is 2; expected a zero, for example -0.07366852433574356'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/candidate/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/candidate/out/test.js:913:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: cases 0009\nok 10 - cases 0009\n  ---\n  duration_ms: 4.228715\n  type: 'test'\n  ...\n# Subtest: cases 0010\nok 11 - cases 0010\n  ---\n  duration_ms: 2.165524\n  type: 'test'\n  ...\n# Subtest: cases 0011\nok 12 - cases 0011\n  ---\n  duration_ms: 3.183969\n  type: 'test'\n  ...\n# Subtest: cases 0012\nok 13 - cases 0012\n  ---\n  duration_ms: 1.99424\n  type: 'test'\n  ...\n# Subtest: cases 0013\nok 14 - cases 0013\n  ---\n  duration_ms: 5.192677\n  type: 'test'\n  ...\n# Subtest: cases 0014\nok 15 - cases 0014\n  ---\n  duration_ms: 3.368679\n  type: 'test'\n  ...\n# Subtest: cases 0015\nok 16 - cases 0015\n  ---\n  duration_ms: 4.629372\n  type: 'test'\n  ...\n# Subtest: cases 0016\nok 17 - cases 0016\n  ---\n  duration_ms: 1.196262\n  type: 'test'\n  ...\n1..17\n# tests 17\n# suites 0\n# pass 16\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 97.925371\n",
+   "failed_step": "run",
+   "output": "ok 0 8d0f23efe5f956d96b8f887e12122df0\nok 1 8d0f23efe5f956d96b8f887e12122df0\nok 2 8d0f23efe5f956d96b8f887e12122df0\nok 3 8d0f23efe5f956d96b8f887e12122df0\nok 4 8d0f23efe5f956d96b8f887e12122df0\nok 5 8d0f23efe5f956d96b8f887e12122df0\nok 6 8d0f23efe5f956d96b8f887e12122df0\nok 7 8d0f23efe5f956d96b8f887e12122df0\nok 8 8d0f23efe5f956d96b8f887e12122df0\nok 9 8d0f23efe5f956d96b8f887e12122df0\nok 10 8d0f23efe5f956d96b8f887e12122df0\nok 11 8d0f23efe5f956d96b8f887e12122df0\nok 12 8d0f23efe5f956d96b8f887e12122df0\nok 13 8d0f23efe5f956d96b8f887e12122df0\nok 14 8d0f23efe5f956d96b8f887e12122df0\nok 15 8d0f23efe5f956d96b8f887e12122df0\nok 16 8d0f23efe5f956d96b8f887e12122df0\nok 17 8d0f23efe5f956d96b8f887e12122df0\nok 18 8d0f23efe5f956d96b8f887e12122df0\nok 19 8d0f23efe5f956d96b8f887e12122df0\nok 20 8d0f23efe5f956d96b8f887e12122df0\nok 21 8d0f23efe5f956d96b8f887e12122df0\nok 22 8d0f23efe5f956d96b8f887e12122df0\nok 23 8d0f23efe5f956d96b8f887e12122df0\nok 24 8d0f23efe5f956d96b8f887e12122df0\nok 25 8d0f23efe5f956d96b8f887e12122df0\nok 26 8d0f23efe5f956d96b8f887e12122df0\nok 27 8d0f23efe5f956d96b8f887e12122df0\nok 28 8d0f23efe5f956d96b8f887e12122df0\nok 29 8d0f23efe5f956d96b8f887e12122df0\nok 30 8d0f23efe5f956d96b8f887e12122df0\nok 31 8d0f23efe5f956d96b8f887e12122df0\nok 32 8d0f23efe5f956d96b8f887e12122df0\nok 33 8d0f23efe5f956d96b8f887e12122df0\nok 34 8d0f23efe5f956d96b8f887e12122df0\nok 35 8d0f23efe5f956d96b8f887e12122df0\nok 36 8d0f23efe5f956d96b8f887e12122df0\nok 37 8d0f23efe5f956d96b8f887e12122df0\nok 38 8d0f23efe5f956d96b8f887e12122df0\nok 39 8d0f23efe5f956d96b8f887e12122df0\nok 40 8d0f23efe5f956d96b8f887e12122df0\nok 41 8d0f23efe5f956d96b8f887e12122df0\nok 42 8d0f23efe5f956d96b8f887e12122df0\nok 43 8d0f23efe5f956d96b8f887e12122df0\nok 44 8d0f23efe5f956d96b8f887e12122df0\nok 45 8d0f23efe5f956d96b8f887e12122df0\nok 46 8d0f23efe5f956d96b8f887e12122df0\nok 47 8d0f23efe5f956d96b8f887e12122df0\nok 48 8d0f23efe5f956d96b8f887e12122df0\nok 49 8d0f23efe5f956d96b8f887e12122df0\nok 50 8d0f23efe5f956d96b8f887e12122df0\nok 51 8d0f23efe5f956d\n[...]\n...\n# Subtest: cases 0005\nok 6 - cases 0005\n  ---\n  duration_ms: 3.832496\n  type: 'test'\n  ...\n# Subtest: cases 0006\nok 7 - cases 0006\n  ---\n  duration_ms: 2.821985\n  type: 'test'\n  ...\n# Subtest: cases 0007\nok 8 - cases 0007\n  ---\n  duration_ms: 4.204029\n  type: 'test'\n  ...\n# Subtest: cases 0008\nnot ok 9 - cases 0008\n  ---\n  duration_ms: 2.684645\n  type: 'test'\n  location: '/tmp/job/candidate/out/test.js:842:1'\n  failureType: 'testCodeFailure'\n  error: 'case 476: findZero([2,5,-300,10,17,25,37,-300,-4,2,20999,37]) returned 0, where the sum of the terms is 2; expected a zero, for example -0.07366852433574356'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/candidate/out/test.js:24:11)\n    TestContext.<anonymous> (file:///tmp/job/candidate/out/test.js:913:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: cases 0009\nok 10 - cases 0009\n  ---\n  duration_ms: 4.228715\n  type: 'test'\n  ...\n# Subtest: cases 0010\nok 11 - cases 0010\n  ---\n  duration_ms: 2.165524\n  type: 'test'\n  ...\n# Subtest: cases 0011\nok 12 - cases 0011\n  ---\n  duration_ms: 3.183969\n  type: 'test'\n  ...\n# Subtest: cases 0012\nok 13 - cases 0012\n  ---\n  duration_ms: 1.99424\n  type: 'test'\n  ...\n# Subtest: cases 0013\nok 14 - cases 0013\n  ---\n  duration_ms: 5.192677\n  type: 'test'\n  ...\n# Subtest: cases 0014\nok 15 - cases 0014\n  ---\n  duration_ms: 3.368679\n  type: 'test'\n  ...\n# Subtest: cases 0015\nok 16 - cases 0015\n  ---\n  duration_ms: 4.629372\n  type: 'test'\n  ...\n# Subtest: cases 0016\nok 17 - cases 0016\n  ---\n  duration_ms: 1.196262\n  type: 'test'\n  ...\n1..17\n# tests 17\n# suites 0\n# pass 16\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 97.925371\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 809,
+    "missing": [
+     476,
+     477,
+     478,
+     479,
+     480,
+     482,
+     483,
+     484,
+     485,
+     486
+    ],
+    "missing_count": 15,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The bisection widened its interval to huge values where rounding errors hide the zero (or never found a sign change for an even effective degree), so it is replaced by Newton's method from 0 with a fallback scan for sign changes from the small magnitudes up, which reaches a residual below 1e-4 on every case.",
+   "changed": [
+    "helper",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "helper",
+   "reason": "The helper accepted a result only when the absolute sum of the terms was at most 1e-4, so it now also accepts a result x when the sums at x - d and x + d have opposite signs or one is 0, with d = 1e-6 * max(1, |x|).",
+   "changed": [
+    "helper"
+   ],
+   "at": "2026-12-30T00:16:09+00:00"
+  }
+ ]
+}

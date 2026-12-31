@@ -1,0 +1,269 @@
+{
+ "task_id": "HumanEval/99",
+ "language": "lua",
+ "entry_point": "closest_integer",
+ "question": "question.lua",
+ "solution": "solution.lua",
+ "first_solution": "adapter/first_solution.lua",
+ "valid": true,
+ "tests": [
+  "test.lua"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.103,
+   "summary": {
+    "rendered": 704,
+    "chunks": 15,
+    "files": [
+     "test.lua"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.013,
+   "run_seconds": 0.014,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 704,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.005,
+   "run_seconds": 0.006,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "lua5.4: ./solution.lua:23: not implemented\nstack traceback:\n\t[C]: in function 'error'\n\t./solution.lua:23: in function 'solution.closest_integer'\n\ttest.lua:5: in upvalue 'check'\n\ttest.lua:13: in local 'chunk_0000'\n\ttest.lua:1465: in main chunk\n\t[C]: in ?\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 704,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 713,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.126,
+    "summary": {
+     "rendered": 704,
+     "chunks": 15,
+     "files": [
+      "test.lua"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.004,
+   "run_seconds": 0.021,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 713,
+   "failed_cases": [
+    713
+   ],
+   "failure_text": "lua5.4: test.lua:7: case 713: closest_integer(\"-1.2345678900000000001\") returned -1, expected 0\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:7: in upvalue 'check'\n\ttest.lua:1461: in local 'chunk_0014'\n\ttest.lua:1479: in main chunk\n\t[C]: in ?\n",
+   "failed_step": "run",
+   "output": "ok 0 afbbeb5dd1bf128aa8906a875f7405f2\nok 1 afbbeb5dd1bf128aa8906a875f7405f2\nok 2 afbbeb5dd1bf128aa8906a875f7405f2\nok 3 afbbeb5dd1bf128aa8906a875f7405f2\nok 4 afbbeb5dd1bf128aa8906a875f7405f2\nok 5 afbbeb5dd1bf128aa8906a875f7405f2\nok 6 afbbeb5dd1bf128aa8906a875f7405f2\nok 7 afbbeb5dd1bf128aa8906a875f7405f2\nok 8 afbbeb5dd1bf128aa8906a875f7405f2\nok 9 afbbeb5dd1bf128aa8906a875f7405f2\nok 10 afbbeb5dd1bf128aa8906a875f7405f2\nok 11 afbbeb5dd1bf128aa8906a875f7405f2\nok 12 afbbeb5dd1bf128aa8906a875f7405f2\nok 13 afbbeb5dd1bf128aa8906a875f7405f2\nok 14 afbbeb5dd1bf128aa8906a875f7405f2\nok 15 afbbeb5dd1bf128aa8906a875f7405f2\nok 16 afbbeb5dd1bf128aa8906a875f7405f2\nok 17 afbbeb5dd1bf128aa8906a875f7405f2\nok 18 afbbeb5dd1bf128aa8906a875f7405f2\nok 19 afbbeb5dd1bf128aa8906a875f7405f2\nok 20 afbbeb5dd1bf128aa8906a875f7405f2\nok 21 afbbeb5dd1bf128aa8906a875f7405f2\nok 22 afbbeb5dd1bf128aa8906a875f7405f2\nok 23 afbbeb5dd1bf128aa8906a875f7405f2\nok 24 afbbeb5dd1bf128aa8906a875f7405f2\nok 25 afbbeb5dd1bf128aa8906a875f7405f2\nok 26 afbbeb5dd1bf128aa8906a875f7405f2\nok 27 afbbeb5dd1bf128aa8906a875f7405f2\nok 28 afbbeb5dd1bf128aa8906a875f7405f2\nok 29 afbbeb5dd1bf128aa8906a875f7405f2\nok 30 afbbeb5dd1bf128aa8906a875f7405f2\nok 31 afbbeb5dd1bf128aa8906a875f7405f2\nok 32 afbbeb5dd1bf128aa8906a875f7405f2\nok 33 afbbeb5dd1bf128aa8906a875f7405f2\nok 34 afbbeb5dd1bf128aa8906a875f7405f2\nok 35 afbbeb5dd1bf128aa8906a875f7405f2\nok 36 afbbeb5dd1bf128aa8906a875f7405f2\nok 37 afbbeb5dd1bf128aa8906a875f7405f2\nok 38 afbbeb5dd1bf128aa8906a875f7405f2\nok 39 afbbeb5dd1bf128aa8906a875f7405f2\nok 40 afbbeb5dd1bf128aa8906a875f7405f2\nok 41 afbbeb5dd1bf128aa8906a875f7405f2\nok 42 afbbeb5dd1bf128aa8906a875f7405f2\nok 43 afbbeb5dd1bf128aa8906a875f7405f2\nok 44 afbbeb5dd1bf128aa8906a875f7405f2\nok 45 afbbeb5dd1bf128aa8906a875f7405f2\nok 46 afbbeb5dd1bf128aa8906a875f7405f2\nok 47 afbbeb5dd1bf128aa8906a875f7405f2\nok 48 afbbeb5dd1bf128aa8906a875f7405f2\nok 49 afbbeb5dd1bf128aa8906a875f7405f2\nok 50 afbbeb5dd1bf128aa8906a875f7405f2\nok 51 afbbeb5dd1bf128\n[...]\nbeb5dd1bf128aa8906a875f7405f2\nok 670 afbbeb5dd1bf128aa8906a875f7405f2\nok 671 afbbeb5dd1bf128aa8906a875f7405f2\nok 672 afbbeb5dd1bf128aa8906a875f7405f2\nok 673 afbbeb5dd1bf128aa8906a875f7405f2\nok 674 afbbeb5dd1bf128aa8906a875f7405f2\nok 675 afbbeb5dd1bf128aa8906a875f7405f2\nok 676 afbbeb5dd1bf128aa8906a875f7405f2\nok 677 afbbeb5dd1bf128aa8906a875f7405f2\nok 678 afbbeb5dd1bf128aa8906a875f7405f2\nok 679 afbbeb5dd1bf128aa8906a875f7405f2\nok 680 afbbeb5dd1bf128aa8906a875f7405f2\nok 681 afbbeb5dd1bf128aa8906a875f7405f2\nok 682 afbbeb5dd1bf128aa8906a875f7405f2\nok 683 afbbeb5dd1bf128aa8906a875f7405f2\nok 684 afbbeb5dd1bf128aa8906a875f7405f2\nok 685 afbbeb5dd1bf128aa8906a875f7405f2\nok 686 afbbeb5dd1bf128aa8906a875f7405f2\nok 687 afbbeb5dd1bf128aa8906a875f7405f2\nok 688 afbbeb5dd1bf128aa8906a875f7405f2\nok 689 afbbeb5dd1bf128aa8906a875f7405f2\nok 690 afbbeb5dd1bf128aa8906a875f7405f2\nok 691 afbbeb5dd1bf128aa8906a875f7405f2\nok 692 afbbeb5dd1bf128aa8906a875f7405f2\nok 693 afbbeb5dd1bf128aa8906a875f7405f2\nok 694 afbbeb5dd1bf128aa8906a875f7405f2\nok 695 afbbeb5dd1bf128aa8906a875f7405f2\nok 696 afbbeb5dd1bf128aa8906a875f7405f2\nok 697 afbbeb5dd1bf128aa8906a875f7405f2\nok 698 afbbeb5dd1bf128aa8906a875f7405f2\nok 699 afbbeb5dd1bf128aa8906a875f7405f2\nok 700 afbbeb5dd1bf128aa8906a875f7405f2\nok 701 afbbeb5dd1bf128aa8906a875f7405f2\nok 702 afbbeb5dd1bf128aa8906a875f7405f2\nok 703 afbbeb5dd1bf128aa8906a875f7405f2\nok 704 afbbeb5dd1bf128aa8906a875f7405f2\nok 705 afbbeb5dd1bf128aa8906a875f7405f2\nok 706 afbbeb5dd1bf128aa8906a875f7405f2\nok 707 afbbeb5dd1bf128aa8906a875f7405f2\nok 708 afbbeb5dd1bf128aa8906a875f7405f2\nok 709 afbbeb5dd1bf128aa8906a875f7405f2\nok 710 afbbeb5dd1bf128aa8906a875f7405f2\nok 711 afbbeb5dd1bf128aa8906a875f7405f2\nok 712 afbbeb5dd1bf128aa8906a875f7405f2\nlua5.4: test.lua:7: case 713: closest_integer(\"-1.2345678900000000001\") returned -1, expected 0\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:7: in upvalue 'check'\n\ttest.lua:1461: in local 'chunk_0014'\n\ttest.lua:1479: in main chunk\n\t[C]: in ?\n",
+   "ok": {
+    "printed": 703,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": {
+   "cases": 10,
+   "render": {
+    "passed": true,
+    "seconds": 0.112,
+    "timed_out": false
+   },
+   "summary": {
+    "rendered": 0,
+    "refused": 10,
+    "refused_cases": [
+     247,
+     248,
+     254,
+     430,
+     431,
+     435,
+     436,
+     576,
+     613,
+     623
+    ],
+    "error": "render failed on the case number 247: ValueError: -57008000000007654321 is not a Lua integer",
+    "failed": 0,
+    "failed_cases": [],
+    "failure": null,
+    "changed": []
+   },
+   "built": false,
+   "passed": false,
+   "build_seconds": 0,
+   "run_seconds": null,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 714,
+   "kept": 704,
+   "skipped": {
+    "size": 0,
+    "integer range": 10,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 704,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "b34777bea2347f20",
+  "test_sha256": {
+   "test.lua": "03b1968057957f15262c919dc1a179bac99c26e2afbe4627ffb9b8a0db31b1f6"
+  }
+ },
+ "cases": {
+  "total": 714,
+  "kept": 704,
+  "skipped": {
+   "size": 0,
+   "integer range": 10,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "luac5.4",
+   "-p",
+   "solution.lua"
+  ]
+ ],
+ "run": [
+  "lua5.4",
+  "test.lua"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": false,
+  "final_inputs": "cdb36f4580511fdb",
+  "final_result": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.004,
+   "run_seconds": 0.01,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 173,
+   "failed_cases": [
+    173
+   ],
+   "failure_text": "lua5.4: test.lua:7: case 173: closest_integer(\"-578000000007654321.12345\") returned -578000000007654272, expected -578000000007654321\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:7: in upvalue 'check'\n\ttest.lua:368: in local 'chunk_0003'\n\ttest.lua:1468: in main chunk\n\t[C]: in ?\n",
+   "failed_step": "run",
+   "output": "ok 0 bef1a36ac5ada0aba406b1dc31c40302\nok 1 bef1a36ac5ada0aba406b1dc31c40302\nok 2 bef1a36ac5ada0aba406b1dc31c40302\nok 3 bef1a36ac5ada0aba406b1dc31c40302\nok 4 bef1a36ac5ada0aba406b1dc31c40302\nok 5 bef1a36ac5ada0aba406b1dc31c40302\nok 6 bef1a36ac5ada0aba406b1dc31c40302\nok 7 bef1a36ac5ada0aba406b1dc31c40302\nok 8 bef1a36ac5ada0aba406b1dc31c40302\nok 9 bef1a36ac5ada0aba406b1dc31c40302\nok 10 bef1a36ac5ada0aba406b1dc31c40302\nok 11 bef1a36ac5ada0aba406b1dc31c40302\nok 12 bef1a36ac5ada0aba406b1dc31c40302\nok 13 bef1a36ac5ada0aba406b1dc31c40302\nok 14 bef1a36ac5ada0aba406b1dc31c40302\nok 15 bef1a36ac5ada0aba406b1dc31c40302\nok 16 bef1a36ac5ada0aba406b1dc31c40302\nok 17 bef1a36ac5ada0aba406b1dc31c40302\nok 18 bef1a36ac5ada0aba406b1dc31c40302\nok 19 bef1a36ac5ada0aba406b1dc31c40302\nok 20 bef1a36ac5ada0aba406b1dc31c40302\nok 21 bef1a36ac5ada0aba406b1dc31c40302\nok 22 bef1a36ac5ada0aba406b1dc31c40302\nok 23 bef1a36ac5ada0aba406b1dc31c40302\nok 24 bef1a36ac5ada0aba406b1dc31c40302\nok 25 bef1a36ac5ada0aba406b1dc31c40302\nok 26 bef1a36ac5ada0aba406b1dc31c40302\nok 27 bef1a36ac5ada0aba406b1dc31c40302\nok 28 bef1a36ac5ada0aba406b1dc31c40302\nok 29 bef1a36ac5ada0aba406b1dc31c40302\nok 30 bef1a36ac5ada0aba406b1dc31c40302\nok 31 bef1a36ac5ada0aba406b1dc31c40302\nok 32 bef1a36ac5ada0aba406b1dc31c40302\nok 33 bef1a36ac5ada0aba406b1dc31c40302\nok 34 bef1a36ac5ada0aba406b1dc31c40302\nok 35 bef1a36ac5ada0aba406b1dc31c40302\nok 36 bef1a36ac5ada0aba406b1dc31c40302\nok 37 bef1a36ac5ada0aba406b1dc31c40302\nok 38 bef1a36ac5ada0aba406b1dc31c40302\nok 39 bef1a36ac5ada0aba406b1dc31c40302\nok 40 bef1a36ac5ada0aba406b1dc31c40302\nok 41 bef1a36ac5ada0aba406b1dc31c40302\nok 42 bef1a36ac5ada0aba406b1dc31c40302\nok 43 bef1a36ac5ada0aba406b1dc31c40302\nok 44 bef1a36ac5ada0aba406b1dc31c40302\nok 45 bef1a36ac5ada0aba406b1dc31c40302\nok 46 bef1a36ac5ada0aba406b1dc31c40302\nok 47 bef1a36ac5ada0aba406b1dc31c40302\nok 48 bef1a36ac5ada0aba406b1dc31c40302\nok 49 bef1a36ac5ada0aba406b1dc31c40302\nok 50 bef1a36ac5ada0aba406b1dc31c40302\nok 51 bef1a36ac5ada0a\n[...]\nbef1a36ac5ada0aba406b1dc31c40302\nok 131 bef1a36ac5ada0aba406b1dc31c40302\nok 132 bef1a36ac5ada0aba406b1dc31c40302\nok 133 bef1a36ac5ada0aba406b1dc31c40302\nok 134 bef1a36ac5ada0aba406b1dc31c40302\nok 135 bef1a36ac5ada0aba406b1dc31c40302\nok 136 bef1a36ac5ada0aba406b1dc31c40302\nok 137 bef1a36ac5ada0aba406b1dc31c40302\nok 138 bef1a36ac5ada0aba406b1dc31c40302\nok 139 bef1a36ac5ada0aba406b1dc31c40302\nok 140 bef1a36ac5ada0aba406b1dc31c40302\nok 141 bef1a36ac5ada0aba406b1dc31c40302\nok 142 bef1a36ac5ada0aba406b1dc31c40302\nok 143 bef1a36ac5ada0aba406b1dc31c40302\nok 144 bef1a36ac5ada0aba406b1dc31c40302\nok 145 bef1a36ac5ada0aba406b1dc31c40302\nok 146 bef1a36ac5ada0aba406b1dc31c40302\nok 147 bef1a36ac5ada0aba406b1dc31c40302\nok 148 bef1a36ac5ada0aba406b1dc31c40302\nok 149 bef1a36ac5ada0aba406b1dc31c40302\nok 150 bef1a36ac5ada0aba406b1dc31c40302\nok 151 bef1a36ac5ada0aba406b1dc31c40302\nok 152 bef1a36ac5ada0aba406b1dc31c40302\nok 153 bef1a36ac5ada0aba406b1dc31c40302\nok 154 bef1a36ac5ada0aba406b1dc31c40302\nok 155 bef1a36ac5ada0aba406b1dc31c40302\nok 156 bef1a36ac5ada0aba406b1dc31c40302\nok 157 bef1a36ac5ada0aba406b1dc31c40302\nok 158 bef1a36ac5ada0aba406b1dc31c40302\nok 159 bef1a36ac5ada0aba406b1dc31c40302\nok 160 bef1a36ac5ada0aba406b1dc31c40302\nok 161 bef1a36ac5ada0aba406b1dc31c40302\nok 162 bef1a36ac5ada0aba406b1dc31c40302\nok 163 bef1a36ac5ada0aba406b1dc31c40302\nok 164 bef1a36ac5ada0aba406b1dc31c40302\nok 165 bef1a36ac5ada0aba406b1dc31c40302\nok 166 bef1a36ac5ada0aba406b1dc31c40302\nok 167 bef1a36ac5ada0aba406b1dc31c40302\nok 168 bef1a36ac5ada0aba406b1dc31c40302\nok 169 bef1a36ac5ada0aba406b1dc31c40302\nok 170 bef1a36ac5ada0aba406b1dc31c40302\nok 171 bef1a36ac5ada0aba406b1dc31c40302\nok 172 bef1a36ac5ada0aba406b1dc31c40302\nlua5.4: test.lua:7: case 173: closest_integer(\"-578000000007654321.12345\") returned -578000000007654272, expected -578000000007654321\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:7: in upvalue 'check'\n\ttest.lua:368: in local 'chunk_0003'\n\ttest.lua:1468: in main chunk\n\t[C]: in ?\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 173,
+    "missing": [
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182
+    ],
+    "missing_count": 531,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution read the string as a double and lost the low digits of large numbers, so it now rounds the decimal text exactly in integers (and the note 'read as a double-precision float', which prompt.py does not give, is removed from the doc comment of the question and of the solution).",
+   "changed": [
+    "question",
+    "solution"
+   ],
+   "at": "2026-12-29T22:29:59+00:00"
+  }
+ ]
+}

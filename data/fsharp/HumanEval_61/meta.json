@@ -1,0 +1,196 @@
+{
+ "task_id": "HumanEval/61",
+ "language": "fsharp",
+ "entry_point": "correct_bracketing",
+ "question": "question.fs",
+ "solution": "Solution.fs",
+ "first_solution": "adapter/first_solution.fs",
+ "valid": true,
+ "tests": [
+  "Test.fs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.123,
+   "summary": {
+    "rendered": 1008,
+    "chunks": 21,
+    "files": [
+     "Test.fs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 6.787,
+   "run_seconds": 0.105,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1008,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 6.602,
+   "run_seconds": 0.207,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: not implemented\n   at Test.check(Int32 c, String brackets, Boolean expected)\n   at Test.chunk0000()\n   at Test.main(String[] _arg1)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1008,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1007,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.144,
+    "summary": {
+     "rendered": 1008,
+     "chunks": 21,
+     "files": [
+      "Test.fs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 7.247,
+   "run_seconds": 0.339,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1007,
+   "failed_cases": [
+    1007
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 1007: correctBracketing \"())()(()())))\" returned false, expected true\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, String brackets, Boolean expected)\n   at Test.chunk0020()\n   at Test.main(String[] _arg1)\n",
+   "failed_step": "run",
+   "output": "ok 0 1760cf64088cee13f8264ce1530563fc\nok 1 1760cf64088cee13f8264ce1530563fc\nok 2 1760cf64088cee13f8264ce1530563fc\nok 3 1760cf64088cee13f8264ce1530563fc\nok 4 1760cf64088cee13f8264ce1530563fc\nok 5 1760cf64088cee13f8264ce1530563fc\nok 6 1760cf64088cee13f8264ce1530563fc\nok 7 1760cf64088cee13f8264ce1530563fc\nok 8 1760cf64088cee13f8264ce1530563fc\nok 9 1760cf64088cee13f8264ce1530563fc\nok 10 1760cf64088cee13f8264ce1530563fc\nok 11 1760cf64088cee13f8264ce1530563fc\nok 12 1760cf64088cee13f8264ce1530563fc\nok 13 1760cf64088cee13f8264ce1530563fc\nok 14 1760cf64088cee13f8264ce1530563fc\nok 15 1760cf64088cee13f8264ce1530563fc\nok 16 1760cf64088cee13f8264ce1530563fc\nok 17 1760cf64088cee13f8264ce1530563fc\nok 18 1760cf64088cee13f8264ce1530563fc\nok 19 1760cf64088cee13f8264ce1530563fc\nok 20 1760cf64088cee13f8264ce1530563fc\nok 21 1760cf64088cee13f8264ce1530563fc\nok 22 1760cf64088cee13f8264ce1530563fc\nok 23 1760cf64088cee13f8264ce1530563fc\nok 24 1760cf64088cee13f8264ce1530563fc\nok 25 1760cf64088cee13f8264ce1530563fc\nok 26 1760cf64088cee13f8264ce1530563fc\nok 27 1760cf64088cee13f8264ce1530563fc\nok 28 1760cf64088cee13f8264ce1530563fc\nok 29 1760cf64088cee13f8264ce1530563fc\nok 30 1760cf64088cee13f8264ce1530563fc\nok 31 1760cf64088cee13f8264ce1530563fc\nok 32 1760cf64088cee13f8264ce1530563fc\nok 33 1760cf64088cee13f8264ce1530563fc\nok 34 1760cf64088cee13f8264ce1530563fc\nok 35 1760cf64088cee13f8264ce1530563fc\nok 36 1760cf64088cee13f8264ce1530563fc\nok 37 1760cf64088cee13f8264ce1530563fc\nok 38 1760cf64088cee13f8264ce1530563fc\nok 39 1760cf64088cee13f8264ce1530563fc\nok 40 1760cf64088cee13f8264ce1530563fc\nok 41 1760cf64088cee13f8264ce1530563fc\nok 42 1760cf64088cee13f8264ce1530563fc\nok 43 1760cf64088cee13f8264ce1530563fc\nok 44 1760cf64088cee13f8264ce1530563fc\nok 45 1760cf64088cee13f8264ce1530563fc\nok 46 1760cf64088cee13f8264ce1530563fc\nok 47 1760cf64088cee13f8264ce1530563fc\nok 48 1760cf64088cee13f8264ce1530563fc\nok 49 1760cf64088cee13f8264ce1530563fc\nok 50 1760cf64088cee13f8264ce1530563fc\nok 51 1760cf64088cee1\n[...]\n4088cee13f8264ce1530563fc\nok 966 1760cf64088cee13f8264ce1530563fc\nok 967 1760cf64088cee13f8264ce1530563fc\nok 968 1760cf64088cee13f8264ce1530563fc\nok 969 1760cf64088cee13f8264ce1530563fc\nok 970 1760cf64088cee13f8264ce1530563fc\nok 971 1760cf64088cee13f8264ce1530563fc\nok 972 1760cf64088cee13f8264ce1530563fc\nok 973 1760cf64088cee13f8264ce1530563fc\nok 974 1760cf64088cee13f8264ce1530563fc\nok 975 1760cf64088cee13f8264ce1530563fc\nok 976 1760cf64088cee13f8264ce1530563fc\nok 977 1760cf64088cee13f8264ce1530563fc\nok 978 1760cf64088cee13f8264ce1530563fc\nok 979 1760cf64088cee13f8264ce1530563fc\nok 980 1760cf64088cee13f8264ce1530563fc\nok 981 1760cf64088cee13f8264ce1530563fc\nok 982 1760cf64088cee13f8264ce1530563fc\nok 983 1760cf64088cee13f8264ce1530563fc\nok 984 1760cf64088cee13f8264ce1530563fc\nok 985 1760cf64088cee13f8264ce1530563fc\nok 986 1760cf64088cee13f8264ce1530563fc\nok 987 1760cf64088cee13f8264ce1530563fc\nok 988 1760cf64088cee13f8264ce1530563fc\nok 989 1760cf64088cee13f8264ce1530563fc\nok 990 1760cf64088cee13f8264ce1530563fc\nok 991 1760cf64088cee13f8264ce1530563fc\nok 992 1760cf64088cee13f8264ce1530563fc\nok 993 1760cf64088cee13f8264ce1530563fc\nok 994 1760cf64088cee13f8264ce1530563fc\nok 995 1760cf64088cee13f8264ce1530563fc\nok 996 1760cf64088cee13f8264ce1530563fc\nok 997 1760cf64088cee13f8264ce1530563fc\nok 998 1760cf64088cee13f8264ce1530563fc\nok 999 1760cf64088cee13f8264ce1530563fc\nok 1000 1760cf64088cee13f8264ce1530563fc\nok 1001 1760cf64088cee13f8264ce1530563fc\nok 1002 1760cf64088cee13f8264ce1530563fc\nok 1003 1760cf64088cee13f8264ce1530563fc\nok 1004 1760cf64088cee13f8264ce1530563fc\nok 1005 1760cf64088cee13f8264ce1530563fc\nok 1006 1760cf64088cee13f8264ce1530563fc\nUnhandled exception. System.Exception: case 1007: correctBracketing \"())()(()())))\" returned false, expected true\n   at Microsoft.FSharp.Core.PrintfModule.PrintFormatToStringThenFail@1448.Invoke(String message)\n   at Test.check(Int32 c, String brackets, Boolean expected)\n   at Test.chunk0020()\n   at Test.main(String[] _arg1)\n",
+   "ok": {
+    "printed": 1007,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1008,
+   "kept": 1008,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1008,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "56f013d8aa761cc4",
+  "test_sha256": {
+   "Test.fs": "ecebc6beddd9e689c374433f0e5c5b3e7a146da5d38adcd2a51f67e9cb9e5afb"
+  }
+ },
+ "cases": {
+  "total": 1008,
+  "kept": 1008,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-fsc",
+   "Solution.fs",
+   "Test.fs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "9c822bc077464250",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 11.491,
+   "run_seconds": 0.135,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1008,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

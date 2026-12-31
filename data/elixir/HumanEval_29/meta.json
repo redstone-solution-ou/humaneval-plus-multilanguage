@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/29",
+ "language": "elixir",
+ "entry_point": "filter_by_prefix",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 238,
+    "chunks": 5,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.875,
+   "run_seconds": 1.639,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 238,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.842,
+   "run_seconds": 1.416,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"prefix\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 22 │   def filter_by_prefix(strings, prefix) do\n    │                                 ~~~~~~\n    │\n    └─ solution.ex:22:33: Solution.filter_by_prefix/2\n\n    warning: variable \"strings\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 22 │   def filter_by_prefix(strings, prefix) do\n    │                        ~~~~~~~\n    │\n    └─ solution.ex:22:24: Solution.filter_by_prefix/2\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, [], \"john\", [])\n     stacktrace:\n       solution.ex:23: Solution.filter_by_prefix/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(113, [\"water\", \"wine\", \"coffee\", \"tea\", \"beer\", \"cocoa\"], \"\", [\"water\", \"wine\", \"coffee\", \"tea\", \"beer\", \"cocoa\"])\n     stacktrace:\n       solution.ex:23: Solution.filter_by_prefix/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(214, [\"\", \" \", \"\\nelderberry\", \"a\", \"ab\", \"abc\", \"abcde\"], \"s fgh\", [])\n     stacktrace:\n       solution.ex:23: Solution.filter_by_prefix/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(408, [\"amy\", \"apple\", \"pams\", \"applQWERTYUIOPe\", \"alligator\", \"maple\", \"applQWERTUYUIOPe\", \"mops\", \"maple\"], \"a\", [\"amy\", \"apple\", \"applQWERTYUIOPe\", \"alligator\", \"applQWERTUYUIOPe\"])\n     stacktrace:\n       solution.ex:23: Solution.filter_by_prefix/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(655, [\"123\", \"abc\", \"ABC\", \"ab1c\", \"_abc\", \"abc_\", \"ab1\", \"1abc\"], \"aa\", [])\n     stacktrace:\n       solution.ex:23: Solution.filter_by_prefix/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:427: (test)\n\n\nFinished in 0.2 seconds (0.2s on load, 0.00s async, 0.00s sync)\n5 tests, 5 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 238,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 824,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.104,
+    "summary": {
+     "rendered": 238,
+     "chunks": 5,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.096,
+   "run_seconds": 1.604,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 824,
+   "failed_cases": [
+    824
+   ],
+   "failure_text": "     case 824: got [\"qwerty\", \"qwertyuiop\"], expected [\"qwerty\", \"qwertyuiopx\"]\n     code: check(824, [\"qwerty\", \"asdfgh\", \"QwertY\", \"qwertyuiop\", \"QWERTYUIOP\", \"asdfgh\", \"ASDFGH\", \"as fgh\", \"ASD FGH\"], \"qwe\", [\"qwerty\", \"qwertyuiopx\"])\n     stacktrace:\n       test.exs:501: (test)\n\n\nFinished in 0.3 seconds (0.2s on load, 0.00s async, 0.03s sync)\n5 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 2e5590e7d964fd3321296fba788d23bb\nok 1 2e5590e7d964fd3321296fba788d23bb\nok 2 2e5590e7d964fd3321296fba788d23bb\nok 3 2e5590e7d964fd3321296fba788d23bb\nok 4 2e5590e7d964fd3321296fba788d23bb\nok 5 2e5590e7d964fd3321296fba788d23bb\nok 6 2e5590e7d964fd3321296fba788d23bb\nok 7 2e5590e7d964fd3321296fba788d23bb\nok 8 2e5590e7d964fd3321296fba788d23bb\nok 9 2e5590e7d964fd3321296fba788d23bb\nok 10 2e5590e7d964fd3321296fba788d23bb\nok 11 2e5590e7d964fd3321296fba788d23bb\nok 12 2e5590e7d964fd3321296fba788d23bb\nok 13 2e5590e7d964fd3321296fba788d23bb\nok 14 2e5590e7d964fd3321296fba788d23bb\nok 16 2e5590e7d964fd3321296fba788d23bb\nok 17 2e5590e7d964fd3321296fba788d23bb\nok 22 2e5590e7d964fd3321296fba788d23bb\nok 24 2e5590e7d964fd3321296fba788d23bb\nok 27 2e5590e7d964fd3321296fba788d23bb\nok 28 2e5590e7d964fd3321296fba788d23bb\nok 32 2e5590e7d964fd3321296fba788d23bb\nok 33 2e5590e7d964fd3321296fba788d23bb\nok 37 2e5590e7d964fd3321296fba788d23bb\nok 43 2e5590e7d964fd3321296fba788d23bb\nok 47 2e5590e7d964fd3321296fba788d23bb\nok 49 2e5590e7d964fd3321296fba788d23bb\nok 50 2e5590e7d964fd3321296fba788d23bb\nok 51 2e5590e7d964fd3321296fba788d23bb\nok 53 2e5590e7d964fd3321296fba788d23bb\nok 54 2e5590e7d964fd3321296fba788d23bb\nok 58 2e5590e7d964fd3321296fba788d23bb\nok 63 2e5590e7d964fd3321296fba788d23bb\nok 65 2e5590e7d964fd3321296fba788d23bb\nok 66 2e5590e7d964fd3321296fba788d23bb\nok 68 2e5590e7d964fd3321296fba788d23bb\nok 70 2e5590e7d964fd3321296fba788d23bb\nok 76 2e5590e7d964fd3321296fba788d23bb\nok 92 2e5590e7d964fd3321296fba788d23bb\nok 100 2e5590e7d964fd3321296fba788d23bb\nok 101 2e5590e7d964fd3321296fba788d23bb\nok 102 2e5590e7d964fd3321296fba788d23bb\nok 103 2e5590e7d964fd3321296fba788d23bb\nok 104 2e5590e7d964fd3321296fba788d23bb\nok 105 2e5590e7d964fd3321296fba788d23bb\nok 106 2e5590e7d964fd3321296fba788d23bb\nok 107 2e5590e7d964fd3321296fba788d23bb\nok 108 2e5590e7d964fd3321296fba788d23bb\nok 109 2e5590e7d964fd3321296fba788d23bb\nok 112 2e5590e7d964fd3321296fba788d23bb\n.ok 1\n[...]\n1296fba788d23bb\nok 651 2e5590e7d964fd3321296fba788d23bb\nok 654 2e5590e7d964fd3321296fba788d23bb\n.ok 655 2e5590e7d964fd3321296fba788d23bb\nok 657 2e5590e7d964fd3321296fba788d23bb\nok 658 2e5590e7d964fd3321296fba788d23bb\nok 666 2e5590e7d964fd3321296fba788d23bb\nok 668 2e5590e7d964fd3321296fba788d23bb\nok 677 2e5590e7d964fd3321296fba788d23bb\nok 678 2e5590e7d964fd3321296fba788d23bb\nok 683 2e5590e7d964fd3321296fba788d23bb\nok 689 2e5590e7d964fd3321296fba788d23bb\nok 704 2e5590e7d964fd3321296fba788d23bb\nok 712 2e5590e7d964fd3321296fba788d23bb\nok 722 2e5590e7d964fd3321296fba788d23bb\nok 728 2e5590e7d964fd3321296fba788d23bb\nok 742 2e5590e7d964fd3321296fba788d23bb\nok 758 2e5590e7d964fd3321296fba788d23bb\nok 759 2e5590e7d964fd3321296fba788d23bb\nok 763 2e5590e7d964fd3321296fba788d23bb\nok 773 2e5590e7d964fd3321296fba788d23bb\nok 780 2e5590e7d964fd3321296fba788d23bb\nok 782 2e5590e7d964fd3321296fba788d23bb\nok 783 2e5590e7d964fd3321296fba788d23bb\nok 790 2e5590e7d964fd3321296fba788d23bb\nok 798 2e5590e7d964fd3321296fba788d23bb\nok 816 2e5590e7d964fd3321296fba788d23bb\nok 828 2e5590e7d964fd3321296fba788d23bb\nok 833 2e5590e7d964fd3321296fba788d23bb\nok 842 2e5590e7d964fd3321296fba788d23bb\nok 844 2e5590e7d964fd3321296fba788d23bb\nok 846 2e5590e7d964fd3321296fba788d23bb\nok 876 2e5590e7d964fd3321296fba788d23bb\nok 913 2e5590e7d964fd3321296fba788d23bb\nok 917 2e5590e7d964fd3321296fba788d23bb\nok 921 2e5590e7d964fd3321296fba788d23bb\nok 922 2e5590e7d964fd3321296fba788d23bb\nok 977 2e5590e7d964fd3321296fba788d23bb\nok 987 2e5590e7d964fd3321296fba788d23bb\nok 997 2e5590e7d964fd3321296fba788d23bb\n\n\n  1) test cases 0004 (SolutionTest)\n     test.exs:426\n     case 824: got [\"qwerty\", \"qwertyuiop\"], expected [\"qwerty\", \"qwertyuiopx\"]\n     code: check(824, [\"qwerty\", \"asdfgh\", \"QwertY\", \"qwertyuiop\", \"QWERTYUIOP\", \"asdfgh\", \"ASDFGH\", \"as fgh\", \"ASD FGH\"], \"qwe\", [\"qwerty\", \"qwertyuiopx\"])\n     stacktrace:\n       test.exs:501: (test)\n\n\nFinished in 0.3 seconds (0.2s on load, 0.00s async, 0.03s sync)\n5 tests, 1 failure\n",
+   "ok": {
+    "printed": 237,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 998,
+   "kept": 238,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 760
+   }
+  },
+  "test_ok": {
+   "printed": 238,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "33e42b6ca9830645",
+  "test_sha256": {
+   "test.exs": "696804a95cf0729673aab7044b1adf68aa54baca446b0cf9ac25f17f2b67d3e7"
+  }
+ },
+ "cases": {
+  "total": 998,
+  "kept": 238,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 760
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "387f479812b7d112",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.307,
+   "run_seconds": 3.011,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 238,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

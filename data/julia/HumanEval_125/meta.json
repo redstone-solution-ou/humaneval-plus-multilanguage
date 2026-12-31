@@ -1,0 +1,233 @@
+{
+ "task_id": "HumanEval/125",
+ "language": "julia",
+ "entry_point": "split_words",
+ "question": "question.jl",
+ "solution": "solution.jl",
+ "first_solution": "adapter/first_solution.jl",
+ "valid": true,
+ "tests": [
+  "runtests.jl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.137,
+   "summary": {
+    "rendered": 811,
+    "chunks": 17,
+    "files": [
+     "runtests.jl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.268,
+   "run_seconds": 4.395,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.273,
+   "run_seconds": 2.451,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "ERROR: LoadError: not implemented\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] split_words(txt::String)\n   @ Main ~/job/question/solution.jl:30\n [3] check(c::Int64, txt::String, expected::Vector{String})\n   @ Main ~/job/question/runtests.jl:5\n [4] chunk_0000()\n   @ Main ~/job/question/runtests.jl:13\n [5] top-level scope\n   @ ~/job/question/runtests.jl:1685\n [6] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [8] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/question/runtests.jl:1685\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 811,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 810,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.176,
+    "summary": {
+     "rendered": 811,
+     "chunks": 17,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.329,
+   "run_seconds": 6.355,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 810,
+   "failed_cases": [
+    810
+   ],
+   "failure_text": "ERROR: LoadError: case 810: got [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"], expected [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"]\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, txt::String, expected::Vector{String})\n   @ Main ~/job/changed/runtests.jl:7\n [3] chunk_0016()\n   @ Main ~/job/changed/runtests.jl:1681\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:1701\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:1701\nok 0 a4c62198377d6026795e5c3349149b71\nok 1 a4c62198377d6026795e5c3349149b71\nok 2 a4c62198377d6026795e5c3349149b71\nok 3 a4c62198377d6026795e5c3349149b71\nok 4 a4c62198377d6026795e5c3349149b71\nok 5 a4c62198377d6026795e5c3349149b71\nok 6 a4c62198377d6026795e5c3349149b71\nok 7 a4c62198377d6026795e5c3349149b71\nok 8 a4c62198377d6026795e5c3349149b71\nok 9 a4c62198377d6026795e5c3349149b71\nok 10 a4c62198377d6026795e5c3349149b71\nok 11 a4c62198377d6026795e5c3349149b71\nok 12 a4c62198377d6026795e5c3349149b71\nok 13 a4c62198377d6026795e5c3349149b71\nok 14 a4c62198377d6026795e5c3349149b71\nok 15 a4c62198377d6026795e5c3349149b71\nok 16 a4c62198377d6026795e5c3349149b71\nok 17 a4c62198377d6026795e5c3349149b71\nok 18 a4c62198377d6026795e5c3349149b71\nok 19 a4c62198377d6026795e5c3349149b71\nok 20 a4c62198377d6026795e5c3349149b71\nok 21 a4c62198377d6026795e5c3349149b71\nok 22 a4c62198377d6026795e5c3349149b71\nok 23 a4c62198377d6026795e5c3349149b71\nok 24 a4c62198377d6026795e5c3349149b71\nok 25 a4c62198377d6026795e5c3349149b71\nok 26 a4c62198377d6026795e5c3349149b71\nok 27 a4c62198377d6026795e5c3349149b71\nok 28 a4c62198377d6026795e5c3349149b71\nok 29 a4c62198377d6026795e5c3349149b71\nok 30 a4c62198377d6026795e5c3349149b71\nok 31 a4c62198377d6026795e5c3349149b71\nok 32 a4c62198377d6026795e5c3349149b71\nok 33 a4c62198377d6026795e5c3349149b71\nok 34 a4c62198377d6026795e5c3349149b71\nok 35 a4c62198377d6026795e5c3349149b71\nok 36 a4c62198377d6026795e5c3349149b71\nok 37 a4c62198377d6026795e5c3349149b71\nok 38 a4c62198377d6026795e5c3349149b71\nok 39 a4c62198377d6026795e5c3349149b71\nok 40 a4c62198377d6026795e5c3349149b71\nok 41 a4c62198377d6026795e5c3349149b71\nok 42 a4c62198377d6026795e5c3349149b71\nok 43 a4c62198377d6026795e5c3349149b71\nok 44 a4c62198377d6026795e5c3349149b71\nok 45 a4c62198377d6026795e5c3349149b71\nok 46 a4c62198377d6026795e5c3349149b71\nok 47 a4c62198377d6026795e5c3349149b71\nok 48 a4c62198377d6026795e5c3349149b71\nok 49 a4c62198377d6026795e5c3349149b71\nok 50 a4c62198377d6026795e5c3349149b71\nok 51 a4c62198377d6026795e5c3349149b71\nok",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 810: got [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"], expected [\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"]\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, txt::String, expected::Vector{String})\n   @ Main ~/job/changed/runtests.jl:7\n [3] chunk_0016()\n   @ Main ~/job/changed/runtests.jl:1681\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:1701\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:1701\nok 0 a4c62198377d6026795e5c3349149b71\nok 1 a4c62198377d6026795e5c3349149b71\nok 2 a4c62198377d6026795e5c3349149b71\nok 3 a4c62198377d6026795e5c3349149b71\nok 4 a4c62198377d6026795e5c3349149b71\nok 5 a4c62198377d6026795e5c3349149b71\nok 6 a4c62198377d6026795e5c3349149b71\nok 7 a4c62198377d6026795e5c3349149b71\nok 8 a4c62198377d6026795e5c3349149b71\nok 9 a4c62198377d6026795e5c3349149b71\nok 10 a4c62198377d6026795e5c3349149b71\nok 11 a4c62198377d6026795e5c3349149b71\nok 12 a4c62198377d6026795e5c3349149b71\nok 13 a4c62198377d6026795e5c3349149b71\nok 14 a4c62198377d6026795e5c3349149b71\nok 15 a4c62198377d6026795e5c3349149b71\nok 16 a4c62198377d6026795e5c3349149b71\nok 17 a4c62198377d6026795e5c3349149b71\nok 18 a4c62198377d6026795e5c3349149b71\nok 19 a4c62198377d6026795e5c3349149b71\nok 20 a4c62198377d6026795e5c3349149b71\nok 21 a4c62198377d6026795e5c3349149b71\nok 22 a4c62198377d6026795e5c3349149b71\nok 23 a4c62198377d6026795e5c3349149b71\nok 24 a4c62198377d6026795e5c3349149b71\nok 25 a4c62198377d6026795e5c3349149b71\nok 26 a4c6219837\n[...]\nok 760 a4c62198377d6026795e5c3349149b71\nok 761 a4c62198377d6026795e5c3349149b71\nok 762 a4c62198377d6026795e5c3349149b71\nok 763 a4c62198377d6026795e5c3349149b71\nok 764 a4c62198377d6026795e5c3349149b71\nok 765 a4c62198377d6026795e5c3349149b71\nok 766 a4c62198377d6026795e5c3349149b71\nok 767 a4c62198377d6026795e5c3349149b71\nok 768 a4c62198377d6026795e5c3349149b71\nok 769 a4c62198377d6026795e5c3349149b71\nok 770 a4c62198377d6026795e5c3349149b71\nok 771 a4c62198377d6026795e5c3349149b71\nok 772 a4c62198377d6026795e5c3349149b71\nok 773 a4c62198377d6026795e5c3349149b71\nok 774 a4c62198377d6026795e5c3349149b71\nok 775 a4c62198377d6026795e5c3349149b71\nok 776 a4c62198377d6026795e5c3349149b71\nok 777 a4c62198377d6026795e5c3349149b71\nok 778 a4c62198377d6026795e5c3349149b71\nok 779 a4c62198377d6026795e5c3349149b71\nok 780 a4c62198377d6026795e5c3349149b71\nok 781 a4c62198377d6026795e5c3349149b71\nok 782 a4c62198377d6026795e5c3349149b71\nok 783 a4c62198377d6026795e5c3349149b71\nok 784 a4c62198377d6026795e5c3349149b71\nok 785 a4c62198377d6026795e5c3349149b71\nok 786 a4c62198377d6026795e5c3349149b71\nok 787 a4c62198377d6026795e5c3349149b71\nok 788 a4c62198377d6026795e5c3349149b71\nok 789 a4c62198377d6026795e5c3349149b71\nok 790 a4c62198377d6026795e5c3349149b71\nok 791 a4c62198377d6026795e5c3349149b71\nok 792 a4c62198377d6026795e5c3349149b71\nok 793 a4c62198377d6026795e5c3349149b71\nok 794 a4c62198377d6026795e5c3349149b71\nok 795 a4c62198377d6026795e5c3349149b71\nok 796 a4c62198377d6026795e5c3349149b71\nok 797 a4c62198377d6026795e5c3349149b71\nok 798 a4c62198377d6026795e5c3349149b71\nok 799 a4c62198377d6026795e5c3349149b71\nok 800 a4c62198377d6026795e5c3349149b71\nok 801 a4c62198377d6026795e5c3349149b71\nok 802 a4c62198377d6026795e5c3349149b71\nok 803 a4c62198377d6026795e5c3349149b71\nok 804 a4c62198377d6026795e5c3349149b71\nok 805 a4c62198377d6026795e5c3349149b71\nok 806 a4c62198377d6026795e5c3349149b71\nok 807 a4c62198377d6026795e5c3349149b71\nok 808 a4c62198377d6026795e5c3349149b71\nok 809 a4c62198377d6026795e5c3349149b71\n",
+   "ok": {
+    "printed": 810,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 811,
+   "kept": 811,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 811,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "111df701d9930ee8",
+  "test_sha256": {
+   "runtests.jl": "23930947d8203c6e04bd80f033cd227544dae67554f2b7f12918707c04b8bf34"
+  }
+ },
+ "cases": {
+  "total": 811,
+  "kept": 811,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "julia",
+   "--startup-file=no",
+   "--history-file=no",
+   "-e",
+   "include(\"solution.jl\")"
+  ]
+ ],
+ "run": [
+  "julia",
+  "--startup-file=no",
+  "--history-file=no",
+  "runtests.jl"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "d48422cd43e0f55e",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.735,
+   "run_seconds": 5.024,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "The question said that only a space triggers the whitespace split and that the comma split drops empty words, but the reference splits on whitespace when any of space, tab, newline or carriage return is present and otherwise splits on commas keeping empty parts; the doc comment and the solution now say and do that.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the list of whitespace characters, the statements on runs of whitespace, commas in words and empty words, and the \"a,,b\" example, none of which prompt.py gives.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution kept the empty words between consecutive commas, while the expected values of the data set hold no empty word, and its doc comment stated a rule that prompt.py does not give.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:29:37+00:00"
+  }
+ ]
+}

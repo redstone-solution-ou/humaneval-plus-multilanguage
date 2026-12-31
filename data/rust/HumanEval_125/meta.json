@@ -1,0 +1,239 @@
+{
+ "task_id": "HumanEval/125",
+ "language": "rust",
+ "entry_point": "split_words",
+ "question": "question.rs",
+ "solution": "solution.rs",
+ "first_solution": "adapter/first_solution.rs",
+ "valid": true,
+ "tests": [
+  "main.rs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.167,
+   "summary": {
+    "rendered": 811,
+    "chunks": 17,
+    "files": [
+     "main.rs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 11.297,
+   "run_seconds": 0.021,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 2.822,
+   "run_seconds": 0.019,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "\nrunning 17 tests\n\nthread 'tests::chunk_0000' (59) panicked at solution.rs:33:5:\nnot yet implemented\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\ntests::chunk_0000 --- FAILED\n\nthread 'tests::chunk_0001' (60) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0001 --- FAILED\n\nthread 'tests::chunk_0002' (61) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0002 --- FAILED\n\nthread 'tests::chunk_0003' (62) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0003 --- FAILED\n\nthread 'tests::chunk_0004' (63) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0004 --- FAILED\n\nthread 'tests::chunk_0005' (64) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0005 --- FAILED\n\nthread 'tests::chunk_0006' (65) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0006 --- FAILED\n\nthread 'tests::chunk_0007' (66) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0007 --- FAILED\n\nthread 'tests::chunk_0008' (67) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0008 --- FAILED\n\nthread 'tests::chunk_0009' (68) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0009 --- FAILED\n\nthread 'tests::chunk_0010' (69) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0010 --- FAILED\n\nthread 'tests::chunk_0011' (70) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0011 --- FAILED\n\nthread 'tests::chunk_0012' (71) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0012 --- FAILED\n\nthread 'tests::chunk_0013' (72) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0013 --- FAILED\n\nthread 'tests::chunk_0014' (73) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0014 --- FAILED\n\nthread 'tests::chunk_0015' (74) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0015 --- FAILED\n\nthread 'tests::chunk_0016' (75) panicked at solution.rs:33:5:\nnot yet implemented\ntests::chunk_0016 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0000\n    tests::chunk_0001\n    tests::chunk_0002\n    tests::chunk_0003\n    tests::chunk_0004\n    tests::chunk_0005\n    tests::chunk_0006\n    tests::chunk_0007\n    tests::chunk_0008\n    tests::chunk_0009\n    tests::chunk_0010\n    tests::chunk_0011\n    tests::chunk_0012\n    tests::chunk_0013\n    tests::chunk_0014\n    tests::chunk_0015\n    tests::chunk_0016\n\ntest result: FAILED. 0 passed; 17 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 811,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 810,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.171,
+    "summary": {
+     "rendered": 811,
+     "chunks": 17,
+     "files": [
+      "main.rs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 10.983,
+   "run_seconds": 0.015,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 810,
+   "failed_cases": [
+    810
+   ],
+   "failure_text": "assertion `left == right` failed: case 810:\n  left: Words([\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"])\n right: Words([\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"])\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n 16/17\ntests::chunk_0016 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0016\n\ntest result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "failed_step": "run",
+   "output": "\nrunning 17 tests\nok 0 22d78b809a6f51f0a98b9fc6c81354b8\nok 1 22d78b809a6f51f0a98b9fc6c81354b8\nok 2 22d78b809a6f51f0a98b9fc6c81354b8\nok 3 22d78b809a6f51f0a98b9fc6c81354b8\nok 4 22d78b809a6f51f0a98b9fc6c81354b8\nok 5 22d78b809a6f51f0a98b9fc6c81354b8\nok 6 22d78b809a6f51f0a98b9fc6c81354b8\nok 7 22d78b809a6f51f0a98b9fc6c81354b8\nok 8 22d78b809a6f51f0a98b9fc6c81354b8\nok 9 22d78b809a6f51f0a98b9fc6c81354b8\nok 10 22d78b809a6f51f0a98b9fc6c81354b8\nok 11 22d78b809a6f51f0a98b9fc6c81354b8\nok 12 22d78b809a6f51f0a98b9fc6c81354b8\nok 13 22d78b809a6f51f0a98b9fc6c81354b8\nok 14 22d78b809a6f51f0a98b9fc6c81354b8\nok 15 22d78b809a6f51f0a98b9fc6c81354b8\nok 16 22d78b809a6f51f0a98b9fc6c81354b8\nok 17 22d78b809a6f51f0a98b9fc6c81354b8\nok 18 22d78b809a6f51f0a98b9fc6c81354b8\nok 19 22d78b809a6f51f0a98b9fc6c81354b8\nok 20 22d78b809a6f51f0a98b9fc6c81354b8\nok 21 22d78b809a6f51f0a98b9fc6c81354b8\nok 22 22d78b809a6f51f0a98b9fc6c81354b8\nok 23 22d78b809a6f51f0a98b9fc6c81354b8\nok 24 22d78b809a6f51f0a98b9fc6c81354b8\nok 25 22d78b809a6f51f0a98b9fc6c81354b8\nok 26 22d78b809a6f51f0a98b9fc6c81354b8\nok 27 22d78b809a6f51f0a98b9fc6c81354b8\nok 28 22d78b809a6f51f0a98b9fc6c81354b8\nok 29 22d78b809a6f51f0a98b9fc6c81354b8\nok 30 22d78b809a6f51f0a98b9fc6c81354b8\nok 31 22d78b809a6f51f0a98b9fc6c81354b8\nok 32 22d78b809a6f51f0a98b9fc6c81354b8\nok 33 22d78b809a6f51f0a98b9fc6c81354b8\nok 34 22d78b809a6f51f0a98b9fc6c81354b8\nok 35 22d78b809a6f51f0a98b9fc6c81354b8\nok 36 22d78b809a6f51f0a98b9fc6c81354b8\nok 37 22d78b809a6f51f0a98b9fc6c81354b8\nok 38 22d78b809a6f51f0a98b9fc6c81354b8\nok 39 22d78b809a6f51f0a98b9fc6c81354b8\nok 40 22d78b809a6f51f0a98b9fc6c81354b8\nok 41 22d78b809a6f51f0a98b9fc6c81354b8\nok 42 22d78b809a6f51f0a98b9fc6c81354b8\nok 43 22d78b809a6f51f0a98b9fc6c81354b8\nok 44 22d78b809a6f51f0a98b9fc6c81354b8\nok 45 22d78b809a6f51f0a98b9fc6c81354b8\nok 46 22d78b809a6f51f0a98b9fc6c81354b8\nok 47 22d78b809a6f51f0a98b9fc6c81354b8\nok 48 22d78b809a6f51f0a98b9fc6c81354b8\nok 49 22d78b809a6f51f0a98b9fc6c81354b8\n.ok 50 22d78b809a6f51f0a98b9fc6c81354b8\nok\n[...]\nfc6c81354b8\nok 781 22d78b809a6f51f0a98b9fc6c81354b8\nok 782 22d78b809a6f51f0a98b9fc6c81354b8\nok 783 22d78b809a6f51f0a98b9fc6c81354b8\nok 784 22d78b809a6f51f0a98b9fc6c81354b8\nok 785 22d78b809a6f51f0a98b9fc6c81354b8\nok 786 22d78b809a6f51f0a98b9fc6c81354b8\nok 787 22d78b809a6f51f0a98b9fc6c81354b8\nok 788 22d78b809a6f51f0a98b9fc6c81354b8\nok 789 22d78b809a6f51f0a98b9fc6c81354b8\nok 790 22d78b809a6f51f0a98b9fc6c81354b8\nok 791 22d78b809a6f51f0a98b9fc6c81354b8\nok 792 22d78b809a6f51f0a98b9fc6c81354b8\nok 793 22d78b809a6f51f0a98b9fc6c81354b8\nok 794 22d78b809a6f51f0a98b9fc6c81354b8\nok 795 22d78b809a6f51f0a98b9fc6c81354b8\nok 796 22d78b809a6f51f0a98b9fc6c81354b8\nok 797 22d78b809a6f51f0a98b9fc6c81354b8\nok 798 22d78b809a6f51f0a98b9fc6c81354b8\nok 799 22d78b809a6f51f0a98b9fc6c81354b8\n.ok 800 22d78b809a6f51f0a98b9fc6c81354b8\nok 801 22d78b809a6f51f0a98b9fc6c81354b8\nok 802 22d78b809a6f51f0a98b9fc6c81354b8\nok 803 22d78b809a6f51f0a98b9fc6c81354b8\nok 804 22d78b809a6f51f0a98b9fc6c81354b8\nok 805 22d78b809a6f51f0a98b9fc6c81354b8\nok 806 22d78b809a6f51f0a98b9fc6c81354b8\nok 807 22d78b809a6f51f0a98b9fc6c81354b8\nok 808 22d78b809a6f51f0a98b9fc6c81354b8\nok 809 22d78b809a6f51f0a98b9fc6c81354b8\n\nthread 'tests::chunk_0016' (112) panicked at main.rs:8:5:\nassertion `left == right` failed: case 810:\n  left: Words([\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"])\n right: Words([\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"])\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n 16/17\ntests::chunk_0016 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0016\n\ntest result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "ok": {
+    "printed": 810,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 811,
+   "kept": 811,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 811,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "4ab4b528726f52be",
+  "test_sha256": {
+   "main.rs": "3356fdec6b97c68b89e6406fcaacbd02f418927922a0d25937c2dcab9c5f1421"
+  }
+ },
+ "cases": {
+  "total": 811,
+  "kept": 811,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "rustc",
+   "--edition",
+   "2024",
+   "--test",
+   "-C",
+   "opt-level=1",
+   "-A",
+   "warnings",
+   "-o",
+   "test",
+   "main.rs"
+  ]
+ ],
+ "run": [
+  "./test",
+  "--test-threads=1",
+  "-q",
+  "--nocapture"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "226f55c735404e28",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 13.31,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "The doc comment said that empty words are never part of the result and the solution dropped them, but the split on commas of HumanEval+ keeps the empty words; the doc comment and the solution now keep them.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the added details that prompt.py does not give: the list of whitespace characters, the splitting on runs without empty words, and the empty words around adjacent, leading or trailing commas.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution kept the empty words of a split on commas (and its doc comment stated this rule, which prompt.py does not give); it now drops them, as the expected values require.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:25:40+00:00"
+  }
+ ]
+}

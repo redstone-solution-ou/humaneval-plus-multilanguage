@@ -1,0 +1,207 @@
+{
+ "task_id": "HumanEval/9",
+ "language": "scala",
+ "entry_point": "rolling_max",
+ "question": "question.scala",
+ "solution": "Solution.scala",
+ "first_solution": "adapter/first_solution.scala",
+ "valid": true,
+ "tests": [
+  "Test.scala"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.27,
+   "summary": {
+    "rendered": 962,
+    "chunks": 20,
+    "files": [
+     "Test.scala"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 13.964,
+   "run_seconds": 0.41,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 962,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 15.877,
+   "run_seconds": 0.272,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Exception in thread \"main\" scala.NotImplementedError: an implementation is missing\n\tat scala.Predef$.$qmark$qmark$qmark(Predef.scala:344)\n\tat Solution$.rollingMax(Solution.scala:11)\n\tat Test$.check(Test.scala:5)\n\tat Test$Chunk0000$.run(Test.scala:13)\n\tat Test$.main(Test.scala:2036)\n\tat Test.main(Test.scala)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 962,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 961,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.205,
+    "summary": {
+     "rendered": 962,
+     "chunks": 20,
+     "files": [
+      "Test.scala"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 13.378,
+   "run_seconds": 0.306,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 961,
+   "failed_cases": [
+    961
+   ],
+   "failure_text": "Exception in thread \"main\" java.lang.AssertionError: case 961: got List(5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 91), expected List(5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92)\n\tat Test$.check(Test.scala:7)\n\tat Test$Chunk0019$.run(Test.scala:2030)\n\tat Test$.main(Test.scala:2055)\n\tat Test.main(Test.scala)\n",
+   "failed_step": "run",
+   "output": "ok 0 ff8732226e6bdfc8fa48918c7be2f1b5\nok 1 ff8732226e6bdfc8fa48918c7be2f1b5\nok 2 ff8732226e6bdfc8fa48918c7be2f1b5\nok 3 ff8732226e6bdfc8fa48918c7be2f1b5\nok 4 ff8732226e6bdfc8fa48918c7be2f1b5\nok 5 ff8732226e6bdfc8fa48918c7be2f1b5\nok 6 ff8732226e6bdfc8fa48918c7be2f1b5\nok 7 ff8732226e6bdfc8fa48918c7be2f1b5\nok 8 ff8732226e6bdfc8fa48918c7be2f1b5\nok 9 ff8732226e6bdfc8fa48918c7be2f1b5\nok 10 ff8732226e6bdfc8fa48918c7be2f1b5\nok 11 ff8732226e6bdfc8fa48918c7be2f1b5\nok 12 ff8732226e6bdfc8fa48918c7be2f1b5\nok 13 ff8732226e6bdfc8fa48918c7be2f1b5\nok 14 ff8732226e6bdfc8fa48918c7be2f1b5\nok 15 ff8732226e6bdfc8fa48918c7be2f1b5\nok 16 ff8732226e6bdfc8fa48918c7be2f1b5\nok 17 ff8732226e6bdfc8fa48918c7be2f1b5\nok 18 ff8732226e6bdfc8fa48918c7be2f1b5\nok 19 ff8732226e6bdfc8fa48918c7be2f1b5\nok 20 ff8732226e6bdfc8fa48918c7be2f1b5\nok 21 ff8732226e6bdfc8fa48918c7be2f1b5\nok 22 ff8732226e6bdfc8fa48918c7be2f1b5\nok 23 ff8732226e6bdfc8fa48918c7be2f1b5\nok 24 ff8732226e6bdfc8fa48918c7be2f1b5\nok 25 ff8732226e6bdfc8fa48918c7be2f1b5\nok 26 ff8732226e6bdfc8fa48918c7be2f1b5\nok 27 ff8732226e6bdfc8fa48918c7be2f1b5\nok 28 ff8732226e6bdfc8fa48918c7be2f1b5\nok 29 ff8732226e6bdfc8fa48918c7be2f1b5\nok 30 ff8732226e6bdfc8fa48918c7be2f1b5\nok 31 ff8732226e6bdfc8fa48918c7be2f1b5\nok 32 ff8732226e6bdfc8fa48918c7be2f1b5\nok 33 ff8732226e6bdfc8fa48918c7be2f1b5\nok 34 ff8732226e6bdfc8fa48918c7be2f1b5\nok 35 ff8732226e6bdfc8fa48918c7be2f1b5\nok 36 ff8732226e6bdfc8fa48918c7be2f1b5\nok 37 ff8732226e6bdfc8fa48918c7be2f1b5\nok 38 ff8732226e6bdfc8fa48918c7be2f1b5\nok 39 ff8732226e6bdfc8fa48918c7be2f1b5\nok 40 ff8732226e6bdfc8fa48918c7be2f1b5\nok 41 ff8732226e6bdfc8fa48918c7be2f1b5\nok 42 ff8732226e6bdfc8fa48918c7be2f1b5\nok 43 ff8732226e6bdfc8fa48918c7be2f1b5\nok 44 ff8732226e6bdfc8fa48918c7be2f1b5\nok 45 ff8732226e6bdfc8fa48918c7be2f1b5\nok 46 ff8732226e6bdfc8fa48918c7be2f1b5\nok 47 ff8732226e6bdfc8fa48918c7be2f1b5\nok 48 ff8732226e6bdfc8fa48918c7be2f1b5\nok 49 ff8732226e6bdfc8fa48918c7be2f1b5\nok 50 ff8732226e6bdfc8fa48918c7be2f1b5\nok 51 ff8732226e6bdfc\n[...]\n5\nok 919 ff8732226e6bdfc8fa48918c7be2f1b5\nok 920 ff8732226e6bdfc8fa48918c7be2f1b5\nok 921 ff8732226e6bdfc8fa48918c7be2f1b5\nok 922 ff8732226e6bdfc8fa48918c7be2f1b5\nok 923 ff8732226e6bdfc8fa48918c7be2f1b5\nok 924 ff8732226e6bdfc8fa48918c7be2f1b5\nok 925 ff8732226e6bdfc8fa48918c7be2f1b5\nok 926 ff8732226e6bdfc8fa48918c7be2f1b5\nok 927 ff8732226e6bdfc8fa48918c7be2f1b5\nok 928 ff8732226e6bdfc8fa48918c7be2f1b5\nok 929 ff8732226e6bdfc8fa48918c7be2f1b5\nok 930 ff8732226e6bdfc8fa48918c7be2f1b5\nok 931 ff8732226e6bdfc8fa48918c7be2f1b5\nok 932 ff8732226e6bdfc8fa48918c7be2f1b5\nok 933 ff8732226e6bdfc8fa48918c7be2f1b5\nok 934 ff8732226e6bdfc8fa48918c7be2f1b5\nok 935 ff8732226e6bdfc8fa48918c7be2f1b5\nok 936 ff8732226e6bdfc8fa48918c7be2f1b5\nok 937 ff8732226e6bdfc8fa48918c7be2f1b5\nok 938 ff8732226e6bdfc8fa48918c7be2f1b5\nok 939 ff8732226e6bdfc8fa48918c7be2f1b5\nok 940 ff8732226e6bdfc8fa48918c7be2f1b5\nok 941 ff8732226e6bdfc8fa48918c7be2f1b5\nok 942 ff8732226e6bdfc8fa48918c7be2f1b5\nok 943 ff8732226e6bdfc8fa48918c7be2f1b5\nok 944 ff8732226e6bdfc8fa48918c7be2f1b5\nok 945 ff8732226e6bdfc8fa48918c7be2f1b5\nok 946 ff8732226e6bdfc8fa48918c7be2f1b5\nok 947 ff8732226e6bdfc8fa48918c7be2f1b5\nok 948 ff8732226e6bdfc8fa48918c7be2f1b5\nok 949 ff8732226e6bdfc8fa48918c7be2f1b5\nok 950 ff8732226e6bdfc8fa48918c7be2f1b5\nok 951 ff8732226e6bdfc8fa48918c7be2f1b5\nok 952 ff8732226e6bdfc8fa48918c7be2f1b5\nok 953 ff8732226e6bdfc8fa48918c7be2f1b5\nok 954 ff8732226e6bdfc8fa48918c7be2f1b5\nok 955 ff8732226e6bdfc8fa48918c7be2f1b5\nok 956 ff8732226e6bdfc8fa48918c7be2f1b5\nok 957 ff8732226e6bdfc8fa48918c7be2f1b5\nok 958 ff8732226e6bdfc8fa48918c7be2f1b5\nok 959 ff8732226e6bdfc8fa48918c7be2f1b5\nok 960 ff8732226e6bdfc8fa48918c7be2f1b5\nException in thread \"main\" java.lang.AssertionError: case 961: got List(5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 91), expected List(5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92)\n\tat Test$.check(Test.scala:7)\n\tat Test$Chunk0019$.run(Test.scala:2030)\n\tat Test$.main(Test.scala:2055)\n\tat Test.main(Test.scala)\n",
+   "ok": {
+    "printed": 961,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 962,
+   "kept": 962,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 962,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "7603427d9aee5b86",
+  "test_sha256": {
+   "Test.scala": "8bf1aea6d1c17ccda3c7db0debe409c3357a906f5d8f9395fb7969d3d5ae9c9d"
+  }
+ },
+ "cases": {
+  "total": 962,
+  "kept": 962,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "scalac",
+   "-J-Xmx2g",
+   "-J--sun-misc-unsafe-memory-access=allow",
+   "-d",
+   "test.jar",
+   "Solution.scala",
+   "Test.scala"
+  ]
+ ],
+ "run": [
+  "java",
+  "-Xmx2g",
+  "-Xss16m",
+  "-XX:+UseSerialGC",
+  "-XX:TieredStopAtLevel=1",
+  "-cp",
+  "test.jar:/opt/scala3/lib/scala3-library_3-3.3.9.jar:/opt/scala3/lib/scala-library-2.13.18.jar",
+  "Test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "d8a1735ec80aff74",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 21.724,
+   "run_seconds": 0.409,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 962,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

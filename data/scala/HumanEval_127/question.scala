@@ -1,0 +1,28 @@
+object Solution {
+
+  /** You are given two intervals, where each interval is a pair of integers.
+    * For example, interval = (start, end) = (1L, 2L).
+    *
+    * The given intervals are closed, which means that the interval (start, end)
+    * includes both start and end. For each given interval, it is assumed that
+    * its start is less than or equal to its end.
+    *
+    * Your task is to determine whether the length of the intersection of these
+    * two intervals is a prime number.
+    *
+    * For example, the intersection of the intervals (1L, 3L) and (2L, 4L) is
+    * (2L, 3L), whose length is 1, which is not a prime number.
+    *
+    * If the length of the intersection is a prime number, return "YES",
+    * otherwise return "NO". If the two intervals don't intersect, return "NO".
+    *
+    * Examples:
+    * {{{
+    * intersection((1L, 2L), (2L, 3L))    // "NO"
+    * intersection((-1L, 1L), (0L, 4L))   // "NO"
+    * intersection((-3L, -1L), (-5L, 5L)) // "YES"
+    * }}}
+    */
+  def intersection(interval1: (Long, Long), interval2: (Long, Long)): String =
+    ???
+}

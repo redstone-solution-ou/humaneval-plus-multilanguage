@@ -1,0 +1,46 @@
+local function show(value)
+  if type(value) == "string" then
+    return string.format("%q", value)
+  end
+  if type(value) ~= "table" then
+    return tostring(value)
+  end
+  local parts = {}
+  local n = #value
+  for i = 1, n do
+    parts[#parts + 1] = type(value[i]) == "table" and tostring(value[i]) or show(value[i])
+  end
+  for k, v in pairs(value) do
+    if not (math.type(k) == "integer" and k >= 1 and k <= n) then
+      parts[#parts + 1] = string.format("[%s] = %s", tostring(k), tostring(v))
+    end
+  end
+  return "{" .. table.concat(parts, ", ") .. "}"
+end
+
+local function same_list(result, expected)
+  if type(result) ~= "table" then
+    return false
+  end
+  local count = 0
+  for _ in pairs(result) do
+    count = count + 1
+  end
+  if count ~= #expected then
+    return false
+  end
+  for i = 1, #expected do
+    if result[i] ~= expected[i] then
+      return false
+    end
+  end
+  return true
+end
+
+local function check(c, planet1, planet2, expected)
+  local result = solution.bf(planet1, planet2)
+  if not same_list(result, expected) then
+    error(string.format("case %d: bf(%s, %s) returned %s, expected %s",
+      c, show(planet1), show(planet2), show(result), show(expected)))
+  end
+end

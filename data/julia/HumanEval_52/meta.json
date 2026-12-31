@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/52",
+ "language": "julia",
+ "entry_point": "below_threshold",
+ "question": "question.jl",
+ "solution": "solution.jl",
+ "first_solution": "adapter/first_solution.jl",
+ "valid": true,
+ "tests": [
+  "runtests.jl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.186,
+   "summary": {
+    "rendered": 425,
+    "chunks": 9,
+    "files": [
+     "runtests.jl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.309,
+   "run_seconds": 1.953,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 425,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.304,
+   "run_seconds": 2.324,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "ERROR: LoadError: not implemented\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] below_threshold(numbers::Vector{Int64}, threshold::Int64)\n   @ Main ~/job/question/solution.jl:17\n [3] check(c::Int64, numbers::Vector{Int64}, threshold::Int64, expected::Bool)\n   @ Main ~/job/question/runtests.jl:5\n [4] chunk_0000()\n   @ Main ~/job/question/runtests.jl:13\n [5] top-level scope\n   @ ~/job/question/runtests.jl:889\n [6] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [8] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/question/runtests.jl:889\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 425,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 424,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 425,
+     "chunks": 9,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.33,
+   "run_seconds": 3.837,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 424,
+   "failed_cases": [
+    424
+   ],
+   "failure_text": "ERROR: LoadError: case 424: below_threshold([10000000, 9000000, 7999999, 2000, 6000000, 2000000], 10000001) returned true, expected false\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, numbers::Vector{Int64}, threshold::Int64, expected::Bool)\n   @ Main ~/job/changed/runtests.jl:7\n [3] chunk_0008()\n   @ Main ~/job/changed/runtests.jl:885\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:897\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:897\nok 0 5bce18ba0f1f7825915b8a88ec416604\nok 1 5bce18ba0f1f7825915b8a88ec416604\nok 2 5bce18ba0f1f7825915b8a88ec416604\nok 3 5bce18ba0f1f7825915b8a88ec416604\nok 4 5bce18ba0f1f7825915b8a88ec416604\nok 5 5bce18ba0f1f7825915b8a88ec416604\nok 6 5bce18ba0f1f7825915b8a88ec416604\nok 7 5bce18ba0f1f7825915b8a88ec416604\nok 8 5bce18ba0f1f7825915b8a88ec416604\nok 9 5bce18ba0f1f7825915b8a88ec416604\nok 10 5bce18ba0f1f7825915b8a88ec416604\nok 11 5bce18ba0f1f7825915b8a88ec416604\nok 12 5bce18ba0f1f7825915b8a88ec416604\nok 13 5bce18ba0f1f7825915b8a88ec416604\nok 14 5bce18ba0f1f7825915b8a88ec416604\nok 15 5bce18ba0f1f7825915b8a88ec416604\nok 16 5bce18ba0f1f7825915b8a88ec416604\nok 17 5bce18ba0f1f7825915b8a88ec416604\nok 18 5bce18ba0f1f7825915b8a88ec416604\nok 19 5bce18ba0f1f7825915b8a88ec416604\nok 20 5bce18ba0f1f7825915b8a88ec416604\nok 21 5bce18ba0f1f7825915b8a88ec416604\nok 22 5bce18ba0f1f7825915b8a88ec416604\nok 23 5bce18ba0f1f7825915b8a88ec416604\nok 24 5bce18ba0f1f7825915b8a88ec416604\nok 25 5bce18ba0f1f7825915b8a88ec416604\nok 26 5bce18ba0f1f7825915b8a88ec416604\nok 27 5bce18ba0f1f7825915b8a88ec416604\nok 28 5bce18ba0f1f7825915b8a88ec416604\nok 29 5bce18ba0f1f7825915b8a88ec416604\nok 30 5bce18ba0f1f7825915b8a88ec416604\nok 31 5bce18ba0f1f7825915b8a88ec416604\nok 32 5bce18ba0f1f7825915b8a88ec416604\nok 33 5bce18ba0f1f7825915b8a88ec416604\nok 34 5bce18ba0f1f7825915b8a88ec416604\nok 35 5bce18ba0f1f7825915b8a88ec416604\nok 36 5bce18ba0f1f7825915b8a88ec416604\nok 37 5bce18ba0f1f7825915b8a88ec416604\nok 38 5bce18ba0f1f7825915b8a88ec416604\nok 39 5bce18ba0f1f7825915b8a88ec416604\nok 40 5bce18ba0f1f7825915b8a88ec416604\nok 41 5bce18ba0f1f7825915b8a88ec416604\nok 42 5bce18ba0f1f7825915b8a88ec416604\nok 43 5bce18ba0f1f7825915b8a88ec416604\nok 44 5bce18ba0f1f7825915b8a88ec416604\nok 45 5bce18ba0f1f7825915b8a88ec416604\nok 46 5bce18ba0f1f7825915b8a88ec416604\nok 47 5bce18ba0f1f7825915b8a88ec416604\nok 48 5bce18ba0f1f7825915b8a88ec416604\nok 49 5bce18ba0f1f7825915b8a88ec416604\nok 50 5bce18ba0f1f7825915b8a88ec416604\nok 51 5bce18ba0f1f7825915b8a88ec416604\nok 52 5bce18ba0f1f7825915b8a88ec416604\nok 53 5bce18ba0f1f7825915b8a88ec416604\nok 54 5bce18ba0f1f7825915b8a88ec416604\nok 55 5bce18ba0f1f7825915b8a88ec416604\nok 56 5bce18ba0f1f7825915b8a88ec416604\nok 57 5bce18ba0f1f7825915b8a88ec416604\nok 58 5bce18ba0f1f7825915b8a88ec416604\nok 59 5bce18ba0f1f7825915b8a88ec416604\nok 60 5bce18b",
+   "failed_step": "run",
+   "output": "ERROR: LoadError: case 424: below_threshold([10000000, 9000000, 7999999, 2000, 6000000, 2000000], 10000001) returned true, expected false\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, numbers::Vector{Int64}, threshold::Int64, expected::Bool)\n   @ Main ~/job/changed/runtests.jl:7\n [3] chunk_0008()\n   @ Main ~/job/changed/runtests.jl:885\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:897\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:897\nok 0 5bce18ba0f1f7825915b8a88ec416604\nok 1 5bce18ba0f1f7825915b8a88ec416604\nok 2 5bce18ba0f1f7825915b8a88ec416604\nok 3 5bce18ba0f1f7825915b8a88ec416604\nok 4 5bce18ba0f1f7825915b8a88ec416604\nok 5 5bce18ba0f1f7825915b8a88ec416604\nok 6 5bce18ba0f1f7825915b8a88ec416604\nok 7 5bce18ba0f1f7825915b8a88ec416604\nok 8 5bce18ba0f1f7825915b8a88ec416604\nok 9 5bce18ba0f1f7825915b8a88ec416604\nok 10 5bce18ba0f1f7825915b8a88ec416604\nok 11 5bce18ba0f1f7825915b8a88ec416604\nok 12 5bce18ba0f1f7825915b8a88ec416604\nok 13 5bce18ba0f1f7825915b8a88ec416604\nok 14 5bce18ba0f1f7825915b8a88ec416604\nok 15 5bce18ba0f1f7825915b8a88ec416604\nok 16 5bce18ba0f1f7825915b8a88ec416604\nok 17 5bce18ba0f1f7825915b8a88ec416604\nok 18 5bce18ba0f1f7825915b8a88ec416604\nok 19 5bce18ba0f1f7825915b8a88ec416604\nok 20 5bce18ba0f1f7825915b8a88ec416604\nok 21 5bce18ba0f1f7825915b8a88ec416604\nok 22 5bce18ba0f1f7825915b8a88ec416604\nok 23 5bce18ba0f1f7825915b8a88ec416604\nok 24 5bce18ba0f1f7825915b8a88ec416604\nok 25 5bce18ba0f1f7825915b8a88ec416604\nok 26 5bce18ba0f1f7825915b8a88ec416604\nok 27 5bce18ba0f1f7825915b8a88ec416604\nok 28 5bce18ba0f1f7825915b8a88ec416604\nok 29 5bce18ba0f1f7825915b8a88ec416604\nok 30 5bce18ba0f1f7825915b8a88ec416604\nok 31 5bce18ba0f1f7825915b8a88ec416604\nok 32 5bce18ba0f1f7825915b8a88ec416604\nok 33 5bce18ba0f1f7825915b8a88ec416604\nok 34 5bce18ba0f1f7825915b8\n[...]\nok 374 5bce18ba0f1f7825915b8a88ec416604\nok 375 5bce18ba0f1f7825915b8a88ec416604\nok 376 5bce18ba0f1f7825915b8a88ec416604\nok 377 5bce18ba0f1f7825915b8a88ec416604\nok 378 5bce18ba0f1f7825915b8a88ec416604\nok 379 5bce18ba0f1f7825915b8a88ec416604\nok 380 5bce18ba0f1f7825915b8a88ec416604\nok 381 5bce18ba0f1f7825915b8a88ec416604\nok 382 5bce18ba0f1f7825915b8a88ec416604\nok 383 5bce18ba0f1f7825915b8a88ec416604\nok 384 5bce18ba0f1f7825915b8a88ec416604\nok 385 5bce18ba0f1f7825915b8a88ec416604\nok 386 5bce18ba0f1f7825915b8a88ec416604\nok 387 5bce18ba0f1f7825915b8a88ec416604\nok 388 5bce18ba0f1f7825915b8a88ec416604\nok 389 5bce18ba0f1f7825915b8a88ec416604\nok 390 5bce18ba0f1f7825915b8a88ec416604\nok 391 5bce18ba0f1f7825915b8a88ec416604\nok 392 5bce18ba0f1f7825915b8a88ec416604\nok 393 5bce18ba0f1f7825915b8a88ec416604\nok 394 5bce18ba0f1f7825915b8a88ec416604\nok 395 5bce18ba0f1f7825915b8a88ec416604\nok 396 5bce18ba0f1f7825915b8a88ec416604\nok 397 5bce18ba0f1f7825915b8a88ec416604\nok 398 5bce18ba0f1f7825915b8a88ec416604\nok 399 5bce18ba0f1f7825915b8a88ec416604\nok 400 5bce18ba0f1f7825915b8a88ec416604\nok 401 5bce18ba0f1f7825915b8a88ec416604\nok 402 5bce18ba0f1f7825915b8a88ec416604\nok 403 5bce18ba0f1f7825915b8a88ec416604\nok 404 5bce18ba0f1f7825915b8a88ec416604\nok 405 5bce18ba0f1f7825915b8a88ec416604\nok 406 5bce18ba0f1f7825915b8a88ec416604\nok 407 5bce18ba0f1f7825915b8a88ec416604\nok 408 5bce18ba0f1f7825915b8a88ec416604\nok 409 5bce18ba0f1f7825915b8a88ec416604\nok 410 5bce18ba0f1f7825915b8a88ec416604\nok 411 5bce18ba0f1f7825915b8a88ec416604\nok 412 5bce18ba0f1f7825915b8a88ec416604\nok 413 5bce18ba0f1f7825915b8a88ec416604\nok 414 5bce18ba0f1f7825915b8a88ec416604\nok 415 5bce18ba0f1f7825915b8a88ec416604\nok 416 5bce18ba0f1f7825915b8a88ec416604\nok 417 5bce18ba0f1f7825915b8a88ec416604\nok 418 5bce18ba0f1f7825915b8a88ec416604\nok 419 5bce18ba0f1f7825915b8a88ec416604\nok 420 5bce18ba0f1f7825915b8a88ec416604\nok 421 5bce18ba0f1f7825915b8a88ec416604\nok 422 5bce18ba0f1f7825915b8a88ec416604\nok 423 5bce18ba0f1f7825915b8a88ec416604\n",
+   "ok": {
+    "printed": 424,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 425,
+   "kept": 425,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 425,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "6205f5d0a6cb8b8e",
+  "test_sha256": {
+   "runtests.jl": "7ab9390c152bb882244448dd976dcce39ed5518cde71f9af0a206b0698443e94"
+  }
+ },
+ "cases": {
+  "total": 425,
+  "kept": 425,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "julia",
+   "--startup-file=no",
+   "--history-file=no",
+   "-e",
+   "include(\"solution.jl\")"
+  ]
+ ],
+ "run": [
+  "julia",
+  "--startup-file=no",
+  "--history-file=no",
+  "runtests.jl"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "284bb533a58760a7",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.473,
+   "run_seconds": 2.391,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 425,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

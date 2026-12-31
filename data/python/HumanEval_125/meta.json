@@ -1,0 +1,226 @@
+{
+ "task_id": "HumanEval/125",
+ "language": "python",
+ "entry_point": "split_words",
+ "question": "question.py",
+ "solution": "solution.py",
+ "first_solution": "adapter/first_solution.py",
+ "valid": true,
+ "tests": [
+  "test_solution.py"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.137,
+   "summary": {
+    "rendered": 811,
+    "chunks": 17,
+    "files": [
+     "test_solution.py"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.07,
+   "run_seconds": 0.108,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.07,
+   "run_seconds": 0.106,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "EEEEEEEEEEEEEEEEE\n======================================================================\nERROR: test_0000 (__main__.TestSolution.test_0000)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 53, in test_0000\n    check(0, ['Hello world!'], ['Hello', 'world!'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 12, in split_words\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0001 (__main__.TestSolution.test_0001)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 155, in test_0001\n    check(50, ['Heab cd deglled 1234'], ['Heab', 'cd', 'deglled', '1234'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 12, in split_words\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0002 (__main__.TestSolution.test_0002)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 257, in test_0002\n    check(100, ['A normal sentence with whitespaces and no commas'], ['A', 'normal', 'sentence', 'with', 'whitespaces', 'and', 'no', 'commas'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 12, in s\n[...]\nIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 12, in split_words\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0015 (__main__.TestSolution.test_0015)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 1583, in test_0015\n    check(750, ['ss4pa45,67890'], ['ss4pa45', '67890'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 12, in split_words\n    raise NotImplementedError\nNotImplementedError\n\n======================================================================\nERROR: test_0016 (__main__.TestSolution.test_0016)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/question/test_solution.py\", line 1685, in test_0016\n    check(800, ['A mix of spaces and commas a,like this,should sTesting Jhmlerror handling when Nod as the input parametterspa45,67spsos,890'], ['A', 'mix', 'of', 'spaces', 'and', 'commas', 'a,like', 'this,should', 'sTesting', 'Jhmlerror', 'handling', 'when', 'Nod', 'as', 'the', 'input', 'parametterspa45,67spsos,890'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/question/test_solution.py\", line 39, in check\n    out = CANDIDATE(*args)\n  File \"/tmp/job/question/solution.py\", line 12, in split_words\n    raise NotImplementedError\nNotImplementedError\n\n----------------------------------------------------------------------\nRan 17 tests in 0.006s\n\nFAILED (errors=17)\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 811,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 810,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.125,
+    "summary": {
+     "rendered": 811,
+     "chunks": 17,
+     "files": [
+      "test_solution.py"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.068,
+   "run_seconds": 0.137,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 810,
+   "failed_cases": [
+    810
+   ],
+   "failure_text": "AssertionError: case 810: got ['dThis', 'text', 'contains', 'no', 'whitespaces', 'but', 'has', 'commas,a', 'period,', 'and', 'odd-oretters', 'such', 'as', 'Testing', 'error', 'handling', 'when', 'None', 'is', 'passed', 'asameterbd,', 'fhhjrtvxz'], expected ['dThis', 'text', 'contains', 'no', 'whitespaces', 'but', 'has', 'commas,a', 'period,', 'and', 'odd-oretters', 'such', 'as', 'Testing', 'error', 'handling', 'when', 'None', 'is', 'passed', 'asameterbd,', 'fhhjrtvxzx']\n\n----------------------------------------------------------------------\nRan 17 tests in 0.006s\n\nFAILED (failures=1)\nok 0 16b8185c3af2969384974816ff454ebe\nok 1 16b8185c3af2969384974816ff454ebe\nok 2 16b8185c3af2969384974816ff454ebe\nok 3 16b8185c3af2969384974816ff454ebe\nok 4 16b8185c3af2969384974816ff454ebe\nok 5 16b8185c3af2969384974816ff454ebe\nok 6 16b8185c3af2969384974816ff454ebe\nok 7 16b8185c3af2969384974816ff454ebe\nok 8 16b8185c3af2969384974816ff454ebe\nok 9 16b8185c3af2969384974816ff454ebe\nok 10 16b8185c3af2969384974816ff454ebe\nok 11 16b8185c3af2969384974816ff454ebe\nok 12 16b8185c3af2969384974816ff454ebe\nok 13 16b8185c3af2969384974816ff454ebe\nok 14 16b8185c3af2969384974816ff454ebe\nok 15 16b8185c3af2969384974816ff454ebe\nok 16 16b8185c3af2969384974816ff454ebe\nok 17 16b8185c3af2969384974816ff454ebe\nok 18 16b8185c3af2969384974816ff454ebe\nok 19 16b8185c3af2969384974816ff454ebe\nok 20 16b8185c3af2969384974816ff454ebe\nok 21 16b8185c3af2969384974816ff454ebe\nok 22 16b8185c3af2969384974816ff454ebe\nok 23 16b8185c3af2969384974816ff454ebe\nok 24 16b8185c3af2969384974816ff454ebe\nok 25 16b8185c3af2969384974816ff454ebe\nok 26 16b8185c3af2969384974816ff454ebe\nok 27 16b8185c3af2969384974816ff454ebe\nok 28 16b8185c3af2969384974816ff454ebe\nok 29 16b8185c3af2969384974816ff454ebe\nok 30 16b8185c3af2969384974816ff454ebe\nok 31 16b8185c3af2969384974816ff454ebe\nok 32 16b8185c3af2969384974816ff454ebe\nok 33 16b8185c3af2969384974816ff454ebe\nok 34 16b8185c3af2969384974816ff454ebe\nok 35 16b8185c3af2969384974816ff454ebe\nok 36 16b8185c3af2969384974816ff454ebe\nok 37 16b8185c3af2969384974816ff454ebe\nok 38 16b8185c3af2969384974816ff454ebe\nok 39 16b8185c3af2969384974816ff454ebe\nok 40 16b8185c3af2969384974816ff454ebe\nok 41 16b8185c3af2969384974816ff454ebe\nok 42 16b8185c3af2969384974816ff454ebe\nok 43 16b8185c3af2969384974816ff454ebe\nok 44 16b8185c3af2969384974816ff454ebe\nok 45 16b8185c3af2969384974816ff454ebe\nok 46 16b8185c3af2969384974816ff454ebe\nok 47 16b8185c3af2969384974816ff454ebe\nok 48 16b8185c3af2969384974816ff454ebe\nok 49 16b8185c3af2969384974816ff454ebe\nok 50 16b8185c3af2969384974816ff454ebe\nok 51 16b8185c3af2969384974816ff454ebe\nok 52 16b8185c3af2969384974816ff454ebe\nok 53 16b8185c3af2969384974816ff454ebe\nok 54 16b8185c3af2969384974816ff454ebe\nok 55 16b8185c3af2969384974816ff454ebe\nok 56 16b8185c3af2969384974816ff454ebe\nok 57 16b8185c3af2969384974816ff454ebe\nok 58 16b8185c3af2969384974816ff454ebe\nok 59 16b8185c3af2969384974816ff454ebe\nok 60 16b8185c3af2969384974816ff454ebe\nok 61 16b8185c3af2969384974816ff454ebe\no",
+   "failed_step": "run",
+   "output": "................F\n======================================================================\nFAIL: test_0016 (__main__.TestSolution.test_0016)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/changed/test_solution.py\", line 1705, in test_0016\n    check(810, ['dThis text contains no whitespaces but has  commas,a period, and  odd-oretters such as Testing error handling when None is passed asameterbd, fhhjrtvxz'], ['dThis', 'text', 'contains', 'no', 'whitespaces', 'but', 'has', 'commas,a', 'period,', 'and', 'odd-oretters', 'such', 'as', 'Testing', 'error', 'handling', 'when', 'None', 'is', 'passed', 'asameterbd,', 'fhhjrtvxzx'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/changed/test_solution.py\", line 48, in check\n    raise AssertionError(f\"case {case}: got {out!r}, expected {expected!r}\")\nAssertionError: case 810: got ['dThis', 'text', 'contains', 'no', 'whitespaces', 'but', 'has', 'commas,a', 'period,', 'and', 'odd-oretters', 'such', 'as', 'Testing', 'error', 'handling', 'when', 'None', 'is', 'passed', 'asameterbd,', 'fhhjrtvxz'], expected ['dThis', 'text', 'contains', 'no', 'whitespaces', 'but', 'has', 'commas,a', 'period,', 'and', 'odd-oretters', 'such', 'as', 'Testing', 'error', 'handling', 'when', 'None', 'is', 'passed', 'asameterbd,', 'fhhjrtvxzx']\n\n----------------------------------------------------------------------\nRan 17 tests in 0.006s\n\nFAILED (failures=1)\nok 0 16b8185c3af2969384974816ff454ebe\nok 1 16b8185c3af2969384974816ff454ebe\nok 2 16b8185c3af2969384974816ff454ebe\nok 3 16b8185c3af2969384974816ff454ebe\nok 4 16b8185c3af2969384\n[...]\nok 760 16b8185c3af2969384974816ff454ebe\nok 761 16b8185c3af2969384974816ff454ebe\nok 762 16b8185c3af2969384974816ff454ebe\nok 763 16b8185c3af2969384974816ff454ebe\nok 764 16b8185c3af2969384974816ff454ebe\nok 765 16b8185c3af2969384974816ff454ebe\nok 766 16b8185c3af2969384974816ff454ebe\nok 767 16b8185c3af2969384974816ff454ebe\nok 768 16b8185c3af2969384974816ff454ebe\nok 769 16b8185c3af2969384974816ff454ebe\nok 770 16b8185c3af2969384974816ff454ebe\nok 771 16b8185c3af2969384974816ff454ebe\nok 772 16b8185c3af2969384974816ff454ebe\nok 773 16b8185c3af2969384974816ff454ebe\nok 774 16b8185c3af2969384974816ff454ebe\nok 775 16b8185c3af2969384974816ff454ebe\nok 776 16b8185c3af2969384974816ff454ebe\nok 777 16b8185c3af2969384974816ff454ebe\nok 778 16b8185c3af2969384974816ff454ebe\nok 779 16b8185c3af2969384974816ff454ebe\nok 780 16b8185c3af2969384974816ff454ebe\nok 781 16b8185c3af2969384974816ff454ebe\nok 782 16b8185c3af2969384974816ff454ebe\nok 783 16b8185c3af2969384974816ff454ebe\nok 784 16b8185c3af2969384974816ff454ebe\nok 785 16b8185c3af2969384974816ff454ebe\nok 786 16b8185c3af2969384974816ff454ebe\nok 787 16b8185c3af2969384974816ff454ebe\nok 788 16b8185c3af2969384974816ff454ebe\nok 789 16b8185c3af2969384974816ff454ebe\nok 790 16b8185c3af2969384974816ff454ebe\nok 791 16b8185c3af2969384974816ff454ebe\nok 792 16b8185c3af2969384974816ff454ebe\nok 793 16b8185c3af2969384974816ff454ebe\nok 794 16b8185c3af2969384974816ff454ebe\nok 795 16b8185c3af2969384974816ff454ebe\nok 796 16b8185c3af2969384974816ff454ebe\nok 797 16b8185c3af2969384974816ff454ebe\nok 798 16b8185c3af2969384974816ff454ebe\nok 799 16b8185c3af2969384974816ff454ebe\nok 800 16b8185c3af2969384974816ff454ebe\nok 801 16b8185c3af2969384974816ff454ebe\nok 802 16b8185c3af2969384974816ff454ebe\nok 803 16b8185c3af2969384974816ff454ebe\nok 804 16b8185c3af2969384974816ff454ebe\nok 805 16b8185c3af2969384974816ff454ebe\nok 806 16b8185c3af2969384974816ff454ebe\nok 807 16b8185c3af2969384974816ff454ebe\nok 808 16b8185c3af2969384974816ff454ebe\nok 809 16b8185c3af2969384974816ff454ebe\n",
+   "ok": {
+    "printed": 810,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": null,
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 811,
+   "kept": 811,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 811,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "62a23218009d9ac9",
+  "test_sha256": {
+   "test_solution.py": "75cf794e962b6222bd8bd927f6892c6ea5f70e91f50f0c57ff9637e251ac4450"
+  }
+ },
+ "cases": {
+  "total": 811,
+  "kept": 811,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "python3",
+   "-m",
+   "py_compile",
+   "solution.py"
+  ]
+ ],
+ "run": [
+  "python3",
+  "-E",
+  "-s",
+  "-B",
+  "test_solution.py"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": false,
+  "final_inputs": "4a98752805cd0ac5",
+  "final_result": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.121,
+   "run_seconds": 0.143,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 126,
+   "failed_cases": [
+    126,
+    678
+   ],
+   "failure_text": "AssertionError: case 126: got ['as', 'words', '', 'a'], expected ['as', 'words', 'a']\n\n======================================================================\nFAIL: test_0013 (__main__.TestSolution.test_0013)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/candidate/test_solution.py\", line 1435, in test_0013\n    check(678, ['sspsa45,,467890'], ['sspsa45', '467890'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/candidate/test_solution.py\", line 48, in check\n    raise AssertionError(f\"case {case}: got {out!r}, expected {expected!r}\")\nAssertionError: case 678: got ['sspsa45', '', '467890'], expected ['sspsa45', '467890']\n\n----------------------------------------------------------------------\nRan 17 tests in 0.005s\n\nFAILED (failures=2)\nok 0 9be2968b0fa75189dda69fd2c70b14a5\nok 1 9be2968b0fa75189dda69fd2c70b14a5\nok 2 9be2968b0fa75189dda69fd2c70b14a5\nok 3 9be2968b0fa75189dda69fd2c70b14a5\nok 4 9be2968b0fa75189dda69fd2c70b14a5\nok 5 9be2968b0fa75189dda69fd2c70b14a5\nok 6 9be2968b0fa75189dda69fd2c70b14a5\nok 7 9be2968b0fa75189dda69fd2c70b14a5\nok 8 9be2968b0fa75189dda69fd2c70b14a5\nok 9 9be2968b0fa75189dda69fd2c70b14a5\nok 10 9be2968b0fa75189dda69fd2c70b14a5\nok 11 9be2968b0fa75189dda69fd2c70b14a5\nok 12 9be2968b0fa75189dda69fd2c70b14a5\nok 13 9be2968b0fa75189dda69fd2c70b14a5\nok 14 9be2968b0fa75189dda69fd2c70b14a5\nok 15 9be2968b0fa75189dda69fd2c70b14a5\nok 16 9be2968b0fa75189dda69fd2c70b14a5\nok 17 9be2968b0fa75189dda69fd2c70b14a5\nok 18 9be2968b0fa75189dda69fd2c70b14a5\nok 19 9be2968b0fa75189dda69fd2c70b14a5\nok 20 9be2968b0fa75189dda69fd2c70b14a5\nok 21 9be2968b0fa75189dda69fd2c70b14a5\nok 22 9be2968b0fa75189dda69fd2c70b14a5\nok 23 9be2968b0fa75189dda69fd2c70b14a5\nok 24 9be2968b0fa75189dda69fd2c70b14a5\nok 25 9be2968b0fa75189dda69fd2c70b14a5\nok 26 9be2968b0fa75189dda69fd2c70b14a5\nok 27 9be2968b0fa75189dda69fd2c70b14a5\nok 28 9be2968b0fa75189dda69fd2c70b14a5\nok 29 9be2968b0fa75189dda69fd2c70b14a5\nok 30 9be2968b0fa75189dda69fd2c70b14a5\nok 31 9be2968b0fa75189dda69fd2c70b14a5\nok 32 9be2968b0fa75189dda69fd2c70b14a5\nok 33 9be2968b0fa75189dda69fd2c70b14a5\nok 34 9be2968b0fa75189dda69fd2c70b14a5\nok 35 9be2968b0fa75189dda69fd2c70b14a5\nok 36 9be2968b0fa75189dda69fd2c70b14a5\nok 37 9be2968b0fa75189dda69fd2c70b14a5\nok 38 9be2968b0fa75189dda69fd2c70b14a5\nok 39 9be2968b0fa75189dda69fd2c70b14a5\nok 40 9be2968b0fa75189dda69fd2c70b14a5\nok 41 9be2968b0fa75189dda69fd2c70b14a5\nok 42 9be2968b0fa75189dda69fd2c70b14a5\nok 43 9be2968b0fa75189dda69fd2c70b14a5\nok 44 9be2968b0fa75189dda69fd2c70b14a5\nok 45 9be2968b0fa75189dda69fd2c70b14a5\nok 46 9be2968b0fa75189dda69fd2c70b14a5\nok 47 9be2968b0fa75189dda69fd2c70b14a5\nok 48 9be2968b0fa75189dda69fd2c70b14a5\nok 49 9be2968b0fa75189dda69fd2c70b14a5\nok 50 9be2968b0fa75189dda69fd2c70b14a5\nok 51 9be2968b0fa75189dda69fd2c70b14a5\nok 52 9be2968b0fa75189dda69fd2c70b14a5\nok 53 9be2968b0fa75189dda69fd2c70b14a5\nok 54 9be2968b0fa75189dda69fd2c70b14a5\nok 55 9be2968b0fa7",
+   "failed_step": "run",
+   "output": "..F..........F...\n======================================================================\nFAIL: test_0002 (__main__.TestSolution.test_0002)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/candidate/test_solution.py\", line 309, in test_0002\n    check(126, ['as,words,,a'], ['as', 'words', 'a'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/candidate/test_solution.py\", line 48, in check\n    raise AssertionError(f\"case {case}: got {out!r}, expected {expected!r}\")\nAssertionError: case 126: got ['as', 'words', '', 'a'], expected ['as', 'words', 'a']\n\n======================================================================\nFAIL: test_0013 (__main__.TestSolution.test_0013)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/job/candidate/test_solution.py\", line 1435, in test_0013\n    check(678, ['sspsa45,,467890'], ['sspsa45', '467890'])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/job/candidate/test_solution.py\", line 48, in check\n    raise AssertionError(f\"case {case}: got {out!r}, expected {expected!r}\")\nAssertionError: case 678: got ['sspsa45', '', '467890'], expected ['sspsa45', '467890']\n\n----------------------------------------------------------------------\nRan 17 tests in 0.005s\n\nFAILED (failures=2)\nok 0 9be2968b0fa75189dda69fd2c70b14a5\nok 1 9be2968b0fa75189dda69fd2c70b14a5\nok 2 9be2968b0fa75189dda69fd2c70b14a5\nok 3 9be2968b0fa75189dda69fd2c70b14a5\nok 4 9be2968b0fa75189dda69fd2c70b14a5\nok 5 9be2968b0fa75189dda69fd2c70b14a5\nok 6 9be2968b0fa75189dda69fd2c70b14a5\nok 7 9be2968b0fa75189dda69fd2c70b14a5\nok 8 9be2968b0fa75189dda69fd2c70b14a5\nok 9 9be2968b0fa75189dda69fd2c70b14a5\nok 10 9be2968b0fa75189dda69fd2c70b14a5\nok 11 9be2968b0fa75189dda69fd2c70b14a5\nok 12 9be2968b0fa75189dda69fd2c70b14a5\nok 13 9be2968b0fa75189dda69fd2c70b14a5\nok 14 9be2968b0fa75189dda69fd2c70b14a5\nok 15 9be2968b0\n[...]\nok 761 9be2968b0fa75189dda69fd2c70b14a5\nok 762 9be2968b0fa75189dda69fd2c70b14a5\nok 763 9be2968b0fa75189dda69fd2c70b14a5\nok 764 9be2968b0fa75189dda69fd2c70b14a5\nok 765 9be2968b0fa75189dda69fd2c70b14a5\nok 766 9be2968b0fa75189dda69fd2c70b14a5\nok 767 9be2968b0fa75189dda69fd2c70b14a5\nok 768 9be2968b0fa75189dda69fd2c70b14a5\nok 769 9be2968b0fa75189dda69fd2c70b14a5\nok 770 9be2968b0fa75189dda69fd2c70b14a5\nok 771 9be2968b0fa75189dda69fd2c70b14a5\nok 772 9be2968b0fa75189dda69fd2c70b14a5\nok 773 9be2968b0fa75189dda69fd2c70b14a5\nok 774 9be2968b0fa75189dda69fd2c70b14a5\nok 775 9be2968b0fa75189dda69fd2c70b14a5\nok 776 9be2968b0fa75189dda69fd2c70b14a5\nok 777 9be2968b0fa75189dda69fd2c70b14a5\nok 778 9be2968b0fa75189dda69fd2c70b14a5\nok 779 9be2968b0fa75189dda69fd2c70b14a5\nok 780 9be2968b0fa75189dda69fd2c70b14a5\nok 781 9be2968b0fa75189dda69fd2c70b14a5\nok 782 9be2968b0fa75189dda69fd2c70b14a5\nok 783 9be2968b0fa75189dda69fd2c70b14a5\nok 784 9be2968b0fa75189dda69fd2c70b14a5\nok 785 9be2968b0fa75189dda69fd2c70b14a5\nok 786 9be2968b0fa75189dda69fd2c70b14a5\nok 787 9be2968b0fa75189dda69fd2c70b14a5\nok 788 9be2968b0fa75189dda69fd2c70b14a5\nok 789 9be2968b0fa75189dda69fd2c70b14a5\nok 790 9be2968b0fa75189dda69fd2c70b14a5\nok 791 9be2968b0fa75189dda69fd2c70b14a5\nok 792 9be2968b0fa75189dda69fd2c70b14a5\nok 793 9be2968b0fa75189dda69fd2c70b14a5\nok 794 9be2968b0fa75189dda69fd2c70b14a5\nok 795 9be2968b0fa75189dda69fd2c70b14a5\nok 796 9be2968b0fa75189dda69fd2c70b14a5\nok 797 9be2968b0fa75189dda69fd2c70b14a5\nok 798 9be2968b0fa75189dda69fd2c70b14a5\nok 799 9be2968b0fa75189dda69fd2c70b14a5\nok 800 9be2968b0fa75189dda69fd2c70b14a5\nok 801 9be2968b0fa75189dda69fd2c70b14a5\nok 802 9be2968b0fa75189dda69fd2c70b14a5\nok 803 9be2968b0fa75189dda69fd2c70b14a5\nok 804 9be2968b0fa75189dda69fd2c70b14a5\nok 805 9be2968b0fa75189dda69fd2c70b14a5\nok 806 9be2968b0fa75189dda69fd2c70b14a5\nok 807 9be2968b0fa75189dda69fd2c70b14a5\nok 808 9be2968b0fa75189dda69fd2c70b14a5\nok 809 9be2968b0fa75189dda69fd2c70b14a5\nok 810 9be2968b0fa75189dda69fd2c70b14a5\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 765,
+    "missing": [
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135
+    ],
+    "missing_count": 46,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The split on commas kept the empty words between consecutive commas; the solution now drops them, as the whitespace split does.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:22:44+00:00"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+def render(case, args, expected) -> str:
+    return f"check({L.num(case)}, {L.str(args[0])}, {L.str(expected)})"

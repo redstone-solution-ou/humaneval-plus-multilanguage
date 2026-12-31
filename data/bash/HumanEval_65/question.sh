@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+# Usage: circular_shift X SHIFT
+#
+# Circular shift the digits of the integer X: shift the digits right by SHIFT
+# places and write the resulting string of digits to stdout.
+# If SHIFT > number of digits, write the digits reversed.
+#
+# X and SHIFT are non-negative integers. Leading zeros in the result are kept.
+#
+# Examples:
+#   $ circular_shift 12 1
+#   21
+#   $ circular_shift 12 2
+#   12
+circular_shift() {
+  echo "not implemented" >&2; return 1
+}

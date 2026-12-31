@@ -1,0 +1,262 @@
+{
+ "task_id": "HumanEval/34",
+ "language": "rust",
+ "entry_point": "unique",
+ "question": "question.rs",
+ "solution": "solution.rs",
+ "first_solution": "adapter/first_solution.rs",
+ "valid": true,
+ "tests": [
+  "main.rs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.123,
+   "summary": {
+    "rendered": 348,
+    "chunks": 7,
+    "files": [
+     "main.rs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.011,
+   "run_seconds": 0.01,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 348,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.712,
+   "run_seconds": 0.019,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "\nrunning 7 tests\n\nthread 'tests::chunk_0000' (48) panicked at solution.rs:9:5:\nnot yet implemented\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\ntests::chunk_0000 --- FAILED\n\nthread 'tests::chunk_0001' (49) panicked at solution.rs:9:5:\nnot yet implemented\ntests::chunk_0001 --- FAILED\n\nthread 'tests::chunk_0002' (50) panicked at solution.rs:9:5:\nnot yet implemented\ntests::chunk_0002 --- FAILED\n\nthread 'tests::chunk_0003' (51) panicked at solution.rs:9:5:\nnot yet implemented\ntests::chunk_0003 --- FAILED\n\nthread 'tests::chunk_0004' (52) panicked at solution.rs:9:5:\nnot yet implemented\ntests::chunk_0004 --- FAILED\n\nthread 'tests::chunk_0005' (53) panicked at solution.rs:9:5:\nnot yet implemented\ntests::chunk_0005 --- FAILED\n\nthread 'tests::chunk_0006' (54) panicked at solution.rs:9:5:\nnot yet implemented\ntests::chunk_0006 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0000\n    tests::chunk_0001\n    tests::chunk_0002\n    tests::chunk_0003\n    tests::chunk_0004\n    tests::chunk_0005\n    tests::chunk_0006\n\ntest result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     11,
+     12
+    ],
+    "missing_count": 348,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 898,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.125,
+    "summary": {
+     "rendered": 348,
+     "chunks": 7,
+     "files": [
+      "main.rs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.938,
+   "run_seconds": 0.015,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 898,
+   "failed_cases": [
+    898
+   ],
+   "failure_text": "assertion `left == right` failed: case 898:\n  left: [-1, 1, 2, 3, 4, 5, 6, 7]\n right: [-1, 1, 2, 3, 4, 5, 6, 8]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n 6/7\ntests::chunk_0006 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0006\n\ntest result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "failed_step": "run",
+   "output": "\nrunning 7 tests\nok 0 976a4f62c7e93f6c5a48f58c1f84fd32\nok 1 976a4f62c7e93f6c5a48f58c1f84fd32\nok 2 976a4f62c7e93f6c5a48f58c1f84fd32\nok 3 976a4f62c7e93f6c5a48f58c1f84fd32\nok 4 976a4f62c7e93f6c5a48f58c1f84fd32\nok 7 976a4f62c7e93f6c5a48f58c1f84fd32\nok 8 976a4f62c7e93f6c5a48f58c1f84fd32\nok 9 976a4f62c7e93f6c5a48f58c1f84fd32\nok 11 976a4f62c7e93f6c5a48f58c1f84fd32\nok 12 976a4f62c7e93f6c5a48f58c1f84fd32\nok 16 976a4f62c7e93f6c5a48f58c1f84fd32\nok 18 976a4f62c7e93f6c5a48f58c1f84fd32\nok 19 976a4f62c7e93f6c5a48f58c1f84fd32\nok 20 976a4f62c7e93f6c5a48f58c1f84fd32\nok 21 976a4f62c7e93f6c5a48f58c1f84fd32\nok 22 976a4f62c7e93f6c5a48f58c1f84fd32\nok 24 976a4f62c7e93f6c5a48f58c1f84fd32\nok 25 976a4f62c7e93f6c5a48f58c1f84fd32\nok 26 976a4f62c7e93f6c5a48f58c1f84fd32\nok 29 976a4f62c7e93f6c5a48f58c1f84fd32\nok 31 976a4f62c7e93f6c5a48f58c1f84fd32\nok 34 976a4f62c7e93f6c5a48f58c1f84fd32\nok 37 976a4f62c7e93f6c5a48f58c1f84fd32\nok 38 976a4f62c7e93f6c5a48f58c1f84fd32\nok 41 976a4f62c7e93f6c5a48f58c1f84fd32\nok 42 976a4f62c7e93f6c5a48f58c1f84fd32\nok 43 976a4f62c7e93f6c5a48f58c1f84fd32\nok 45 976a4f62c7e93f6c5a48f58c1f84fd32\nok 46 976a4f62c7e93f6c5a48f58c1f84fd32\nok 48 976a4f62c7e93f6c5a48f58c1f84fd32\nok 50 976a4f62c7e93f6c5a48f58c1f84fd32\nok 51 976a4f62c7e93f6c5a48f58c1f84fd32\nok 53 976a4f62c7e93f6c5a48f58c1f84fd32\nok 59 976a4f62c7e93f6c5a48f58c1f84fd32\nok 61 976a4f62c7e93f6c5a48f58c1f84fd32\nok 66 976a4f62c7e93f6c5a48f58c1f84fd32\nok 67 976a4f62c7e93f6c5a48f58c1f84fd32\nok 68 976a4f62c7e93f6c5a48f58c1f84fd32\nok 69 976a4f62c7e93f6c5a48f58c1f84fd32\nok 70 976a4f62c7e93f6c5a48f58c1f84fd32\nok 74 976a4f62c7e93f6c5a48f58c1f84fd32\nok 75 976a4f62c7e93f6c5a48f58c1f84fd32\nok 80 976a4f62c7e93f6c5a48f58c1f84fd32\nok 81 976a4f62c7e93f6c5a48f58c1f84fd32\nok 82 976a4f62c7e93f6c5a48f58c1f84fd32\nok 83 976a4f62c7e93f6c5a48f58c1f84fd32\nok 85 976a4f62c7e93f6c5a48f58c1f84fd32\nok 86 976a4f62c7e93f6c5a48f58c1f84fd32\nok 88 976a4f62c7e93f6c5a48f58c1f84fd32\nok 89 976a4f62c7e93f6c5a48f58c1f84fd32\n.ok 94 976a4f62c7e93f6c5a48f58c1f84fd32\no\n[...]\n8f58c1f84fd32\nok 792 976a4f62c7e93f6c5a48f58c1f84fd32\nok 797 976a4f62c7e93f6c5a48f58c1f84fd32\nok 799 976a4f62c7e93f6c5a48f58c1f84fd32\nok 801 976a4f62c7e93f6c5a48f58c1f84fd32\nok 808 976a4f62c7e93f6c5a48f58c1f84fd32\nok 811 976a4f62c7e93f6c5a48f58c1f84fd32\nok 813 976a4f62c7e93f6c5a48f58c1f84fd32\nok 814 976a4f62c7e93f6c5a48f58c1f84fd32\nok 818 976a4f62c7e93f6c5a48f58c1f84fd32\nok 819 976a4f62c7e93f6c5a48f58c1f84fd32\nok 820 976a4f62c7e93f6c5a48f58c1f84fd32\nok 821 976a4f62c7e93f6c5a48f58c1f84fd32\nok 822 976a4f62c7e93f6c5a48f58c1f84fd32\nok 823 976a4f62c7e93f6c5a48f58c1f84fd32\nok 824 976a4f62c7e93f6c5a48f58c1f84fd32\nok 825 976a4f62c7e93f6c5a48f58c1f84fd32\nok 827 976a4f62c7e93f6c5a48f58c1f84fd32\nok 828 976a4f62c7e93f6c5a48f58c1f84fd32\nok 835 976a4f62c7e93f6c5a48f58c1f84fd32\nok 837 976a4f62c7e93f6c5a48f58c1f84fd32\nok 839 976a4f62c7e93f6c5a48f58c1f84fd32\nok 842 976a4f62c7e93f6c5a48f58c1f84fd32\nok 843 976a4f62c7e93f6c5a48f58c1f84fd32\nok 847 976a4f62c7e93f6c5a48f58c1f84fd32\nok 848 976a4f62c7e93f6c5a48f58c1f84fd32\nok 853 976a4f62c7e93f6c5a48f58c1f84fd32\nok 854 976a4f62c7e93f6c5a48f58c1f84fd32\nok 855 976a4f62c7e93f6c5a48f58c1f84fd32\nok 862 976a4f62c7e93f6c5a48f58c1f84fd32\nok 864 976a4f62c7e93f6c5a48f58c1f84fd32\nok 873 976a4f62c7e93f6c5a48f58c1f84fd32\nok 881 976a4f62c7e93f6c5a48f58c1f84fd32\nok 882 976a4f62c7e93f6c5a48f58c1f84fd32\nok 885 976a4f62c7e93f6c5a48f58c1f84fd32\nok 888 976a4f62c7e93f6c5a48f58c1f84fd32\nok 889 976a4f62c7e93f6c5a48f58c1f84fd32\nok 894 976a4f62c7e93f6c5a48f58c1f84fd32\nok 895 976a4f62c7e93f6c5a48f58c1f84fd32\nok 897 976a4f62c7e93f6c5a48f58c1f84fd32\n\nthread 'tests::chunk_0006' (81) panicked at main.rs:8:5:\nassertion `left == right` failed: case 898:\n  left: [-1, 1, 2, 3, 4, 5, 6, 7]\n right: [-1, 1, 2, 3, 4, 5, 6, 8]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n 6/7\ntests::chunk_0006 --- FAILED\n\nfailures:\n\nfailures:\n    tests::chunk_0006\n\ntest result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "ok": {
+    "printed": 347,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": {
+   "cases": 475,
+   "render": {
+    "passed": true,
+    "seconds": 2.424,
+    "timed_out": false
+   },
+   "summary": {
+    "rendered": 0,
+    "refused": 475,
+    "refused_cases": [
+     6,
+     23,
+     27,
+     28,
+     30,
+     32,
+     39,
+     47,
+     49,
+     55
+    ],
+    "error": "render failed on the case number 6: TypeError: 1.1 is not an integer",
+    "failed": 0,
+    "failed_cases": [],
+    "failure": null,
+    "changed": []
+   },
+   "built": false,
+   "passed": false,
+   "build_seconds": 0,
+   "run_seconds": null,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 904,
+   "kept": 348,
+   "skipped": {
+    "size": 0,
+    "integer range": 323,
+    "value type": 233
+   }
+  },
+  "test_ok": {
+   "printed": 348,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "59471060c4baae94",
+  "test_sha256": {
+   "main.rs": "6ef016da76b46ad8ed037899bece46d3fa2457480cb36e7795190d0fdca43f4c"
+  }
+ },
+ "cases": {
+  "total": 904,
+  "kept": 348,
+  "skipped": {
+   "size": 0,
+   "integer range": 323,
+   "value type": 233
+  }
+ },
+ "build": [
+  [
+   "rustc",
+   "--edition",
+   "2024",
+   "--test",
+   "-C",
+   "opt-level=1",
+   "-A",
+   "warnings",
+   "-o",
+   "test",
+   "main.rs"
+  ]
+ ],
+ "run": [
+  "./test",
+  "--test-threads=1",
+  "-q",
+  "--nocapture"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "7517067d4311039f",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.293,
+   "run_seconds": 0.019,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 348,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "renderer",
+   "reason": "The renderer converted each value with int() before L.int, so skipped float cases were truncated to integers and passed; it now writes the values as it gets them.",
+   "changed": [
+    "renderer"
+   ]
+  }
+ ]
+}

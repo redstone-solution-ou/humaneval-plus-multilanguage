@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/18",
+ "language": "elixir",
+ "entry_point": "how_many_times",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.138,
+   "summary": {
+    "rendered": 1004,
+    "chunks": 21,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.131,
+   "run_seconds": 2.03,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1004,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.389,
+   "run_seconds": 2.852,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"string\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 19 │   def how_many_times(string, substring) do\n    │                      ~~~~~~\n    │\n    └─ solution.ex:19:22: Solution.how_many_times/2\n\n    warning: variable \"substring\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 19 │   def how_many_times(string, substring) do\n    │                              ~~~~~~~~~\n    │\n    └─ solution.ex:19:30: Solution.how_many_times/2\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"\", \"x\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"efgg\", \"12mtheqabaabaaoouickbrrownfoxississippi2\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"fiessfizzzbbbzzssszzbuzzuababathequickbrownfoxzzbuzz\", \"fiuizzbuzz\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"AAAAA\", \"elit.\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"abcdefghijklmnopqrstuvwxsvityzabct\", \"abcdefghijklmnopqrstuvwxsityzabct\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_tim\n[...]\n   test.exs:8: SolutionTest.check/4\n       test.exs:1457: (test)\n\n\n\n 16) test cases 0015 (SolutionTest)\n     test.exs:1559\n     ** (RuntimeError) not implemented\n     code: check(750, \"dog.\", \"foxamconsecteturet,\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, \"aThazynaap\", \"anaap\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"doTg.\", \"oof\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"aanaap\", \"aaaaconsecteturaaaabaaaaaaaana\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"Lorem\", \"racepcaAAAAAAAraracecaracecarrapenapapayapineracecaracecarrapenapapayapineapapapayapineappleapplerrapenarpapayapineapplepenapapayapineapplee\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:1972: (test)\n\n\n\n 21) test cases 0020 (SolutionTest)\n     test.exs:2074\n     ** (RuntimeError) not implemented\n     code: check(1000, \"foxaet,\", \"quickanansbasitabanana\", 0)\n     stacktrace:\n       solution.ex:20: Solution.how_many_times/2\n       test.exs:8: SolutionTest.check/4\n       test.exs:2075: (test)\n\n\nFinished in 1.1 seconds (1.1s on load, 0.00s async, 0.00s sync)\n21 tests, 21 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1004,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1003,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.11,
+    "summary": {
+     "rendered": 1004,
+     "chunks": 21,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.122,
+   "run_seconds": 2.517,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1003,
+   "failed_cases": [
+    1003
+   ],
+   "failure_text": "     case 1003: got 1, expected 2\n     code: check(1003, \"consecrteturr\", \"consecrteturr\", 2)\n     stacktrace:\n       test.exs:2081: (test)\n\n\nFinished in 1.0 seconds (0.9s on load, 0.00s async, 0.08s sync)\n21 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 571e4bc5958c142228fe0ad346ff88ab\nok 1 571e4bc5958c142228fe0ad346ff88ab\nok 2 571e4bc5958c142228fe0ad346ff88ab\nok 3 571e4bc5958c142228fe0ad346ff88ab\nok 4 571e4bc5958c142228fe0ad346ff88ab\nok 5 571e4bc5958c142228fe0ad346ff88ab\nok 6 571e4bc5958c142228fe0ad346ff88ab\nok 7 571e4bc5958c142228fe0ad346ff88ab\nok 8 571e4bc5958c142228fe0ad346ff88ab\nok 9 571e4bc5958c142228fe0ad346ff88ab\nok 10 571e4bc5958c142228fe0ad346ff88ab\nok 11 571e4bc5958c142228fe0ad346ff88ab\nok 12 571e4bc5958c142228fe0ad346ff88ab\nok 13 571e4bc5958c142228fe0ad346ff88ab\nok 14 571e4bc5958c142228fe0ad346ff88ab\nok 15 571e4bc5958c142228fe0ad346ff88ab\nok 16 571e4bc5958c142228fe0ad346ff88ab\nok 17 571e4bc5958c142228fe0ad346ff88ab\nok 18 571e4bc5958c142228fe0ad346ff88ab\nok 19 571e4bc5958c142228fe0ad346ff88ab\nok 20 571e4bc5958c142228fe0ad346ff88ab\nok 21 571e4bc5958c142228fe0ad346ff88ab\nok 22 571e4bc5958c142228fe0ad346ff88ab\nok 23 571e4bc5958c142228fe0ad346ff88ab\nok 24 571e4bc5958c142228fe0ad346ff88ab\nok 25 571e4bc5958c142228fe0ad346ff88ab\nok 26 571e4bc5958c142228fe0ad346ff88ab\nok 27 571e4bc5958c142228fe0ad346ff88ab\nok 28 571e4bc5958c142228fe0ad346ff88ab\nok 29 571e4bc5958c142228fe0ad346ff88ab\nok 30 571e4bc5958c142228fe0ad346ff88ab\nok 31 571e4bc5958c142228fe0ad346ff88ab\nok 32 571e4bc5958c142228fe0ad346ff88ab\nok 33 571e4bc5958c142228fe0ad346ff88ab\nok 34 571e4bc5958c142228fe0ad346ff88ab\nok 35 571e4bc5958c142228fe0ad346ff88ab\nok 36 571e4bc5958c142228fe0ad346ff88ab\nok 37 571e4bc5958c142228fe0ad346ff88ab\nok 38 571e4bc5958c142228fe0ad346ff88ab\nok 39 571e4bc5958c142228fe0ad346ff88ab\nok 40 571e4bc5958c142228fe0ad346ff88ab\nok 41 571e4bc5958c142228fe0ad346ff88ab\nok 42 571e4bc5958c142228fe0ad346ff88ab\nok 43 571e4bc5958c142228fe0ad346ff88ab\nok 44 571e4bc5958c142228fe0ad346ff88ab\nok 45 571e4bc5958c142228fe0ad346ff88ab\nok 46 571e4bc5958c142228fe0ad346ff88ab\nok 47 571e4bc5958c142228fe0ad346ff88ab\nok 48 571e4bc5958c142228fe0ad346ff88ab\nok 49 571e4bc5958c142228fe0ad346ff88ab\n.ok 50 571e4bc59\n[...]\n571e4bc5958c142228fe0ad346ff88ab\nok 961 571e4bc5958c142228fe0ad346ff88ab\nok 962 571e4bc5958c142228fe0ad346ff88ab\nok 963 571e4bc5958c142228fe0ad346ff88ab\nok 964 571e4bc5958c142228fe0ad346ff88ab\nok 965 571e4bc5958c142228fe0ad346ff88ab\nok 966 571e4bc5958c142228fe0ad346ff88ab\nok 967 571e4bc5958c142228fe0ad346ff88ab\nok 968 571e4bc5958c142228fe0ad346ff88ab\nok 969 571e4bc5958c142228fe0ad346ff88ab\nok 970 571e4bc5958c142228fe0ad346ff88ab\nok 971 571e4bc5958c142228fe0ad346ff88ab\nok 972 571e4bc5958c142228fe0ad346ff88ab\nok 973 571e4bc5958c142228fe0ad346ff88ab\nok 974 571e4bc5958c142228fe0ad346ff88ab\nok 975 571e4bc5958c142228fe0ad346ff88ab\nok 976 571e4bc5958c142228fe0ad346ff88ab\nok 977 571e4bc5958c142228fe0ad346ff88ab\nok 978 571e4bc5958c142228fe0ad346ff88ab\nok 979 571e4bc5958c142228fe0ad346ff88ab\nok 980 571e4bc5958c142228fe0ad346ff88ab\nok 981 571e4bc5958c142228fe0ad346ff88ab\nok 982 571e4bc5958c142228fe0ad346ff88ab\nok 983 571e4bc5958c142228fe0ad346ff88ab\nok 984 571e4bc5958c142228fe0ad346ff88ab\nok 985 571e4bc5958c142228fe0ad346ff88ab\nok 986 571e4bc5958c142228fe0ad346ff88ab\nok 987 571e4bc5958c142228fe0ad346ff88ab\nok 988 571e4bc5958c142228fe0ad346ff88ab\nok 989 571e4bc5958c142228fe0ad346ff88ab\nok 990 571e4bc5958c142228fe0ad346ff88ab\nok 991 571e4bc5958c142228fe0ad346ff88ab\nok 992 571e4bc5958c142228fe0ad346ff88ab\nok 993 571e4bc5958c142228fe0ad346ff88ab\nok 994 571e4bc5958c142228fe0ad346ff88ab\nok 995 571e4bc5958c142228fe0ad346ff88ab\nok 996 571e4bc5958c142228fe0ad346ff88ab\nok 997 571e4bc5958c142228fe0ad346ff88ab\nok 998 571e4bc5958c142228fe0ad346ff88ab\nok 999 571e4bc5958c142228fe0ad346ff88ab\n.ok 1000 571e4bc5958c142228fe0ad346ff88ab\nok 1001 571e4bc5958c142228fe0ad346ff88ab\nok 1002 571e4bc5958c142228fe0ad346ff88ab\n\n\n  1) test cases 0020 (SolutionTest)\n     test.exs:2074\n     case 1003: got 1, expected 2\n     code: check(1003, \"consecrteturr\", \"consecrteturr\", 2)\n     stacktrace:\n       test.exs:2081: (test)\n\n\nFinished in 1.0 seconds (0.9s on load, 0.00s async, 0.08s sync)\n21 tests, 1 failure\n",
+   "ok": {
+    "printed": 1003,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1004,
+   "kept": 1004,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1004,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "4bad42d40cc3bfe5",
+  "test_sha256": {
+   "test.exs": "7fa3101ff17f56a8e50941fea064d65968a7f11014da60dfa3aa0eac384c79a3"
+  }
+ },
+ "cases": {
+  "total": 1004,
+  "kept": 1004,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "70d3de9d8fef2835",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.254,
+   "run_seconds": 3.476,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1004,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

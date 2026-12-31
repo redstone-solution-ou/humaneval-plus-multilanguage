@@ -1,0 +1,23 @@
+#include <cstdint>
+#include <map>
+#include <stdexcept>
+#include <string>
+
+/// Given a string of space-separated lowercase letters, returns a map from each
+/// letter with the most repetitions to its count.
+/// If several letters have the same highest count, returns all of them.
+///
+/// The string is UTF-8 text and can hold non-ASCII letters. A letter is one
+/// Unicode code point, not one byte; each key of the result is the UTF-8
+/// encoding of one letter. Only the space character ' ' (U+0020) is a
+/// separator, and extra spaces are ignored.
+///
+/// Examples:
+///   histogram("a b c")     returns {{"a", 1}, {"b", 1}, {"c", 1}}
+///   histogram("a b b a")   returns {{"a", 2}, {"b", 2}}
+///   histogram("a b c a b") returns {{"a", 2}, {"b", 2}}
+///   histogram("b b b b a") returns {{"b", 4}}
+///   histogram("")          returns {}
+std::map<std::string, std::int64_t> histogram(const std::string& test) {
+    throw std::logic_error("not implemented");
+}

@@ -1,0 +1,3 @@
+def render(case, args, expected) -> str:
+    items = ", ".join(L.int(v) for v in expected)
+    return f"test_check({case}, {L.int(args[0])}, {{{items}}})"

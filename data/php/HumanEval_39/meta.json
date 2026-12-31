@@ -1,0 +1,199 @@
+{
+ "task_id": "HumanEval/39",
+ "language": "php",
+ "entry_point": "prime_fib",
+ "question": "question.php",
+ "solution": "solution.php",
+ "first_solution": "adapter/first_solution.php",
+ "valid": true,
+ "tests": [
+  "test.php"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.103,
+   "summary": {
+    "rendered": 12,
+    "chunks": 1,
+    "files": [
+     "test.php"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.039,
+   "run_seconds": 0.034,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.036,
+   "run_seconds": 0.044,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "PHP Fatal error:  Uncaught LogicException: not implemented in /tmp/job/question/solution.php:20\nStack trace:\n#0 /tmp/job/question/test.php(8): prime_fib()\n#1 /tmp/job/question/test.php(16): test_check()\n#2 /tmp/job/question/test.php(42): hep_chunk_0000()\n#3 {main}\n  thrown in /tmp/job/question/solution.php on line 20\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 12,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 11,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 12,
+     "chunks": 1,
+     "files": [
+      "test.php"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.038,
+   "run_seconds": 0.039,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 11,
+   "failed_cases": [
+    11
+   ],
+   "failure_text": "case 11: got 99194853094755497, expected 198389706189510995\n",
+   "failed_step": "run",
+   "output": "ok 0 f955a7813cfcfbbef2cef7b67824772d\nok 1 f955a7813cfcfbbef2cef7b67824772d\nok 2 f955a7813cfcfbbef2cef7b67824772d\nok 3 f955a7813cfcfbbef2cef7b67824772d\nok 4 f955a7813cfcfbbef2cef7b67824772d\nok 5 f955a7813cfcfbbef2cef7b67824772d\nok 6 f955a7813cfcfbbef2cef7b67824772d\nok 7 f955a7813cfcfbbef2cef7b67824772d\nok 8 f955a7813cfcfbbef2cef7b67824772d\nok 9 f955a7813cfcfbbef2cef7b67824772d\nok 10 f955a7813cfcfbbef2cef7b67824772d\ncase 11: got 99194853094755497, expected 198389706189510995\n",
+   "ok": {
+    "printed": 11,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 12,
+   "kept": 12,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 12,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "6aa29ae62393f28a",
+  "test_sha256": {
+   "test.php": "9714b72b7276d7da6cfa9f8db165ef756e0492d584e6784717057ea4c8e5fd7d"
+  }
+ },
+ "cases": {
+  "total": 12,
+  "kept": 12,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "php",
+   "-l",
+   "solution.php"
+  ]
+ ],
+ "run": [
+  "php",
+  "-d",
+  "memory_limit=2G",
+  "test.php"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "3c98a075cf248a9a",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.046,
+   "run_seconds": 0.073,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 12,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

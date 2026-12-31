@@ -1,0 +1,5 @@
+#!/bin/sh
+# Build the Go test binary, with the build cache of the image as a start.
+set -e
+[ -d "$GOCACHE" ] || cp -r /opt/gocache "$GOCACHE"
+exec go test -c -vet=off -o test.bin .

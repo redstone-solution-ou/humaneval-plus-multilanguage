@@ -1,0 +1,198 @@
+{
+ "task_id": "HumanEval/5",
+ "language": "go",
+ "entry_point": "intersperse",
+ "question": "question.go",
+ "solution": "solution.go",
+ "first_solution": "adapter/first_solution.go",
+ "valid": true,
+ "tests": [
+  "solution_test.go"
+ ],
+ "fixed_files": [
+  "go.mod"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.108,
+   "summary": {
+    "rendered": 156,
+    "chunks": 4,
+    "files": [
+     "solution_test.go"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.092,
+   "run_seconds": 0.008,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 156,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.813,
+   "run_seconds": 0.013,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\npanic: not implemented [recovered, repanicked]\n\ngoroutine 19 [running]:\ntesting.tRunner.func1.2({0x559080, 0x59e400})\n\t/usr/lib/go-1.26/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/usr/lib/go-1.26/src/testing/testing.go:1977 +0x349\npanic({0x559080?, 0x59e400?})\n\t/usr/lib/go-1.26/src/runtime/panic.go:860 +0x13a\nsolution.Intersperse(...)\n\t/tmp/job/question/solution.go:12\nsolution.check(0x5c19d7?, 0xf?, {0x6ffb80, 0x0, 0x755?}, 0x754?, {0x4ea960?, 0x67d4a0?, 0x6bc180?})\n\t/tmp/job/question/solution_test.go:13 +0x59\nsolution.TestChunk0000(0x85bdc3e6248)\n\t/tmp/job/question/solution_test.go:20 +0x45\ntesting.tRunner(0x85bdc3e6248, 0x59cca8)\n\t/usr/lib/go-1.26/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/lib/go-1.26/src/testing/testing.go:2101 +0x4c5\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 156,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 155,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.111,
+    "summary": {
+     "rendered": 156,
+     "chunks": 4,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.012,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 155,
+   "failed_cases": [
+    155
+   ],
+   "failure_text": "    solution_test.go:339: case 155: Intersperse([1 1 1 2 1], 0) = [1 0 1 0 1 0 2 0 1], expected [1 0 1 0 1 0 2 0 2]\nFAIL\n",
+   "failed_step": "run",
+   "output": "ok 0 7087a185b37ef52164f791fb570a051e\nok 1 7087a185b37ef52164f791fb570a051e\nok 2 7087a185b37ef52164f791fb570a051e\nok 3 7087a185b37ef52164f791fb570a051e\nok 4 7087a185b37ef52164f791fb570a051e\nok 5 7087a185b37ef52164f791fb570a051e\nok 6 7087a185b37ef52164f791fb570a051e\nok 7 7087a185b37ef52164f791fb570a051e\nok 8 7087a185b37ef52164f791fb570a051e\nok 9 7087a185b37ef52164f791fb570a051e\nok 10 7087a185b37ef52164f791fb570a051e\nok 11 7087a185b37ef52164f791fb570a051e\nok 12 7087a185b37ef52164f791fb570a051e\nok 13 7087a185b37ef52164f791fb570a051e\nok 14 7087a185b37ef52164f791fb570a051e\nok 15 7087a185b37ef52164f791fb570a051e\nok 16 7087a185b37ef52164f791fb570a051e\nok 17 7087a185b37ef52164f791fb570a051e\nok 18 7087a185b37ef52164f791fb570a051e\nok 19 7087a185b37ef52164f791fb570a051e\nok 20 7087a185b37ef52164f791fb570a051e\nok 21 7087a185b37ef52164f791fb570a051e\nok 22 7087a185b37ef52164f791fb570a051e\nok 23 7087a185b37ef52164f791fb570a051e\nok 24 7087a185b37ef52164f791fb570a051e\nok 25 7087a185b37ef52164f791fb570a051e\nok 26 7087a185b37ef52164f791fb570a051e\nok 27 7087a185b37ef52164f791fb570a051e\nok 28 7087a185b37ef52164f791fb570a051e\nok 29 7087a185b37ef52164f791fb570a051e\nok 30 7087a185b37ef52164f791fb570a051e\nok 31 7087a185b37ef52164f791fb570a051e\nok 32 7087a185b37ef52164f791fb570a051e\nok 33 7087a185b37ef52164f791fb570a051e\nok 34 7087a185b37ef52164f791fb570a051e\nok 35 7087a185b37ef52164f791fb570a051e\nok 36 7087a185b37ef52164f791fb570a051e\nok 37 7087a185b37ef52164f791fb570a051e\nok 38 7087a185b37ef52164f791fb570a051e\nok 39 7087a185b37ef52164f791fb570a051e\nok 40 7087a185b37ef52164f791fb570a051e\nok 41 7087a185b37ef52164f791fb570a051e\nok 42 7087a185b37ef52164f791fb570a051e\nok 43 7087a185b37ef52164f791fb570a051e\nok 44 7087a185b37ef52164f791fb570a051e\nok 45 7087a185b37ef52164f791fb570a051e\nok 46 7087a185b37ef52164f791fb570a051e\nok 47 7087a185b37ef52164f791fb570a051e\nok 48 7087a185b37ef52164f791fb570a051e\nok 49 7087a185b37ef52164f791fb570a051e\nok 50 7087a185b37ef52164f791fb570a051e\nok 51 7087a185b37ef52\n[...]\n0a051e\nok 109 7087a185b37ef52164f791fb570a051e\nok 110 7087a185b37ef52164f791fb570a051e\nok 111 7087a185b37ef52164f791fb570a051e\nok 112 7087a185b37ef52164f791fb570a051e\nok 113 7087a185b37ef52164f791fb570a051e\nok 114 7087a185b37ef52164f791fb570a051e\nok 115 7087a185b37ef52164f791fb570a051e\nok 116 7087a185b37ef52164f791fb570a051e\nok 117 7087a185b37ef52164f791fb570a051e\nok 118 7087a185b37ef52164f791fb570a051e\nok 119 7087a185b37ef52164f791fb570a051e\nok 120 7087a185b37ef52164f791fb570a051e\nok 121 7087a185b37ef52164f791fb570a051e\nok 122 7087a185b37ef52164f791fb570a051e\nok 123 7087a185b37ef52164f791fb570a051e\nok 124 7087a185b37ef52164f791fb570a051e\nok 125 7087a185b37ef52164f791fb570a051e\nok 126 7087a185b37ef52164f791fb570a051e\nok 127 7087a185b37ef52164f791fb570a051e\nok 128 7087a185b37ef52164f791fb570a051e\nok 129 7087a185b37ef52164f791fb570a051e\nok 130 7087a185b37ef52164f791fb570a051e\nok 131 7087a185b37ef52164f791fb570a051e\nok 132 7087a185b37ef52164f791fb570a051e\nok 133 7087a185b37ef52164f791fb570a051e\nok 134 7087a185b37ef52164f791fb570a051e\nok 135 7087a185b37ef52164f791fb570a051e\nok 136 7087a185b37ef52164f791fb570a051e\nok 137 7087a185b37ef52164f791fb570a051e\nok 138 7087a185b37ef52164f791fb570a051e\nok 139 7087a185b37ef52164f791fb570a051e\nok 140 7087a185b37ef52164f791fb570a051e\nok 141 7087a185b37ef52164f791fb570a051e\nok 142 7087a185b37ef52164f791fb570a051e\nok 143 7087a185b37ef52164f791fb570a051e\nok 144 7087a185b37ef52164f791fb570a051e\nok 145 7087a185b37ef52164f791fb570a051e\nok 146 7087a185b37ef52164f791fb570a051e\nok 147 7087a185b37ef52164f791fb570a051e\nok 148 7087a185b37ef52164f791fb570a051e\nok 149 7087a185b37ef52164f791fb570a051e\nok 150 7087a185b37ef52164f791fb570a051e\nok 151 7087a185b37ef52164f791fb570a051e\nok 152 7087a185b37ef52164f791fb570a051e\nok 153 7087a185b37ef52164f791fb570a051e\nok 154 7087a185b37ef52164f791fb570a051e\n--- FAIL: TestChunk0003 (0.00s)\n    solution_test.go:339: case 155: Intersperse([1 1 1 2 1], 0) = [1 0 1 0 1 0 2 0 1], expected [1 0 1 0 1 0 2 0 2]\nFAIL\n",
+   "ok": {
+    "printed": 155,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 156,
+   "kept": 156,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 156,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "fc93329f347de785",
+  "test_sha256": {
+   "go.mod": "2cfd56280714a3f67d5efe66409b180ff6dfc2600530eb0bee721660a7de2632",
+   "solution_test.go": "5d3f081c71ecffeb9461d583a94a98712672b370d5193a647d5e1dc44b99d699"
+  }
+ },
+ "cases": {
+  "total": 156,
+  "kept": 156,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-go-build"
+  ]
+ ],
+ "run": [
+  "./test.bin",
+  "-test.count=1"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "0cbfba8442433ad4",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.483,
+   "run_seconds": 0.024,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 156,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

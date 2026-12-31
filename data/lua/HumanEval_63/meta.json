@@ -1,0 +1,236 @@
+{
+ "task_id": "HumanEval/63",
+ "language": "lua",
+ "entry_point": "fibfib",
+ "question": "question.lua",
+ "solution": "solution.lua",
+ "first_solution": "adapter/first_solution.lua",
+ "valid": true,
+ "tests": [
+  "test.lua"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.112,
+   "summary": {
+    "rendered": 60,
+    "chunks": 2,
+    "files": [
+     "test.lua"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.01,
+   "run_seconds": 0.011,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 60,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.006,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "lua5.4: ./solution.lua:21: not implemented\nstack traceback:\n\t[C]: in function 'error'\n\t./solution.lua:21: in function 'solution.fibfib'\n\ttest.lua:5: in upvalue 'check'\n\ttest.lua:13: in local 'chunk_0000'\n\ttest.lua:138: in main chunk\n\t[C]: in ?\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 60,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 62,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.11,
+    "summary": {
+     "rendered": 60,
+     "chunks": 2,
+     "files": [
+      "test.lua"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.004,
+   "run_seconds": 0.007,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 62,
+   "failed_cases": [
+    62
+   ],
+   "failure_text": "lua5.4: test.lua:7: case 62: fibfib(44) returned 80641778674, expected 161283557349\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:7: in upvalue 'check'\n\ttest.lua:134: in local 'chunk_0001'\n\ttest.lua:139: in main chunk\n\t[C]: in ?\n",
+   "failed_step": "run",
+   "output": "ok 0 88b0aaab232d8a76d5d3c35c257d6556\nok 1 88b0aaab232d8a76d5d3c35c257d6556\nok 2 88b0aaab232d8a76d5d3c35c257d6556\nok 3 88b0aaab232d8a76d5d3c35c257d6556\nok 4 88b0aaab232d8a76d5d3c35c257d6556\nok 5 88b0aaab232d8a76d5d3c35c257d6556\nok 6 88b0aaab232d8a76d5d3c35c257d6556\nok 7 88b0aaab232d8a76d5d3c35c257d6556\nok 8 88b0aaab232d8a76d5d3c35c257d6556\nok 9 88b0aaab232d8a76d5d3c35c257d6556\nok 10 88b0aaab232d8a76d5d3c35c257d6556\nok 11 88b0aaab232d8a76d5d3c35c257d6556\nok 12 88b0aaab232d8a76d5d3c35c257d6556\nok 13 88b0aaab232d8a76d5d3c35c257d6556\nok 14 88b0aaab232d8a76d5d3c35c257d6556\nok 15 88b0aaab232d8a76d5d3c35c257d6556\nok 16 88b0aaab232d8a76d5d3c35c257d6556\nok 17 88b0aaab232d8a76d5d3c35c257d6556\nok 18 88b0aaab232d8a76d5d3c35c257d6556\nok 19 88b0aaab232d8a76d5d3c35c257d6556\nok 20 88b0aaab232d8a76d5d3c35c257d6556\nok 21 88b0aaab232d8a76d5d3c35c257d6556\nok 22 88b0aaab232d8a76d5d3c35c257d6556\nok 23 88b0aaab232d8a76d5d3c35c257d6556\nok 24 88b0aaab232d8a76d5d3c35c257d6556\nok 25 88b0aaab232d8a76d5d3c35c257d6556\nok 26 88b0aaab232d8a76d5d3c35c257d6556\nok 27 88b0aaab232d8a76d5d3c35c257d6556\nok 28 88b0aaab232d8a76d5d3c35c257d6556\nok 29 88b0aaab232d8a76d5d3c35c257d6556\nok 30 88b0aaab232d8a76d5d3c35c257d6556\nok 31 88b0aaab232d8a76d5d3c35c257d6556\nok 32 88b0aaab232d8a76d5d3c35c257d6556\nok 33 88b0aaab232d8a76d5d3c35c257d6556\nok 34 88b0aaab232d8a76d5d3c35c257d6556\nok 35 88b0aaab232d8a76d5d3c35c257d6556\nok 36 88b0aaab232d8a76d5d3c35c257d6556\nok 37 88b0aaab232d8a76d5d3c35c257d6556\nok 38 88b0aaab232d8a76d5d3c35c257d6556\nok 39 88b0aaab232d8a76d5d3c35c257d6556\nok 40 88b0aaab232d8a76d5d3c35c257d6556\nok 41 88b0aaab232d8a76d5d3c35c257d6556\nok 42 88b0aaab232d8a76d5d3c35c257d6556\nok 43 88b0aaab232d8a76d5d3c35c257d6556\nok 44 88b0aaab232d8a76d5d3c35c257d6556\nok 45 88b0aaab232d8a76d5d3c35c257d6556\nok 46 88b0aaab232d8a76d5d3c35c257d6556\nok 47 88b0aaab232d8a76d5d3c35c257d6556\nok 48 88b0aaab232d8a76d5d3c35c257d6556\nok 49 88b0aaab232d8a76d5d3c35c257d6556\nok 50 88b0aaab232d8a76d5d3c35c257d6556\nok 51 88b0aaab232d8a76d5d3c35c257d6556\nok 52 88b0aaab232d8a76d5d3c35c257d6556\nok 53 88b0aaab232d8a76d5d3c35c257d6556\nok 54 88b0aaab232d8a76d5d3c35c257d6556\nok 58 88b0aaab232d8a76d5d3c35c257d6556\nok 59 88b0aaab232d8a76d5d3c35c257d6556\nok 60 88b0aaab232d8a76d5d3c35c257d6556\nok 61 88b0aaab232d8a76d5d3c35c257d6556\nlua5.4: test.lua:7: case 62: fibfib(44) returned 80641778674, expected 161283557349\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:7: in upvalue 'check'\n\ttest.lua:134: in local 'chunk_0001'\n\ttest.lua:139: in main chunk\n\t[C]: in ?\n",
+   "ok": {
+    "printed": 59,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": {
+   "cases": 5,
+   "render": {
+    "passed": true,
+    "seconds": 0.145,
+    "timed_out": false
+   },
+   "summary": {
+    "rendered": 0,
+    "refused": 5,
+    "refused_cases": [
+     55,
+     56,
+     57,
+     63,
+     64
+    ],
+    "error": "render failed on the case number 55: ValueError: 15762679542071167858843489 is not a Lua integer",
+    "failed": 0,
+    "failed_cases": [],
+    "failure": null,
+    "changed": []
+   },
+   "built": false,
+   "passed": false,
+   "build_seconds": 0,
+   "run_seconds": null,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 65,
+   "kept": 60,
+   "skipped": {
+    "size": 0,
+    "integer range": 5,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 60,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "904e3cac74cbba53",
+  "test_sha256": {
+   "test.lua": "1d04e83364bf20da05e295fec0de59c60f882a0396e5a4a552c713108d0e722d"
+  }
+ },
+ "cases": {
+  "total": 65,
+  "kept": 60,
+  "skipped": {
+   "size": 0,
+   "integer range": 5,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "luac5.4",
+   "-p",
+   "solution.lua"
+  ]
+ ],
+ "run": [
+  "lua5.4",
+  "test.lua"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "d4b7e3c390c237de",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.004,
+   "run_seconds": 0.019,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 60,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/162",
+ "language": "elixir",
+ "entry_point": "string_to_md5",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.135,
+   "summary": {
+    "rendered": 1003,
+    "chunks": 21,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.545,
+   "run_seconds": 2.139,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1003,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.235,
+   "run_seconds": 2.316,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"text\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 13 │   def string_to_md5(text) do\n    │                     ~~~~\n    │\n    └─ solution.ex:13:21: Solution.string_to_md5/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:14\n     ** (RuntimeError) not implemented\n     code: check(0, \"Hello world\", \"3e25960a79dbc69b674cd4ec67a72c62\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:15: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:117\n     ** (RuntimeError) not implemented\n     code: check(50, \"ZZee\", \"dd0d3de17c54b059bac7609f61c310ea\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:118: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:220\n     ** (RuntimeError) not implemented\n     code: check(100, \"  \\t \\n \\r thish is aa\\f \", \"74ee9c3114d13201faf6aa3ff05e62e1\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:221: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:323\n     ** (RuntimeError) not implemented\n     code: check(150, \"This input contains $special@ characters that are not t ypically found in regular sentences. This should test the functoion for any limitations in encoding these characte36764563fvhhdnwjh&^*FHJD&&3q2ed65d~~+++|||\\\\][=-rs as ASCII.\", \"8c6508c3aa081c0d3dbcac93be607676\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:324: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:426\n     ** (RuntimeError) not implemented\n     code: check(200, \"This input contains $special@ charchosenacters that are not t ypically found in regular sentences. This should test the functoion for any limitations in encoding these \n[...]\nput contains $special@ characters that are not typically found in regular sentences. This should test the function for any limitations in encoding thevestibulumse characters as ASCII.\", \"fa5d0bd20e760f9c6f9acabb626d5086\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1560: (test)\n\n\n\n 17) test cases 0016 (SolutionTest)\n     test.exs:1662\n     ** (RuntimeError) not implemented\n     code: check(800, \"dogodifermentumngquete\", \"e6259b8694fff4a1ecd7c4a1615520ae\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1663: (test)\n\n\n\n 18) test cases 0017 (SolutionTest)\n     test.exs:1765\n     ** (RuntimeError) not implemented\n     code: check(850, \"multiadipiscingpl\", \"b425f0acbc2c6509f9c3a53d3040534b\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1766: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1868\n     ** (RuntimeError) not implemented\n     code: check(900, \"sistringvoluatpat\", \"b51966ae2e2ed07b8e7bd23a1e5ddd15\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1869: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1971\n     ** (RuntimeError) not implemented\n     code: check(950, \"PellentesencodNunuciferumngque\", \"7d4daef5e3ae355eca2a969ab4c94ea5\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1972: (test)\n\n\n\n 21) test cases 0020 (SolutionTest)\n     test.exs:2074\n     ** (RuntimeError) not implemented\n     code: check(1000, \"ttty\", \"b6c56672be04c4f55fd9c39c24d78e3e\")\n     stacktrace:\n       solution.ex:14: Solution.string_to_md5/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:2075: (test)\n\n\nFinished in 0.8 seconds (0.8s on load, 0.00s async, 0.00s sync)\n21 tests, 21 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1003,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1002,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.14,
+    "summary": {
+     "rendered": 1003,
+     "chunks": 21,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.25,
+   "run_seconds": 2.744,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1002,
+   "failed_cases": [
+    1002
+   ],
+   "failure_text": "     case 1002: string_to_md5(\"Lorem ipsum dolor sitenmi.im. amet, consectetur adipiscing elit. Sed et condimentum elit. Nunc tristique cosmopolis enim. Fusce malesuada, dolor at sollicitudin mthatattis, mauris enim molestie lorem, a luctus elit elit sed elit. Aliquam vitae nulla eu lorem convallis fermentum eget quis mauris. Ut fringilla tellus in tellus sodales, eget vestibulum diam dictum. Pellentesencodifermentumngque anygravida, dolor sit amet volutpat malesuada, odio ipsum aliquet turpis, nec viverra nisi dui quis mi.\") returned \"3162c40742f99ef6631064aa3cc618ea\", expected \"3162c40742f99ef6631064aa3cc618eax\"\n     code: check(1002, \"Lorem ipsum dolor sitenmi.im. amet, consectetur adipiscing elit. Sed et condimentum elit. Nunc tristique cosmopolis enim. Fusce malesuada, dolor at sollicitudin mthatattis, mauris enim molestie lorem, a luctus elit elit sed elit. Aliquam vitae nulla eu lorem convallis fermentum eget quis mauris. Ut fringilla tellus in tellus sodales, eget vestibulum diam dictum. Pellentesencodifermentumngque anygravida, dolor sit amet volutpat malesuada, odio ipsum aliquet turpis, nec viverra nisi dui quis mi.\", \"3162c40742f99ef6631064aa3cc618eax\")\n     stacktrace:\n       test.exs:2079: (test)\n\n\nFinished in 1.1 seconds (1.1s on load, 0.00s async, 0.09s sync)\n21 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 088c3b40981868cc7fd8743212c957dc\nok 1 088c3b40981868cc7fd8743212c957dc\nok 2 088c3b40981868cc7fd8743212c957dc\nok 3 088c3b40981868cc7fd8743212c957dc\nok 4 088c3b40981868cc7fd8743212c957dc\nok 5 088c3b40981868cc7fd8743212c957dc\nok 6 088c3b40981868cc7fd8743212c957dc\nok 7 088c3b40981868cc7fd8743212c957dc\nok 8 088c3b40981868cc7fd8743212c957dc\nok 9 088c3b40981868cc7fd8743212c957dc\nok 10 088c3b40981868cc7fd8743212c957dc\nok 11 088c3b40981868cc7fd8743212c957dc\nok 12 088c3b40981868cc7fd8743212c957dc\nok 13 088c3b40981868cc7fd8743212c957dc\nok 14 088c3b40981868cc7fd8743212c957dc\nok 15 088c3b40981868cc7fd8743212c957dc\nok 16 088c3b40981868cc7fd8743212c957dc\nok 17 088c3b40981868cc7fd8743212c957dc\nok 18 088c3b40981868cc7fd8743212c957dc\nok 19 088c3b40981868cc7fd8743212c957dc\nok 20 088c3b40981868cc7fd8743212c957dc\nok 21 088c3b40981868cc7fd8743212c957dc\nok 22 088c3b40981868cc7fd8743212c957dc\nok 23 088c3b40981868cc7fd8743212c957dc\nok 24 088c3b40981868cc7fd8743212c957dc\nok 25 088c3b40981868cc7fd8743212c957dc\nok 26 088c3b40981868cc7fd8743212c957dc\nok 27 088c3b40981868cc7fd8743212c957dc\nok 28 088c3b40981868cc7fd8743212c957dc\nok 29 088c3b40981868cc7fd8743212c957dc\nok 30 088c3b40981868cc7fd8743212c957dc\nok 31 088c3b40981868cc7fd8743212c957dc\nok 32 088c3b40981868cc7fd8743212c957dc\nok 33 088c3b40981868cc7fd8743212c957dc\nok 34 088c3b40981868cc7fd8743212c957dc\nok 35 088c3b40981868cc7fd8743212c957dc\nok 36 088c3b40981868cc7fd8743212c957dc\nok 37 088c3b40981868cc7fd8743212c957dc\nok 38 088c3b40981868cc7fd8743212c957dc\nok 39 088c3b40981868cc7fd8743212c957dc\nok 40 088c3b40981868cc7fd8743212c957dc\nok 41 088c3b40981868cc7fd8743212c957dc\nok 42 088c3b40981868cc7fd8743212c957dc\nok 43 088c3b40981868cc7fd8743212c957dc\nok 44 088c3b40981868cc7fd8743212c957dc\nok 45 088c3b40981868cc7fd8743212c957dc\nok 46 088c3b40981868cc7fd8743212c957dc\nok 47 088c3b40981868cc7fd8743212c957dc\nok 48 088c3b40981868cc7fd8743212c957dc\nok 49 088c3b40981868cc7fd8743212c957dc\n.ok 50 088c3b409\n[...]\n81868cc7fd8743212c957dc\nok 987 088c3b40981868cc7fd8743212c957dc\nok 988 088c3b40981868cc7fd8743212c957dc\nok 989 088c3b40981868cc7fd8743212c957dc\nok 990 088c3b40981868cc7fd8743212c957dc\nok 991 088c3b40981868cc7fd8743212c957dc\nok 992 088c3b40981868cc7fd8743212c957dc\nok 993 088c3b40981868cc7fd8743212c957dc\nok 994 088c3b40981868cc7fd8743212c957dc\nok 995 088c3b40981868cc7fd8743212c957dc\nok 996 088c3b40981868cc7fd8743212c957dc\nok 997 088c3b40981868cc7fd8743212c957dc\nok 998 088c3b40981868cc7fd8743212c957dc\nok 999 088c3b40981868cc7fd8743212c957dc\n.ok 1000 088c3b40981868cc7fd8743212c957dc\nok 1001 088c3b40981868cc7fd8743212c957dc\n\n\n  1) test cases 0020 (SolutionTest)\n     test.exs:2074\n     case 1002: string_to_md5(\"Lorem ipsum dolor sitenmi.im. amet, consectetur adipiscing elit. Sed et condimentum elit. Nunc tristique cosmopolis enim. Fusce malesuada, dolor at sollicitudin mthatattis, mauris enim molestie lorem, a luctus elit elit sed elit. Aliquam vitae nulla eu lorem convallis fermentum eget quis mauris. Ut fringilla tellus in tellus sodales, eget vestibulum diam dictum. Pellentesencodifermentumngque anygravida, dolor sit amet volutpat malesuada, odio ipsum aliquet turpis, nec viverra nisi dui quis mi.\") returned \"3162c40742f99ef6631064aa3cc618ea\", expected \"3162c40742f99ef6631064aa3cc618eax\"\n     code: check(1002, \"Lorem ipsum dolor sitenmi.im. amet, consectetur adipiscing elit. Sed et condimentum elit. Nunc tristique cosmopolis enim. Fusce malesuada, dolor at sollicitudin mthatattis, mauris enim molestie lorem, a luctus elit elit sed elit. Aliquam vitae nulla eu lorem convallis fermentum eget quis mauris. Ut fringilla tellus in tellus sodales, eget vestibulum diam dictum. Pellentesencodifermentumngque anygravida, dolor sit amet volutpat malesuada, odio ipsum aliquet turpis, nec viverra nisi dui quis mi.\", \"3162c40742f99ef6631064aa3cc618eax\")\n     stacktrace:\n       test.exs:2079: (test)\n\n\nFinished in 1.1 seconds (1.1s on load, 0.00s async, 0.09s sync)\n21 tests, 1 failure\n",
+   "ok": {
+    "printed": 1002,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1003,
+   "kept": 1003,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1003,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "38508db9cf32f072",
+  "test_sha256": {
+   "test.exs": "862cc96729138a1d267b0493330cb5a197630545d1d30f36cbdc740c183c93d6"
+  }
+ },
+ "cases": {
+  "total": 1003,
+  "kept": 1003,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "a3b0ec77ca9dcfa8",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.356,
+   "run_seconds": 2.451,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1003,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

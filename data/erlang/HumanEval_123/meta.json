@@ -1,0 +1,199 @@
+{
+ "task_id": "HumanEval/123",
+ "language": "erlang",
+ "entry_point": "get_odd_collatz",
+ "question": "question.erl",
+ "solution": "solution.erl",
+ "first_solution": "adapter/first_solution.erl",
+ "valid": true,
+ "tests": [
+  "solution_tests.erl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.139,
+   "summary": {
+    "rendered": 139,
+    "chunks": 3,
+    "files": [
+     "solution_tests.erl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.813,
+   "run_seconds": 0.638,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 139,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.676,
+   "run_seconds": 0.697,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "solution_tests: -chunk_0000_test_/0-fun-0-...*failed*\nin function solution:get_odd_collatz/1 (solution.erl, line 30)\nin call from solution_tests:check/3 (solution_tests.erl, line 5)\nin call from solution_tests:'-chunk_0000_test_/0-fun-0-'/0 (solution_tests.erl, line 16)\nin call from eunit_test:run_testfun/1 (eunit_test.erl, line 72)\nin call from eunit_proc:run_test/1 (eunit_proc.erl, line 544)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 369)\nin call from eunit_proc:handle_test/2 (eunit_proc.erl, line 527)\nin call from eunit_proc:tests_inorder/3 (eunit_proc.erl, line 469)\n**error:not_implemented\n  output:<<\"\">>\n\nsolution_tests: -chunk_0001_test_/0-fun-0-...*failed*\nin function solution:get_odd_collatz/1 (solution.erl, line 30)\nin call from solution_tests:check/3 (solution_tests.erl, line 5)\nin call from solution_tests:'-chunk_0001_test_/0-fun-0-'/0 (solution_tests.erl, line 121)\nin call from eunit_test:run_testfun/1 (eunit_test.erl, line 72)\nin call from eunit_proc:run_test/1 (eunit_proc.erl, line 544)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 369)\nin call from eunit_proc:handle_test/2 (eunit_proc.erl, line 527)\nin call from eunit_proc:tests_inorder/3 (eunit_proc.erl, line 469)\n**error:not_implemented\n  output:<<\"\">>\n\nsolution_tests: -chunk_0002_test_/0-fun-0-...*failed*\nin function solution:get_odd_collatz/1 (solution.erl, line 30)\nin call from solution_tests:check/3 (solution_tests.erl, line 5)\nin call from solution_tests:'-chunk_0002_test_/0-fun-0-'/0 (solution_tests.erl, line 226)\nin call from eunit_test:run_testfun/1 (eunit_test.erl, line 72)\nin call from eunit_proc:run_test/1 (eunit_proc.erl, line 544)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 369)\nin call from eunit_proc:handle_test/2 (eunit_proc.erl, line 527)\nin call from eunit_proc:tests_inorder/3 (eunit_proc.erl, line 469)\n**error:not_implemented\n  output:<<\"\">>\n\n=======================================================\n  Failed: 3.  Skipped: 0.  Passed: 0.\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 139,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 138,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.139,
+    "summary": {
+     "rendered": 139,
+     "chunks": 3,
+     "files": [
+      "solution_tests.erl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.709,
+   "run_seconds": 0.59,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 138,
+   "failed_cases": [
+    138
+   ],
+   "failure_text": "**error:{failed,\"case 138: get_odd_collatz(55) returned [1,5,23,35,47,53,55,61,71,83,91,103,107,121,125,137,155,161,167,175,233,251,263,283,319,325,377,395,425,433,445,479,577,593,719,911,1079,1367,1619,2051,2429,3077], expected [1,5,23,35,47,53,55,61,71,83,91,103,107,121,125,137,155,161,167,175,233,251,263,283,319,325,377,395,425,433,445,479,577,593,719,911,1079,1367,1619,2051,2429,3078]\"}\n  output:<<\"\">>\n\n=======================================================\n  Failed: 1.  Skipped: 0.  Passed: 2.\n",
+   "failed_step": "run",
+   "output": "ok 0 859a29229fe4c6d4e593bc45404ee4bc\nok 1 859a29229fe4c6d4e593bc45404ee4bc\nok 2 859a29229fe4c6d4e593bc45404ee4bc\nok 3 859a29229fe4c6d4e593bc45404ee4bc\nok 4 859a29229fe4c6d4e593bc45404ee4bc\nok 5 859a29229fe4c6d4e593bc45404ee4bc\nok 6 859a29229fe4c6d4e593bc45404ee4bc\nok 7 859a29229fe4c6d4e593bc45404ee4bc\nok 8 859a29229fe4c6d4e593bc45404ee4bc\nok 9 859a29229fe4c6d4e593bc45404ee4bc\nok 10 859a29229fe4c6d4e593bc45404ee4bc\nok 11 859a29229fe4c6d4e593bc45404ee4bc\nok 12 859a29229fe4c6d4e593bc45404ee4bc\nok 13 859a29229fe4c6d4e593bc45404ee4bc\nok 14 859a29229fe4c6d4e593bc45404ee4bc\nok 15 859a29229fe4c6d4e593bc45404ee4bc\nok 16 859a29229fe4c6d4e593bc45404ee4bc\nok 17 859a29229fe4c6d4e593bc45404ee4bc\nok 18 859a29229fe4c6d4e593bc45404ee4bc\nok 19 859a29229fe4c6d4e593bc45404ee4bc\nok 20 859a29229fe4c6d4e593bc45404ee4bc\nok 21 859a29229fe4c6d4e593bc45404ee4bc\nok 22 859a29229fe4c6d4e593bc45404ee4bc\nok 23 859a29229fe4c6d4e593bc45404ee4bc\nok 24 859a29229fe4c6d4e593bc45404ee4bc\nok 25 859a29229fe4c6d4e593bc45404ee4bc\nok 26 859a29229fe4c6d4e593bc45404ee4bc\nok 27 859a29229fe4c6d4e593bc45404ee4bc\nok 28 859a29229fe4c6d4e593bc45404ee4bc\nok 29 859a29229fe4c6d4e593bc45404ee4bc\nok 30 859a29229fe4c6d4e593bc45404ee4bc\nok 31 859a29229fe4c6d4e593bc45404ee4bc\nok 32 859a29229fe4c6d4e593bc45404ee4bc\nok 33 859a29229fe4c6d4e593bc45404ee4bc\nok 34 859a29229fe4c6d4e593bc45404ee4bc\nok 35 859a29229fe4c6d4e593bc45404ee4bc\nok 36 859a29229fe4c6d4e593bc45404ee4bc\nok 37 859a29229fe4c6d4e593bc45404ee4bc\nok 38 859a29229fe4c6d4e593bc45404ee4bc\nok 39 859a29229fe4c6d4e593bc45404ee4bc\nok 40 859a29229fe4c6d4e593bc45404ee4bc\nok 41 859a29229fe4c6d4e593bc45404ee4bc\nok 42 859a29229fe4c6d4e593bc45404ee4bc\nok 43 859a29229fe4c6d4e593bc45404ee4bc\nok 44 859a29229fe4c6d4e593bc45404ee4bc\nok 45 859a29229fe4c6d4e593bc45404ee4bc\nok 46 859a29229fe4c6d4e593bc45404ee4bc\nok 47 859a29229fe4c6d4e593bc45404ee4bc\nok 48 859a29229fe4c6d4e593bc45404ee4bc\nok 49 859a29229fe4c6d4e593bc45404ee4bc\nok 50 859a29229fe4c6d4e593bc45404ee4bc\nok 51 859a29229fe4c6d\n[...]\ne593bc45404ee4bc\nok 116 859a29229fe4c6d4e593bc45404ee4bc\nok 117 859a29229fe4c6d4e593bc45404ee4bc\nok 118 859a29229fe4c6d4e593bc45404ee4bc\nok 119 859a29229fe4c6d4e593bc45404ee4bc\nok 120 859a29229fe4c6d4e593bc45404ee4bc\nok 121 859a29229fe4c6d4e593bc45404ee4bc\nok 122 859a29229fe4c6d4e593bc45404ee4bc\nok 123 859a29229fe4c6d4e593bc45404ee4bc\nok 124 859a29229fe4c6d4e593bc45404ee4bc\nok 125 859a29229fe4c6d4e593bc45404ee4bc\nok 126 859a29229fe4c6d4e593bc45404ee4bc\nok 127 859a29229fe4c6d4e593bc45404ee4bc\nok 128 859a29229fe4c6d4e593bc45404ee4bc\nok 129 859a29229fe4c6d4e593bc45404ee4bc\nok 130 859a29229fe4c6d4e593bc45404ee4bc\nok 131 859a29229fe4c6d4e593bc45404ee4bc\nok 132 859a29229fe4c6d4e593bc45404ee4bc\nok 133 859a29229fe4c6d4e593bc45404ee4bc\nok 134 859a29229fe4c6d4e593bc45404ee4bc\nok 135 859a29229fe4c6d4e593bc45404ee4bc\nok 136 859a29229fe4c6d4e593bc45404ee4bc\nok 137 859a29229fe4c6d4e593bc45404ee4bc\nsolution_tests: -chunk_0002_test_/0-fun-0-...*failed*\nin function solution_tests:check/3 (solution_tests.erl, line 9)\nin call from solution_tests:'-chunk_0002_test_/0-fun-0-'/0 (solution_tests.erl, line 302)\nin call from eunit_test:run_testfun/1 (eunit_test.erl, line 72)\nin call from eunit_proc:run_test/1 (eunit_proc.erl, line 544)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 369)\nin call from eunit_proc:handle_test/2 (eunit_proc.erl, line 527)\nin call from eunit_proc:tests_inorder/3 (eunit_proc.erl, line 469)\nin call from eunit_proc:with_timeout/3 (eunit_proc.erl, line 359)\n**error:{failed,\"case 138: get_odd_collatz(55) returned [1,5,23,35,47,53,55,61,71,83,91,103,107,121,125,137,155,161,167,175,233,251,263,283,319,325,377,395,425,433,445,479,577,593,719,911,1079,1367,1619,2051,2429,3077], expected [1,5,23,35,47,53,55,61,71,83,91,103,107,121,125,137,155,161,167,175,233,251,263,283,319,325,377,395,425,433,445,479,577,593,719,911,1079,1367,1619,2051,2429,3078]\"}\n  output:<<\"\">>\n\n=======================================================\n  Failed: 1.  Skipped: 0.  Passed: 2.\n",
+   "ok": {
+    "printed": 138,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 139,
+   "kept": 139,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 139,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "89a9312aa440b27c",
+  "test_sha256": {
+   "solution_tests.erl": "9064e364ee342038d4f14f1647f4d28b08ebe2053ed9cdd1a84f7251ff250d4e"
+  }
+ },
+ "cases": {
+  "total": 139,
+  "kept": 139,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "erlc",
+   "solution.erl",
+   "solution_tests.erl"
+  ]
+ ],
+ "run": [
+  "erl",
+  "-noshell",
+  "-eval",
+  "case eunit:test(solution_tests, []) of ok -> halt(0); _ -> halt(1) end."
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "5fdb815e2f80281c",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.951,
+   "run_seconds": 1.189,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 139,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

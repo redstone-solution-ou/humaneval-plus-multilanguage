@@ -1,0 +1,233 @@
+{
+ "task_id": "HumanEval/125",
+ "language": "swift",
+ "entry_point": "split_words",
+ "question": "question.swift",
+ "solution": "solution.swift",
+ "first_solution": "adapter/first_solution.swift",
+ "valid": true,
+ "tests": [
+  "main.swift"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.142,
+   "summary": {
+    "rendered": 811,
+    "chunks": 17,
+    "files": [
+     "main.swift"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 6.756,
+   "run_seconds": 0.035,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 4.34,
+   "run_seconds": 0.141,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test/solution.swift:30: Fatal error: not implemented\n\n*** Signal 4: Backtracing from 0x735a2eb1c9c8... done ***\n\n*** Program crashed: Illegal instruction at 0x0000735a2eb1c9c8 ***\n\nThread 0 \"test\" crashed:\n\n0      0x0000735a2eb1c9c8 <unknown> in libswiftCore.so\n1 [ra] 0x00005fbfdd989beb splitWords(_:) + 138 in test\n2 [ra] 0x00005fbfdda1072e check(_:_:_:) + 173 in test\n3 [ra] 0x00005fbfdd989d13 hepChunk0000() + 290 in test\n4 [ra] 0x00005fbfdda10c8d main + 12 in test\n5 [ra] 0x0000735a2d3c4601 <unknown> in libc.so.6\n6 [ra] 0x0000735a2d3c4718 <unknown> in libc.so.6\n\n\nRegisters:\n\nrax 0x0000000000000000  0\nrdx 0x0000000000000002  2\nrcx 0x00000005fbffa713  25702672147\nrbx 0x000000000000000f  15\nrsi 0x806465746e656d61  9251631085268594017\nrdi 0x00005fbffa7120f0  0d 00 0f 00 0f 00 0e 00 0f 00 0f 00 10 00 10 00  ················\nrbp 0x00007ffcd7c90a20  70 0a c9 d7 fc 7f 00 00 eb 9b 98 dd bf 5f 00 00  p·É×ü···ë··Ý¿_··\nrsp 0x00007ffcd7c909b0  48 0a c9 d7 fc 7f 00 00 80 06 f0 2e 5a 73 00 00  H·É×ü·····ð.Zs··\n r8 0x0000000000000030  48\n r9 0xe0896228013487ca  16179571060263651274\nr10 0x0000000000000031  49\nr11 0x0000000000000000  0\nr12 0x00007ffcd7c925b8  df 3d c9 d7 fc 7f 00 00 00 00 00 00 00 00 00 00  ß=É×ü···········\nr13 0x0000000000000001  1\nr14 0x0000735a2ef98000  e0 92 f9 2e 5a 73 00 00 15 00 00 00 00 00 00 00  à·ù.Zs··········\nr15 0x00005fbfdda2bbf8  c0 92 98 dd bf 5f 00 00 4c 1d e2 2e 5a 73 00 00  À··Ý¿_··L·â.Zs··\nrip 0x0000735a2eb1c9c8  0f 0b 48 8d 35 4f 5c fb ff 48 8d 55 a0 45 31 e4  ··H·5O\\ûÿH·U E1ä\n\nrflags 0x0000000000010202  \n\ncs 0x0033  fs 0x0000  gs 0x0000\n\n\nImages (17 omitted):\n\n0x00005fbfdd987000–0x00005fbfdda111e9 0c71a2a40d0b90c5a3ead2f491a8925817b27d6d test            /tmp/job/question/test\n0x0000735a2d39a000–0x0000735a2d559a19 c96de875d90910195ef443d3f35dd3e378f42bdd libc.so.6       /usr/lib/x86_64-linux-gnu/libc.so.6\n0x0000735a2e83e000–0x0000735a2edd9e98 03ee739e8f20db6242092bcd85a11db26fafc201 libswiftCore.so /usr/libexec/swift/lib/swift/linux/libswiftCore.so\n\nBacktrace took 0.00s\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 811,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 810,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.137,
+    "summary": {
+     "rendered": 811,
+     "chunks": 17,
+     "files": [
+      "main.swift"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 4.783,
+   "run_seconds": 0.067,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 810,
+   "failed_cases": [
+    810
+   ],
+   "failure_text": "case 810: got words([\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"]), expected words([\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"])\n",
+   "failed_step": "run",
+   "output": "ok 0 4e69fa1a59484d5c5beb3f11fad8612e\nok 1 4e69fa1a59484d5c5beb3f11fad8612e\nok 2 4e69fa1a59484d5c5beb3f11fad8612e\nok 3 4e69fa1a59484d5c5beb3f11fad8612e\nok 4 4e69fa1a59484d5c5beb3f11fad8612e\nok 5 4e69fa1a59484d5c5beb3f11fad8612e\nok 6 4e69fa1a59484d5c5beb3f11fad8612e\nok 7 4e69fa1a59484d5c5beb3f11fad8612e\nok 8 4e69fa1a59484d5c5beb3f11fad8612e\nok 9 4e69fa1a59484d5c5beb3f11fad8612e\nok 10 4e69fa1a59484d5c5beb3f11fad8612e\nok 11 4e69fa1a59484d5c5beb3f11fad8612e\nok 12 4e69fa1a59484d5c5beb3f11fad8612e\nok 13 4e69fa1a59484d5c5beb3f11fad8612e\nok 14 4e69fa1a59484d5c5beb3f11fad8612e\nok 15 4e69fa1a59484d5c5beb3f11fad8612e\nok 16 4e69fa1a59484d5c5beb3f11fad8612e\nok 17 4e69fa1a59484d5c5beb3f11fad8612e\nok 18 4e69fa1a59484d5c5beb3f11fad8612e\nok 19 4e69fa1a59484d5c5beb3f11fad8612e\nok 20 4e69fa1a59484d5c5beb3f11fad8612e\nok 21 4e69fa1a59484d5c5beb3f11fad8612e\nok 22 4e69fa1a59484d5c5beb3f11fad8612e\nok 23 4e69fa1a59484d5c5beb3f11fad8612e\nok 24 4e69fa1a59484d5c5beb3f11fad8612e\nok 25 4e69fa1a59484d5c5beb3f11fad8612e\nok 26 4e69fa1a59484d5c5beb3f11fad8612e\nok 27 4e69fa1a59484d5c5beb3f11fad8612e\nok 28 4e69fa1a59484d5c5beb3f11fad8612e\nok 29 4e69fa1a59484d5c5beb3f11fad8612e\nok 30 4e69fa1a59484d5c5beb3f11fad8612e\nok 31 4e69fa1a59484d5c5beb3f11fad8612e\nok 32 4e69fa1a59484d5c5beb3f11fad8612e\nok 33 4e69fa1a59484d5c5beb3f11fad8612e\nok 34 4e69fa1a59484d5c5beb3f11fad8612e\nok 35 4e69fa1a59484d5c5beb3f11fad8612e\nok 36 4e69fa1a59484d5c5beb3f11fad8612e\nok 37 4e69fa1a59484d5c5beb3f11fad8612e\nok 38 4e69fa1a59484d5c5beb3f11fad8612e\nok 39 4e69fa1a59484d5c5beb3f11fad8612e\nok 40 4e69fa1a59484d5c5beb3f11fad8612e\nok 41 4e69fa1a59484d5c5beb3f11fad8612e\nok 42 4e69fa1a59484d5c5beb3f11fad8612e\nok 43 4e69fa1a59484d5c5beb3f11fad8612e\nok 44 4e69fa1a59484d5c5beb3f11fad8612e\nok 45 4e69fa1a59484d5c5beb3f11fad8612e\nok 46 4e69fa1a59484d5c5beb3f11fad8612e\nok 47 4e69fa1a59484d5c5beb3f11fad8612e\nok 48 4e69fa1a59484d5c5beb3f11fad8612e\nok 49 4e69fa1a59484d5c5beb3f11fad8612e\nok 50 4e69fa1a59484d5c5beb3f11fad8612e\nok 51 4e69fa1a59484d5\n[...]\nd8612e\nok 772 4e69fa1a59484d5c5beb3f11fad8612e\nok 773 4e69fa1a59484d5c5beb3f11fad8612e\nok 774 4e69fa1a59484d5c5beb3f11fad8612e\nok 775 4e69fa1a59484d5c5beb3f11fad8612e\nok 776 4e69fa1a59484d5c5beb3f11fad8612e\nok 777 4e69fa1a59484d5c5beb3f11fad8612e\nok 778 4e69fa1a59484d5c5beb3f11fad8612e\nok 779 4e69fa1a59484d5c5beb3f11fad8612e\nok 780 4e69fa1a59484d5c5beb3f11fad8612e\nok 781 4e69fa1a59484d5c5beb3f11fad8612e\nok 782 4e69fa1a59484d5c5beb3f11fad8612e\nok 783 4e69fa1a59484d5c5beb3f11fad8612e\nok 784 4e69fa1a59484d5c5beb3f11fad8612e\nok 785 4e69fa1a59484d5c5beb3f11fad8612e\nok 786 4e69fa1a59484d5c5beb3f11fad8612e\nok 787 4e69fa1a59484d5c5beb3f11fad8612e\nok 788 4e69fa1a59484d5c5beb3f11fad8612e\nok 789 4e69fa1a59484d5c5beb3f11fad8612e\nok 790 4e69fa1a59484d5c5beb3f11fad8612e\nok 791 4e69fa1a59484d5c5beb3f11fad8612e\nok 792 4e69fa1a59484d5c5beb3f11fad8612e\nok 793 4e69fa1a59484d5c5beb3f11fad8612e\nok 794 4e69fa1a59484d5c5beb3f11fad8612e\nok 795 4e69fa1a59484d5c5beb3f11fad8612e\nok 796 4e69fa1a59484d5c5beb3f11fad8612e\nok 797 4e69fa1a59484d5c5beb3f11fad8612e\nok 798 4e69fa1a59484d5c5beb3f11fad8612e\nok 799 4e69fa1a59484d5c5beb3f11fad8612e\nok 800 4e69fa1a59484d5c5beb3f11fad8612e\nok 801 4e69fa1a59484d5c5beb3f11fad8612e\nok 802 4e69fa1a59484d5c5beb3f11fad8612e\nok 803 4e69fa1a59484d5c5beb3f11fad8612e\nok 804 4e69fa1a59484d5c5beb3f11fad8612e\nok 805 4e69fa1a59484d5c5beb3f11fad8612e\nok 806 4e69fa1a59484d5c5beb3f11fad8612e\nok 807 4e69fa1a59484d5c5beb3f11fad8612e\nok 808 4e69fa1a59484d5c5beb3f11fad8612e\nok 809 4e69fa1a59484d5c5beb3f11fad8612e\ncase 810: got words([\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxz\"]), expected words([\"dThis\", \"text\", \"contains\", \"no\", \"whitespaces\", \"but\", \"has\", \"commas,a\", \"period,\", \"and\", \"odd-oretters\", \"such\", \"as\", \"Testing\", \"error\", \"handling\", \"when\", \"None\", \"is\", \"passed\", \"asameterbd,\", \"fhhjrtvxzx\"])\n",
+   "ok": {
+    "printed": 810,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 811,
+   "kept": 811,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 811,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "2ebfc0295cf1ae68",
+  "test_sha256": {
+   "main.swift": "5daee9f7f805b5ca433fd35db566c91cc81317d5fae516704329c60bef8180d6"
+  }
+ },
+ "cases": {
+  "total": 811,
+  "kept": 811,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "swiftc",
+   "-Onone",
+   "-module-cache-path",
+   "/tmp/swift-cache",
+   "-o",
+   "test",
+   "solution.swift",
+   "main.swift"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "f39399161c9fb171",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 8.347,
+   "run_seconds": 0.044,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 811,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "The question said that commas never produce empty words and that whitespace also splits in the comma branch, against the reference (split(',') keeps empty words; whitespace is space, newline, carriage return or tab; lowercase is the Unicode property); the question and the solution now follow the reference.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the added whitespace character list, the empty-word rules for whitespace and commas with the \"a,,b\" example, and the Unicode Lowercase generalisation, none of which prompt.py gives.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The comma branch kept the empty words between consecutive commas, while the reference drops them (commas act as whitespace, then a whitespace split), and its doc comment stated that wrong rule.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:32:14+00:00"
+  }
+ ]
+}

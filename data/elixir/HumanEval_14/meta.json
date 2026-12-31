@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/14",
+ "language": "elixir",
+ "entry_point": "all_prefixes",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.61,
+   "summary": {
+    "rendered": 903,
+    "chunks": 81,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.059,
+   "run_seconds": 8.196,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 903,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.811,
+   "run_seconds": 7.599,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"string\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 16 │   def all_prefixes(string) do\n    │                    ~~~~~~\n    │\n    └─ solution.ex:16:20: Solution.all_prefixes/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:15\n     ** (RuntimeError) not implemented\n     code: check(0, \"\", [])\n     stacktrace:\n       solution.ex:17: Solution.all_prefixes/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:16: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:118\n     ** (RuntimeError) not implemented\n     code: check(50, \"12uKBuKB34234\", [\"1\", \"12\", \"12u\", \"12uK\", \"12uKB\", \"12uKBu\", \"12uKBuK\", \"12uKBuKB\", \"12uKBuKB3\", \"12uKBuKB34\", \"12uKBuKB342\", \"12uKBuKB3423\", \"12uKBuKB34234\"])\n     stacktrace:\n       solution.ex:17: Solution.all_prefixes/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:119: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:221\n     ** (RuntimeError) not implemented\n     code: check(100, \"12\", [\"1\", \"12\"])\n     stacktrace:\n       solution.ex:17: Solution.all_prefixes/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:222: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:324\n     ** (RuntimeError) not implemented\n     code: check(150, \"tESTinspacesg\", [\"t\", \"tE\", \"tES\", \"tEST\", \"tESTi\", \"tESTin\", \"tESTins\", \"tESTinsp\", \"tESTinspa\", \"tESTinspac\", \"tESTinspace\", \"tESTinspaces\", \"tESTinspacesg\"])\n     stacktrace:\n       solution.ex:17: Solution.all_prefixes/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:325: (test)\n\n\n\n  5) test cases 0004 (SolutionTest)\n     test.exs:395\n     ** (RuntimeError) not implemented\n     code: check(184, \"AZYXWVPONBA1a2b3c41a2b3c4d5e6f7gjd5e6f70g8abcdefghijklmnopqrstuvwxyzh9i0j\", [\"A\", \"AZ\", \"AZY\", \"AZYX\", \"AZYXW\", \"AZYXWV\", \"AZYXWVP\", \"AZYXWVPO\", \"AZYXWVPON\", \"AZYXWVPONB\", \"AZYXWVPONBA\", \"AZYXWVPONBA1\", \"AZYXWVPONBA1a\", \"AZYXWVPONBA1a2\", \"AZYXWVPON\n[...]\nUTpQ5678\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ56789\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890H\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890He\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Hel\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helh\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helha\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhas\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhasl\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,e\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,e,\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,e,T\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,e,Th\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,e,Thi\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,e,Thid\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,e,Thidd\", \"aaaabbbcccyouHeHelhas,ar1tESThisTiHello, how are yHouHello,?ng234areTbrUTpQ567890Helhaslo,e,Thiddd\"])\n     stacktrace:\n       solution.ex:17: Solution.all_prefixes/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:2026: (test)\n\n\nFinished in 4.6 seconds (4.6s on load, 0.00s async, 0.00s sync)\n81 tests, 81 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 903,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 904,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.631,
+    "summary": {
+     "rendered": 903,
+     "chunks": 81,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.29,
+   "run_seconds": 8.686,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 904,
+   "failed_cases": [
+    904
+   ],
+   "failure_text": "     case 904: got [\"A\", \"AZ\", \"AZY\", \"AZYX\", \"AZYXW\", \"AZYXWV\", \"AZYXWVU\", \"AZYXWVUT\", \"AZYXWVUTS\", \"AZYXWVUTSR\", \"AZYXWVUTSRQ\", \"AZYXWVUTSRQP\", \"AZYXWVUTSRQPO\", \"AZYXWVUTSRQPON\", \"AZYXWVUTSRQPONM\", \"AZYXWVUTSRQPONML\", \"AZYXWVUTSRQPONMLK\", \"AZYXWVUTSRQPONMLKJ\", \"AZYXWVUTSRQPONMLKJI\", \"AZYXWVUTSRQPONMLKJIH\", \"AZYXWVUTSRQPONMLKJIHG\", \"AZYXWVUTSRQPONMLKJIHGF\", \"AZYXWVUTSRQPONMLKJIHGFE\", \"AZYXWVUTSRQPONMLKJIHGFED\", \"AZYXWVUTSRQPONMLKJIHGFEDC\", \"AZYXWVUTSRQPONMLKJIHGFEDCB\", \"AZYXWVUTSRQPONMLKJIHGFEDCBA\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAt\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtE\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtES\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtEST\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESTh\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThi\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThis\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisT\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTi\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiH\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHe\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHel\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ß\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘“\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«æ\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«æl\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙ˆπ‘““«ælo\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHelπø©®ßå∂ƒ©˙∆˚¬…¬œ∑´œ®†¥¨˙",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 64ec89482288c3481ea20214ea9090c2\nok 1 64ec89482288c3481ea20214ea9090c2\nok 2 64ec89482288c3481ea20214ea9090c2\nok 3 64ec89482288c3481ea20214ea9090c2\nok 4 64ec89482288c3481ea20214ea9090c2\nok 5 64ec89482288c3481ea20214ea9090c2\nok 6 64ec89482288c3481ea20214ea9090c2\nok 7 64ec89482288c3481ea20214ea9090c2\nok 8 64ec89482288c3481ea20214ea9090c2\nok 9 64ec89482288c3481ea20214ea9090c2\nok 10 64ec89482288c3481ea20214ea9090c2\nok 11 64ec89482288c3481ea20214ea9090c2\nok 12 64ec89482288c3481ea20214ea9090c2\nok 13 64ec89482288c3481ea20214ea9090c2\nok 14 64ec89482288c3481ea20214ea9090c2\nok 15 64ec89482288c3481ea20214ea9090c2\nok 16 64ec89482288c3481ea20214ea9090c2\nok 17 64ec89482288c3481ea20214ea9090c2\nok 18 64ec89482288c3481ea20214ea9090c2\nok 19 64ec89482288c3481ea20214ea9090c2\nok 20 64ec89482288c3481ea20214ea9090c2\nok 21 64ec89482288c3481ea20214ea9090c2\nok 22 64ec89482288c3481ea20214ea9090c2\nok 23 64ec89482288c3481ea20214ea9090c2\nok 24 64ec89482288c3481ea20214ea9090c2\nok 25 64ec89482288c3481ea20214ea9090c2\nok 26 64ec89482288c3481ea20214ea9090c2\nok 27 64ec89482288c3481ea20214ea9090c2\nok 28 64ec89482288c3481ea20214ea9090c2\nok 29 64ec89482288c3481ea20214ea9090c2\nok 30 64ec89482288c3481ea20214ea9090c2\nok 31 64ec89482288c3481ea20214ea9090c2\nok 32 64ec89482288c3481ea20214ea9090c2\nok 33 64ec89482288c3481ea20214ea9090c2\nok 34 64ec89482288c3481ea20214ea9090c2\nok 35 64ec89482288c3481ea20214ea9090c2\nok 36 64ec89482288c3481ea20214ea9090c2\nok 37 64ec89482288c3481ea20214ea9090c2\nok 38 64ec89482288c3481ea20214ea9090c2\nok 39 64ec89482288c3481ea20214ea9090c2\nok 40 64ec89482288c3481ea20214ea9090c2\nok 41 64ec89482288c3481ea20214ea9090c2\nok 42 64ec89482288c3481ea20214ea9090c2\nok 43 64ec89482288c3481ea20214ea9090c2\nok 44 64ec89482288c3481ea20214ea9090c2\nok 45 64ec89482288c3481ea20214ea9090c2\nok 46 64ec89482288c3481ea20214ea9090c2\nok 47 64ec89482288c3481ea20214ea9090c2\nok 48 64ec89482288c3481ea20214ea9090c2\nok 49 64ec89482288c3481ea20214ea9090c2\n.ok 50 64ec89482\n[...]\nu{ab}\\u{e6}lo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDN\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHel\\u{3c0}\\u{f8}\\u{a9}\\u{ae}\\u{df}\\u{e5}\\u{2202}\\u{192}\\u{a9}\\u{2d9}\\u{2206}\\u{2da}\\u{ac}\\u{2026}\\u{ac}\\u{153}\\u{2211}\\u{b4}\\u{153}\\u{ae}\\u{2020}\\u{a5}\\u{a8}\\u{2d9}\\u{2c6}\\u{3c0}\\u{2018}\\u{201c}\\u{201c}\\u{ab}\\u{e6}lo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNC\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHel\\u{3c0}\\u{f8}\\u{a9}\\u{ae}\\u{df}\\u{e5}\\u{2202}\\u{192}\\u{a9}\\u{2d9}\\u{2206}\\u{2da}\\u{ac}\\u{2026}\\u{ac}\\u{153}\\u{2211}\\u{b4}\\u{153}\\u{ae}\\u{2020}\\u{a5}\\u{a8}\\u{2d9}\\u{2c6}\\u{3c0}\\u{2018}\\u{201c}\\u{201c}\\u{ab}\\u{e6}lo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCB\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHel\\u{3c0}\\u{f8}\\u{a9}\\u{ae}\\u{df}\\u{e5}\\u{2202}\\u{192}\\u{a9}\\u{2d9}\\u{2206}\\u{2da}\\u{ac}\\u{2026}\\u{ac}\\u{153}\\u{2211}\\u{b4}\\u{153}\\u{ae}\\u{2020}\\u{a5}\\u{a8}\\u{2d9}\\u{2c6}\\u{3c0}\\u{2018}\\u{201c}\\u{201c}\\u{ab}\\u{e6}lo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCBA\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHel\\u{3c0}\\u{f8}\\u{a9}\\u{ae}\\u{df}\\u{e5}\\u{2202}\\u{192}\\u{a9}\\u{2d9}\\u{2206}\\u{2da}\\u{ac}\\u{2026}\\u{ac}\\u{153}\\u{2211}\\u{b4}\\u{153}\\u{ae}\\u{2020}\\u{a5}\\u{a8}\\u{2d9}\\u{2c6}\\u{3c0}\\u{2018}\\u{201c}\\u{201c}\\u{ab}\\u{e6}lo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCBAo\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHel\\u{3c0}\\u{f8}\\u{a9}\\u{ae}\\u{df}\\u{e5}\\u{2202}\\u{192}\\u{a9}\\u{2d9}\\u{2206}\\u{2da}\\u{ac}\\u{2026}\\u{ac}\\u{153}\\u{2211}\\u{b4}\\u{153}\\u{ae}\\u{2020}\\u{a5}\\u{a8}\\u{2d9}\\u{2c6}\\u{3c0}\\u{2018}\\u{201c}\\u{201c}\\u{ab}\\u{e6}lo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCBAow\", \"AZYXWVUTSRQPONMLKJIHGFEDCBAtESThisTiHel\\u{3c0}\\u{f8}\\u{a9}\\u{ae}\\u{df}\\u{e5}\\u{2202}\\u{192}\\u{a9}\\u{2d9}\\u{2206}\\u{2da}\\u{ac}\\u{2026}\\u{ac}\\u{153}\\u{2211}\\u{b4}\\u{153}\\u{ae}\\u{2020}\\u{a5}\\u{a8}\\u{2d9}\\u{2c6}\\u{3c0}\\u{2018}\\u{201c}\\u{201c}\\u{ab}\\u{e6}lo,hThAZYXWxVUTSRQPONMLKgzxIHqPONMLKJIHGFEDNCBAowlx\"])\n     stacktrace:\n       test.exs:2060: (test)\n\n\nFinished in 5.9 seconds (5.4s on load, 0.00s async, 0.4s sync)\n81 tests, 1 failure\n",
+   "ok": {
+    "printed": 902,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 905,
+   "kept": 903,
+   "skipped": {
+    "size": 2,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 903,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "f630ec84d6055a72",
+  "test_sha256": {
+   "test.exs": "57be9e7948fc90621b7e52b2ba91b1cc8b1d550fdf27b2b27d1c5627e99b097f"
+  }
+ },
+ "cases": {
+  "total": 905,
+  "kept": 903,
+  "skipped": {
+   "size": 2,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "54663857c916252e",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.331,
+   "run_seconds": 10.265,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 903,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

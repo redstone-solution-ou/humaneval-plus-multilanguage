@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/111",
+ "language": "lua",
+ "entry_point": "histogram",
+ "question": "question.lua",
+ "solution": "solution.lua",
+ "first_solution": "adapter/first_solution.lua",
+ "valid": true,
+ "tests": [
+  "test.lua"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.125,
+   "summary": {
+    "rendered": 660,
+    "chunks": 14,
+    "files": [
+     "test.lua"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.005,
+   "run_seconds": 0.021,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 660,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.007,
+   "run_seconds": 0.024,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "lua5.4: ./solution.lua:24: not implemented\nstack traceback:\n\t[C]: in function 'error'\n\t./solution.lua:24: in function 'solution.histogram'\n\ttest.lua:37: in upvalue 'check'\n\ttest.lua:45: in local 'chunk_0000'\n\ttest.lua:1406: in main chunk\n\t[C]: in ?\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 660,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 659,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.135,
+    "summary": {
+     "rendered": 660,
+     "chunks": 14,
+     "files": [
+      "test.lua"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.005,
+   "run_seconds": 0.022,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 659,
+   "failed_cases": [
+    659
+   ],
+   "failure_text": "lua5.4: test.lua:39: case 659: histogram(\" p p q q r  r r s s  s t t t u u u v v w w x x y y z z    a a a a b b d d d d f f f g h i  \") returned {[\"a\"] = 4, [\"d\"] = 4}, expected {[\"a\"] = 4, [\"d\"] = 5}\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:39: in upvalue 'check'\n\ttest.lua:1402: in local 'chunk_0013'\n\ttest.lua:1419: in main chunk\n\t[C]: in ?\n",
+   "failed_step": "run",
+   "output": "ok 0 57cfd3cd2390e0cb523697b85167c577\nok 1 57cfd3cd2390e0cb523697b85167c577\nok 2 57cfd3cd2390e0cb523697b85167c577\nok 3 57cfd3cd2390e0cb523697b85167c577\nok 4 57cfd3cd2390e0cb523697b85167c577\nok 5 57cfd3cd2390e0cb523697b85167c577\nok 6 57cfd3cd2390e0cb523697b85167c577\nok 7 57cfd3cd2390e0cb523697b85167c577\nok 8 57cfd3cd2390e0cb523697b85167c577\nok 9 57cfd3cd2390e0cb523697b85167c577\nok 10 57cfd3cd2390e0cb523697b85167c577\nok 11 57cfd3cd2390e0cb523697b85167c577\nok 12 57cfd3cd2390e0cb523697b85167c577\nok 13 57cfd3cd2390e0cb523697b85167c577\nok 14 57cfd3cd2390e0cb523697b85167c577\nok 15 57cfd3cd2390e0cb523697b85167c577\nok 16 57cfd3cd2390e0cb523697b85167c577\nok 17 57cfd3cd2390e0cb523697b85167c577\nok 18 57cfd3cd2390e0cb523697b85167c577\nok 19 57cfd3cd2390e0cb523697b85167c577\nok 20 57cfd3cd2390e0cb523697b85167c577\nok 21 57cfd3cd2390e0cb523697b85167c577\nok 22 57cfd3cd2390e0cb523697b85167c577\nok 23 57cfd3cd2390e0cb523697b85167c577\nok 24 57cfd3cd2390e0cb523697b85167c577\nok 25 57cfd3cd2390e0cb523697b85167c577\nok 26 57cfd3cd2390e0cb523697b85167c577\nok 27 57cfd3cd2390e0cb523697b85167c577\nok 28 57cfd3cd2390e0cb523697b85167c577\nok 29 57cfd3cd2390e0cb523697b85167c577\nok 30 57cfd3cd2390e0cb523697b85167c577\nok 31 57cfd3cd2390e0cb523697b85167c577\nok 32 57cfd3cd2390e0cb523697b85167c577\nok 33 57cfd3cd2390e0cb523697b85167c577\nok 34 57cfd3cd2390e0cb523697b85167c577\nok 35 57cfd3cd2390e0cb523697b85167c577\nok 36 57cfd3cd2390e0cb523697b85167c577\nok 37 57cfd3cd2390e0cb523697b85167c577\nok 38 57cfd3cd2390e0cb523697b85167c577\nok 39 57cfd3cd2390e0cb523697b85167c577\nok 40 57cfd3cd2390e0cb523697b85167c577\nok 41 57cfd3cd2390e0cb523697b85167c577\nok 42 57cfd3cd2390e0cb523697b85167c577\nok 43 57cfd3cd2390e0cb523697b85167c577\nok 44 57cfd3cd2390e0cb523697b85167c577\nok 45 57cfd3cd2390e0cb523697b85167c577\nok 46 57cfd3cd2390e0cb523697b85167c577\nok 47 57cfd3cd2390e0cb523697b85167c577\nok 48 57cfd3cd2390e0cb523697b85167c577\nok 49 57cfd3cd2390e0cb523697b85167c577\nok 50 57cfd3cd2390e0cb523697b85167c577\nok 51 57cfd3cd2390e0c\n[...]\n577\nok 618 57cfd3cd2390e0cb523697b85167c577\nok 619 57cfd3cd2390e0cb523697b85167c577\nok 620 57cfd3cd2390e0cb523697b85167c577\nok 621 57cfd3cd2390e0cb523697b85167c577\nok 622 57cfd3cd2390e0cb523697b85167c577\nok 623 57cfd3cd2390e0cb523697b85167c577\nok 624 57cfd3cd2390e0cb523697b85167c577\nok 625 57cfd3cd2390e0cb523697b85167c577\nok 626 57cfd3cd2390e0cb523697b85167c577\nok 627 57cfd3cd2390e0cb523697b85167c577\nok 628 57cfd3cd2390e0cb523697b85167c577\nok 629 57cfd3cd2390e0cb523697b85167c577\nok 630 57cfd3cd2390e0cb523697b85167c577\nok 631 57cfd3cd2390e0cb523697b85167c577\nok 632 57cfd3cd2390e0cb523697b85167c577\nok 633 57cfd3cd2390e0cb523697b85167c577\nok 634 57cfd3cd2390e0cb523697b85167c577\nok 635 57cfd3cd2390e0cb523697b85167c577\nok 636 57cfd3cd2390e0cb523697b85167c577\nok 637 57cfd3cd2390e0cb523697b85167c577\nok 638 57cfd3cd2390e0cb523697b85167c577\nok 639 57cfd3cd2390e0cb523697b85167c577\nok 640 57cfd3cd2390e0cb523697b85167c577\nok 641 57cfd3cd2390e0cb523697b85167c577\nok 642 57cfd3cd2390e0cb523697b85167c577\nok 643 57cfd3cd2390e0cb523697b85167c577\nok 644 57cfd3cd2390e0cb523697b85167c577\nok 645 57cfd3cd2390e0cb523697b85167c577\nok 646 57cfd3cd2390e0cb523697b85167c577\nok 647 57cfd3cd2390e0cb523697b85167c577\nok 648 57cfd3cd2390e0cb523697b85167c577\nok 649 57cfd3cd2390e0cb523697b85167c577\nok 650 57cfd3cd2390e0cb523697b85167c577\nok 651 57cfd3cd2390e0cb523697b85167c577\nok 652 57cfd3cd2390e0cb523697b85167c577\nok 653 57cfd3cd2390e0cb523697b85167c577\nok 654 57cfd3cd2390e0cb523697b85167c577\nok 655 57cfd3cd2390e0cb523697b85167c577\nok 656 57cfd3cd2390e0cb523697b85167c577\nok 657 57cfd3cd2390e0cb523697b85167c577\nok 658 57cfd3cd2390e0cb523697b85167c577\nlua5.4: test.lua:39: case 659: histogram(\" p p q q r  r r s s  s t t t u u u v v w w x x y y z z    a a a a b b d d d d f f f g h i  \") returned {[\"a\"] = 4, [\"d\"] = 4}, expected {[\"a\"] = 4, [\"d\"] = 5}\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:39: in upvalue 'check'\n\ttest.lua:1402: in local 'chunk_0013'\n\ttest.lua:1419: in main chunk\n\t[C]: in ?\n",
+   "ok": {
+    "printed": 659,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 660,
+   "kept": 660,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 660,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "c4eb9240010a7328",
+  "test_sha256": {
+   "test.lua": "ab6278e4e219217bbfdb4df500e760cadfc910172c7d2bf2fa502fa028705aa0"
+  }
+ },
+ "cases": {
+  "total": 660,
+  "kept": 660,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "luac5.4",
+   "-p",
+   "solution.lua"
+  ]
+ ],
+ "run": [
+  "lua5.4",
+  "test.lua"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "fb86d596715b5bac",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.009,
+   "run_seconds": 0.042,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 660,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

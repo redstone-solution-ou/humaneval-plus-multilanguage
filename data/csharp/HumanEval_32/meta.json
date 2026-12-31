@@ -1,0 +1,534 @@
+{
+ "task_id": "HumanEval/32",
+ "language": "csharp",
+ "entry_point": "find_zero",
+ "question": "question.cs",
+ "solution": "Solution.cs",
+ "first_solution": "adapter/first_solution.cs",
+ "valid": true,
+ "tests": [
+  "Test.cs"
+ ],
+ "fixed_files": [
+  "Usings.cs"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.119,
+   "summary": {
+    "rendered": 824,
+    "chunks": 17,
+    "files": [
+     "Test.cs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.433,
+   "run_seconds": 0.237,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 824,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 2.531,
+   "run_seconds": 0.368,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.NotImplementedException: The method or operation is not implemented.\n   at Solution.FindZero(List`1 xs)\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 824,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 885,
+   "candidate": "wrong root",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.681,
+   "run_seconds": 0.206,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 885,
+   "failed_cases": [
+    885
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 885: FindZero([7, -28, -38, -27, -17, -37, 7, -10]) returned 1000, where the sum of the terms is -9.993037017027038E+21; expected a zero, for example 0.1919905686824449\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: case 885: FindZero([7, -28, -38, -27, -17, -37, 7, -10]) returned 1000, where the sum of the terms is -9.993037017027038E+21; expected a zero, for example 0.1919905686824449\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": {
+   "case": 886,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.783,
+   "run_seconds": 0.067,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "root": {
+   "case": 887,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.108,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.628,
+   "run_seconds": 0.103,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss": {
+   "case": 888,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.891,
+   "run_seconds": 0.221,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 888,
+   "failed_cases": [
+    888
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 888: FindZero([-800001, 400000]) returned 2, where the sum of the terms is -1; expected a zero, for example 2.0000025\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: case 888: FindZero([-800001, 400000]) returned 2, where the sum of the terms is -1; expected a zero, for example 2.0000025\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_small": {
+   "case": 889,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.107,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.834,
+   "run_seconds": 0.07,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_small": {
+   "case": 890,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.614,
+   "run_seconds": 0.308,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 890,
+   "failed_cases": [
+    890
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 890: FindZero([-400001, 800000]) returned 0.5, where the sum of the terms is -1; expected a zero, for example 0.50000125\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: case 890: FindZero([-400001, 800000]) returned 0.5, where the sum of the terms is -1; expected a zero, for example 0.50000125\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_large": {
+   "case": 891,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.104,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.727,
+   "run_seconds": 0.112,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_large": {
+   "case": 892,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.879,
+   "run_seconds": 0.239,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 892,
+   "failed_cases": [
+    892
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 892: FindZero([799999, 800]) returned -1000, where the sum of the terms is -1; expected a zero, for example -999.99875\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: case 892: FindZero([799999, 800]) returned -1000, where the sum of the terms is -1; expected a zero, for example -999.99875\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "root_huge": {
+   "case": 893,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.104,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.716,
+   "run_seconds": 0.069,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "miss_huge": {
+   "case": 894,
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 1,
+     "chunks": 1,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.713,
+   "run_seconds": 0.219,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 894,
+   "failed_cases": [
+    894
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 894: FindZero([-4000005, 4]) returned 1000000, where the sum of the terms is -5; expected a zero, for example 1000001.25\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "failed_step": "run",
+   "output": "Unhandled exception. System.Exception: case 894: FindZero([-4000005, 4]) returned 1000000, where the sum of the terms is -5; expected a zero, for example 1000001.25\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "ok": {
+    "printed": 0,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 886,
+   "kept": 824,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 824,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "e5643d0307126059",
+  "test_sha256": {
+   "Test.cs": "7333e3712487525220f75c19f6c011eca8de5b8e1a3a650016f315c1a33b4413",
+   "Usings.cs": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+  }
+ },
+ "cases": {
+  "total": 886,
+  "kept": 824,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-csc",
+   "Usings.cs",
+   "Solution.cs",
+   "Test.cs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": false,
+  "final_inputs": "e866bfd24227338c",
+  "final_result": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 3.714,
+   "run_seconds": 0.514,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 476,
+   "failed_cases": [
+    476
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 476: FindZero([2, 5, -300, 10, 17, 25, 37, -300, -4, 2, 20999, 37]) returned 0, where the sum of the terms is 2; expected a zero, for example -0.07366852433574356\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0008.Run()\n   at Test.Main()\n",
+   "failed_step": "run",
+   "output": "ok 0 c64de76cdce709630fbc43460f07f209\nok 1 c64de76cdce709630fbc43460f07f209\nok 2 c64de76cdce709630fbc43460f07f209\nok 3 c64de76cdce709630fbc43460f07f209\nok 4 c64de76cdce709630fbc43460f07f209\nok 5 c64de76cdce709630fbc43460f07f209\nok 6 c64de76cdce709630fbc43460f07f209\nok 7 c64de76cdce709630fbc43460f07f209\nok 8 c64de76cdce709630fbc43460f07f209\nok 9 c64de76cdce709630fbc43460f07f209\nok 10 c64de76cdce709630fbc43460f07f209\nok 11 c64de76cdce709630fbc43460f07f209\nok 12 c64de76cdce709630fbc43460f07f209\nok 13 c64de76cdce709630fbc43460f07f209\nok 14 c64de76cdce709630fbc43460f07f209\nok 15 c64de76cdce709630fbc43460f07f209\nok 16 c64de76cdce709630fbc43460f07f209\nok 17 c64de76cdce709630fbc43460f07f209\nok 18 c64de76cdce709630fbc43460f07f209\nok 19 c64de76cdce709630fbc43460f07f209\nok 20 c64de76cdce709630fbc43460f07f209\nok 21 c64de76cdce709630fbc43460f07f209\nok 22 c64de76cdce709630fbc43460f07f209\nok 23 c64de76cdce709630fbc43460f07f209\nok 24 c64de76cdce709630fbc43460f07f209\nok 25 c64de76cdce709630fbc43460f07f209\nok 26 c64de76cdce709630fbc43460f07f209\nok 27 c64de76cdce709630fbc43460f07f209\nok 28 c64de76cdce709630fbc43460f07f209\nok 29 c64de76cdce709630fbc43460f07f209\nok 30 c64de76cdce709630fbc43460f07f209\nok 31 c64de76cdce709630fbc43460f07f209\nok 32 c64de76cdce709630fbc43460f07f209\nok 33 c64de76cdce709630fbc43460f07f209\nok 34 c64de76cdce709630fbc43460f07f209\nok 35 c64de76cdce709630fbc43460f07f209\nok 36 c64de76cdce709630fbc43460f07f209\nok 37 c64de76cdce709630fbc43460f07f209\nok 38 c64de76cdce709630fbc43460f07f209\nok 39 c64de76cdce709630fbc43460f07f209\nok 40 c64de76cdce709630fbc43460f07f209\nok 41 c64de76cdce709630fbc43460f07f209\nok 42 c64de76cdce709630fbc43460f07f209\nok 43 c64de76cdce709630fbc43460f07f209\nok 44 c64de76cdce709630fbc43460f07f209\nok 45 c64de76cdce709630fbc43460f07f209\nok 46 c64de76cdce709630fbc43460f07f209\nok 47 c64de76cdce709630fbc43460f07f209\nok 48 c64de76cdce709630fbc43460f07f209\nok 49 c64de76cdce709630fbc43460f07f209\nok 50 c64de76cdce709630fbc43460f07f209\nok 51 c64de76cdce7096\n[...]\nc43460f07f209\nok 431 c64de76cdce709630fbc43460f07f209\nok 433 c64de76cdce709630fbc43460f07f209\nok 434 c64de76cdce709630fbc43460f07f209\nok 435 c64de76cdce709630fbc43460f07f209\nok 436 c64de76cdce709630fbc43460f07f209\nok 438 c64de76cdce709630fbc43460f07f209\nok 439 c64de76cdce709630fbc43460f07f209\nok 440 c64de76cdce709630fbc43460f07f209\nok 441 c64de76cdce709630fbc43460f07f209\nok 442 c64de76cdce709630fbc43460f07f209\nok 443 c64de76cdce709630fbc43460f07f209\nok 444 c64de76cdce709630fbc43460f07f209\nok 445 c64de76cdce709630fbc43460f07f209\nok 446 c64de76cdce709630fbc43460f07f209\nok 447 c64de76cdce709630fbc43460f07f209\nok 448 c64de76cdce709630fbc43460f07f209\nok 449 c64de76cdce709630fbc43460f07f209\nok 450 c64de76cdce709630fbc43460f07f209\nok 451 c64de76cdce709630fbc43460f07f209\nok 452 c64de76cdce709630fbc43460f07f209\nok 453 c64de76cdce709630fbc43460f07f209\nok 454 c64de76cdce709630fbc43460f07f209\nok 456 c64de76cdce709630fbc43460f07f209\nok 457 c64de76cdce709630fbc43460f07f209\nok 458 c64de76cdce709630fbc43460f07f209\nok 459 c64de76cdce709630fbc43460f07f209\nok 460 c64de76cdce709630fbc43460f07f209\nok 461 c64de76cdce709630fbc43460f07f209\nok 462 c64de76cdce709630fbc43460f07f209\nok 463 c64de76cdce709630fbc43460f07f209\nok 464 c64de76cdce709630fbc43460f07f209\nok 465 c64de76cdce709630fbc43460f07f209\nok 466 c64de76cdce709630fbc43460f07f209\nok 467 c64de76cdce709630fbc43460f07f209\nok 468 c64de76cdce709630fbc43460f07f209\nok 469 c64de76cdce709630fbc43460f07f209\nok 470 c64de76cdce709630fbc43460f07f209\nok 471 c64de76cdce709630fbc43460f07f209\nok 472 c64de76cdce709630fbc43460f07f209\nok 473 c64de76cdce709630fbc43460f07f209\nok 474 c64de76cdce709630fbc43460f07f209\nok 475 c64de76cdce709630fbc43460f07f209\nUnhandled exception. System.Exception: case 476: FindZero([2, 5, -300, 10, 17, 25, 37, -300, -4, 2, 20999, 37]) returned 0, where the sum of the terms is 2; expected a zero, for example -0.07366852433574356\n   at Test.Check(Int32 c, List`1 xs, Double expected)\n   at Test.Chunk0008.Run()\n   at Test.Main()\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 435,
+    "missing": [
+     476,
+     477,
+     478,
+     479,
+     480,
+     482,
+     483,
+     484,
+     485,
+     486
+    ],
+    "missing_count": 389,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The bisection on a widened interval converged to a far root where doubles cannot bring the residual under 1e-4 and returned 0; the solution now runs Newton's method from 0 first (bisection kept as fallback), and the helper no longer holds the word poly.",
+   "changed": [
+    "helper",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "helper",
+   "reason": "The helper accepted a result only when the residual was at most 1e-4 and lacked the sign-change rule around x with d = 1e-6 * max(1, |x|), so it rejected results within d of a root of a steep polynomial; the question's doc comment also stated the tested 1e-4 tolerance, which prompt.py does not give, and it was removed.",
+   "changed": [
+    "helper",
+    "question",
+    "solution"
+   ],
+   "at": "2026-12-30T00:16:36+00:00"
+  }
+ ]
+}

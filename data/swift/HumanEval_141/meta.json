@@ -1,0 +1,233 @@
+{
+ "task_id": "HumanEval/141",
+ "language": "swift",
+ "entry_point": "file_name_check",
+ "question": "question.swift",
+ "solution": "solution.swift",
+ "first_solution": "adapter/first_solution.swift",
+ "valid": true,
+ "tests": [
+  "main.swift"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.173,
+   "summary": {
+    "rendered": 1033,
+    "chunks": 21,
+    "files": [
+     "main.swift"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 5.471,
+   "run_seconds": 0.034,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1033,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 3.432,
+   "run_seconds": 0.141,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test/solution.swift:22: Fatal error: not implemented\n\n*** Signal 4: Backtracing from 0x7a81f86d49c8... done ***\n\n*** Program crashed: Illegal instruction at 0x00007a81f86d49c8 ***\n\nThread 0 \"test\" crashed:\n\n0      0x00007a81f86d49c8 <unknown> in libswiftCore.so\n1 [ra] 0x000062f34bebc53b fileNameCheck(_:) + 138 in test\n2 [ra] 0x000062f34bf2657c check(_:_:_:) + 171 in test\n3 [ra] 0x000062f34bebc5cf hepChunk0000() + 142 in test\n4 [ra] 0x000062f34bf2695d main + 12 in test\n5 [ra] 0x00007a81f6f7c601 <unknown> in libc.so.6\n6 [ra] 0x00007a81f6f7c718 <unknown> in libc.so.6\n\n\nRegisters:\n\nrax 0x0000000000000000  0\nrdx 0x0000000000000002  2\nrcx 0x000000062f363aef  26561886959\nrbx 0x000000000000000f  15\nrsi 0x806465746e656d61  9251631085268594017\nrdi 0x000062f363aef0f0  10 00 0f 00 0f 00 10 00 10 00 10 00 10 00 10 00  ················\nrbp 0x00007ffef2ab5870  c0 58 ab f2 fe 7f 00 00 3b c5 eb 4b f3 62 00 00  ÀX«òþ···;ÅëKób··\nrsp 0x00007ffef2ab5800  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ················\n r8 0x0000000000000030  48\n r9 0x3955e99c1d6b9066  4131465089900056678\nr10 0x0000000000000031  49\nr11 0x0000000000000000  0\nr12 0x00007ffef2ab7278  df 7d ab f2 fe 7f 00 00 00 00 00 00 00 00 00 00  ß}«òþ···········\nr13 0x0000000000000001  1\nr14 0x00007a81f8b50000  e0 12 b5 f8 81 7a 00 00 15 00 00 00 00 00 00 00  à·µø·z··········\nr15 0x000062f34bf49ca8  40 c2 eb 4b f3 62 00 00 01 00 00 00 00 00 00 00  @ÂëKób··········\nrip 0x00007a81f86d49c8  0f 0b 48 8d 35 4f 5c fb ff 48 8d 55 a0 45 31 e4  ··H·5O\\ûÿH·U E1ä\n\nrflags 0x0000000000010206  PF\n\ncs 0x0033  fs 0x0000  gs 0x0000\n\n\nImages (17 omitted):\n\n0x000062f34beba000–0x000062f34bf26a7d 367e9dcac4ea2319d3142c92b25e85e159a7876d test            /tmp/job/question/test\n0x00007a81f6f52000–0x00007a81f7111a19 c96de875d90910195ef443d3f35dd3e378f42bdd libc.so.6       /usr/lib/x86_64-linux-gnu/libc.so.6\n0x00007a81f83f6000–0x00007a81f8991e98 03ee739e8f20db6242092bcd85a11db26fafc201 libswiftCore.so /usr/libexec/swift/lib/swift/linux/libswiftCore.so\n\nBacktrace took 0.00s\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1033,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1032,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.168,
+    "summary": {
+     "rendered": 1033,
+     "chunks": 21,
+     "files": [
+      "main.swift"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 3.797,
+   "run_seconds": 0.035,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1032,
+   "failed_cases": [
+    1032
+   ],
+   "failure_text": "case 1032: got \"Yes\", expected \"Yesx\"\n",
+   "failed_step": "run",
+   "output": "ok 0 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1 61a9c59a7a3920a2bba5ab5ef15f0925\nok 2 61a9c59a7a3920a2bba5ab5ef15f0925\nok 3 61a9c59a7a3920a2bba5ab5ef15f0925\nok 4 61a9c59a7a3920a2bba5ab5ef15f0925\nok 5 61a9c59a7a3920a2bba5ab5ef15f0925\nok 6 61a9c59a7a3920a2bba5ab5ef15f0925\nok 7 61a9c59a7a3920a2bba5ab5ef15f0925\nok 8 61a9c59a7a3920a2bba5ab5ef15f0925\nok 9 61a9c59a7a3920a2bba5ab5ef15f0925\nok 10 61a9c59a7a3920a2bba5ab5ef15f0925\nok 11 61a9c59a7a3920a2bba5ab5ef15f0925\nok 12 61a9c59a7a3920a2bba5ab5ef15f0925\nok 13 61a9c59a7a3920a2bba5ab5ef15f0925\nok 14 61a9c59a7a3920a2bba5ab5ef15f0925\nok 15 61a9c59a7a3920a2bba5ab5ef15f0925\nok 16 61a9c59a7a3920a2bba5ab5ef15f0925\nok 17 61a9c59a7a3920a2bba5ab5ef15f0925\nok 18 61a9c59a7a3920a2bba5ab5ef15f0925\nok 19 61a9c59a7a3920a2bba5ab5ef15f0925\nok 20 61a9c59a7a3920a2bba5ab5ef15f0925\nok 21 61a9c59a7a3920a2bba5ab5ef15f0925\nok 22 61a9c59a7a3920a2bba5ab5ef15f0925\nok 23 61a9c59a7a3920a2bba5ab5ef15f0925\nok 24 61a9c59a7a3920a2bba5ab5ef15f0925\nok 25 61a9c59a7a3920a2bba5ab5ef15f0925\nok 26 61a9c59a7a3920a2bba5ab5ef15f0925\nok 27 61a9c59a7a3920a2bba5ab5ef15f0925\nok 28 61a9c59a7a3920a2bba5ab5ef15f0925\nok 29 61a9c59a7a3920a2bba5ab5ef15f0925\nok 30 61a9c59a7a3920a2bba5ab5ef15f0925\nok 31 61a9c59a7a3920a2bba5ab5ef15f0925\nok 32 61a9c59a7a3920a2bba5ab5ef15f0925\nok 33 61a9c59a7a3920a2bba5ab5ef15f0925\nok 34 61a9c59a7a3920a2bba5ab5ef15f0925\nok 35 61a9c59a7a3920a2bba5ab5ef15f0925\nok 36 61a9c59a7a3920a2bba5ab5ef15f0925\nok 37 61a9c59a7a3920a2bba5ab5ef15f0925\nok 38 61a9c59a7a3920a2bba5ab5ef15f0925\nok 39 61a9c59a7a3920a2bba5ab5ef15f0925\nok 40 61a9c59a7a3920a2bba5ab5ef15f0925\nok 41 61a9c59a7a3920a2bba5ab5ef15f0925\nok 42 61a9c59a7a3920a2bba5ab5ef15f0925\nok 43 61a9c59a7a3920a2bba5ab5ef15f0925\nok 44 61a9c59a7a3920a2bba5ab5ef15f0925\nok 45 61a9c59a7a3920a2bba5ab5ef15f0925\nok 46 61a9c59a7a3920a2bba5ab5ef15f0925\nok 47 61a9c59a7a3920a2bba5ab5ef15f0925\nok 48 61a9c59a7a3920a2bba5ab5ef15f0925\nok 49 61a9c59a7a3920a2bba5ab5ef15f0925\nok 50 61a9c59a7a3920a2bba5ab5ef15f0925\nok 51 61a9c59a7a3920a\n[...]\nef15f0925\nok 984 61a9c59a7a3920a2bba5ab5ef15f0925\nok 985 61a9c59a7a3920a2bba5ab5ef15f0925\nok 986 61a9c59a7a3920a2bba5ab5ef15f0925\nok 987 61a9c59a7a3920a2bba5ab5ef15f0925\nok 988 61a9c59a7a3920a2bba5ab5ef15f0925\nok 989 61a9c59a7a3920a2bba5ab5ef15f0925\nok 990 61a9c59a7a3920a2bba5ab5ef15f0925\nok 991 61a9c59a7a3920a2bba5ab5ef15f0925\nok 992 61a9c59a7a3920a2bba5ab5ef15f0925\nok 993 61a9c59a7a3920a2bba5ab5ef15f0925\nok 994 61a9c59a7a3920a2bba5ab5ef15f0925\nok 995 61a9c59a7a3920a2bba5ab5ef15f0925\nok 996 61a9c59a7a3920a2bba5ab5ef15f0925\nok 997 61a9c59a7a3920a2bba5ab5ef15f0925\nok 998 61a9c59a7a3920a2bba5ab5ef15f0925\nok 999 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1000 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1001 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1002 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1003 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1004 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1005 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1006 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1007 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1008 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1009 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1010 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1011 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1012 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1013 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1014 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1015 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1016 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1017 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1018 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1019 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1020 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1021 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1022 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1023 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1024 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1025 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1026 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1027 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1028 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1029 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1030 61a9c59a7a3920a2bba5ab5ef15f0925\nok 1031 61a9c59a7a3920a2bba5ab5ef15f0925\ncase 1032: got \"Yes\", expected \"Yesx\"\n",
+   "ok": {
+    "printed": 1032,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1033,
+   "kept": 1033,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1033,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "4d7a38c5425bf259",
+  "test_sha256": {
+   "main.swift": "551cf414b2d3ac12c62acdf896af355d797dfc8649889cf1ddb41c86c14c8695"
+  }
+ },
+ "cases": {
+  "total": 1033,
+  "kept": 1033,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "swiftc",
+   "-Onone",
+   "-module-cache-path",
+   "/tmp/swift-cache",
+   "-o",
+   "test",
+   "solution.swift",
+   "main.swift"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "83fbecfa4ab43044",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 6.645,
+   "run_seconds": 0.044,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1033,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution accepted only ASCII letters and digits, but the reference uses isalpha and isdigit of Unicode ('éxample.exe' is 'Yes'); the solution and the doc comment now use Unicode letters and digits.",
+   "changed": [
+    "question",
+    "solution"
+   ]
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "question",
+   "reason": "Removed the added Unicode digits and Unicode letters statements with their examples and the non-ASCII remark, and restored the Latin alphabet wording of the second example; the code point note stays.",
+   "changed": [
+    "question"
+   ],
+   "review": true
+  },
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution accepted any Unicode letter as the first character and counted Unicode digits, while the statement limits them to 'a'-'z', 'A'-'Z' and '0'-'9'.",
+   "changed": [
+    "solution"
+   ],
+   "at": "2026-12-29T22:32:35+00:00"
+  }
+ ]
+}

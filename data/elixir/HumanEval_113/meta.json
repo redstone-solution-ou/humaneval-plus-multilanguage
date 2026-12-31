@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/113",
+ "language": "elixir",
+ "entry_point": "odd_count",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.205,
+   "summary": {
+    "rendered": 986,
+    "chunks": 20,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.149,
+   "run_seconds": 3.267,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 986,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.232,
+   "run_seconds": 2.869,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"strings\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 20 │   def odd_count(strings) do\n    │                 ~~~~~~~\n    │\n    └─ solution.ex:20:17: Solution.odd_count/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:15\n     ** (RuntimeError) not implemented\n     code: check(0, [\"1234567\"], [\"the number of odd elements 4n the str4ng 4 of the 4nput.\"])\n     stacktrace:\n       solution.ex:21: Solution.odd_count/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:16: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:118\n     ** (RuntimeError) not implemented\n     code: check(50, [\"778888\", \"778888\"], [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\"])\n     stacktrace:\n       solution.ex:21: Solution.odd_count/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:119: (test)\n\n\n\n  3) test cases 0002 (SolutionTest)\n     test.exs:221\n     ** (RuntimeError) not implemented\n     code: check(100, [\"747444888\", \"74447444888\", \"12321\", \"333333\", \"75555547444888\", \"77444888\"], [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 3n the str3ng 3 of the 3nput.\", \"the number of odd elements 6n the str6ng 6 of the 6nput.\", \"the number of odd elements 7n the str7ng 7 of the 7nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\"])\n     stacktrace:\n       solution.ex:21: Solution.odd_count/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:222: (test)\n\n\n\n  4) test cases 0003 (SolutionTest)\n     test.exs:324\n     ** (RuntimeError) not implemented\n     code: check(150, [\"000000001\", \"444444426464\", \"222222200\", \"444444444\", \"666666677\", \"222222200\"], [\"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"\n[...]\nthe str5ng 5 of the 5nput.\", \"the number of odd elements 6n the str6ng 6 of the 6nput.\", \"the number of odd elements 5n the str5ng 5 of the 5nput.\", \"the number of odd elements 3n the str3ng 3 of the 3nput.\", \"the number of odd elements 8n the str8ng 8 of the 8nput.\", \"the number of odd elements 8n the str8ng 8 of the 8nput.\"])\n     stacktrace:\n       solution.ex:21: Solution.odd_count/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1767: (test)\n\n\n\n 19) test cases 0018 (SolutionTest)\n     test.exs:1869\n     ** (RuntimeError) not implemented\n     code: check(900, [\"2442689013\", \"13579\", \"13579\"], [\"the number of odd elements 3n the str3ng 3 of the 3nput.\", \"the number of odd elements 5n the str5ng 5 of the 5nput.\", \"the number of odd elements 5n the str5ng 5 of the 5nput.\"])\n     stacktrace:\n       solution.ex:21: Solution.odd_count/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1870: (test)\n\n\n\n 20) test cases 0019 (SolutionTest)\n     test.exs:1972\n     ** (RuntimeError) not implemented\n     code: check(950, [\"44\", \"0\", \"6000000000000000\", \"2\", \"4\", \"6\", \"8\", \"22\", \"000\", \"6\", \"6\"], [\"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\"])\n     stacktrace:\n       solution.ex:21: Solution.odd_count/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:1973: (test)\n\n\nFinished in 1.3 seconds (1.3s on load, 0.00s async, 0.00s sync)\n20 tests, 20 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 986,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 985,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.209,
+    "summary": {
+     "rendered": 986,
+     "chunks": 20,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.215,
+   "run_seconds": 3.195,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 985,
+   "failed_cases": [
+    985
+   ],
+   "failure_text": "     case 985: got [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\"], expected [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.x\"]\n     code: check(985, [\"123\", \"2462\", \"456\", \"789\", \"246\", \"802\", \"789\"], [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.x\"])\n     stacktrace:\n       test.exs:2043: (test)\n\n\nFinished in 1.6 seconds (1.5s on load, 0.00s async, 0.1s sync)\n20 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 0d0c16669a2e1fcfacca2712d1bd55a8\nok 1 0d0c16669a2e1fcfacca2712d1bd55a8\nok 2 0d0c16669a2e1fcfacca2712d1bd55a8\nok 3 0d0c16669a2e1fcfacca2712d1bd55a8\nok 4 0d0c16669a2e1fcfacca2712d1bd55a8\nok 5 0d0c16669a2e1fcfacca2712d1bd55a8\nok 6 0d0c16669a2e1fcfacca2712d1bd55a8\nok 7 0d0c16669a2e1fcfacca2712d1bd55a8\nok 8 0d0c16669a2e1fcfacca2712d1bd55a8\nok 9 0d0c16669a2e1fcfacca2712d1bd55a8\nok 10 0d0c16669a2e1fcfacca2712d1bd55a8\nok 11 0d0c16669a2e1fcfacca2712d1bd55a8\nok 12 0d0c16669a2e1fcfacca2712d1bd55a8\nok 13 0d0c16669a2e1fcfacca2712d1bd55a8\nok 14 0d0c16669a2e1fcfacca2712d1bd55a8\nok 15 0d0c16669a2e1fcfacca2712d1bd55a8\nok 16 0d0c16669a2e1fcfacca2712d1bd55a8\nok 17 0d0c16669a2e1fcfacca2712d1bd55a8\nok 18 0d0c16669a2e1fcfacca2712d1bd55a8\nok 19 0d0c16669a2e1fcfacca2712d1bd55a8\nok 20 0d0c16669a2e1fcfacca2712d1bd55a8\nok 21 0d0c16669a2e1fcfacca2712d1bd55a8\nok 22 0d0c16669a2e1fcfacca2712d1bd55a8\nok 23 0d0c16669a2e1fcfacca2712d1bd55a8\nok 24 0d0c16669a2e1fcfacca2712d1bd55a8\nok 25 0d0c16669a2e1fcfacca2712d1bd55a8\nok 26 0d0c16669a2e1fcfacca2712d1bd55a8\nok 27 0d0c16669a2e1fcfacca2712d1bd55a8\nok 28 0d0c16669a2e1fcfacca2712d1bd55a8\nok 29 0d0c16669a2e1fcfacca2712d1bd55a8\nok 30 0d0c16669a2e1fcfacca2712d1bd55a8\nok 31 0d0c16669a2e1fcfacca2712d1bd55a8\nok 32 0d0c16669a2e1fcfacca2712d1bd55a8\nok 33 0d0c16669a2e1fcfacca2712d1bd55a8\nok 34 0d0c16669a2e1fcfacca2712d1bd55a8\nok 35 0d0c16669a2e1fcfacca2712d1bd55a8\nok 36 0d0c16669a2e1fcfacca2712d1bd55a8\nok 37 0d0c16669a2e1fcfacca2712d1bd55a8\nok 38 0d0c16669a2e1fcfacca2712d1bd55a8\nok 39 0d0c16669a2e1fcfacca2712d1bd55a8\nok 40 0d0c16669a2e1fcfacca2712d1bd55a8\nok 41 0d0c16669a2e1fcfacca2712d1bd55a8\nok 42 0d0c16669a2e1fcfacca2712d1bd55a8\nok 43 0d0c16669a2e1fcfacca2712d1bd55a8\nok 44 0d0c16669a2e1fcfacca2712d1bd55a8\nok 45 0d0c16669a2e1fcfacca2712d1bd55a8\nok 46 0d0c16669a2e1fcfacca2712d1bd55a8\nok 47 0d0c16669a2e1fcfacca2712d1bd55a8\nok 48 0d0c16669a2e1fcfacca2712d1bd55a8\nok 49 0d0c16669a2e1fcfacca2712d1bd55a8\n.ok 50 0d0c16669\n[...]\na8\nok 974 0d0c16669a2e1fcfacca2712d1bd55a8\nok 975 0d0c16669a2e1fcfacca2712d1bd55a8\nok 976 0d0c16669a2e1fcfacca2712d1bd55a8\nok 977 0d0c16669a2e1fcfacca2712d1bd55a8\nok 978 0d0c16669a2e1fcfacca2712d1bd55a8\nok 979 0d0c16669a2e1fcfacca2712d1bd55a8\nok 980 0d0c16669a2e1fcfacca2712d1bd55a8\nok 981 0d0c16669a2e1fcfacca2712d1bd55a8\nok 982 0d0c16669a2e1fcfacca2712d1bd55a8\nok 983 0d0c16669a2e1fcfacca2712d1bd55a8\nok 984 0d0c16669a2e1fcfacca2712d1bd55a8\n\n\n  1) test cases 0019 (SolutionTest)\n     test.exs:1972\n     case 985: got [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\"], expected [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.x\"]\n     code: check(985, [\"123\", \"2462\", \"456\", \"789\", \"246\", \"802\", \"789\"], [\"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 0n the str0ng 0 of the 0nput.\", \"the number of odd elements 2n the str2ng 2 of the 2nput.x\"])\n     stacktrace:\n       test.exs:2043: (test)\n\n\nFinished in 1.6 seconds (1.5s on load, 0.00s async, 0.1s sync)\n20 tests, 1 failure\n",
+   "ok": {
+    "printed": 985,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 986,
+   "kept": 986,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 986,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "221138b15ccd4965",
+  "test_sha256": {
+   "test.exs": "2419274f2a4837606acb0f1039579f8d79cd3bf5ece855461916900c32035e30"
+  }
+ },
+ "cases": {
+  "total": 986,
+  "kept": 986,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "c59c6cc49b5b51df",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 2.577,
+   "run_seconds": 3.68,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 986,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,40 @@
+using System.Numerics;
+
+public static class Solution
+{
+    /// <summary>
+    /// Given an array of basic algebra operators and an array of integers, builds the
+    /// algebraic expression that places each operator between consecutive operands, and
+    /// returns the evaluation of this expression.
+    /// </summary>
+    /// <remarks>
+    /// The basic algebra operations:
+    /// <list type="bullet">
+    /// <item><description>Addition ("+")</description></item>
+    /// <item><description>Subtraction ("-")</description></item>
+    /// <item><description>Multiplication ("*")</description></item>
+    /// <item><description>Floor division ("//")</description></item>
+    /// <item><description>Exponentiation ("**")</description></item>
+    /// </list>
+    /// The usual precedence rules apply: exponentiation binds tightest and is
+    /// right-associative, then multiplication and floor division, then addition and
+    /// subtraction, which are evaluated from left to right.
+    /// <para>
+    /// The length of <paramref name="operators"/> is equal to the length of
+    /// <paramref name="operands"/> minus one.
+    /// </para>
+    /// </remarks>
+    /// <param name="operators">The operators; there is at least one.</param>
+    /// <param name="operands">The non-negative integers; there are at least two.</param>
+    /// <returns>The value of the expression.</returns>
+    /// <example>
+    /// <code>
+    /// // 2 + 3 * 4 - 5 = 9
+    /// Solution.DoAlgebra(["+", "*", "-"], [2, 3, 4, 5]); // returns 9
+    /// </code>
+    /// </example>
+    public static BigInteger DoAlgebra(string[] operators, long[] operands)
+    {
+        throw new NotImplementedException();
+    }
+}

@@ -1,0 +1,576 @@
+using System.Numerics;
+
+public static class Test
+{
+    static void Check(int c, BigInteger num, (long Even, long Odd) expected)
+    {
+        var result = Solution.EvenOddCount(num);
+        if (result != expected)
+        {
+            throw new Exception($"case {c}: got {result}, expected {expected}");
+        }
+    }
+
+    static class Chunk0000
+    {
+        public static void Run()
+        {
+            Check(0, System.Numerics.BigInteger.Parse("7"), (0L, 1L));
+            System.Console.WriteLine("ok 0 HEP_OK_TOKEN");
+            Check(1, System.Numerics.BigInteger.Parse("-78"), (1L, 1L));
+            System.Console.WriteLine("ok 1 HEP_OK_TOKEN");
+            Check(2, System.Numerics.BigInteger.Parse("3452"), (2L, 2L));
+            System.Console.WriteLine("ok 2 HEP_OK_TOKEN");
+            Check(3, System.Numerics.BigInteger.Parse("346211"), (3L, 3L));
+            System.Console.WriteLine("ok 3 HEP_OK_TOKEN");
+            Check(4, System.Numerics.BigInteger.Parse("-345821"), (3L, 3L));
+            System.Console.WriteLine("ok 4 HEP_OK_TOKEN");
+            Check(5, System.Numerics.BigInteger.Parse("-2"), (1L, 0L));
+            System.Console.WriteLine("ok 5 HEP_OK_TOKEN");
+            Check(6, System.Numerics.BigInteger.Parse("-45347"), (2L, 3L));
+            System.Console.WriteLine("ok 6 HEP_OK_TOKEN");
+            Check(7, System.Numerics.BigInteger.Parse("0"), (1L, 0L));
+            System.Console.WriteLine("ok 7 HEP_OK_TOKEN");
+            Check(8, System.Numerics.BigInteger.Parse("2368"), (3L, 1L));
+            System.Console.WriteLine("ok 8 HEP_OK_TOKEN");
+            Check(9, System.Numerics.BigInteger.Parse("-111"), (0L, 3L));
+            System.Console.WriteLine("ok 9 HEP_OK_TOKEN");
+            Check(10, System.Numerics.BigInteger.Parse("-2468031"), (5L, 2L));
+            System.Console.WriteLine("ok 10 HEP_OK_TOKEN");
+            Check(11, System.Numerics.BigInteger.Parse("1010101"), (3L, 4L));
+            System.Console.WriteLine("ok 11 HEP_OK_TOKEN");
+            Check(12, System.Numerics.BigInteger.Parse("-123456789"), (4L, 5L));
+            System.Console.WriteLine("ok 12 HEP_OK_TOKEN");
+            Check(13, System.Numerics.BigInteger.Parse("-590"), (1L, 2L));
+            System.Console.WriteLine("ok 13 HEP_OK_TOKEN");
+            Check(14, System.Numerics.BigInteger.Parse("125890"), (3L, 3L));
+            System.Console.WriteLine("ok 14 HEP_OK_TOKEN");
+            Check(15, System.Numerics.BigInteger.Parse("444444444"), (9L, 0L));
+            System.Console.WriteLine("ok 15 HEP_OK_TOKEN");
+            Check(16, System.Numerics.BigInteger.Parse("-1111111"), (0L, 7L));
+            System.Console.WriteLine("ok 16 HEP_OK_TOKEN");
+            Check(17, System.Numerics.BigInteger.Parse("-222222222"), (9L, 0L));
+            System.Console.WriteLine("ok 17 HEP_OK_TOKEN");
+            Check(18, System.Numerics.BigInteger.Parse("-591"), (0L, 3L));
+            System.Console.WriteLine("ok 18 HEP_OK_TOKEN");
+            Check(19, System.Numerics.BigInteger.Parse("444444443"), (8L, 1L));
+            System.Console.WriteLine("ok 19 HEP_OK_TOKEN");
+            Check(20, System.Numerics.BigInteger.Parse("444444445"), (8L, 1L));
+            System.Console.WriteLine("ok 20 HEP_OK_TOKEN");
+            Check(21, System.Numerics.BigInteger.Parse("-222222221"), (8L, 1L));
+            System.Console.WriteLine("ok 21 HEP_OK_TOKEN");
+            Check(22, System.Numerics.BigInteger.Parse("-1111110"), (1L, 6L));
+            System.Console.WriteLine("ok 22 HEP_OK_TOKEN");
+            Check(23, System.Numerics.BigInteger.Parse("-592"), (1L, 2L));
+            System.Console.WriteLine("ok 23 HEP_OK_TOKEN");
+            Check(24, System.Numerics.BigInteger.Parse("-222222224"), (9L, 0L));
+            System.Console.WriteLine("ok 24 HEP_OK_TOKEN");
+            Check(25, System.Numerics.BigInteger.Parse("-222222223"), (8L, 1L));
+            System.Console.WriteLine("ok 25 HEP_OK_TOKEN");
+            Check(26, System.Numerics.BigInteger.Parse("-7"), (0L, 1L));
+            System.Console.WriteLine("ok 26 HEP_OK_TOKEN");
+            Check(27, System.Numerics.BigInteger.Parse("2369"), (2L, 2L));
+            System.Console.WriteLine("ok 27 HEP_OK_TOKEN");
+            Check(28, System.Numerics.BigInteger.Parse("-2468032"), (6L, 1L));
+            System.Console.WriteLine("ok 28 HEP_OK_TOKEN");
+            Check(29, System.Numerics.BigInteger.Parse("-112"), (1L, 2L));
+            System.Console.WriteLine("ok 29 HEP_OK_TOKEN");
+            Check(30, System.Numerics.BigInteger.Parse("125889"), (3L, 3L));
+            System.Console.WriteLine("ok 30 HEP_OK_TOKEN");
+            Check(31, System.Numerics.BigInteger.Parse("-589"), (1L, 2L));
+            System.Console.WriteLine("ok 31 HEP_OK_TOKEN");
+            Check(32, System.Numerics.BigInteger.Parse("-588"), (2L, 1L));
+            System.Console.WriteLine("ok 32 HEP_OK_TOKEN");
+            Check(33, System.Numerics.BigInteger.Parse("-123456790"), (4L, 5L));
+            System.Console.WriteLine("ok 33 HEP_OK_TOKEN");
+            Check(34, System.Numerics.BigInteger.Parse("-593"), (0L, 3L));
+            System.Console.WriteLine("ok 34 HEP_OK_TOKEN");
+            Check(35, System.Numerics.BigInteger.Parse("-2468033"), (5L, 2L));
+            System.Console.WriteLine("ok 35 HEP_OK_TOKEN");
+            Check(36, System.Numerics.BigInteger.Parse("-222222225"), (8L, 1L));
+            System.Console.WriteLine("ok 36 HEP_OK_TOKEN");
+            Check(37, System.Numerics.BigInteger.Parse("-222222226"), (9L, 0L));
+            System.Console.WriteLine("ok 37 HEP_OK_TOKEN");
+            Check(38, System.Numerics.BigInteger.Parse("2367"), (2L, 2L));
+            System.Console.WriteLine("ok 38 HEP_OK_TOKEN");
+            Check(39, System.Numerics.BigInteger.Parse("-110"), (1L, 2L));
+            System.Console.WriteLine("ok 39 HEP_OK_TOKEN");
+            Check(40, System.Numerics.BigInteger.Parse("-113"), (0L, 3L));
+            System.Console.WriteLine("ok 40 HEP_OK_TOKEN");
+            Check(41, System.Numerics.BigInteger.Parse("444444442"), (9L, 0L));
+            System.Console.WriteLine("ok 41 HEP_OK_TOKEN");
+            Check(42, System.Numerics.BigInteger.Parse("1010100"), (4L, 3L));
+            System.Console.WriteLine("ok 42 HEP_OK_TOKEN");
+            Check(43, System.Numerics.BigInteger.Parse("-114"), (1L, 2L));
+            System.Console.WriteLine("ok 43 HEP_OK_TOKEN");
+            Check(44, System.Numerics.BigInteger.Parse("-67"), (1L, 1L));
+            System.Console.WriteLine("ok 44 HEP_OK_TOKEN");
+            Check(45, System.Numerics.BigInteger.Parse("-586"), (2L, 1L));
+            System.Console.WriteLine("ok 45 HEP_OK_TOKEN");
+            Check(46, System.Numerics.BigInteger.Parse("-1111112"), (1L, 6L));
+            System.Console.WriteLine("ok 46 HEP_OK_TOKEN");
+            Check(47, System.Numerics.BigInteger.Parse("1010099"), (3L, 4L));
+            System.Console.WriteLine("ok 47 HEP_OK_TOKEN");
+            Check(48, System.Numerics.BigInteger.Parse("1010098"), (4L, 3L));
+            System.Console.WriteLine("ok 48 HEP_OK_TOKEN");
+            Check(49, System.Numerics.BigInteger.Parse("-222222227"), (8L, 1L));
+            System.Console.WriteLine("ok 49 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0001
+    {
+        public static void Run()
+        {
+            Check(50, System.Numerics.BigInteger.Parse("-2468034"), (6L, 1L));
+            System.Console.WriteLine("ok 50 HEP_OK_TOKEN");
+            Check(51, System.Numerics.BigInteger.Parse("-123456791"), (3L, 6L));
+            System.Console.WriteLine("ok 51 HEP_OK_TOKEN");
+            Check(52, System.Numerics.BigInteger.Parse("2366"), (3L, 1L));
+            System.Console.WriteLine("ok 52 HEP_OK_TOKEN");
+            Check(53, System.Numerics.BigInteger.Parse("-9"), (0L, 1L));
+            System.Console.WriteLine("ok 53 HEP_OK_TOKEN");
+            Check(54, System.Numerics.BigInteger.Parse("-123456792"), (4L, 5L));
+            System.Console.WriteLine("ok 54 HEP_OK_TOKEN");
+            Check(55, System.Numerics.BigInteger.Parse("-587"), (1L, 2L));
+            System.Console.WriteLine("ok 55 HEP_OK_TOKEN");
+            Check(56, System.Numerics.BigInteger.Parse("-1111113"), (0L, 7L));
+            System.Console.WriteLine("ok 56 HEP_OK_TOKEN");
+            Check(57, System.Numerics.BigInteger.Parse("-2468035"), (5L, 2L));
+            System.Console.WriteLine("ok 57 HEP_OK_TOKEN");
+            Check(58, System.Numerics.BigInteger.Parse("444444446"), (9L, 0L));
+            System.Console.WriteLine("ok 58 HEP_OK_TOKEN");
+            Check(59, System.Numerics.BigInteger.Parse("11"), (0L, 2L));
+            System.Console.WriteLine("ok 59 HEP_OK_TOKEN");
+            Check(60, System.Numerics.BigInteger.Parse("-222222220"), (9L, 0L));
+            System.Console.WriteLine("ok 60 HEP_OK_TOKEN");
+            Check(61, System.Numerics.BigInteger.Parse("444444447"), (8L, 1L));
+            System.Console.WriteLine("ok 61 HEP_OK_TOKEN");
+            Check(62, System.Numerics.BigInteger.Parse("-109"), (1L, 2L));
+            System.Console.WriteLine("ok 62 HEP_OK_TOKEN");
+            Check(63, System.Numerics.BigInteger.Parse("-6"), (1L, 0L));
+            System.Console.WriteLine("ok 63 HEP_OK_TOKEN");
+            Check(64, System.Numerics.BigInteger.Parse("-585"), (1L, 2L));
+            System.Console.WriteLine("ok 64 HEP_OK_TOKEN");
+            Check(65, System.Numerics.BigInteger.Parse("125891"), (2L, 4L));
+            System.Console.WriteLine("ok 65 HEP_OK_TOKEN");
+            Check(66, System.Numerics.BigInteger.Parse("-93"), (0L, 2L));
+            System.Console.WriteLine("ok 66 HEP_OK_TOKEN");
+            Check(67, System.Numerics.BigInteger.Parse("-10"), (1L, 1L));
+            System.Console.WriteLine("ok 67 HEP_OK_TOKEN");
+            Check(68, System.Numerics.BigInteger.Parse("12"), (1L, 1L));
+            System.Console.WriteLine("ok 68 HEP_OK_TOKEN");
+            Check(69, System.Numerics.BigInteger.Parse("125888"), (4L, 2L));
+            System.Console.WriteLine("ok 69 HEP_OK_TOKEN");
+            Check(70, System.Numerics.BigInteger.Parse("-115"), (0L, 3L));
+            System.Console.WriteLine("ok 70 HEP_OK_TOKEN");
+            Check(71, System.Numerics.BigInteger.Parse("125892"), (3L, 3L));
+            System.Console.WriteLine("ok 71 HEP_OK_TOKEN");
+            Check(72, System.Numerics.BigInteger.Parse("13"), (0L, 2L));
+            System.Console.WriteLine("ok 72 HEP_OK_TOKEN");
+            Check(73, System.Numerics.BigInteger.Parse("-48"), (2L, 0L));
+            System.Console.WriteLine("ok 73 HEP_OK_TOKEN");
+            Check(74, System.Numerics.BigInteger.Parse("37"), (0L, 2L));
+            System.Console.WriteLine("ok 74 HEP_OK_TOKEN");
+            Check(75, System.Numerics.BigInteger.Parse("-97"), (0L, 2L));
+            System.Console.WriteLine("ok 75 HEP_OK_TOKEN");
+            Check(76, System.Numerics.BigInteger.Parse("-94"), (1L, 1L));
+            System.Console.WriteLine("ok 76 HEP_OK_TOKEN");
+            Check(77, System.Numerics.BigInteger.Parse("-92"), (1L, 1L));
+            System.Console.WriteLine("ok 77 HEP_OK_TOKEN");
+            Check(78, System.Numerics.BigInteger.Parse("-98"), (1L, 1L));
+            System.Console.WriteLine("ok 78 HEP_OK_TOKEN");
+            Check(79, System.Numerics.BigInteger.Parse("-11"), (0L, 2L));
+            System.Console.WriteLine("ok 79 HEP_OK_TOKEN");
+            Check(80, System.Numerics.BigInteger.Parse("-1"), (0L, 1L));
+            System.Console.WriteLine("ok 80 HEP_OK_TOKEN");
+            Check(81, System.Numerics.BigInteger.Parse("36"), (1L, 1L));
+            System.Console.WriteLine("ok 81 HEP_OK_TOKEN");
+            Check(82, System.Numerics.BigInteger.Parse("2370"), (2L, 2L));
+            System.Console.WriteLine("ok 82 HEP_OK_TOKEN");
+            Check(83, System.Numerics.BigInteger.Parse("14"), (1L, 1L));
+            System.Console.WriteLine("ok 83 HEP_OK_TOKEN");
+            Check(84, System.Numerics.BigInteger.Parse("-1111109"), (1L, 6L));
+            System.Console.WriteLine("ok 84 HEP_OK_TOKEN");
+            Check(85, System.Numerics.BigInteger.Parse("15"), (0L, 2L));
+            System.Console.WriteLine("ok 85 HEP_OK_TOKEN");
+            Check(86, System.Numerics.BigInteger.Parse("-222222228"), (9L, 0L));
+            System.Console.WriteLine("ok 86 HEP_OK_TOKEN");
+            Check(87, System.Numerics.BigInteger.Parse("-123456793"), (3L, 6L));
+            System.Console.WriteLine("ok 87 HEP_OK_TOKEN");
+            Check(88, System.Numerics.BigInteger.Parse("34"), (1L, 1L));
+            System.Console.WriteLine("ok 88 HEP_OK_TOKEN");
+            Check(89, System.Numerics.BigInteger.Parse("-16"), (1L, 1L));
+            System.Console.WriteLine("ok 89 HEP_OK_TOKEN");
+            Check(90, System.Numerics.BigInteger.Parse("35"), (0L, 2L));
+            System.Console.WriteLine("ok 90 HEP_OK_TOKEN");
+            Check(91, System.Numerics.BigInteger.Parse("10"), (1L, 1L));
+            System.Console.WriteLine("ok 91 HEP_OK_TOKEN");
+            Check(92, System.Numerics.BigInteger.Parse("-68"), (2L, 0L));
+            System.Console.WriteLine("ok 92 HEP_OK_TOKEN");
+            Check(93, System.Numerics.BigInteger.Parse("444444441"), (8L, 1L));
+            System.Console.WriteLine("ok 93 HEP_OK_TOKEN");
+            Check(94, System.Numerics.BigInteger.Parse("-1111114"), (1L, 6L));
+            System.Console.WriteLine("ok 94 HEP_OK_TOKEN");
+            Check(95, System.Numerics.BigInteger.Parse("-69"), (1L, 1L));
+            System.Console.WriteLine("ok 95 HEP_OK_TOKEN");
+            Check(96, System.Numerics.BigInteger.Parse("-222222229"), (8L, 1L));
+            System.Console.WriteLine("ok 96 HEP_OK_TOKEN");
+            Check(97, System.Numerics.BigInteger.Parse("444444440"), (9L, 0L));
+            System.Console.WriteLine("ok 97 HEP_OK_TOKEN");
+            Check(98, System.Numerics.BigInteger.Parse("-15"), (0L, 2L));
+            System.Console.WriteLine("ok 98 HEP_OK_TOKEN");
+            Check(99, System.Numerics.BigInteger.Parse("444444439"), (7L, 2L));
+            System.Console.WriteLine("ok 99 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0002
+    {
+        public static void Run()
+        {
+            Check(100, System.Numerics.BigInteger.Parse("33"), (0L, 2L));
+            System.Console.WriteLine("ok 100 HEP_OK_TOKEN");
+            Check(101, System.Numerics.BigInteger.Parse("-5"), (0L, 1L));
+            System.Console.WriteLine("ok 101 HEP_OK_TOKEN");
+            Check(102, System.Numerics.BigInteger.Parse("-2468036"), (6L, 1L));
+            System.Console.WriteLine("ok 102 HEP_OK_TOKEN");
+            Check(103, System.Numerics.BigInteger.Parse("-1111115"), (0L, 7L));
+            System.Console.WriteLine("ok 103 HEP_OK_TOKEN");
+            Check(104, System.Numerics.BigInteger.Parse("-53"), (0L, 2L));
+            System.Console.WriteLine("ok 104 HEP_OK_TOKEN");
+            Check(105, System.Numerics.BigInteger.Parse("-358947934856"), (5L, 7L));
+            System.Console.WriteLine("ok 105 HEP_OK_TOKEN");
+            Check(106, System.Numerics.BigInteger.Parse("54837398243239"), (6L, 8L));
+            System.Console.WriteLine("ok 106 HEP_OK_TOKEN");
+            Check(107, System.Numerics.BigInteger.Parse("-78653034582"), (6L, 5L));
+            System.Console.WriteLine("ok 107 HEP_OK_TOKEN");
+            Check(108, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021021"), (32L, 17L));
+            System.Console.WriteLine("ok 108 HEP_OK_TOKEN");
+            Check(109, System.Numerics.BigInteger.Parse("-923456789"), (4L, 5L));
+            System.Console.WriteLine("ok 109 HEP_OK_TOKEN");
+            Check(110, System.Numerics.BigInteger.Parse("9876543210"), (5L, 5L));
+            System.Console.WriteLine("ok 110 HEP_OK_TOKEN");
+            Check(111, System.Numerics.BigInteger.Parse("246813579"), (4L, 5L));
+            System.Console.WriteLine("ok 111 HEP_OK_TOKEN");
+            Check(112, System.Numerics.BigInteger.Parse("-1234567890987654321"), (9L, 10L));
+            System.Console.WriteLine("ok 112 HEP_OK_TOKEN");
+            Check(113, System.Numerics.BigInteger.Parse("11111"), (0L, 5L));
+            System.Console.WriteLine("ok 113 HEP_OK_TOKEN");
+            Check(114, System.Numerics.BigInteger.Parse("-2222"), (4L, 0L));
+            System.Console.WriteLine("ok 114 HEP_OK_TOKEN");
+            Check(115, System.Numerics.BigInteger.Parse("54837398243240"), (8L, 6L));
+            System.Console.WriteLine("ok 115 HEP_OK_TOKEN");
+            Check(116, System.Numerics.BigInteger.Parse("-923456790"), (4L, 5L));
+            System.Console.WriteLine("ok 116 HEP_OK_TOKEN");
+            Check(117, System.Numerics.BigInteger.Parse("11112"), (1L, 4L));
+            System.Console.WriteLine("ok 117 HEP_OK_TOKEN");
+            Check(118, System.Numerics.BigInteger.Parse("-358947934857"), (4L, 8L));
+            System.Console.WriteLine("ok 118 HEP_OK_TOKEN");
+            Check(119, System.Numerics.BigInteger.Parse("-1234567890987654320"), (10L, 9L));
+            System.Console.WriteLine("ok 119 HEP_OK_TOKEN");
+            Check(120, System.Numerics.BigInteger.Parse("-923456792"), (4L, 5L));
+            System.Console.WriteLine("ok 120 HEP_OK_TOKEN");
+            Check(121, System.Numerics.BigInteger.Parse("-2221"), (3L, 1L));
+            System.Console.WriteLine("ok 121 HEP_OK_TOKEN");
+            Check(122, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021020"), (33L, 16L));
+            System.Console.WriteLine("ok 122 HEP_OK_TOKEN");
+            Check(123, System.Numerics.BigInteger.Parse("-2219"), (2L, 2L));
+            System.Console.WriteLine("ok 123 HEP_OK_TOKEN");
+            Check(124, System.Numerics.BigInteger.Parse("54837398243238"), (7L, 7L));
+            System.Console.WriteLine("ok 124 HEP_OK_TOKEN");
+            Check(125, System.Numerics.BigInteger.Parse("-70"), (1L, 1L));
+            System.Console.WriteLine("ok 125 HEP_OK_TOKEN");
+            Check(126, System.Numerics.BigInteger.Parse("-71"), (0L, 2L));
+            System.Console.WriteLine("ok 126 HEP_OK_TOKEN");
+            Check(127, System.Numerics.BigInteger.Parse("11110"), (1L, 4L));
+            System.Console.WriteLine("ok 127 HEP_OK_TOKEN");
+            Check(128, System.Numerics.BigInteger.Parse("-2223"), (3L, 1L));
+            System.Console.WriteLine("ok 128 HEP_OK_TOKEN");
+            Check(129, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021019"), (31L, 18L));
+            System.Console.WriteLine("ok 129 HEP_OK_TOKEN");
+            Check(130, System.Numerics.BigInteger.Parse("-18"), (1L, 1L));
+            System.Console.WriteLine("ok 130 HEP_OK_TOKEN");
+            Check(131, System.Numerics.BigInteger.Parse("-358947934858"), (5L, 7L));
+            System.Console.WriteLine("ok 131 HEP_OK_TOKEN");
+            Check(132, System.Numerics.BigInteger.Parse("-2220"), (4L, 0L));
+            System.Console.WriteLine("ok 132 HEP_OK_TOKEN");
+            Check(133, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021018"), (32L, 17L));
+            System.Console.WriteLine("ok 133 HEP_OK_TOKEN");
+            Check(134, System.Numerics.BigInteger.Parse("-923456788"), (5L, 4L));
+            System.Console.WriteLine("ok 134 HEP_OK_TOKEN");
+            Check(135, System.Numerics.BigInteger.Parse("3"), (0L, 1L));
+            System.Console.WriteLine("ok 135 HEP_OK_TOKEN");
+            Check(136, System.Numerics.BigInteger.Parse("-1234567890987654322"), (10L, 9L));
+            System.Console.WriteLine("ok 136 HEP_OK_TOKEN");
+            Check(137, System.Numerics.BigInteger.Parse("-17"), (0L, 2L));
+            System.Console.WriteLine("ok 137 HEP_OK_TOKEN");
+            Check(138, System.Numerics.BigInteger.Parse("-78653034583"), (5L, 6L));
+            System.Console.WriteLine("ok 138 HEP_OK_TOKEN");
+            Check(139, System.Numerics.BigInteger.Parse("54837398243241"), (7L, 7L));
+            System.Console.WriteLine("ok 139 HEP_OK_TOKEN");
+            Check(140, System.Numerics.BigInteger.Parse("246813578"), (5L, 4L));
+            System.Console.WriteLine("ok 140 HEP_OK_TOKEN");
+            Check(141, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021022"), (33L, 16L));
+            System.Console.WriteLine("ok 141 HEP_OK_TOKEN");
+            Check(142, System.Numerics.BigInteger.Parse("-85"), (1L, 1L));
+            System.Console.WriteLine("ok 142 HEP_OK_TOKEN");
+            Check(143, System.Numerics.BigInteger.Parse("-923456793"), (3L, 6L));
+            System.Console.WriteLine("ok 143 HEP_OK_TOKEN");
+            Check(144, System.Numerics.BigInteger.Parse("-78653034584"), (6L, 5L));
+            System.Console.WriteLine("ok 144 HEP_OK_TOKEN");
+            Check(145, System.Numerics.BigInteger.Parse("11109"), (1L, 4L));
+            System.Console.WriteLine("ok 145 HEP_OK_TOKEN");
+            Check(146, System.Numerics.BigInteger.Parse("-8"), (1L, 0L));
+            System.Console.WriteLine("ok 146 HEP_OK_TOKEN");
+            Check(147, System.Numerics.BigInteger.Parse("-59"), (0L, 2L));
+            System.Console.WriteLine("ok 147 HEP_OK_TOKEN");
+            Check(148, System.Numerics.BigInteger.Parse("-19"), (0L, 2L));
+            System.Console.WriteLine("ok 148 HEP_OK_TOKEN");
+            Check(149, System.Numerics.BigInteger.Parse("-66"), (2L, 0L));
+            System.Console.WriteLine("ok 149 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0003
+    {
+        public static void Run()
+        {
+            Check(150, System.Numerics.BigInteger.Parse("-923456794"), (4L, 5L));
+            System.Console.WriteLine("ok 150 HEP_OK_TOKEN");
+            Check(151, System.Numerics.BigInteger.Parse("-923456787"), (4L, 5L));
+            System.Console.WriteLine("ok 151 HEP_OK_TOKEN");
+            Check(152, System.Numerics.BigInteger.Parse("-58"), (1L, 1L));
+            System.Console.WriteLine("ok 152 HEP_OK_TOKEN");
+            Check(153, System.Numerics.BigInteger.Parse("-923456785"), (4L, 5L));
+            System.Console.WriteLine("ok 153 HEP_OK_TOKEN");
+            Check(154, System.Numerics.BigInteger.Parse("-2218"), (3L, 1L));
+            System.Console.WriteLine("ok 154 HEP_OK_TOKEN");
+            Check(155, System.Numerics.BigInteger.Parse("9876543211"), (4L, 6L));
+            System.Console.WriteLine("ok 155 HEP_OK_TOKEN");
+            Check(156, System.Numerics.BigInteger.Parse("-80"), (2L, 0L));
+            System.Console.WriteLine("ok 156 HEP_OK_TOKEN");
+            Check(157, System.Numerics.BigInteger.Parse("46"), (2L, 0L));
+            System.Console.WriteLine("ok 157 HEP_OK_TOKEN");
+            Check(158, System.Numerics.BigInteger.Parse("-358947934855"), (4L, 8L));
+            System.Console.WriteLine("ok 158 HEP_OK_TOKEN");
+            Check(159, System.Numerics.BigInteger.Parse("-60"), (2L, 0L));
+            System.Console.WriteLine("ok 159 HEP_OK_TOKEN");
+            Check(160, System.Numerics.BigInteger.Parse("-81"), (1L, 1L));
+            System.Console.WriteLine("ok 160 HEP_OK_TOKEN");
+            Check(161, System.Numerics.BigInteger.Parse("4"), (1L, 0L));
+            System.Console.WriteLine("ok 161 HEP_OK_TOKEN");
+            Check(162, System.Numerics.BigInteger.Parse("-1234567890987654323"), (9L, 10L));
+            System.Console.WriteLine("ok 162 HEP_OK_TOKEN");
+            Check(163, System.Numerics.BigInteger.Parse("246813577"), (4L, 5L));
+            System.Console.WriteLine("ok 163 HEP_OK_TOKEN");
+            Check(164, System.Numerics.BigInteger.Parse("-12"), (1L, 1L));
+            System.Console.WriteLine("ok 164 HEP_OK_TOKEN");
+            Check(165, System.Numerics.BigInteger.Parse("-923456786"), (5L, 4L));
+            System.Console.WriteLine("ok 165 HEP_OK_TOKEN");
+            Check(166, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021017"), (31L, 18L));
+            System.Console.WriteLine("ok 166 HEP_OK_TOKEN");
+            Check(167, System.Numerics.BigInteger.Parse("-358947934854"), (5L, 7L));
+            System.Console.WriteLine("ok 167 HEP_OK_TOKEN");
+            Check(168, System.Numerics.BigInteger.Parse("11107"), (1L, 4L));
+            System.Console.WriteLine("ok 168 HEP_OK_TOKEN");
+            Check(169, System.Numerics.BigInteger.Parse("19"), (0L, 2L));
+            System.Console.WriteLine("ok 169 HEP_OK_TOKEN");
+            Check(170, System.Numerics.BigInteger.Parse("5"), (0L, 1L));
+            System.Console.WriteLine("ok 170 HEP_OK_TOKEN");
+            Check(171, System.Numerics.BigInteger.Parse("9876543212"), (5L, 5L));
+            System.Console.WriteLine("ok 171 HEP_OK_TOKEN");
+            Check(172, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021016"), (32L, 17L));
+            System.Console.WriteLine("ok 172 HEP_OK_TOKEN");
+            Check(173, System.Numerics.BigInteger.Parse("54837398243242"), (8L, 6L));
+            System.Console.WriteLine("ok 173 HEP_OK_TOKEN");
+            Check(174, System.Numerics.BigInteger.Parse("-61"), (1L, 1L));
+            System.Console.WriteLine("ok 174 HEP_OK_TOKEN");
+            Check(175, System.Numerics.BigInteger.Parse("-14"), (1L, 1L));
+            System.Console.WriteLine("ok 175 HEP_OK_TOKEN");
+            Check(176, System.Numerics.BigInteger.Parse("18"), (1L, 1L));
+            System.Console.WriteLine("ok 176 HEP_OK_TOKEN");
+            Check(177, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021015"), (31L, 18L));
+            System.Console.WriteLine("ok 177 HEP_OK_TOKEN");
+            Check(178, System.Numerics.BigInteger.Parse("11106"), (2L, 3L));
+            System.Console.WriteLine("ok 178 HEP_OK_TOKEN");
+            Check(179, System.Numerics.BigInteger.Parse("-13"), (0L, 2L));
+            System.Console.WriteLine("ok 179 HEP_OK_TOKEN");
+            Check(180, System.Numerics.BigInteger.Parse("20"), (2L, 0L));
+            System.Console.WriteLine("ok 180 HEP_OK_TOKEN");
+            Check(181, System.Numerics.BigInteger.Parse("-56"), (1L, 1L));
+            System.Console.WriteLine("ok 181 HEP_OK_TOKEN");
+            Check(182, System.Numerics.BigInteger.Parse("-923456795"), (3L, 6L));
+            System.Console.WriteLine("ok 182 HEP_OK_TOKEN");
+            Check(183, System.Numerics.BigInteger.Parse("11108"), (2L, 3L));
+            System.Console.WriteLine("ok 183 HEP_OK_TOKEN");
+            Check(184, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021023"), (32L, 17L));
+            System.Console.WriteLine("ok 184 HEP_OK_TOKEN");
+            Check(185, System.Numerics.BigInteger.Parse("17"), (0L, 2L));
+            System.Console.WriteLine("ok 185 HEP_OK_TOKEN");
+            Check(186, System.Numerics.BigInteger.Parse("2"), (1L, 0L));
+            System.Console.WriteLine("ok 186 HEP_OK_TOKEN");
+            Check(187, System.Numerics.BigInteger.Parse("-923456784"), (5L, 4L));
+            System.Console.WriteLine("ok 187 HEP_OK_TOKEN");
+            Check(188, System.Numerics.BigInteger.Parse("-65"), (1L, 1L));
+            System.Console.WriteLine("ok 188 HEP_OK_TOKEN");
+            Check(189, System.Numerics.BigInteger.Parse("1"), (0L, 1L));
+            System.Console.WriteLine("ok 189 HEP_OK_TOKEN");
+            Check(190, System.Numerics.BigInteger.Parse("54837398243243"), (7L, 7L));
+            System.Console.WriteLine("ok 190 HEP_OK_TOKEN");
+            Check(191, System.Numerics.BigInteger.Parse("89"), (1L, 1L));
+            System.Console.WriteLine("ok 191 HEP_OK_TOKEN");
+            Check(192, System.Numerics.BigInteger.Parse("-64"), (2L, 0L));
+            System.Console.WriteLine("ok 192 HEP_OK_TOKEN");
+            Check(193, System.Numerics.BigInteger.Parse("-82"), (2L, 0L));
+            System.Console.WriteLine("ok 193 HEP_OK_TOKEN");
+            Check(194, System.Numerics.BigInteger.Parse("-63"), (1L, 1L));
+            System.Console.WriteLine("ok 194 HEP_OK_TOKEN");
+            Check(195, System.Numerics.BigInteger.Parse("64"), (2L, 0L));
+            System.Console.WriteLine("ok 195 HEP_OK_TOKEN");
+            Check(196, System.Numerics.BigInteger.Parse("11105"), (1L, 4L));
+            System.Console.WriteLine("ok 196 HEP_OK_TOKEN");
+            Check(197, System.Numerics.BigInteger.Parse("90"), (1L, 1L));
+            System.Console.WriteLine("ok 197 HEP_OK_TOKEN");
+            Check(198, System.Numerics.BigInteger.Parse("-358947934859"), (4L, 8L));
+            System.Console.WriteLine("ok 198 HEP_OK_TOKEN");
+            Check(199, System.Numerics.BigInteger.Parse("99"), (0L, 2L));
+            System.Console.WriteLine("ok 199 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0004
+    {
+        public static void Run()
+        {
+            Check(200, System.Numerics.BigInteger.Parse("65"), (1L, 1L));
+            System.Console.WriteLine("ok 200 HEP_OK_TOKEN");
+            Check(201, System.Numerics.BigInteger.Parse("11104"), (2L, 3L));
+            System.Console.WriteLine("ok 201 HEP_OK_TOKEN");
+            Check(202, System.Numerics.BigInteger.Parse("11113"), (0L, 5L));
+            System.Console.WriteLine("ok 202 HEP_OK_TOKEN");
+            Check(203, System.Numerics.BigInteger.Parse("-83"), (1L, 1L));
+            System.Console.WriteLine("ok 203 HEP_OK_TOKEN");
+            Check(204, System.Numerics.BigInteger.Parse("6"), (1L, 0L));
+            System.Console.WriteLine("ok 204 HEP_OK_TOKEN");
+            Check(205, System.Numerics.BigInteger.Parse("-62"), (2L, 0L));
+            System.Console.WriteLine("ok 205 HEP_OK_TOKEN");
+            Check(206, System.Numerics.BigInteger.Parse("9876543213"), (4L, 6L));
+            System.Console.WriteLine("ok 206 HEP_OK_TOKEN");
+            Check(207, System.Numerics.BigInteger.Parse("53"), (0L, 2L));
+            System.Console.WriteLine("ok 207 HEP_OK_TOKEN");
+            Check(208, System.Numerics.BigInteger.Parse("-84"), (2L, 0L));
+            System.Console.WriteLine("ok 208 HEP_OK_TOKEN");
+            Check(209, System.Numerics.BigInteger.Parse("-2224"), (4L, 0L));
+            System.Console.WriteLine("ok 209 HEP_OK_TOKEN");
+            Check(210, System.Numerics.BigInteger.Parse("66"), (2L, 0L));
+            System.Console.WriteLine("ok 210 HEP_OK_TOKEN");
+            Check(211, System.Numerics.BigInteger.Parse("11103"), (1L, 4L));
+            System.Console.WriteLine("ok 211 HEP_OK_TOKEN");
+            Check(212, System.Numerics.BigInteger.Parse("-358947934853"), (4L, 8L));
+            System.Console.WriteLine("ok 212 HEP_OK_TOKEN");
+            Check(213, System.Numerics.BigInteger.Parse("-86"), (2L, 0L));
+            System.Console.WriteLine("ok 213 HEP_OK_TOKEN");
+            Check(214, System.Numerics.BigInteger.Parse("67"), (1L, 1L));
+            System.Console.WriteLine("ok 214 HEP_OK_TOKEN");
+            Check(215, System.Numerics.BigInteger.Parse("-35"), (0L, 2L));
+            System.Console.WriteLine("ok 215 HEP_OK_TOKEN");
+            Check(216, System.Numerics.BigInteger.Parse("-1021021021021021021021021021021021021021021021013"), (31L, 18L));
+            System.Console.WriteLine("ok 216 HEP_OK_TOKEN");
+            Check(217, System.Numerics.BigInteger.Parse("-2217"), (2L, 2L));
+            System.Console.WriteLine("ok 217 HEP_OK_TOKEN");
+            Check(218, System.Numerics.BigInteger.Parse("-2216"), (3L, 1L));
+            System.Console.WriteLine("ok 218 HEP_OK_TOKEN");
+            Check(219, System.Numerics.BigInteger.Parse("9876543215"), (4L, 6L));
+            System.Console.WriteLine("ok 219 HEP_OK_TOKEN");
+            Check(220, System.Numerics.BigInteger.Parse("-923456783"), (4L, 5L));
+            System.Console.WriteLine("ok 220 HEP_OK_TOKEN");
+            Check(221, System.Numerics.BigInteger.Parse("-3"), (0L, 1L));
+            System.Console.WriteLine("ok 221 HEP_OK_TOKEN");
+            Check(222, System.Numerics.BigInteger.Parse("-57"), (0L, 2L));
+            System.Console.WriteLine("ok 222 HEP_OK_TOKEN");
+            Check(223, System.Numerics.BigInteger.Parse("-77777777777777777777"), (0L, 20L));
+            System.Console.WriteLine("ok 223 HEP_OK_TOKEN");
+            Check(224, System.Numerics.BigInteger.Parse("22222222222"), (11L, 0L));
+            System.Console.WriteLine("ok 224 HEP_OK_TOKEN");
+            Check(225, System.Numerics.BigInteger.Parse("-33"), (0L, 2L));
+            System.Console.WriteLine("ok 225 HEP_OK_TOKEN");
+            Check(226, System.Numerics.BigInteger.Parse("13579"), (0L, 5L));
+            System.Console.WriteLine("ok 226 HEP_OK_TOKEN");
+            Check(227, System.Numerics.BigInteger.Parse("-2468"), (4L, 0L));
+            System.Console.WriteLine("ok 227 HEP_OK_TOKEN");
+            Check(228, System.Numerics.BigInteger.Parse("2147483647"), (6L, 4L));
+            System.Console.WriteLine("ok 228 HEP_OK_TOKEN");
+            Check(229, System.Numerics.BigInteger.Parse("11111111111111111111"), (0L, 20L));
+            System.Console.WriteLine("ok 229 HEP_OK_TOKEN");
+            Check(230, System.Numerics.BigInteger.Parse("-11111111111111111111"), (0L, 20L));
+            System.Console.WriteLine("ok 230 HEP_OK_TOKEN");
+            Check(231, System.Numerics.BigInteger.Parse("-2147483648"), (7L, 3L));
+            System.Console.WriteLine("ok 231 HEP_OK_TOKEN");
+            Check(232, System.Numerics.BigInteger.Parse("9876543209"), (5L, 5L));
+            System.Console.WriteLine("ok 232 HEP_OK_TOKEN");
+            Check(233, System.Numerics.BigInteger.Parse("9876543208"), (6L, 4L));
+            System.Console.WriteLine("ok 233 HEP_OK_TOKEN");
+            Check(234, System.Numerics.BigInteger.Parse("246813580"), (6L, 3L));
+            System.Console.WriteLine("ok 234 HEP_OK_TOKEN");
+            Check(235, System.Numerics.BigInteger.Parse("246813581"), (5L, 4L));
+            System.Console.WriteLine("ok 235 HEP_OK_TOKEN");
+            Check(236, System.Numerics.BigInteger.Parse("-1234567890987654319"), (8L, 11L));
+            System.Console.WriteLine("ok 236 HEP_OK_TOKEN");
+            Check(237, System.Numerics.BigInteger.Parse("16"), (1L, 1L));
+            System.Console.WriteLine("ok 237 HEP_OK_TOKEN");
+            Check(238, System.Numerics.BigInteger.Parse("78"), (1L, 1L));
+            System.Console.WriteLine("ok 238 HEP_OK_TOKEN");
+            Check(239, System.Numerics.BigInteger.Parse("77"), (0L, 2L));
+            System.Console.WriteLine("ok 239 HEP_OK_TOKEN");
+            Check(240, System.Numerics.BigInteger.Parse("76"), (1L, 1L));
+            System.Console.WriteLine("ok 240 HEP_OK_TOKEN");
+            Check(241, System.Numerics.BigInteger.Parse("-78653034581"), (5L, 6L));
+            System.Console.WriteLine("ok 241 HEP_OK_TOKEN");
+            Check(242, System.Numerics.BigInteger.Parse("-1234567890987654318"), (9L, 10L));
+            System.Console.WriteLine("ok 242 HEP_OK_TOKEN");
+            Check(243, System.Numerics.BigInteger.Parse("75"), (0L, 2L));
+            System.Console.WriteLine("ok 243 HEP_OK_TOKEN");
+            Check(244, System.Numerics.BigInteger.Parse("-2225"), (3L, 1L));
+            System.Console.WriteLine("ok 244 HEP_OK_TOKEN");
+            Check(245, System.Numerics.BigInteger.Parse("58"), (1L, 1L));
+            System.Console.WriteLine("ok 245 HEP_OK_TOKEN");
+            Check(246, System.Numerics.BigInteger.Parse("-78653034585"), (5L, 6L));
+            System.Console.WriteLine("ok 246 HEP_OK_TOKEN");
+            Check(247, System.Numerics.BigInteger.Parse("246813576"), (5L, 4L));
+            System.Console.WriteLine("ok 247 HEP_OK_TOKEN");
+            Check(248, System.Numerics.BigInteger.Parse("39"), (0L, 2L));
+            System.Console.WriteLine("ok 248 HEP_OK_TOKEN");
+            Check(249, System.Numerics.BigInteger.Parse("246813583"), (5L, 4L));
+            System.Console.WriteLine("ok 249 HEP_OK_TOKEN");
+        }
+    }
+
+    static class Chunk0005
+    {
+        public static void Run()
+        {
+            Check(250, System.Numerics.BigInteger.Parse("-1234567890987654324"), (10L, 9L));
+            System.Console.WriteLine("ok 250 HEP_OK_TOKEN");
+            Check(251, System.Numerics.BigInteger.Parse("38"), (1L, 1L));
+            System.Console.WriteLine("ok 251 HEP_OK_TOKEN");
+            Check(252, System.Numerics.BigInteger.Parse("48"), (2L, 0L));
+            System.Console.WriteLine("ok 252 HEP_OK_TOKEN");
+            Check(253, System.Numerics.BigInteger.Parse("-21"), (1L, 1L));
+            System.Console.WriteLine("ok 253 HEP_OK_TOKEN");
+            Check(254, System.Numerics.BigInteger.Parse("40"), (2L, 0L));
+            System.Console.WriteLine("ok 254 HEP_OK_TOKEN");
+        }
+    }
+
+    public static void Main()
+    {
+        Chunk0000.Run();
+        Chunk0001.Run();
+        Chunk0002.Run();
+        Chunk0003.Run();
+        Chunk0004.Run();
+        Chunk0005.Run();
+        Console.WriteLine("OK");
+    }
+}

@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/7",
+ "language": "swift",
+ "entry_point": "filter_by_substring",
+ "question": "question.swift",
+ "solution": "solution.swift",
+ "first_solution": "adapter/first_solution.swift",
+ "valid": true,
+ "tests": [
+  "main.swift"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.119,
+   "summary": {
+    "rendered": 182,
+    "chunks": 4,
+    "files": [
+     "main.swift"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 3.746,
+   "run_seconds": 0.037,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 182,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.819,
+   "run_seconds": 0.17,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "test/solution.swift:11: Fatal error: not implemented\n\n*** Signal 4: Backtracing from 0x7be8b97609c8... done ***\n\n*** Program crashed: Illegal instruction at 0x00007be8b97609c8 ***\n\nThread 0 \"test\" crashed:\n\n0      0x00007be8b97609c8 <unknown> in libswiftCore.so\n1 [ra] 0x00005ad006f9f5b7 filterBySubstring(_:substring:) + 166 in test\n2 [ra] 0x00005ad006fc20aa check(_:_:_:_:) + 169 in test\n3 [ra] 0x00005ad006f9f65f hepChunk0000() + 158 in test\n4 [ra] 0x00005ad006fc25dd main + 12 in test\n5 [ra] 0x00007be8b8008601 <unknown> in libc.so.6\n6 [ra] 0x00007be8b8008718 <unknown> in libc.so.6\n\n\nRegisters:\n\nrax 0x0000000000000000  0\nrdx 0x0000000000000002  2\nrcx 0x00000005ad02c9a4  24377477540\nrbx 0x000000000000000f  15\nrsi 0x806465746e656d61  9251631085268594017\nrdi 0x00005ad02c9a40f0  10 00 0f 00 0f 00 10 00 10 00 10 00 10 00 10 00  ················\nrbp 0x00007ffe656a81b0  10 82 6a 65 fe 7f 00 00 b7 f5 f9 06 d0 5a 00 00  ··jeþ····õù·ÐZ··\nrsp 0x00007ffe656a8140  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ················\n r8 0x0000000000000030  48\n r9 0xeaddba9bf9a66e26  16923888153799323174\nr10 0x0000000000000031  49\nr11 0x0000000000000000  0\nr12 0x00007ffe656aa558  df ad 6a 65 fe 7f 00 00 00 00 00 00 00 00 00 00  ß­jeþ···········\nr13 0x0000000000000001  1\nr14 0x00007be8b9bdc000  e0 d2 bd b9 e8 7b 00 00 15 00 00 00 00 00 00 00  àÒ½¹è{··········\nr15 0x00005ad006fc7c98  a0 f2 f9 06 d0 5a 00 00 64 9f a6 b9 e8 7b 00 00   òù·ÐZ··d·¦¹è{··\nrip 0x00007be8b97609c8  0f 0b 48 8d 35 4f 5c fb ff 48 8d 55 a0 45 31 e4  ··H·5O\\ûÿH·U E1ä\n\nrflags 0x0000000000010202  \n\ncs 0x0033  fs 0x0000  gs 0x0000\n\n\nImages (17 omitted):\n\n0x00005ad006f9d000–0x00005ad006fc2889 bfff343bbe04a6a43961a447a34d6934d51e799e test            /tmp/job/question/test\n0x00007be8b7fde000–0x00007be8b819da19 c96de875d90910195ef443d3f35dd3e378f42bdd libc.so.6       /usr/lib/x86_64-linux-gnu/libc.so.6\n0x00007be8b9482000–0x00007be8b9a1de98 03ee739e8f20db6242092bcd85a11db26fafc201 libswiftCore.so /usr/libexec/swift/lib/swift/linux/libswiftCore.so\n\nBacktrace took 0.00s\n\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 182,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 177,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.104,
+    "summary": {
+     "rendered": 182,
+     "chunks": 4,
+     "files": [
+      "main.swift"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.992,
+   "run_seconds": 0.035,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 177,
+   "failed_cases": [
+    177
+   ],
+   "failure_text": "case 177: got [\"The Godfather\", \"The Dark Knight\", \"The Lord of the Rings\", \"pyeathesersrity,\"], expected [\"The Godfather\", \"The Dark Knight\", \"The Lord of the Rings\", \"pyeathesersrity,x\"]\n",
+   "failed_step": "run",
+   "output": "ok 0 65b7746834104f48ad1f4549638909b2\nok 1 65b7746834104f48ad1f4549638909b2\nok 2 65b7746834104f48ad1f4549638909b2\nok 3 65b7746834104f48ad1f4549638909b2\nok 4 65b7746834104f48ad1f4549638909b2\nok 5 65b7746834104f48ad1f4549638909b2\nok 6 65b7746834104f48ad1f4549638909b2\nok 7 65b7746834104f48ad1f4549638909b2\nok 8 65b7746834104f48ad1f4549638909b2\nok 9 65b7746834104f48ad1f4549638909b2\nok 10 65b7746834104f48ad1f4549638909b2\nok 11 65b7746834104f48ad1f4549638909b2\nok 12 65b7746834104f48ad1f4549638909b2\nok 13 65b7746834104f48ad1f4549638909b2\nok 14 65b7746834104f48ad1f4549638909b2\nok 15 65b7746834104f48ad1f4549638909b2\nok 16 65b7746834104f48ad1f4549638909b2\nok 17 65b7746834104f48ad1f4549638909b2\nok 18 65b7746834104f48ad1f4549638909b2\nok 19 65b7746834104f48ad1f4549638909b2\nok 20 65b7746834104f48ad1f4549638909b2\nok 21 65b7746834104f48ad1f4549638909b2\nok 22 65b7746834104f48ad1f4549638909b2\nok 23 65b7746834104f48ad1f4549638909b2\nok 24 65b7746834104f48ad1f4549638909b2\nok 25 65b7746834104f48ad1f4549638909b2\nok 26 65b7746834104f48ad1f4549638909b2\nok 27 65b7746834104f48ad1f4549638909b2\nok 28 65b7746834104f48ad1f4549638909b2\nok 29 65b7746834104f48ad1f4549638909b2\nok 30 65b7746834104f48ad1f4549638909b2\nok 31 65b7746834104f48ad1f4549638909b2\nok 32 65b7746834104f48ad1f4549638909b2\nok 33 65b7746834104f48ad1f4549638909b2\nok 34 65b7746834104f48ad1f4549638909b2\nok 35 65b7746834104f48ad1f4549638909b2\nok 36 65b7746834104f48ad1f4549638909b2\nok 37 65b7746834104f48ad1f4549638909b2\nok 38 65b7746834104f48ad1f4549638909b2\nok 39 65b7746834104f48ad1f4549638909b2\nok 40 65b7746834104f48ad1f4549638909b2\nok 41 65b7746834104f48ad1f4549638909b2\nok 42 65b7746834104f48ad1f4549638909b2\nok 43 65b7746834104f48ad1f4549638909b2\nok 44 65b7746834104f48ad1f4549638909b2\nok 45 65b7746834104f48ad1f4549638909b2\nok 46 65b7746834104f48ad1f4549638909b2\nok 47 65b7746834104f48ad1f4549638909b2\nok 48 65b7746834104f48ad1f4549638909b2\nok 49 65b7746834104f48ad1f4549638909b2\nok 50 65b7746834104f48ad1f4549638909b2\nok 51 65b7746834104f4\n[...]\n49638909b2\nok 136 65b7746834104f48ad1f4549638909b2\nok 137 65b7746834104f48ad1f4549638909b2\nok 138 65b7746834104f48ad1f4549638909b2\nok 139 65b7746834104f48ad1f4549638909b2\nok 140 65b7746834104f48ad1f4549638909b2\nok 141 65b7746834104f48ad1f4549638909b2\nok 142 65b7746834104f48ad1f4549638909b2\nok 143 65b7746834104f48ad1f4549638909b2\nok 144 65b7746834104f48ad1f4549638909b2\nok 145 65b7746834104f48ad1f4549638909b2\nok 146 65b7746834104f48ad1f4549638909b2\nok 147 65b7746834104f48ad1f4549638909b2\nok 148 65b7746834104f48ad1f4549638909b2\nok 149 65b7746834104f48ad1f4549638909b2\nok 150 65b7746834104f48ad1f4549638909b2\nok 151 65b7746834104f48ad1f4549638909b2\nok 152 65b7746834104f48ad1f4549638909b2\nok 153 65b7746834104f48ad1f4549638909b2\nok 154 65b7746834104f48ad1f4549638909b2\nok 155 65b7746834104f48ad1f4549638909b2\nok 156 65b7746834104f48ad1f4549638909b2\nok 157 65b7746834104f48ad1f4549638909b2\nok 158 65b7746834104f48ad1f4549638909b2\nok 159 65b7746834104f48ad1f4549638909b2\nok 160 65b7746834104f48ad1f4549638909b2\nok 161 65b7746834104f48ad1f4549638909b2\nok 162 65b7746834104f48ad1f4549638909b2\nok 163 65b7746834104f48ad1f4549638909b2\nok 164 65b7746834104f48ad1f4549638909b2\nok 165 65b7746834104f48ad1f4549638909b2\nok 166 65b7746834104f48ad1f4549638909b2\nok 167 65b7746834104f48ad1f4549638909b2\nok 168 65b7746834104f48ad1f4549638909b2\nok 169 65b7746834104f48ad1f4549638909b2\nok 170 65b7746834104f48ad1f4549638909b2\nok 171 65b7746834104f48ad1f4549638909b2\nok 172 65b7746834104f48ad1f4549638909b2\nok 173 65b7746834104f48ad1f4549638909b2\nok 174 65b7746834104f48ad1f4549638909b2\nok 175 65b7746834104f48ad1f4549638909b2\nok 176 65b7746834104f48ad1f4549638909b2\nok 178 65b7746834104f48ad1f4549638909b2\nok 179 65b7746834104f48ad1f4549638909b2\nok 180 65b7746834104f48ad1f4549638909b2\nok 181 65b7746834104f48ad1f4549638909b2\ncase 177: got [\"The Godfather\", \"The Dark Knight\", \"The Lord of the Rings\", \"pyeathesersrity,\"], expected [\"The Godfather\", \"The Dark Knight\", \"The Lord of the Rings\", \"pyeathesersrity,x\"]\n",
+   "ok": {
+    "printed": 181,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 182,
+   "kept": 182,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 182,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "f0598c9c7a17ee3f",
+  "test_sha256": {
+   "main.swift": "d5664fb5837915a5a992ea881bdeeba7b04d0594b6a7dc7f64d9b0e90d662406"
+  }
+ },
+ "cases": {
+  "total": 182,
+  "kept": 182,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "swiftc",
+   "-Onone",
+   "-module-cache-path",
+   "/tmp/swift-cache",
+   "-o",
+   "test",
+   "solution.swift",
+   "main.swift"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "e9e679123d8864cd",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 4.543,
+   "run_seconds": 0.023,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 182,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

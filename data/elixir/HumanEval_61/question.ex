@@ -1,0 +1,25 @@
+defmodule Solution do
+  @doc """
+  `brackets` is a string of "(" and ")".
+  Returns `true` if every opening bracket has a corresponding closing bracket.
+
+  ## Examples
+
+      iex> Solution.correct_bracketing("(")
+      false
+
+      iex> Solution.correct_bracketing("()")
+      true
+
+      iex> Solution.correct_bracketing("(()())")
+      true
+
+      iex> Solution.correct_bracketing(")(()")
+      false
+
+  """
+  @spec correct_bracketing(String.t()) :: boolean()
+  def correct_bracketing(brackets) do
+    raise "not implemented"
+  end
+end

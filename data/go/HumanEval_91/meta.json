@@ -1,0 +1,224 @@
+{
+ "task_id": "HumanEval/91",
+ "language": "go",
+ "entry_point": "is_bored",
+ "question": "question.go",
+ "solution": "solution.go",
+ "first_solution": "adapter/first_solution.go",
+ "valid": true,
+ "tests": [
+  "solution_test.go"
+ ],
+ "fixed_files": [
+  "go.mod"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.17,
+   "summary": {
+    "rendered": 1006,
+    "chunks": 21,
+    "files": [
+     "solution_test.go"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.077,
+   "run_seconds": 0.023,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1006,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.876,
+   "run_seconds": 0.01,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "--- FAIL: TestChunk0000 (0.00s)\npanic: not implemented [recovered, repanicked]\n\ngoroutine 19 [running]:\ntesting.tRunner.func1.2({0x562fc0, 0x5c16e0})\n\t/usr/lib/go-1.26/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/usr/lib/go-1.26/src/testing/testing.go:1977 +0x349\npanic({0x562fc0?, 0x5c16e0?})\n\t/usr/lib/go-1.26/src/runtime/panic.go:860 +0x13a\nsolution.IsBored(...)\n\t/tmp/job/question/solution.go:12\nsolution.check(0x0?, 0x1d1bc2ef8f50?, {0x1d1bc2ef8f60?, 0x4ea653?}, 0x4a39f3?)\n\t/tmp/job/question/solution_test.go:12 +0x29\nsolution.TestChunk0000(0x1d1bc2fe6248)\n\t/tmp/job/question/solution_test.go:19 +0x2d\ntesting.tRunner(0x1d1bc2fe6248, 0x5bff00)\n\t/usr/lib/go-1.26/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/lib/go-1.26/src/testing/testing.go:2101 +0x4c5\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1006,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1005,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.116,
+    "summary": {
+     "rendered": 1006,
+     "chunks": 21,
+     "files": [
+      "solution_test.go"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.879,
+   "run_seconds": 0.013,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1005,
+   "failed_cases": [
+    1005
+   ],
+   "failure_text": "    solution_test.go:2089: case 1005: IsBored(\"The train is always crowded during rush hour. I have to stand the whole wayt to work. I wish I could just drive, but parking is too expensive. It is a reain.\") = 2, expected 3\nFAIL\n",
+   "failed_step": "run",
+   "output": "ok 0 4ed25e5bab356277e1cc28b2f22d3061\nok 1 4ed25e5bab356277e1cc28b2f22d3061\nok 2 4ed25e5bab356277e1cc28b2f22d3061\nok 3 4ed25e5bab356277e1cc28b2f22d3061\nok 4 4ed25e5bab356277e1cc28b2f22d3061\nok 5 4ed25e5bab356277e1cc28b2f22d3061\nok 6 4ed25e5bab356277e1cc28b2f22d3061\nok 7 4ed25e5bab356277e1cc28b2f22d3061\nok 8 4ed25e5bab356277e1cc28b2f22d3061\nok 9 4ed25e5bab356277e1cc28b2f22d3061\nok 10 4ed25e5bab356277e1cc28b2f22d3061\nok 11 4ed25e5bab356277e1cc28b2f22d3061\nok 12 4ed25e5bab356277e1cc28b2f22d3061\nok 13 4ed25e5bab356277e1cc28b2f22d3061\nok 14 4ed25e5bab356277e1cc28b2f22d3061\nok 15 4ed25e5bab356277e1cc28b2f22d3061\nok 16 4ed25e5bab356277e1cc28b2f22d3061\nok 17 4ed25e5bab356277e1cc28b2f22d3061\nok 18 4ed25e5bab356277e1cc28b2f22d3061\nok 19 4ed25e5bab356277e1cc28b2f22d3061\nok 20 4ed25e5bab356277e1cc28b2f22d3061\nok 21 4ed25e5bab356277e1cc28b2f22d3061\nok 22 4ed25e5bab356277e1cc28b2f22d3061\nok 23 4ed25e5bab356277e1cc28b2f22d3061\nok 24 4ed25e5bab356277e1cc28b2f22d3061\nok 25 4ed25e5bab356277e1cc28b2f22d3061\nok 26 4ed25e5bab356277e1cc28b2f22d3061\nok 27 4ed25e5bab356277e1cc28b2f22d3061\nok 28 4ed25e5bab356277e1cc28b2f22d3061\nok 29 4ed25e5bab356277e1cc28b2f22d3061\nok 30 4ed25e5bab356277e1cc28b2f22d3061\nok 31 4ed25e5bab356277e1cc28b2f22d3061\nok 32 4ed25e5bab356277e1cc28b2f22d3061\nok 33 4ed25e5bab356277e1cc28b2f22d3061\nok 34 4ed25e5bab356277e1cc28b2f22d3061\nok 35 4ed25e5bab356277e1cc28b2f22d3061\nok 36 4ed25e5bab356277e1cc28b2f22d3061\nok 37 4ed25e5bab356277e1cc28b2f22d3061\nok 38 4ed25e5bab356277e1cc28b2f22d3061\nok 39 4ed25e5bab356277e1cc28b2f22d3061\nok 40 4ed25e5bab356277e1cc28b2f22d3061\nok 41 4ed25e5bab356277e1cc28b2f22d3061\nok 42 4ed25e5bab356277e1cc28b2f22d3061\nok 43 4ed25e5bab356277e1cc28b2f22d3061\nok 44 4ed25e5bab356277e1cc28b2f22d3061\nok 45 4ed25e5bab356277e1cc28b2f22d3061\nok 46 4ed25e5bab356277e1cc28b2f22d3061\nok 47 4ed25e5bab356277e1cc28b2f22d3061\nok 48 4ed25e5bab356277e1cc28b2f22d3061\nok 49 4ed25e5bab356277e1cc28b2f22d3061\nok 50 4ed25e5bab356277e1cc28b2f22d3061\nok 51 4ed25e5bab35627\n[...]\ncc28b2f22d3061\nok 962 4ed25e5bab356277e1cc28b2f22d3061\nok 963 4ed25e5bab356277e1cc28b2f22d3061\nok 964 4ed25e5bab356277e1cc28b2f22d3061\nok 965 4ed25e5bab356277e1cc28b2f22d3061\nok 966 4ed25e5bab356277e1cc28b2f22d3061\nok 967 4ed25e5bab356277e1cc28b2f22d3061\nok 968 4ed25e5bab356277e1cc28b2f22d3061\nok 969 4ed25e5bab356277e1cc28b2f22d3061\nok 970 4ed25e5bab356277e1cc28b2f22d3061\nok 971 4ed25e5bab356277e1cc28b2f22d3061\nok 972 4ed25e5bab356277e1cc28b2f22d3061\nok 973 4ed25e5bab356277e1cc28b2f22d3061\nok 974 4ed25e5bab356277e1cc28b2f22d3061\nok 975 4ed25e5bab356277e1cc28b2f22d3061\nok 976 4ed25e5bab356277e1cc28b2f22d3061\nok 977 4ed25e5bab356277e1cc28b2f22d3061\nok 978 4ed25e5bab356277e1cc28b2f22d3061\nok 979 4ed25e5bab356277e1cc28b2f22d3061\nok 980 4ed25e5bab356277e1cc28b2f22d3061\nok 981 4ed25e5bab356277e1cc28b2f22d3061\nok 982 4ed25e5bab356277e1cc28b2f22d3061\nok 983 4ed25e5bab356277e1cc28b2f22d3061\nok 984 4ed25e5bab356277e1cc28b2f22d3061\nok 985 4ed25e5bab356277e1cc28b2f22d3061\nok 986 4ed25e5bab356277e1cc28b2f22d3061\nok 987 4ed25e5bab356277e1cc28b2f22d3061\nok 988 4ed25e5bab356277e1cc28b2f22d3061\nok 989 4ed25e5bab356277e1cc28b2f22d3061\nok 990 4ed25e5bab356277e1cc28b2f22d3061\nok 991 4ed25e5bab356277e1cc28b2f22d3061\nok 992 4ed25e5bab356277e1cc28b2f22d3061\nok 993 4ed25e5bab356277e1cc28b2f22d3061\nok 994 4ed25e5bab356277e1cc28b2f22d3061\nok 995 4ed25e5bab356277e1cc28b2f22d3061\nok 996 4ed25e5bab356277e1cc28b2f22d3061\nok 997 4ed25e5bab356277e1cc28b2f22d3061\nok 998 4ed25e5bab356277e1cc28b2f22d3061\nok 999 4ed25e5bab356277e1cc28b2f22d3061\nok 1000 4ed25e5bab356277e1cc28b2f22d3061\nok 1001 4ed25e5bab356277e1cc28b2f22d3061\nok 1002 4ed25e5bab356277e1cc28b2f22d3061\nok 1003 4ed25e5bab356277e1cc28b2f22d3061\nok 1004 4ed25e5bab356277e1cc28b2f22d3061\n--- FAIL: TestChunk0020 (0.00s)\n    solution_test.go:2089: case 1005: IsBored(\"The train is always crowded during rush hour. I have to stand the whole wayt to work. I wish I could just drive, but parking is too expensive. It is a reain.\") = 2, expected 3\nFAIL\n",
+   "ok": {
+    "printed": 1005,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1006,
+   "kept": 1006,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1006,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "0378750fdeb986a6",
+  "test_sha256": {
+   "go.mod": "2cfd56280714a3f67d5efe66409b180ff6dfc2600530eb0bee721660a7de2632",
+   "solution_test.go": "3fe78c9099ff8c5cc602dc2d48f8d5265a6042f98aef97dac27111acdb68e2cd"
+  }
+ },
+ "cases": {
+  "total": 1006,
+  "kept": 1006,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "hep-go-build"
+  ]
+ ],
+ "run": [
+  "./test.bin",
+  "-test.count=1"
+ ],
+ "score": {
+  "first_tests": false,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": false,
+  "final_inputs": "c8b5581caf2a48d2",
+  "final_result": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.522,
+   "run_seconds": 0.013,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 623,
+   "failed_cases": [
+    623
+   ],
+   "failure_text": "    solution_test.go:1301: case 623: IsBored(\" I am wearing a blue shirt today. It is my lucky shirt. I hope I win the contest. I am going to gym. I hear people there do a lot of cardio!\") = 3, expected 4\nok 650 1abaee10e4c0f1f7414f6883a89e7464\nok 651 1abaee10e4c0f1f7414f6883a89e7464\nok 652 1abaee10e4c0f1f7414f6883a89e7464\nok 653 1abaee10e4c0f1f7414f6883a89e7464\nok 654 1abaee10e4c0f1f7414f6883a89e7464\nok 655 1abaee10e4c0f1f7414f6883a89e7464\nok 656 1abaee10e4c0f1f7414f6883a89e7464\nok 657 1abaee10e4c0f1f7414f6883a89e7464\nok 658 1abaee10e4c0f1f7414f6883a89e7464\nok 659 1abaee10e4c0f1f7414f6883a89e7464\nok 660 1abaee10e4c0f1f7414f6883a89e7464\nok 661 1abaee10e4c0f1f7414f6883a89e7464\nok 662 1abaee10e4c0f1f7414f6883a89e7464\nok 663 1abaee10e4c0f1f7414f6883a89e7464\nok 664 1abaee10e4c0f1f7414f6883a89e7464\nok 665 1abaee10e4c0f1f7414f6883a89e7464\nok 666 1abaee10e4c0f1f7414f6883a89e7464\nok 667 1abaee10e4c0f1f7414f6883a89e7464\nok 668 1abaee10e4c0f1f7414f6883a89e7464\nok 669 1abaee10e4c0f1f7414f6883a89e7464\nok 670 1abaee10e4c0f1f7414f6883a89e7464\nok 671 1abaee10e4c0f1f7414f6883a89e7464\nok 672 1abaee10e4c0f1f7414f6883a89e7464\nok 673 1abaee10e4c0f1f7414f6883a89e7464\nok 674 1abaee10e4c0f1f7414f6883a89e7464\nok 675 1abaee10e4c0f1f7414f6883a89e7464\nok 676 1abaee10e4c0f1f7414f6883a89e7464\nok 677 1abaee10e4c0f1f7414f6883a89e7464\nok 678 1abaee10e4c0f1f7414f6883a89e7464\nok 679 1abaee10e4c0f1f7414f6883a89e7464\nok 680 1abaee10e4c0f1f7414f6883a89e7464\nok 681 1abaee10e4c0f1f7414f6883a89e7464\nok 682 1abaee10e4c0f1f7414f6883a89e7464\nok 683 1abaee10e4c0f1f7414f6883a89e7464\nok 684 1abaee10e4c0f1f7414f6883a89e7464\nok 685 1abaee10e4c0f1f7414f6883a89e7464\nok 686 1abaee10e4c0f1f7414f6883a89e7464\nok 687 1abaee10e4c0f1f7414f6883a89e7464\nok 688 1abaee10e4c0f1f7414f6883a89e7464\nok 689 1abaee10e4c0f1f7414f6883a89e7464\nok 690 1abaee10e4c0f1f7414f6883a89e7464\nok 691 1abaee10e4c0f1f7414f6883a89e7464\nok 692 1abaee10e4c0f1f7414f6883a89e7464\nok 693 1abaee10e4c0f1f7414f6883a89e7464\nok 694 1abaee10e4c0f1f7414f6883a89e7464\nok 695 1abaee10e4c0f1f7414f6883a89e7464\nok 696 1abaee10e4c0f1f7414f6883a89e7464\nok 697 1abaee10e4c0f1f7414f6883a89e7464\nok 698 1abaee10e4c0f1f7414f6883a89e7464\nok 699 1abaee10e4c0f1f7414f6883a89e7464\nok 700 1abaee10e4c0f1f7414f6883a89e7464\nok 701 1abaee10e4c0f1f7414f6883a89e7464\nok 702 1abaee10e4c0f1f7414f6883a89e7464\nok 703 1abaee10e4c0f1f7414f6883a89e7464\nok 704 1abaee10e4c0f1f7414f6883a89e7464\nok 705 1abaee10e4c0f1f7414f6883a89e7464\nok 706 1abaee10e4c0f1f7414f6883a89e7464\nok 707 1abaee10e4c0f1f7414f6883a89e7464\nok 708 1abaee10e4c0f1f7414f6883a89e7464\nok 709 1abaee10e4c0f1f7414f6883a89e7464\nok 710 1abaee10e4c0f1f7414f6883a89e7464\nok 711 1abaee10e4c0f1f7414f6883a89e7464\nok 712 1abaee10e4c0f1f7414f6883a89e7464\nok 713 1abaee10e4c0f1f7414f6883a89e7464\nok 714 1abaee10e4c0f1f7414f6883a89e7464\nok 715 1abaee10e4c0f1f7414f6883a89e7464\nok 716 1abaee10e4c0f1f7414f6883a89e7464\nok 717 1abaee10e4c0f1f7414f6883a89e7464\nok 718 1abaee10e4c0f1f7414f6883a89e7464\nok 719 1abaee10e4c0f1f7414f6883a89e",
+   "failed_step": "run",
+   "output": "ok 0 1abaee10e4c0f1f7414f6883a89e7464\nok 1 1abaee10e4c0f1f7414f6883a89e7464\nok 2 1abaee10e4c0f1f7414f6883a89e7464\nok 3 1abaee10e4c0f1f7414f6883a89e7464\nok 4 1abaee10e4c0f1f7414f6883a89e7464\nok 5 1abaee10e4c0f1f7414f6883a89e7464\nok 6 1abaee10e4c0f1f7414f6883a89e7464\nok 7 1abaee10e4c0f1f7414f6883a89e7464\nok 8 1abaee10e4c0f1f7414f6883a89e7464\nok 9 1abaee10e4c0f1f7414f6883a89e7464\nok 10 1abaee10e4c0f1f7414f6883a89e7464\nok 11 1abaee10e4c0f1f7414f6883a89e7464\nok 12 1abaee10e4c0f1f7414f6883a89e7464\nok 13 1abaee10e4c0f1f7414f6883a89e7464\nok 14 1abaee10e4c0f1f7414f6883a89e7464\nok 15 1abaee10e4c0f1f7414f6883a89e7464\nok 16 1abaee10e4c0f1f7414f6883a89e7464\nok 17 1abaee10e4c0f1f7414f6883a89e7464\nok 18 1abaee10e4c0f1f7414f6883a89e7464\nok 19 1abaee10e4c0f1f7414f6883a89e7464\nok 20 1abaee10e4c0f1f7414f6883a89e7464\nok 21 1abaee10e4c0f1f7414f6883a89e7464\nok 22 1abaee10e4c0f1f7414f6883a89e7464\nok 23 1abaee10e4c0f1f7414f6883a89e7464\nok 24 1abaee10e4c0f1f7414f6883a89e7464\nok 25 1abaee10e4c0f1f7414f6883a89e7464\nok 26 1abaee10e4c0f1f7414f6883a89e7464\nok 27 1abaee10e4c0f1f7414f6883a89e7464\nok 28 1abaee10e4c0f1f7414f6883a89e7464\nok 29 1abaee10e4c0f1f7414f6883a89e7464\nok 30 1abaee10e4c0f1f7414f6883a89e7464\nok 31 1abaee10e4c0f1f7414f6883a89e7464\nok 32 1abaee10e4c0f1f7414f6883a89e7464\nok 33 1abaee10e4c0f1f7414f6883a89e7464\nok 34 1abaee10e4c0f1f7414f6883a89e7464\nok 35 1abaee10e4c0f1f7414f6883a89e7464\nok 36 1abaee10e4c0f1f7414f6883a89e7464\nok 37 1abaee10e4c0f1f7414f6883a89e7464\nok 38 1abaee10e4c0f1f7414f6883a89e7464\nok 39 1abaee10e4c0f1f7414f6883a89e7464\nok 40 1abaee10e4c0f1f7414f6883a89e7464\nok 41 1abaee10e4c0f1f7414f6883a89e7464\nok 42 1abaee10e4c0f1f7414f6883a89e7464\nok 43 1abaee10e4c0f1f7414f6883a89e7464\nok 44 1abaee10e4c0f1f7414f6883a89e7464\nok 45 1abaee10e4c0f1f7414f6883a89e7464\nok 46 1abaee10e4c0f1f7414f6883a89e7464\nok 47 1abaee10e4c0f1f7414f6883a89e7464\nok 48 1abaee10e4c0f1f7414f6883a89e7464\nok 49 1abaee10e4c0f1f7414f6883a89e7464\nok 50 1abaee10e4c0f1f7414f6883a89e7464\nok 51 1abaee10e4c0f1f\n[...]\nee10e4c0f1f7414f6883a89e7464\nok 957 1abaee10e4c0f1f7414f6883a89e7464\nok 958 1abaee10e4c0f1f7414f6883a89e7464\nok 959 1abaee10e4c0f1f7414f6883a89e7464\nok 960 1abaee10e4c0f1f7414f6883a89e7464\nok 961 1abaee10e4c0f1f7414f6883a89e7464\nok 962 1abaee10e4c0f1f7414f6883a89e7464\nok 963 1abaee10e4c0f1f7414f6883a89e7464\nok 964 1abaee10e4c0f1f7414f6883a89e7464\nok 965 1abaee10e4c0f1f7414f6883a89e7464\nok 966 1abaee10e4c0f1f7414f6883a89e7464\nok 967 1abaee10e4c0f1f7414f6883a89e7464\nok 968 1abaee10e4c0f1f7414f6883a89e7464\nok 969 1abaee10e4c0f1f7414f6883a89e7464\nok 970 1abaee10e4c0f1f7414f6883a89e7464\nok 971 1abaee10e4c0f1f7414f6883a89e7464\nok 972 1abaee10e4c0f1f7414f6883a89e7464\nok 973 1abaee10e4c0f1f7414f6883a89e7464\nok 974 1abaee10e4c0f1f7414f6883a89e7464\nok 975 1abaee10e4c0f1f7414f6883a89e7464\nok 976 1abaee10e4c0f1f7414f6883a89e7464\nok 977 1abaee10e4c0f1f7414f6883a89e7464\nok 978 1abaee10e4c0f1f7414f6883a89e7464\nok 979 1abaee10e4c0f1f7414f6883a89e7464\nok 980 1abaee10e4c0f1f7414f6883a89e7464\nok 981 1abaee10e4c0f1f7414f6883a89e7464\nok 982 1abaee10e4c0f1f7414f6883a89e7464\nok 983 1abaee10e4c0f1f7414f6883a89e7464\nok 984 1abaee10e4c0f1f7414f6883a89e7464\nok 985 1abaee10e4c0f1f7414f6883a89e7464\nok 986 1abaee10e4c0f1f7414f6883a89e7464\nok 987 1abaee10e4c0f1f7414f6883a89e7464\nok 988 1abaee10e4c0f1f7414f6883a89e7464\nok 989 1abaee10e4c0f1f7414f6883a89e7464\nok 990 1abaee10e4c0f1f7414f6883a89e7464\nok 991 1abaee10e4c0f1f7414f6883a89e7464\nok 992 1abaee10e4c0f1f7414f6883a89e7464\nok 993 1abaee10e4c0f1f7414f6883a89e7464\nok 994 1abaee10e4c0f1f7414f6883a89e7464\nok 995 1abaee10e4c0f1f7414f6883a89e7464\nok 996 1abaee10e4c0f1f7414f6883a89e7464\nok 997 1abaee10e4c0f1f7414f6883a89e7464\nok 998 1abaee10e4c0f1f7414f6883a89e7464\nok 999 1abaee10e4c0f1f7414f6883a89e7464\nok 1000 1abaee10e4c0f1f7414f6883a89e7464\nok 1001 1abaee10e4c0f1f7414f6883a89e7464\nok 1002 1abaee10e4c0f1f7414f6883a89e7464\nok 1003 1abaee10e4c0f1f7414f6883a89e7464\nok 1004 1abaee10e4c0f1f7414f6883a89e7464\nok 1005 1abaee10e4c0f1f7414f6883a89e7464\nFAIL\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 979,
+    "missing": [
+     623,
+     624,
+     625,
+     626,
+     627,
+     628,
+     629,
+     630,
+     631,
+     632
+    ],
+    "missing_count": 27,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ },
+ "fixes": [
+  {
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "part": "solution",
+   "reason": "The solution did not strip the whitespace before the first sentence, so a text that starts with \" I ...\" lost one boredom.",
+   "changed": [
+    "solution"
+   ]
+  }
+ ]
+}

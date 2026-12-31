@@ -1,0 +1,200 @@
+{
+ "task_id": "HumanEval/29",
+ "language": "csharp",
+ "entry_point": "filter_by_prefix",
+ "question": "question.cs",
+ "solution": "Solution.cs",
+ "first_solution": "adapter/first_solution.cs",
+ "valid": true,
+ "tests": [
+  "Test.cs"
+ ],
+ "fixed_files": [
+  "Usings.cs"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.115,
+   "summary": {
+    "rendered": 238,
+    "chunks": 5,
+    "files": [
+     "Test.cs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.918,
+   "run_seconds": 0.104,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 238,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.95,
+   "run_seconds": 0.24,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "Unhandled exception. System.NotImplementedException: The method or operation is not implemented.\n   at Solution.FilterByPrefix(List`1 strings, String prefix)\n   at Test.Check(Int32 c, List`1 strings, String prefix, List`1 expected)\n   at Test.Chunk0000.Run()\n   at Test.Main()\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 238,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 824,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 238,
+     "chunks": 5,
+     "files": [
+      "Test.cs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 2.019,
+   "run_seconds": 0.305,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 824,
+   "failed_cases": [
+    824
+   ],
+   "failure_text": "Unhandled exception. System.Exception: case 824: got [\"qwerty\", \"qwertyuiop\"], expected [\"qwerty\", \"qwertyuiopx\"]\n   at Test.Check(Int32 c, List`1 strings, String prefix, List`1 expected)\n   at Test.Chunk0004.Run()\n   at Test.Main()\n",
+   "failed_step": "run",
+   "output": "ok 0 432795d308d3c8ecd8e70dde5df5d8e7\nok 1 432795d308d3c8ecd8e70dde5df5d8e7\nok 2 432795d308d3c8ecd8e70dde5df5d8e7\nok 3 432795d308d3c8ecd8e70dde5df5d8e7\nok 4 432795d308d3c8ecd8e70dde5df5d8e7\nok 5 432795d308d3c8ecd8e70dde5df5d8e7\nok 6 432795d308d3c8ecd8e70dde5df5d8e7\nok 7 432795d308d3c8ecd8e70dde5df5d8e7\nok 8 432795d308d3c8ecd8e70dde5df5d8e7\nok 9 432795d308d3c8ecd8e70dde5df5d8e7\nok 10 432795d308d3c8ecd8e70dde5df5d8e7\nok 11 432795d308d3c8ecd8e70dde5df5d8e7\nok 12 432795d308d3c8ecd8e70dde5df5d8e7\nok 13 432795d308d3c8ecd8e70dde5df5d8e7\nok 14 432795d308d3c8ecd8e70dde5df5d8e7\nok 16 432795d308d3c8ecd8e70dde5df5d8e7\nok 17 432795d308d3c8ecd8e70dde5df5d8e7\nok 22 432795d308d3c8ecd8e70dde5df5d8e7\nok 24 432795d308d3c8ecd8e70dde5df5d8e7\nok 27 432795d308d3c8ecd8e70dde5df5d8e7\nok 28 432795d308d3c8ecd8e70dde5df5d8e7\nok 32 432795d308d3c8ecd8e70dde5df5d8e7\nok 33 432795d308d3c8ecd8e70dde5df5d8e7\nok 37 432795d308d3c8ecd8e70dde5df5d8e7\nok 43 432795d308d3c8ecd8e70dde5df5d8e7\nok 47 432795d308d3c8ecd8e70dde5df5d8e7\nok 49 432795d308d3c8ecd8e70dde5df5d8e7\nok 50 432795d308d3c8ecd8e70dde5df5d8e7\nok 51 432795d308d3c8ecd8e70dde5df5d8e7\nok 53 432795d308d3c8ecd8e70dde5df5d8e7\nok 54 432795d308d3c8ecd8e70dde5df5d8e7\nok 58 432795d308d3c8ecd8e70dde5df5d8e7\nok 63 432795d308d3c8ecd8e70dde5df5d8e7\nok 65 432795d308d3c8ecd8e70dde5df5d8e7\nok 66 432795d308d3c8ecd8e70dde5df5d8e7\nok 68 432795d308d3c8ecd8e70dde5df5d8e7\nok 70 432795d308d3c8ecd8e70dde5df5d8e7\nok 76 432795d308d3c8ecd8e70dde5df5d8e7\nok 92 432795d308d3c8ecd8e70dde5df5d8e7\nok 100 432795d308d3c8ecd8e70dde5df5d8e7\nok 101 432795d308d3c8ecd8e70dde5df5d8e7\nok 102 432795d308d3c8ecd8e70dde5df5d8e7\nok 103 432795d308d3c8ecd8e70dde5df5d8e7\nok 104 432795d308d3c8ecd8e70dde5df5d8e7\nok 105 432795d308d3c8ecd8e70dde5df5d8e7\nok 106 432795d308d3c8ecd8e70dde5df5d8e7\nok 107 432795d308d3c8ecd8e70dde5df5d8e7\nok 108 432795d308d3c8ecd8e70dde5df5d8e7\nok 109 432795d308d3c8ecd8e70dde5df5d8e7\nok 112 432795d308d3c8ecd8e70dde5df5d8e7\nok 113 432795d308d3c8ecd8e70dde5df5d8e7\nok 114 43\n[...]\nf5d8e7\nok 621 432795d308d3c8ecd8e70dde5df5d8e7\nok 634 432795d308d3c8ecd8e70dde5df5d8e7\nok 636 432795d308d3c8ecd8e70dde5df5d8e7\nok 641 432795d308d3c8ecd8e70dde5df5d8e7\nok 649 432795d308d3c8ecd8e70dde5df5d8e7\nok 651 432795d308d3c8ecd8e70dde5df5d8e7\nok 654 432795d308d3c8ecd8e70dde5df5d8e7\nok 655 432795d308d3c8ecd8e70dde5df5d8e7\nok 657 432795d308d3c8ecd8e70dde5df5d8e7\nok 658 432795d308d3c8ecd8e70dde5df5d8e7\nok 666 432795d308d3c8ecd8e70dde5df5d8e7\nok 668 432795d308d3c8ecd8e70dde5df5d8e7\nok 677 432795d308d3c8ecd8e70dde5df5d8e7\nok 678 432795d308d3c8ecd8e70dde5df5d8e7\nok 683 432795d308d3c8ecd8e70dde5df5d8e7\nok 689 432795d308d3c8ecd8e70dde5df5d8e7\nok 704 432795d308d3c8ecd8e70dde5df5d8e7\nok 712 432795d308d3c8ecd8e70dde5df5d8e7\nok 722 432795d308d3c8ecd8e70dde5df5d8e7\nok 728 432795d308d3c8ecd8e70dde5df5d8e7\nok 742 432795d308d3c8ecd8e70dde5df5d8e7\nok 758 432795d308d3c8ecd8e70dde5df5d8e7\nok 759 432795d308d3c8ecd8e70dde5df5d8e7\nok 763 432795d308d3c8ecd8e70dde5df5d8e7\nok 773 432795d308d3c8ecd8e70dde5df5d8e7\nok 780 432795d308d3c8ecd8e70dde5df5d8e7\nok 782 432795d308d3c8ecd8e70dde5df5d8e7\nok 783 432795d308d3c8ecd8e70dde5df5d8e7\nok 790 432795d308d3c8ecd8e70dde5df5d8e7\nok 798 432795d308d3c8ecd8e70dde5df5d8e7\nok 816 432795d308d3c8ecd8e70dde5df5d8e7\nok 828 432795d308d3c8ecd8e70dde5df5d8e7\nok 833 432795d308d3c8ecd8e70dde5df5d8e7\nok 842 432795d308d3c8ecd8e70dde5df5d8e7\nok 844 432795d308d3c8ecd8e70dde5df5d8e7\nok 846 432795d308d3c8ecd8e70dde5df5d8e7\nok 876 432795d308d3c8ecd8e70dde5df5d8e7\nok 913 432795d308d3c8ecd8e70dde5df5d8e7\nok 917 432795d308d3c8ecd8e70dde5df5d8e7\nok 921 432795d308d3c8ecd8e70dde5df5d8e7\nok 922 432795d308d3c8ecd8e70dde5df5d8e7\nok 977 432795d308d3c8ecd8e70dde5df5d8e7\nok 987 432795d308d3c8ecd8e70dde5df5d8e7\nok 997 432795d308d3c8ecd8e70dde5df5d8e7\nUnhandled exception. System.Exception: case 824: got [\"qwerty\", \"qwertyuiop\"], expected [\"qwerty\", \"qwertyuiopx\"]\n   at Test.Check(Int32 c, List`1 strings, String prefix, List`1 expected)\n   at Test.Chunk0004.Run()\n   at Test.Main()\n",
+   "ok": {
+    "printed": 237,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 998,
+   "kept": 238,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 760
+   }
+  },
+  "test_ok": {
+   "printed": 238,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "bd95f4c1d737650a",
+  "test_sha256": {
+   "Test.cs": "ca24a86a1f86276553987313ada82b4f8eb299ec6410bc3ec62df003c180ebbb",
+   "Usings.cs": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+  }
+ },
+ "cases": {
+  "total": 998,
+  "kept": 238,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 760
+  }
+ },
+ "build": [
+  [
+   "hep-csc",
+   "Usings.cs",
+   "Solution.cs",
+   "Test.cs"
+  ]
+ ],
+ "run": [
+  "hep-dotnet-run"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "a4bf3070474ef140",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 3.321,
+   "run_seconds": 0.108,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 238,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

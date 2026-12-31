@@ -1,0 +1,203 @@
+{
+ "task_id": "HumanEval/63",
+ "language": "typescript",
+ "entry_point": "fibfib",
+ "question": "question.ts",
+ "solution": "solution.ts",
+ "first_solution": "adapter/first_solution.ts",
+ "valid": true,
+ "tests": [
+  "test.ts"
+ ],
+ "fixed_files": [
+  "package.json",
+  "tsconfig.json"
+ ],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.107,
+   "summary": {
+    "rendered": 65,
+    "chunks": 2,
+    "files": [
+     "test.ts"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.21,
+   "run_seconds": 0.276,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 65,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.22,
+   "run_seconds": 0.27,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "TAP version 13\n# Subtest: cases 0000\nnot ok 1 - cases 0000\n  ---\n  duration_ms: 2.850348\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:9:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.fibfib (file:///tmp/job/question/out/solution.js:24:11)\n    check (file:///tmp/job/question/out/test.js:4:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:10:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: cases 0001\nnot ok 2 - cases 0001\n  ---\n  duration_ms: 0.408113\n  type: 'test'\n  location: '/tmp/job/question/out/test.js:111:1'\n  failureType: 'testCodeFailure'\n  error: 'not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Module.fibfib (file:///tmp/job/question/out/solution.js:24:11)\n    check (file:///tmp/job/question/out/test.js:4:29)\n    TestContext.<anonymous> (file:///tmp/job/question/out/test.js:112:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 0\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 22.155793\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 65,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 64,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 65,
+     "chunks": 2,
+     "files": [
+      "test.ts"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.17,
+   "run_seconds": 0.242,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 64,
+   "failed_cases": [
+    64
+   ],
+   "failure_text": "  error: 'case 64: fibfib(102) returned 180396380815100901214157639, expected 360792761630201802428315279'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/changed/out/test.js:6:15)\n    TestContext.<anonymous> (file:///tmp/job/changed/out/test.js:140:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 27.482488\n",
+   "failed_step": "run",
+   "output": "ok 0 d8e40815e69dbd63ddf6b217d686faaa\nok 1 d8e40815e69dbd63ddf6b217d686faaa\nok 2 d8e40815e69dbd63ddf6b217d686faaa\nok 3 d8e40815e69dbd63ddf6b217d686faaa\nok 4 d8e40815e69dbd63ddf6b217d686faaa\nok 5 d8e40815e69dbd63ddf6b217d686faaa\nok 6 d8e40815e69dbd63ddf6b217d686faaa\nok 7 d8e40815e69dbd63ddf6b217d686faaa\nok 8 d8e40815e69dbd63ddf6b217d686faaa\nok 9 d8e40815e69dbd63ddf6b217d686faaa\nok 10 d8e40815e69dbd63ddf6b217d686faaa\nok 11 d8e40815e69dbd63ddf6b217d686faaa\nok 12 d8e40815e69dbd63ddf6b217d686faaa\nok 13 d8e40815e69dbd63ddf6b217d686faaa\nok 14 d8e40815e69dbd63ddf6b217d686faaa\nok 15 d8e40815e69dbd63ddf6b217d686faaa\nok 16 d8e40815e69dbd63ddf6b217d686faaa\nok 17 d8e40815e69dbd63ddf6b217d686faaa\nok 18 d8e40815e69dbd63ddf6b217d686faaa\nok 19 d8e40815e69dbd63ddf6b217d686faaa\nok 20 d8e40815e69dbd63ddf6b217d686faaa\nok 21 d8e40815e69dbd63ddf6b217d686faaa\nok 22 d8e40815e69dbd63ddf6b217d686faaa\nok 23 d8e40815e69dbd63ddf6b217d686faaa\nok 24 d8e40815e69dbd63ddf6b217d686faaa\nok 25 d8e40815e69dbd63ddf6b217d686faaa\nok 26 d8e40815e69dbd63ddf6b217d686faaa\nok 27 d8e40815e69dbd63ddf6b217d686faaa\nok 28 d8e40815e69dbd63ddf6b217d686faaa\nok 29 d8e40815e69dbd63ddf6b217d686faaa\nok 30 d8e40815e69dbd63ddf6b217d686faaa\nok 31 d8e40815e69dbd63ddf6b217d686faaa\nok 32 d8e40815e69dbd63ddf6b217d686faaa\nok 33 d8e40815e69dbd63ddf6b217d686faaa\nok 34 d8e40815e69dbd63ddf6b217d686faaa\nok 35 d8e40815e69dbd63ddf6b217d686faaa\nok 36 d8e40815e69dbd63ddf6b217d686faaa\nok 37 d8e40815e69dbd63ddf6b217d686faaa\nok 38 d8e40815e69dbd63ddf6b217d686faaa\nok 39 d8e40815e69dbd63ddf6b217d686faaa\nok 40 d8e40815e69dbd63ddf6b217d686faaa\nok 41 d8e40815e69dbd63ddf6b217d686faaa\nok 42 d8e40815e69dbd63ddf6b217d686faaa\nok 43 d8e40815e69dbd63ddf6b217d686faaa\nok 44 d8e40815e69dbd63ddf6b217d686faaa\nok 45 d8e40815e69dbd63ddf6b217d686faaa\nok 46 d8e40815e69dbd63ddf6b217d686faaa\nok 47 d8e40815e69dbd63ddf6b217d686faaa\nok 48 d8e40815e69dbd63ddf6b217d686faaa\nok 49 d8e40815e69dbd63ddf6b217d686faaa\nok 50 d8e40815e69dbd63ddf6b217d686faaa\nok 51 d8e40815e69dbd63ddf6b217d686faaa\nok 52 d8e40815e69dbd63ddf6b217d686faaa\nok 53 d8e40815e69dbd63ddf6b217d686faaa\nok 54 d8e40815e69dbd63ddf6b217d686faaa\nok 55 d8e40815e69dbd63ddf6b217d686faaa\nok 56 d8e40815e69dbd63ddf6b217d686faaa\nok 57 d8e40815e69dbd63ddf6b217d686faaa\nok 58 d8e40815e69dbd63ddf6b217d686faaa\nok 59 d8e40815e69dbd63ddf6b217d686faaa\nok 60 d8e40815e69dbd63ddf6b217d686faaa\nok 61 d8e40815e69dbd63ddf6b217d686faaa\nok 62 d8e40815e69dbd63ddf6b217d686faaa\nok 63 d8e40815e69dbd63ddf6b217d686faaa\nTAP version 13\n# Subtest: cases 0000\nok 1 - cases 0000\n  ---\n  duration_ms: 6.061918\n  type: 'test'\n  ...\n# Subtest: cases 0001\nnot ok 2 - cases 0001\n  ---\n  duration_ms: 1.437362\n  type: 'test'\n  location: '/tmp/job/changed/out/test.js:111:1'\n  failureType: 'testCodeFailure'\n  error: 'case 64: fibfib(102) returned 180396380815100901214157639, expected 360792761630201802428315279'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    check (file:///tmp/job/changed/out/test.js:6:15)\n    TestContext.<anonymous> (file:///tmp/job/changed/out/test.js:140:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 27.482488\n",
+   "ok": {
+    "printed": 64,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int53",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 65,
+   "kept": 65,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 65,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "0979a719e49cd93f",
+  "test_sha256": {
+   "package.json": "48e847860dd4f0907ce91e346dbb00a4a12213163ad3d80a953c343eb9a11979",
+   "test.ts": "2bbd29bebdda4be153ea71bb06ae47da3e50ff02fa85443afbd2e0b824b2b782",
+   "tsconfig.json": "93d2cb8db8888b1797f48e7a082144c1b5c6e410782bd56c00500bcf1061e2e7"
+  }
+ },
+ "cases": {
+  "total": 65,
+  "kept": 65,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "tsc",
+   "-p",
+   "tsconfig.json"
+  ]
+ ],
+ "run": [
+  "node",
+  "--max-old-space-size=4096",
+  "out/test.js"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "1ca7fa76591b5e37",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.304,
+   "run_seconds": 0.447,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 65,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

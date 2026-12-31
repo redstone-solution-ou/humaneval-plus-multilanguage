@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/9",
+ "language": "lua",
+ "entry_point": "rolling_max",
+ "question": "question.lua",
+ "solution": "solution.lua",
+ "first_solution": "adapter/first_solution.lua",
+ "valid": true,
+ "tests": [
+  "test.lua"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.204,
+   "summary": {
+    "rendered": 962,
+    "chunks": 20,
+    "files": [
+     "test.lua"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.007,
+   "run_seconds": 0.023,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 962,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.004,
+   "run_seconds": 0.02,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "lua5.4: ./solution.lua:12: not implemented\nstack traceback:\n\t[C]: in function 'error'\n\t./solution.lua:12: in function 'solution.rolling_max'\n\ttest.lua:44: in upvalue 'check'\n\ttest.lua:51: in local 'chunk_0000'\n\ttest.lua:2034: in main chunk\n\t[C]: in ?\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 962,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 961,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.208,
+    "summary": {
+     "rendered": 962,
+     "chunks": 20,
+     "files": [
+      "test.lua"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.004,
+   "run_seconds": 0.024,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 961,
+   "failed_cases": [
+    961
+   ],
+   "failure_text": "lua5.4: test.lua:46: case 961: got {5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 91}, expected {5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92}\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:46: in upvalue 'check'\n\ttest.lua:2030: in local 'chunk_0019'\n\ttest.lua:2053: in main chunk\n\t[C]: in ?\n",
+   "failed_step": "run",
+   "output": "ok 0 3fcd36f77d7bc195b6635017ab1d72ad\nok 1 3fcd36f77d7bc195b6635017ab1d72ad\nok 2 3fcd36f77d7bc195b6635017ab1d72ad\nok 3 3fcd36f77d7bc195b6635017ab1d72ad\nok 4 3fcd36f77d7bc195b6635017ab1d72ad\nok 5 3fcd36f77d7bc195b6635017ab1d72ad\nok 6 3fcd36f77d7bc195b6635017ab1d72ad\nok 7 3fcd36f77d7bc195b6635017ab1d72ad\nok 8 3fcd36f77d7bc195b6635017ab1d72ad\nok 9 3fcd36f77d7bc195b6635017ab1d72ad\nok 10 3fcd36f77d7bc195b6635017ab1d72ad\nok 11 3fcd36f77d7bc195b6635017ab1d72ad\nok 12 3fcd36f77d7bc195b6635017ab1d72ad\nok 13 3fcd36f77d7bc195b6635017ab1d72ad\nok 14 3fcd36f77d7bc195b6635017ab1d72ad\nok 15 3fcd36f77d7bc195b6635017ab1d72ad\nok 16 3fcd36f77d7bc195b6635017ab1d72ad\nok 17 3fcd36f77d7bc195b6635017ab1d72ad\nok 18 3fcd36f77d7bc195b6635017ab1d72ad\nok 19 3fcd36f77d7bc195b6635017ab1d72ad\nok 20 3fcd36f77d7bc195b6635017ab1d72ad\nok 21 3fcd36f77d7bc195b6635017ab1d72ad\nok 22 3fcd36f77d7bc195b6635017ab1d72ad\nok 23 3fcd36f77d7bc195b6635017ab1d72ad\nok 24 3fcd36f77d7bc195b6635017ab1d72ad\nok 25 3fcd36f77d7bc195b6635017ab1d72ad\nok 26 3fcd36f77d7bc195b6635017ab1d72ad\nok 27 3fcd36f77d7bc195b6635017ab1d72ad\nok 28 3fcd36f77d7bc195b6635017ab1d72ad\nok 29 3fcd36f77d7bc195b6635017ab1d72ad\nok 30 3fcd36f77d7bc195b6635017ab1d72ad\nok 31 3fcd36f77d7bc195b6635017ab1d72ad\nok 32 3fcd36f77d7bc195b6635017ab1d72ad\nok 33 3fcd36f77d7bc195b6635017ab1d72ad\nok 34 3fcd36f77d7bc195b6635017ab1d72ad\nok 35 3fcd36f77d7bc195b6635017ab1d72ad\nok 36 3fcd36f77d7bc195b6635017ab1d72ad\nok 37 3fcd36f77d7bc195b6635017ab1d72ad\nok 38 3fcd36f77d7bc195b6635017ab1d72ad\nok 39 3fcd36f77d7bc195b6635017ab1d72ad\nok 40 3fcd36f77d7bc195b6635017ab1d72ad\nok 41 3fcd36f77d7bc195b6635017ab1d72ad\nok 42 3fcd36f77d7bc195b6635017ab1d72ad\nok 43 3fcd36f77d7bc195b6635017ab1d72ad\nok 44 3fcd36f77d7bc195b6635017ab1d72ad\nok 45 3fcd36f77d7bc195b6635017ab1d72ad\nok 46 3fcd36f77d7bc195b6635017ab1d72ad\nok 47 3fcd36f77d7bc195b6635017ab1d72ad\nok 48 3fcd36f77d7bc195b6635017ab1d72ad\nok 49 3fcd36f77d7bc195b6635017ab1d72ad\nok 50 3fcd36f77d7bc195b6635017ab1d72ad\nok 51 3fcd36f77d7bc19\n[...]\n6635017ab1d72ad\nok 919 3fcd36f77d7bc195b6635017ab1d72ad\nok 920 3fcd36f77d7bc195b6635017ab1d72ad\nok 921 3fcd36f77d7bc195b6635017ab1d72ad\nok 922 3fcd36f77d7bc195b6635017ab1d72ad\nok 923 3fcd36f77d7bc195b6635017ab1d72ad\nok 924 3fcd36f77d7bc195b6635017ab1d72ad\nok 925 3fcd36f77d7bc195b6635017ab1d72ad\nok 926 3fcd36f77d7bc195b6635017ab1d72ad\nok 927 3fcd36f77d7bc195b6635017ab1d72ad\nok 928 3fcd36f77d7bc195b6635017ab1d72ad\nok 929 3fcd36f77d7bc195b6635017ab1d72ad\nok 930 3fcd36f77d7bc195b6635017ab1d72ad\nok 931 3fcd36f77d7bc195b6635017ab1d72ad\nok 932 3fcd36f77d7bc195b6635017ab1d72ad\nok 933 3fcd36f77d7bc195b6635017ab1d72ad\nok 934 3fcd36f77d7bc195b6635017ab1d72ad\nok 935 3fcd36f77d7bc195b6635017ab1d72ad\nok 936 3fcd36f77d7bc195b6635017ab1d72ad\nok 937 3fcd36f77d7bc195b6635017ab1d72ad\nok 938 3fcd36f77d7bc195b6635017ab1d72ad\nok 939 3fcd36f77d7bc195b6635017ab1d72ad\nok 940 3fcd36f77d7bc195b6635017ab1d72ad\nok 941 3fcd36f77d7bc195b6635017ab1d72ad\nok 942 3fcd36f77d7bc195b6635017ab1d72ad\nok 943 3fcd36f77d7bc195b6635017ab1d72ad\nok 944 3fcd36f77d7bc195b6635017ab1d72ad\nok 945 3fcd36f77d7bc195b6635017ab1d72ad\nok 946 3fcd36f77d7bc195b6635017ab1d72ad\nok 947 3fcd36f77d7bc195b6635017ab1d72ad\nok 948 3fcd36f77d7bc195b6635017ab1d72ad\nok 949 3fcd36f77d7bc195b6635017ab1d72ad\nok 950 3fcd36f77d7bc195b6635017ab1d72ad\nok 951 3fcd36f77d7bc195b6635017ab1d72ad\nok 952 3fcd36f77d7bc195b6635017ab1d72ad\nok 953 3fcd36f77d7bc195b6635017ab1d72ad\nok 954 3fcd36f77d7bc195b6635017ab1d72ad\nok 955 3fcd36f77d7bc195b6635017ab1d72ad\nok 956 3fcd36f77d7bc195b6635017ab1d72ad\nok 957 3fcd36f77d7bc195b6635017ab1d72ad\nok 958 3fcd36f77d7bc195b6635017ab1d72ad\nok 959 3fcd36f77d7bc195b6635017ab1d72ad\nok 960 3fcd36f77d7bc195b6635017ab1d72ad\nlua5.4: test.lua:46: case 961: got {5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 91}, expected {5, 7, 7, 7, 7, 91, 91, 91, 91, 91, 91, 91, 91, 92}\nstack traceback:\n\t[C]: in function 'error'\n\ttest.lua:46: in upvalue 'check'\n\ttest.lua:2030: in local 'chunk_0019'\n\ttest.lua:2053: in main chunk\n\t[C]: in ?\n",
+   "ok": {
+    "printed": 961,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 962,
+   "kept": 962,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 962,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "cd5ee2db4de12789",
+  "test_sha256": {
+   "test.lua": "6401081e179cf4adfdd24655488d116eb9a39c26ab52d9fd30a628c78564e889"
+  }
+ },
+ "cases": {
+  "total": 962,
+  "kept": 962,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "luac5.4",
+   "-p",
+   "solution.lua"
+  ]
+ ],
+ "run": [
+  "lua5.4",
+  "test.lua"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "5535cf06edbd56e3",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.016,
+   "run_seconds": 0.022,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 962,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

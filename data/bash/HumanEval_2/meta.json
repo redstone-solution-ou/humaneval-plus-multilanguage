@@ -1,0 +1,199 @@
+{
+ "task_id": "HumanEval/2",
+ "language": "bash",
+ "entry_point": "truncate_number",
+ "question": "question.sh",
+ "solution": "solution.sh",
+ "first_solution": "adapter/first_solution.sh",
+ "valid": true,
+ "tests": [
+  "test.sh"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.138,
+   "summary": {
+    "rendered": 974,
+    "chunks": 20,
+    "files": [
+     "test.sh"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.012,
+   "run_seconds": 8.911,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 974,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.007,
+   "run_seconds": 0.022,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 0,
+   "failed_cases": [
+    0
+   ],
+   "failure_text": "case 0: truncate_number 3.5: got \"\", expected \"0.5\"\n",
+   "failed_step": "run",
+   "output": "not implemented\ncase 0: truncate_number 3.5: got \"\", expected \"0.5\"\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 974,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 973,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.105,
+    "summary": {
+     "rendered": 974,
+     "chunks": 20,
+     "files": [
+      "test.sh"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.006,
+   "run_seconds": 8.466,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 973,
+   "failed_cases": [
+    973
+   ],
+   "failure_text": "case 973: truncate_number 1915434693.6848624: got \"0.68486237525939941\", expected \"2.369724750518799\"\n",
+   "failed_step": "run",
+   "output": "ok 0 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 1 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 2 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 3 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 4 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 5 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 6 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 7 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 8 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 9 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 10 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 11 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 12 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 13 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 14 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 15 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 16 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 17 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 18 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 19 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 20 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 21 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 22 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 23 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 24 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 25 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 26 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 27 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 28 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 29 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 30 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 31 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 32 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 33 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 34 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 35 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 36 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 37 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 38 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 39 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 40 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 41 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 42 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 43 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 44 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 45 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 46 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 47 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 48 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 49 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 50 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 51 b2cb0474a13a632\n[...]\ne4d6fb6ce88b0f1dc\nok 926 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 927 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 928 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 929 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 930 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 931 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 932 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 933 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 934 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 935 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 936 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 937 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 938 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 939 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 940 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 941 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 942 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 943 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 944 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 945 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 946 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 947 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 948 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 949 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 950 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 951 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 952 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 953 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 954 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 955 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 956 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 957 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 958 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 959 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 960 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 961 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 962 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 963 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 964 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 965 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 966 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 967 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 968 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 969 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 970 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 971 b2cb0474a13a632e4d6fb6ce88b0f1dc\nok 972 b2cb0474a13a632e4d6fb6ce88b0f1dc\ncase 973: truncate_number 1915434693.6848624: got \"0.68486237525939941\", expected \"2.369724750518799\"\n",
+   "ok": {
+    "printed": 973,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 974,
+   "kept": 974,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 974,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "a156fa54787aa1ae",
+  "test_sha256": {
+   "test.sh": "7d6039933a4520e0cd9abff1574fecb5f9ea4335e9884eaa1e7e937051a0f750"
+  }
+ },
+ "cases": {
+  "total": 974,
+  "kept": 974,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "bash",
+   "-n",
+   "solution.sh"
+  ]
+ ],
+ "run": [
+  "bash",
+  "test.sh"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "7b656e17d3afef16",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.025,
+   "run_seconds": 12.902,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 974,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

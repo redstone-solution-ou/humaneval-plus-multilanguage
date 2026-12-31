@@ -1,0 +1,211 @@
+{
+ "task_id": "HumanEval/84",
+ "language": "clojure",
+ "entry_point": "solve",
+ "question": "question.clj",
+ "solution": "solution.clj",
+ "first_solution": "adapter/first_solution.clj",
+ "valid": true,
+ "tests": [
+  "test.clj"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.106,
+   "summary": {
+    "rendered": 216,
+    "chunks": 5,
+    "files": [
+     "test.clj"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.19,
+   "run_seconds": 1.684,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 216,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.18,
+   "run_seconds": 1.652,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "\nTesting test\n\nERROR in (cases) (solution.clj:3)\nUncaught exception, not in assertion.\nexpected: nil\n  actual: java.lang.UnsupportedOperationException: not implemented\n at solution$solve.invokeStatic (solution.clj:3)\n    solution$solve.invoke (solution.clj:3)\n    test$check.invokeStatic (test.clj:6)\n    test$check.invoke (test.clj:5)\n    test$chunk_0000.invokeStatic (test.clj:13)\n    test$chunk_0000.invoke (test.clj:12)\n    test$fn__161.invokeStatic (test.clj:455)\n    test/fn (test.clj:454)\n    clojure.test$test_var$fn__9894.invoke (test.clj:717)\n    clojure.test$test_var.invokeStatic (test.clj:717)\n    clojure.test$test_var.invoke (test.clj:708)\n    clojure.test$test_vars$fn__9920$fn__9925.invoke (test.clj:735)\n    clojure.test$default_fixture.invokeStatic (test.clj:687)\n    clojure.test$default_fixture.invoke (test.clj:683)\n    clojure.test$test_vars$fn__9920.invoke (test.clj:735)\n    clojure.test$default_fixture.invokeStatic (test.clj:687)\n    clojure.test$default_fixture.invoke (test.clj:683)\n    clojure.test$test_vars.invokeStatic (test.clj:731)\n    clojure.test$test_all_vars.invokeStatic (test.clj:737)\n    clojure.test$test_ns.invokeStatic (test.clj:758)\n    clojure.test$test_ns.invoke (test.clj:743)\n    clojure.core$map$fn__5954.invoke (core.clj:2772)\n    clojure.lang.LazySeq.force (LazySeq.java:50)\n    clojure.lang.LazySeq.realize (LazySeq.java:89)\n    clojure.lang.LazySeq.seq (LazySeq.java:106)\n    clojure.lang.Cons.next (Cons.java:41)\n    clojure.lang.RT.boundedLength (RT.java:1810)\n    clojure.lang.RestFn.applyTo (RestFn.java:133)\n    clojure.core$apply.invokeStatic (core.clj:669)\n    clojure.test$run_tests.invokeStatic (test.clj:768)\n    clojure.test$run_tests.doInvoke (test.clj:768)\n    clojure.lang.RestFn.invoke (RestFn.java:411)\n    test$eval164.invokeStatic (test.clj:461)\n    test$eval164.invoke (test.clj:461)\n    clojure.lang.Compiler.eval (Compiler.java:7700)\n    clojure.lang.Compiler.load (Compiler.java:8165)\n    clojure.lang.Compiler.loadFile (Compiler.java:8103)\n    clojure.main$load_script.invokeStatic (main.clj:476)\n    clojure.main$script_opt.invokeStatic (main.clj:536)\n    clojure.main$script_opt.invoke (main.clj:531)\n    clojure.main$main.invokeStatic (main.clj:665)\n    clojure.main$main.doInvoke (main.clj:617)\n    clojure.lang.RestFn.applyTo (RestFn.java:140)\n    clojure.lang.Var.applyTo (Var.java:707)\n    clojure.main.main (main.java:40)\n\nRan 1 tests containing 1 assertions.\n0 failures, 1 errors.\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 216,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 215,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.106,
+    "summary": {
+     "rendered": 216,
+     "chunks": 5,
+     "files": [
+      "test.clj"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.141,
+   "run_seconds": 1.514,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 215,
+   "failed_cases": [
+    215
+   ],
+   "failure_text": "  actual: clojure.lang.ExceptionInfo: case 215: got \"11011\", expected \"11011x\"\n{}\n at test$check.invokeStatic (test.clj:8)\n    test$check.invoke (test.clj:5)\n    test$chunk_0004.invokeStatic (test.clj:451)\n    test$chunk_0004.invoke (test.clj:420)\n    test$fn__162.invokeStatic (test.clj:459)\n    test/fn (test.clj:454)\n    clojure.test$test_var$fn__9894.invoke (test.clj:717)\n    clojure.test$test_var.invokeStatic (test.clj:717)\n    clojure.test$test_var.invoke (test.clj:708)\n    clojure.test$test_vars$fn__9920$fn__9925.invoke (test.clj:735)\n    clojure.test$default_fixture.invokeStatic (test.clj:687)\n    clojure.test$default_fixture.invoke (test.clj:683)\n    clojure.test$test_vars$fn__9920.invoke (test.clj:735)\n    clojure.test$default_fixture.invokeStatic (test.clj:687)\n    clojure.test$default_fixture.invoke (test.clj:683)\n    clojure.test$test_vars.invokeStatic (test.clj:731)\n    clojure.test$test_all_vars.invokeStatic (test.clj:737)\n    clojure.test$test_ns.invokeStatic (test.clj:758)\n    clojure.test$test_ns.invoke (test.clj:743)\n    clojure.core$map$fn__5954.invoke (core.clj:2772)\n    clojure.lang.LazySeq.force (LazySeq.java:50)\n    clojure.lang.LazySeq.realize (LazySeq.java:89)\n    clojure.lang.LazySeq.seq (LazySeq.java:106)\n    clojure.lang.Cons.next (Cons.java:41)\n    clojure.lang.RT.boundedLength (RT.java:1810)\n    clojure.lang.RestFn.applyTo (RestFn.java:133)\n    clojure.core$apply.invokeStatic (core.clj:669)\n    clojure.test$run_tests.invokeStatic (test.clj:768)\n    clojure.test$run_tests.doInvoke (test.clj:768)\n    clojure.lang.RestFn.invoke (RestFn.java:411)\n    test$eval165.invokeStatic (test.clj:461)\n    test$eval165.invoke (test.clj:461)\n    clojure.lang.Compiler.eval (Compiler.java:7700)\n    clojure.lang.Compiler.load (Compiler.java:8165)\n    clojure.lang.Compiler.loadFile (Compiler.java:8103)\n    clojure.main$load_script.invokeStatic (main.clj:476)\n    clojure.main$script_opt.invokeStatic (main.clj:536)\n    clojure.main$script_opt.invoke (main.clj:531)\n    clojure.main$main.invokeStatic (main.clj:665)\n    clojure.main$main.doInvoke (main.clj:617)\n    clojure.lang.RestFn.applyTo (RestFn.java:140)\n    clojure.lang.Var.applyTo (Var.java:707)\n    clojure.main.main (main.java:40)\n\nRan 1 tests containing 1 assertions.\n0 failures, 1 errors.\n",
+   "failed_step": "run",
+   "output": "\nTesting test\nok 0 b6edee2d8d3a551190692a0d2e21fa47\nok 1 b6edee2d8d3a551190692a0d2e21fa47\nok 2 b6edee2d8d3a551190692a0d2e21fa47\nok 3 b6edee2d8d3a551190692a0d2e21fa47\nok 4 b6edee2d8d3a551190692a0d2e21fa47\nok 5 b6edee2d8d3a551190692a0d2e21fa47\nok 6 b6edee2d8d3a551190692a0d2e21fa47\nok 7 b6edee2d8d3a551190692a0d2e21fa47\nok 8 b6edee2d8d3a551190692a0d2e21fa47\nok 9 b6edee2d8d3a551190692a0d2e21fa47\nok 10 b6edee2d8d3a551190692a0d2e21fa47\nok 11 b6edee2d8d3a551190692a0d2e21fa47\nok 12 b6edee2d8d3a551190692a0d2e21fa47\nok 13 b6edee2d8d3a551190692a0d2e21fa47\nok 14 b6edee2d8d3a551190692a0d2e21fa47\nok 15 b6edee2d8d3a551190692a0d2e21fa47\nok 16 b6edee2d8d3a551190692a0d2e21fa47\nok 17 b6edee2d8d3a551190692a0d2e21fa47\nok 18 b6edee2d8d3a551190692a0d2e21fa47\nok 19 b6edee2d8d3a551190692a0d2e21fa47\nok 20 b6edee2d8d3a551190692a0d2e21fa47\nok 21 b6edee2d8d3a551190692a0d2e21fa47\nok 22 b6edee2d8d3a551190692a0d2e21fa47\nok 23 b6edee2d8d3a551190692a0d2e21fa47\nok 24 b6edee2d8d3a551190692a0d2e21fa47\nok 25 b6edee2d8d3a551190692a0d2e21fa47\nok 26 b6edee2d8d3a551190692a0d2e21fa47\nok 27 b6edee2d8d3a551190692a0d2e21fa47\nok 28 b6edee2d8d3a551190692a0d2e21fa47\nok 29 b6edee2d8d3a551190692a0d2e21fa47\nok 30 b6edee2d8d3a551190692a0d2e21fa47\nok 31 b6edee2d8d3a551190692a0d2e21fa47\nok 32 b6edee2d8d3a551190692a0d2e21fa47\nok 33 b6edee2d8d3a551190692a0d2e21fa47\nok 34 b6edee2d8d3a551190692a0d2e21fa47\nok 35 b6edee2d8d3a551190692a0d2e21fa47\nok 36 b6edee2d8d3a551190692a0d2e21fa47\nok 37 b6edee2d8d3a551190692a0d2e21fa47\nok 38 b6edee2d8d3a551190692a0d2e21fa47\nok 39 b6edee2d8d3a551190692a0d2e21fa47\nok 40 b6edee2d8d3a551190692a0d2e21fa47\nok 41 b6edee2d8d3a551190692a0d2e21fa47\nok 42 b6edee2d8d3a551190692a0d2e21fa47\nok 43 b6edee2d8d3a551190692a0d2e21fa47\nok 44 b6edee2d8d3a551190692a0d2e21fa47\nok 45 b6edee2d8d3a551190692a0d2e21fa47\nok 46 b6edee2d8d3a551190692a0d2e21fa47\nok 47 b6edee2d8d3a551190692a0d2e21fa47\nok 48 b6edee2d8d3a551190692a0d2e21fa47\nok 49 b6edee2d8d3a551190692a0d2e21fa47\nok 50 b6edee2d8d3a551190692a0d2e21fa47\nok 51 b\n[...]\n\n    test/fn (test.clj:454)\n    clojure.test$test_var$fn__9894.invoke (test.clj:717)\n    clojure.test$test_var.invokeStatic (test.clj:717)\n    clojure.test$test_var.invoke (test.clj:708)\n    clojure.test$test_vars$fn__9920$fn__9925.invoke (test.clj:735)\n    clojure.test$default_fixture.invokeStatic (test.clj:687)\n    clojure.test$default_fixture.invoke (test.clj:683)\n    clojure.test$test_vars$fn__9920.invoke (test.clj:735)\n    clojure.test$default_fixture.invokeStatic (test.clj:687)\n    clojure.test$default_fixture.invoke (test.clj:683)\n    clojure.test$test_vars.invokeStatic (test.clj:731)\n    clojure.test$test_all_vars.invokeStatic (test.clj:737)\n    clojure.test$test_ns.invokeStatic (test.clj:758)\n    clojure.test$test_ns.invoke (test.clj:743)\n    clojure.core$map$fn__5954.invoke (core.clj:2772)\n    clojure.lang.LazySeq.force (LazySeq.java:50)\n    clojure.lang.LazySeq.realize (LazySeq.java:89)\n    clojure.lang.LazySeq.seq (LazySeq.java:106)\n    clojure.lang.Cons.next (Cons.java:41)\n    clojure.lang.RT.boundedLength (RT.java:1810)\n    clojure.lang.RestFn.applyTo (RestFn.java:133)\n    clojure.core$apply.invokeStatic (core.clj:669)\n    clojure.test$run_tests.invokeStatic (test.clj:768)\n    clojure.test$run_tests.doInvoke (test.clj:768)\n    clojure.lang.RestFn.invoke (RestFn.java:411)\n    test$eval165.invokeStatic (test.clj:461)\n    test$eval165.invoke (test.clj:461)\n    clojure.lang.Compiler.eval (Compiler.java:7700)\n    clojure.lang.Compiler.load (Compiler.java:8165)\n    clojure.lang.Compiler.loadFile (Compiler.java:8103)\n    clojure.main$load_script.invokeStatic (main.clj:476)\n    clojure.main$script_opt.invokeStatic (main.clj:536)\n    clojure.main$script_opt.invoke (main.clj:531)\n    clojure.main$main.invokeStatic (main.clj:665)\n    clojure.main$main.doInvoke (main.clj:617)\n    clojure.lang.RestFn.applyTo (RestFn.java:140)\n    clojure.lang.Var.applyTo (Var.java:707)\n    clojure.main.main (main.java:40)\n\nRan 1 tests containing 1 assertions.\n0 failures, 1 errors.\n",
+   "ok": {
+    "printed": 215,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 216,
+   "kept": 216,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 216,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "c36464aae0ff23d2",
+  "test_sha256": {
+   "test.clj": "6374ccd17fcedbd3cd1e62bfdbee74997e5a5c16477d954d7aaa11def1ccacdf"
+  }
+ },
+ "cases": {
+  "total": 216,
+  "kept": 216,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "java",
+   "-Xmx2g",
+   "-Xss16m",
+   "-XX:+UseSerialGC",
+   "-XX:TieredStopAtLevel=1",
+   "-cp",
+   "/usr/share/java/clojure.jar:/usr/share/java/spec.alpha.jar:/usr/share/java/core.specs.alpha.jar:.",
+   "clojure.main",
+   "-e",
+   "(load-file \"solution.clj\")"
+  ]
+ ],
+ "run": [
+  "java",
+  "-Xmx2g",
+  "-Xss16m",
+  "-XX:+UseSerialGC",
+  "-XX:TieredStopAtLevel=1",
+  "-cp",
+  "/usr/share/java/clojure.jar:/usr/share/java/spec.alpha.jar:/usr/share/java/core.specs.alpha.jar:.",
+  "clojure.main",
+  "test.clj"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "7d823c7620a8d0ea",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.539,
+   "run_seconds": 1.728,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 216,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

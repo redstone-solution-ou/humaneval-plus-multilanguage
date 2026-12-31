@@ -1,0 +1,201 @@
+{
+ "task_id": "HumanEval/54",
+ "language": "julia",
+ "entry_point": "same_chars",
+ "question": "question.jl",
+ "solution": "solution.jl",
+ "first_solution": "adapter/first_solution.jl",
+ "valid": true,
+ "tests": [
+  "runtests.jl"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.136,
+   "summary": {
+    "rendered": 1006,
+    "chunks": 21,
+    "files": [
+     "runtests.jl"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.345,
+   "run_seconds": 1.518,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1006,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.373,
+   "run_seconds": 2.419,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "ERROR: LoadError: not implemented\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] same_chars(s0::String, s1::String)\n   @ Main ~/job/question/solution.jl:30\n [3] check(c::Int64, s0::String, s1::String, expected::Bool)\n   @ Main ~/job/question/runtests.jl:5\n [4] chunk_0000()\n   @ Main ~/job/question/runtests.jl:13\n [5] top-level scope\n   @ ~/job/question/runtests.jl:2087\n [6] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [8] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/question/runtests.jl:2087\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 1006,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 1005,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.135,
+    "summary": {
+     "rendered": 1006,
+     "chunks": 21,
+     "files": [
+      "runtests.jl"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.309,
+   "run_seconds": 3.55,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 1005,
+   "failed_cases": [
+    1005
+   ],
+   "failure_text": "ERROR: LoadError: case 1005: got false, expected true\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] check(c::Int64, s0::String, s1::String, expected::Bool)\n   @ Main ~/job/changed/runtests.jl:7\n [3] chunk_0020()\n   @ Main ~/job/changed/runtests.jl:2083\n [4] top-level scope\n   @ ~/job/changed/runtests.jl:2107\n [5] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [7] _start()\n   @ Base ./client.jl:577\nin expression starting at /tmp/job/changed/runtests.jl:2107\nok 821 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 822 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 823 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 824 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 825 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 826 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 827 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 828 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 829 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 830 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 831 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 832 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 833 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 834 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 835 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 836 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 837 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 838 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 839 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 840 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 841 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 842 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 843 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 844 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 845 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 846 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 847 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 848 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 849 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 850 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 851 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 852 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 853 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 854 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 855 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 856 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 857 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 858 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 859 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 860 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 861 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 862 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 863 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 864 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 865 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 866 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 867 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 868 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 869 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 870 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 871 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 872 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 873 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 874 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 875 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 876 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 877 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 878 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 879 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 880 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 881 c4e3ee3eb199b398a4591f5dc9dc2db8\nok",
+   "failed_step": "run",
+   "output": "ok 0 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 1 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 2 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 3 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 4 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 5 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 6 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 7 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 8 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 9 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 10 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 11 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 12 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 13 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 14 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 15 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 16 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 17 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 18 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 19 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 20 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 21 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 22 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 23 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 24 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 25 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 26 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 27 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 28 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 29 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 30 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 31 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 32 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 33 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 34 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 35 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 36 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 37 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 38 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 39 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 40 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 41 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 42 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 43 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 44 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 45 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 46 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 47 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 48 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 49 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 50 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 51 c4e3ee3eb199b39\n[...]\n5 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 956 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 957 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 958 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 959 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 960 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 961 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 962 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 963 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 964 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 965 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 966 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 967 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 968 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 969 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 970 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 971 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 972 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 973 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 974 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 975 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 976 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 977 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 978 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 979 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 980 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 981 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 982 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 983 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 984 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 985 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 986 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 987 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 988 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 989 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 990 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 991 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 992 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 993 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 994 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 995 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 996 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 997 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 998 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 999 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 1000 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 1001 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 1002 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 1003 c4e3ee3eb199b398a4591f5dc9dc2db8\nok 1004 c4e3ee3eb199b398a4591f5dc9dc2db8\n",
+   "ok": {
+    "printed": 1005,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 1006,
+   "kept": 1006,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 1006,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "8a99d14f06e23ed4",
+  "test_sha256": {
+   "runtests.jl": "c299a32854b3e08f790cc52adf4bbae03824f922648006088a6238da1fb9eafd"
+  }
+ },
+ "cases": {
+  "total": 1006,
+  "kept": 1006,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "julia",
+   "--startup-file=no",
+   "--history-file=no",
+   "-e",
+   "include(\"solution.jl\")"
+  ]
+ ],
+ "run": [
+  "julia",
+  "--startup-file=no",
+  "--history-file=no",
+  "runtests.jl"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "e8f58873e4510992",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.381,
+   "run_seconds": 1.902,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 1006,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

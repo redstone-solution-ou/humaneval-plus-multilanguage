@@ -1,0 +1,202 @@
+{
+ "task_id": "HumanEval/29",
+ "language": "c",
+ "entry_point": "filter_by_prefix",
+ "question": "question.c",
+ "solution": "solution.c",
+ "first_solution": "adapter/first_solution.c",
+ "valid": true,
+ "tests": [
+  "test.c"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.126,
+   "summary": {
+    "rendered": 238,
+    "chunks": 5,
+    "files": [
+     "test.c"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.63,
+   "run_seconds": 0.019,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 238,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.352,
+   "run_seconds": 0.005,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 0,
+   "failed_cases": [
+    0
+   ],
+   "failure_text": "case 0: got an invalid result_count of 18446744073709551615, expected []\n",
+   "failed_step": "run",
+   "output": "case 0: got an invalid result_count of 18446744073709551615, expected []\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 238,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 824,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.103,
+    "summary": {
+     "rendered": 238,
+     "chunks": 5,
+     "files": [
+      "test.c"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 0.713,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 824,
+   "failed_cases": [
+    824
+   ],
+   "failure_text": "case 824: got [\"qwerty\", \"qwertyuiop\"], expected [\"qwerty\", \"qwertyuiopx\"]\n",
+   "failed_step": "run",
+   "output": "ok 0 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 1 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 2 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 3 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 4 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 5 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 6 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 7 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 8 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 9 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 10 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 11 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 12 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 13 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 14 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 16 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 17 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 22 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 24 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 27 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 28 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 32 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 33 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 37 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 43 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 47 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 49 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 50 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 51 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 53 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 54 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 58 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 63 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 65 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 66 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 68 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 70 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 76 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 92 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 100 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 101 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 102 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 103 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 104 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 105 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 106 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 107 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 108 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 109 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 112 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 113 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 114 ff\n[...]\n8dad\nok 611 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 613 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 616 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 617 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 621 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 634 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 636 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 641 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 649 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 651 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 654 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 655 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 657 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 658 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 666 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 668 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 677 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 678 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 683 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 689 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 704 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 712 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 722 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 728 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 742 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 758 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 759 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 763 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 773 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 780 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 782 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 783 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 790 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 798 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 816 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 828 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 833 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 842 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 844 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 846 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 876 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 913 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 917 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 921 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 922 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 977 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 987 ff0e5f8010ebbff524ecdc7eb28d8dad\nok 997 ff0e5f8010ebbff524ecdc7eb28d8dad\ncase 824: got [\"qwerty\", \"qwertyuiop\"], expected [\"qwerty\", \"qwertyuiopx\"]\n",
+   "ok": {
+    "printed": 237,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 998,
+   "kept": 238,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 760
+   }
+  },
+  "test_ok": {
+   "printed": 238,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "f92c96d6b99bbfa2",
+  "test_sha256": {
+   "test.c": "528c5cc4c4a8b99eaf9ba236d697ed6b6ee5351d62bb79602fe2ba1825561a8e"
+  }
+ },
+ "cases": {
+  "total": 998,
+  "kept": 238,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 760
+  }
+ },
+ "build": [
+  [
+   "gcc",
+   "-std=c17",
+   "-O1",
+   "-o",
+   "test",
+   "test.c",
+   "-lm"
+  ]
+ ],
+ "run": [
+  "./test"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "c2f0c7a20e09ed27",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 0.688,
+   "run_seconds": 0.009,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 238,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

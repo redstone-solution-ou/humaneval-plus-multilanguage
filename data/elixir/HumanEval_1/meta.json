@@ -1,0 +1,197 @@
+{
+ "task_id": "HumanEval/1",
+ "language": "elixir",
+ "entry_point": "separate_paren_groups",
+ "question": "question.ex",
+ "solution": "solution.ex",
+ "first_solution": "adapter/first_solution.ex",
+ "valid": true,
+ "tests": [
+  "test.exs"
+ ],
+ "fixed_files": [],
+ "checks": {
+  "render": {
+   "passed": true,
+   "seconds": 0.169,
+   "summary": {
+    "rendered": 87,
+    "chunks": 2,
+    "files": [
+     "test.exs"
+    ]
+   }
+  },
+  "solution": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.044,
+   "run_seconds": 1.492,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 87,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "question": {
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.318,
+   "run_seconds": 1.238,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "failed_step": "run",
+   "output": "    warning: variable \"paren_string\" is unused (if the variable is not meant to be used, prefix it with an underscore)\n    │\n 16 │   def separate_paren_groups(paren_string) do\n    │                             ~~~~~~~~~~~~\n    │\n    └─ solution.ex:16:29: Solution.separate_paren_groups/1\n\nRunning ExUnit with seed: 0, max_cases: 64\n\n\n\n  1) test cases 0000 (SolutionTest)\n     test.exs:15\n     ** (RuntimeError) not implemented\n     code: check(0, \"(()()) ((())) () ((())()())\", [\"(()())\", \"((()))\", \"()\", \"((())()())\"])\n     stacktrace:\n       solution.ex:17: Solution.separate_paren_groups/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:16: (test)\n\n\n\n  2) test cases 0001 (SolutionTest)\n     test.exs:118\n     ** (RuntimeError) not implemented\n     code: check(50, \"()((()()()()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()))\", [\"()\", \"((()()()()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()))\"])\n     stacktrace:\n       solution.ex:17: Solution.separate_paren_groups/1\n       test.exs:8: SolutionTest.check/3\n       test.exs:119: (test)\n\n\nFinished in 0.1 seconds (0.1s on load, 0.00s async, 0.00s sync)\n2 tests, 2 failures\n",
+   "exit_zero": false,
+   "ok": {
+    "printed": 0,
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "missing_count": 87,
+    "extra": [],
+    "extra_count": 0
+   }
+  },
+  "changed": {
+   "case": 86,
+   "candidate": "solution",
+   "error": null,
+   "render": {
+    "passed": true,
+    "seconds": 0.115,
+    "summary": {
+     "rendered": 87,
+     "chunks": 2,
+     "files": [
+      "test.exs"
+     ]
+    }
+   },
+   "built": true,
+   "passed": false,
+   "build_seconds": 1.21,
+   "run_seconds": 1.308,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": 86,
+   "failed_cases": [
+    86
+   ],
+   "failure_text": "     case 86: got [\"(())\", \"()\", \"()\", \"()\", \"((()))\", \"()\", \"()\", \"()\"], expected [\"(())\", \"()\", \"()\", \"()\", \"((()))\", \"()\", \"()\", \"()x\"]\n     code: check(86, \"(())()()()((()))()()()\", [\"(())\", \"()\", \"()\", \"()\", \"((()))\", \"()\", \"()\", \"()x\"])\n     stacktrace:\n       test.exs:191: (test)\n\n\nFinished in 0.1 seconds (0.09s on load, 0.00s async, 0.02s sync)\n2 tests, 1 failure\n",
+   "failed_step": "run",
+   "output": "Running ExUnit with seed: 0, max_cases: 64\n\nok 0 f2c789fdcb5b83480fd9e468defcda4b\nok 1 f2c789fdcb5b83480fd9e468defcda4b\nok 2 f2c789fdcb5b83480fd9e468defcda4b\nok 3 f2c789fdcb5b83480fd9e468defcda4b\nok 4 f2c789fdcb5b83480fd9e468defcda4b\nok 5 f2c789fdcb5b83480fd9e468defcda4b\nok 6 f2c789fdcb5b83480fd9e468defcda4b\nok 7 f2c789fdcb5b83480fd9e468defcda4b\nok 8 f2c789fdcb5b83480fd9e468defcda4b\nok 9 f2c789fdcb5b83480fd9e468defcda4b\nok 10 f2c789fdcb5b83480fd9e468defcda4b\nok 11 f2c789fdcb5b83480fd9e468defcda4b\nok 12 f2c789fdcb5b83480fd9e468defcda4b\nok 13 f2c789fdcb5b83480fd9e468defcda4b\nok 14 f2c789fdcb5b83480fd9e468defcda4b\nok 15 f2c789fdcb5b83480fd9e468defcda4b\nok 16 f2c789fdcb5b83480fd9e468defcda4b\nok 17 f2c789fdcb5b83480fd9e468defcda4b\nok 18 f2c789fdcb5b83480fd9e468defcda4b\nok 19 f2c789fdcb5b83480fd9e468defcda4b\nok 20 f2c789fdcb5b83480fd9e468defcda4b\nok 21 f2c789fdcb5b83480fd9e468defcda4b\nok 22 f2c789fdcb5b83480fd9e468defcda4b\nok 23 f2c789fdcb5b83480fd9e468defcda4b\nok 24 f2c789fdcb5b83480fd9e468defcda4b\nok 25 f2c789fdcb5b83480fd9e468defcda4b\nok 26 f2c789fdcb5b83480fd9e468defcda4b\nok 27 f2c789fdcb5b83480fd9e468defcda4b\nok 28 f2c789fdcb5b83480fd9e468defcda4b\nok 29 f2c789fdcb5b83480fd9e468defcda4b\nok 30 f2c789fdcb5b83480fd9e468defcda4b\nok 31 f2c789fdcb5b83480fd9e468defcda4b\nok 32 f2c789fdcb5b83480fd9e468defcda4b\nok 33 f2c789fdcb5b83480fd9e468defcda4b\nok 34 f2c789fdcb5b83480fd9e468defcda4b\nok 35 f2c789fdcb5b83480fd9e468defcda4b\nok 36 f2c789fdcb5b83480fd9e468defcda4b\nok 37 f2c789fdcb5b83480fd9e468defcda4b\nok 38 f2c789fdcb5b83480fd9e468defcda4b\nok 39 f2c789fdcb5b83480fd9e468defcda4b\nok 40 f2c789fdcb5b83480fd9e468defcda4b\nok 41 f2c789fdcb5b83480fd9e468defcda4b\nok 42 f2c789fdcb5b83480fd9e468defcda4b\nok 43 f2c789fdcb5b83480fd9e468defcda4b\nok 44 f2c789fdcb5b83480fd9e468defcda4b\nok 45 f2c789fdcb5b83480fd9e468defcda4b\nok 46 f2c789fdcb5b83480fd9e468defcda4b\nok 47 f2c789fdcb5b83480fd9e468defcda4b\nok 48 f2c789fdcb5b83480fd9e468defcda4b\nok 49 f2c789fdcb5b83480fd9e468defcda4b\n.ok 50 f2c789fdcb5b83480fd9e468defcda4b\nok 51 f2c789fdcb5b83480fd9e468defcda4b\nok 52 f2c789fdcb5b83480fd9e468defcda4b\nok 53 f2c789fdcb5b83480fd9e468defcda4b\nok 54 f2c789fdcb5b83480fd9e468defcda4b\nok 55 f2c789fdcb5b83480fd9e468defcda4b\nok 56 f2c789fdcb5b83480fd9e468defcda4b\nok 57 f2c789fdcb5b83480fd9e468defcda4b\nok 58 f2c789fdcb5b83480fd9e468defcda4b\nok 59 f2c789fdcb5b83480fd9e468defcda4b\nok 60 f2c789fdcb5b83480fd9e468defcda4b\nok 61 f2c789fdcb5b83480fd9e468defcda4b\nok 62 f2c789fdcb5b83480fd9e468defcda4b\nok 63 f2c789fdcb5b83480fd9e468defcda4b\nok 64 f2c789fdcb5b83480fd9e468defcda4b\nok 65 f2c789fdcb5b83480fd9e468defcda4b\nok 66 f2c789fdcb5b83480fd9e468defcda4b\nok 67 f2c789fdcb5b83480fd9e468defcda4b\nok 68 f2c789fdcb5b83480fd9e468defcda4b\nok 69 f2c789fdcb5b83480fd9e468defcda4b\nok 70 f2c789fdcb5b83480fd9e468defcda4b\nok 71 f2c789fdcb5b83480fd9e468defcda4b\nok 72 f2c789fdcb5b83480fd9e468defcda4b\nok 73 f2c789fdcb5b83480fd9e468defcda4b\nok 74 f2c789fdcb5b83480fd9e468defcda4b\nok 75 f2c789fdcb5b83480fd9e468defcda4b\nok 76 f2c789fdcb5b83480fd9e468defcda4b\nok 77 f2c789fdcb5b83480fd9e468defcda4b\nok 78 f2c789fdcb5b83480fd9e468defcda4b\nok 79 f2c789fdcb5b83480fd9e468defcda4b\nok 80 f2c789fdcb5b83480fd9e468defcda4b\nok 81 f2c789fdcb5b83480fd9e468defcda4b\nok 82 f2c789fdcb5b83480fd9e468defcda4b\nok 83 f2c789fdcb5b83480fd9e468defcda4b\nok 84 f2c789fdcb5b83480fd9e468defcda4b\nok 85 f2c789fdcb5b83480fd9e468defcda4b\n\n\n  1) test cases 0001 (SolutionTest)\n     test.exs:118\n     case 86: got [\"(())\", \"()\", \"()\", \"()\", \"((()))\", \"()\", \"()\", \"()\"], expected [\"(())\", \"()\", \"()\", \"()\", \"((()))\", \"()\", \"()\", \"()x\"]\n     code: check(86, \"(())()()()((()))()()()\", [\"(())\", \"()\", \"()\", \"()\", \"((()))\", \"()\", \"()\", \"()x\"])\n     stacktrace:\n       test.exs:191: (test)\n\n\nFinished in 0.1 seconds (0.09s on load, 0.00s async, 0.02s sync)\n2 tests, 1 failure\n",
+   "ok": {
+    "printed": 86,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "at_case": false
+   }
+  },
+  "skipped": null,
+  "sum": null,
+  "root": null,
+  "miss": null,
+  "root_small": null,
+  "miss_small": null,
+  "root_large": null,
+  "miss_large": null,
+  "root_huge": null,
+  "miss_huge": null,
+  "narrow": {
+   "minimum": "int64",
+   "cases": []
+  },
+  "signature": true,
+  "helper_poly": false,
+  "cases": {
+   "total": 87,
+   "kept": 87,
+   "skipped": {
+    "size": 0,
+    "integer range": 0,
+    "value type": 0
+   }
+  },
+  "test_ok": {
+   "printed": 87,
+   "missing": [],
+   "missing_count": 0,
+   "extra": [],
+   "extra_count": 0
+  },
+  "problems": [],
+  "valid": true,
+  "inputs": "66b55f6904136c3f",
+  "test_sha256": {
+   "test.exs": "07e724b2003252f796b2fe467f250f6f1efc29800cb454bc63667d64e6e51608"
+  }
+ },
+ "cases": {
+  "total": 87,
+  "kept": 87,
+  "skipped": {
+   "size": 0,
+   "integer range": 0,
+   "value type": 0
+  }
+ },
+ "build": [
+  [
+   "elixir",
+   "-e",
+   "Code.compile_file(\"solution.ex\")"
+  ]
+ ],
+ "run": [
+  "elixir",
+  "test.exs"
+ ],
+ "score": {
+  "first_tests": true,
+  "first_rule": "bfe12ae10b8c5f5a",
+  "final_tests": true,
+  "final_inputs": "3275b56abc49694e",
+  "final_result": {
+   "built": true,
+   "passed": true,
+   "build_seconds": 1.832,
+   "run_seconds": 1.491,
+   "timed_out": false,
+   "memory_limit": false,
+   "first_failed_case": null,
+   "failed_cases": [],
+   "failure_text": null,
+   "exit_zero": true,
+   "ok": {
+    "printed": 87,
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0
+   }
+  }
+ }
+}

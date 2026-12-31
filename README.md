@@ -16,9 +16,10 @@ cases have a fix (see [Fixes of HumanEval+](#fixes-of-humaneval)).
 The 2 Qwen models got the prompt of `evaluate.py`: the question file and one fixed instruction. Claude got a
 different prompt. Its solutions are the first solutions of the translation sessions. For each language other than
 Python, the prompt of these sessions also gave up to 5 test cases with their expected values (see [Method](#method)).
-Thus the score of Claude is not a benchmark score. [results/scores.json](results/scores.json) gives the score in each language and the sampling
-settings. The interval of a language is a Wilson score interval. The interval of all the languages comes from a
-bootstrap over the problems.
+Thus the score of Claude is not a benchmark score. `python evaluate.py score --first-solutions` runs the stored first
+solutions of Claude again. It gives the stored result of each of the 4,428 items: 4,354 passed items.
+[results/scores.json](results/scores.json) gives the score in each language and the sampling settings. The interval
+of a language is a Wilson score interval. The interval of all the languages comes from a bootstrap over the problems.
 
 ## Languages
 
